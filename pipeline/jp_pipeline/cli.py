@@ -438,6 +438,9 @@ def _build_kanji(entries: list, kanjidic: dict, n3: dict | None = None, n3_place
     print(f"  phủ âm: +{ex_report.readings_filled} từ | bỏ âm không có từ: "
           f"{sum(map(len, ex_report.readings_removed.values()))} dạng / {len(ex_report.readings_removed)} chữ "
           f"| âm chỉ có từ hiếm (chưa có ví dụ): {sum(map(len, ex_report.readings_without_example.values()))}")
+    short = ex_report.below_per_type
+    print(f"  bổ sung mỗi âm On/Kun tới 5 (JLPT trước): +{ex_report.topup_added} từ | vẫn thiếu: "
+          f"On {sum('on' in v for v in short.values())} chữ, Kun {sum('kun' in v for v in short.values())} chữ")
     print(f"  bộ thủ thành phần: TB {sum(len(k.radical_parts) for k in kanji) / len(kanji):.1f} bộ/chữ "
           f"| bộ chính không có trong cây KanjiVG: {len(parts_report.primary_not_in_tree)} "
           f"{''.join(parts_report.primary_not_in_tree[:40])} | không có SVG: {len(parts_report.no_tree)}")
@@ -446,7 +449,7 @@ def _build_kanji(entries: list, kanjidic: dict, n3: dict | None = None, n3_place
 
 def _kanji_examples(kanji: list, entries: list, kanjidic: dict):  # type: ignore[no-untyped-def,type-arg]
     """Từ ví dụ On/Kun cho từng chữ (giáo trình + JMdict) — xem transform/kanji_examples.py."""
-    from jp_pipeline.dictionaries import load_jmdict
+    from jp_pipeline.dictionaries import load_jlpt, load_jmdict
     from jp_pipeline.transform.kanji_examples import build_examples, parse_example_translations, parse_pinned_examples
 
     jm = load_jmdict(paths.DICT_JMDICT, paths.JMDICT_INDEX)
@@ -456,7 +459,7 @@ def _kanji_examples(kanji: list, entries: list, kanjidic: dict):  # type: ignore
     for pf in sorted(paths.KANJI_PINNED_DIR.glob("*.txt")):
         for ch, items in parse_pinned_examples(pf.read_text(encoding="utf-8"), pf.name).items():
             pinned.setdefault(ch, []).extend(x for x in items if x not in pinned[ch])
-    kanji, rep = build_examples(kanji, entries, jm, kanjidic, tr, pinned)
+    kanji, rep = build_examples(kanji, entries, jm, kanjidic, tr, pinned, load_jlpt(paths.DICT_JLPT))
     _write_json(paths.ENRICH_VOCAB_AUTO.parent.parent / "kanji-examples-report.json", rep.model_dump())
     return kanji, rep
 

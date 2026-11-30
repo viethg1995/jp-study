@@ -21,6 +21,7 @@ SRC_DICT = SOURCES / "dictionaries"
 DICT_JMDICT = SRC_DICT / "jmdict" / "JMdict_e.gz"
 DICT_KANJIDIC = SRC_DICT / "kanjidic2" / "kanjidic2.xml.gz"
 DICT_UNIHAN = SRC_DICT / "unihan" / "Unihan.zip"
+DICT_JLPT = SRC_DICT / "jlpt"  # n1.csv … n5.csv — JLPT Waller (CC BY), kèm jmdict_seq (stephenmk/yomitan-jlpt-vocab)
 DICT_KANJIVG = SRC_DICT / "kanjivg"  # kanjivg-YYYYMMDD-main.zip (CC BY-SA 3.0) — lấy bản mới nhất
 DICT_INDEX = SRC_DICT / "_index"
 JMDICT_INDEX = DICT_INDEX / "jmdict-v3.json"  # v3: thêm JmEntry.common_reading (đổi cấu trúc → đổi tên để build lại cache)

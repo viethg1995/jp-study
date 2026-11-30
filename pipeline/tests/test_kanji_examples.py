@@ -192,3 +192,63 @@ def test_variant_spelling_and_na_ni_not_duplicated() -> None:
     assert words["引"] == ["引っ越し"]
     assert words["届"] == ["届け"]
     assert words["由"] == ["自由に"]
+
+
+def test_topup_per_reading_type_appends_only() -> None:
+    """Bước (e): ví dụ cũ giữ nguyên (chỉ nối thêm); mỗi loại âm tới 5; JLPT trước; không lấy từ hiếm; không trùng."""
+    from jp_pipeline.dictionaries import JmEntry
+    from jp_pipeline.schemas import KanjiEntry
+    from jp_pipeline.transform.kanji_examples import build_examples
+
+    def jm(kanji: str, seq: int, common: bool = True, pos: str = "noun") -> JmEntry:
+        return JmEntry(seq=seq, kanji=[kanji], common=common, common_reading=common, uk=False, pos=[pos],
+                       gloss=["x"])
+
+    kd = {"学": KD["学"], "生": KD["生"], "校": ki("校", ["コウ"], []), "大": ki("大", ["ダイ"], []),
+          "文": ki("文", ["ブン"], []), "化": ki("化", ["カ"], []), "見": ki("見", ["ケン"], []),
+          "科": ki("科", ["カ"], []), "部": ki("部", ["ブ"], []), "問": ki("問", ["モン"], []),
+          "位": ki("位", ["イ"], ["くらい"])}
+    entry = KanjiEntry(id="k-学", char="学", han_viet=[], han_viet_source=None, meaning_vi=None,
+                       meaning_vi_source=None, meanings_en=[], on=["ガク"], kun=["まな.ぶ"], strokes=None, grade=None,
+                       jlpt_old=None, radical=None, first_lesson=None, vocab_refs=[])
+    dic = {
+        "がっこう": [jm("学校", 1)], "がくせい": [jm("学生", 2)], "だいがく": [jm("大学", 3)],
+        "ぶんがく": [jm("文学", 4)], "かがく": [jm("化学", 5)], "けんがく": [jm("見学", 6)],
+        "がっか": [jm("学科", 7)], "がくぶ": [jm("学部", 8)], "がくもん": [jm("学問", 9)],
+        "まなぶ": [jm("学ぶ", 10, pos="Godan verb")], "がくい": [jm("学位", 11, common=False)],
+    }
+    (base,), _ = build_examples([entry], [], dic, kd, {})
+    before = [x.word for x in base.examples]
+    (out,), rep = build_examples([entry], [], dic, kd, {}, None, {(9, "がくもん"): 5, (6, "けんがく"): 4, (11, "がくい"): 3})
+    words = [x.word for x in out.examples]
+    assert words[:len(before)] == before  # ví dụ cũ giữ nguyên thứ tự
+    added = words[len(before):]
+    on = [x for x in out.examples if x.reading_type == "on"]
+    assert len(on) == 5 and len(set(words)) == len(words)
+    assert added == ["学問"]  # cần thêm 1 On: JLPT N5 trước JLPT N4 (見学), trước từ ngoài JLPT
+    assert rep.topup_added == 1 and rep.below_per_type == {"学": {"kun": 1}}  # Kun chỉ có 学ぶ → báo thiếu
+    (out2,), _ = build_examples([entry], [], dic, kd, {}, None, {})
+    assert "学位" not in [x.word for x in out2.examples]  # ngoài JLPT + không thông dụng → không lấy
+    (out3,), _ = build_examples([entry], [], dic, kd, {}, None, {(11, "がくい"): 5})
+    assert [x.word for x in out3.examples][len(before):] == ["学位"]  # có trong JLPT → lấy được
+
+
+def test_topup_skips_rare_reading() -> None:
+    """Bước (e): mục từ thông dụng nhưng cách đọc hiếm (石炭 いしずみ) → không lấy; JLPT đúng cách đọc → lấy."""
+    from jp_pipeline.dictionaries import JmEntry
+    from jp_pipeline.schemas import KanjiEntry
+    from jp_pipeline.transform.kanji_examples import build_examples
+
+    kd = {"炭": ki("炭", ["タン"], ["すみ"]), "石": ki("石", ["セキ", "シャク", "コク"], ["いし"])}
+    entry = KanjiEntry(id="k-石", char="石", han_viet=[], han_viet_source=None, meaning_vi=None,
+                       meaning_vi_source=None, meanings_en=[], on=kd["石"].on, kun=kd["石"].kun, strokes=None,
+                       grade=None, jlpt_old=None, radical=None, first_lesson=None, vocab_refs=[])
+
+    def e(common_reading: bool) -> JmEntry:
+        return JmEntry(seq=1, kanji=["石炭"], common=True, common_reading=common_reading, uk=False, pos=["noun"],
+                       gloss=["coal"])
+
+    dic = {"せきたん": [e(True)], "いしずみ": [e(False)]}
+    (out,), _ = build_examples([entry], [], dic, kd, {}, None, {(1, "せきたん"): 2})
+    kana = [x.kana for x in out.examples if x.word == "石炭"]
+    assert kana == ["せきたん"]

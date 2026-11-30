@@ -61,5 +61,6 @@ npm run dev                     # http://localhost:4321
 - Từ vựng và ngữ pháp: tổng hợp cá nhân theo giáo trình みんなの日本語.
 - Kanji: [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) và [KanjiVG](https://kanjivg.tagaini.net/) (CC BY-SA 3.0).
 - Từ điển: [JMdict](https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project) — Electronic Dictionary Research and Development Group (CC BY-SA 4.0).
+- Cấp JLPT của từ ví dụ Kanji: danh sách của [Jonathan Waller (tanos.co.uk)](http://www.tanos.co.uk/jlpt/) (CC BY), bản gắn mã JMdict của [stephenmk/yomitan-jlpt-vocab](https://github.com/stephenmk/yomitan-jlpt-vocab).
 - Âm Hán-Việt: [Unicode Unihan Database](https://www.unicode.org/charts/unihan.html) (trường `kVietnamese`, Unicode License).
 - Sách PDF và file nghe có bản quyền **chỉ dùng cá nhân trên máy**, không đưa lên repo public.

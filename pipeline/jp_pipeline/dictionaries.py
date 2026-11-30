@@ -4,6 +4,8 @@ Nguồn (tải về sources/dictionaries/, gitignored):
   JMdict_e.gz        — EDRDG, CC BY-SA 4.0   http://ftp.edrdg.org/pub/Nihongo/JMdict_e.gz
   kanjidic2.xml.gz   — EDRDG, CC BY-SA 4.0   http://www.edrdg.org/kanjidic/kanjidic2.xml.gz
   Unihan.zip         — Unicode, Unicode License  (trường kVietnamese = âm Hán-Việt)
+  jlpt/n1.csv…n5.csv — danh sách JLPT của Jonathan Waller (tanos.co.uk, CC BY), bản gắn jmdict_seq:
+                       https://github.com/stephenmk/yomitan-jlpt-vocab/tree/main/original_data
 
 Index cache ở sources/dictionaries/_index/, tự build lại khi file nguồn mới hơn.
 """
@@ -194,6 +196,24 @@ def load_kanjidic(src: Path, cache: Path) -> dict[str, KanjiInfo]:
         lambda d: {k: v.model_dump() for k, v in d.items()},
         lambda d: {k: KanjiInfo.model_validate(v) for k, v in d.items()},
     )
+
+
+def load_jlpt(src_dir: Path) -> dict[tuple[int, str], int]:
+    """{(jmdict_seq, kana): cấp JLPT 5..1} — theo cả cách đọc (石炭 せきたん, không phải いしずみ) — từ có ở nhiều cấp lấy cấp dễ nhất (số lớn nhất). Thiếu file → lỗi."""
+    import csv
+
+    out: dict[tuple[int, str], int] = {}
+    for level in range(1, 6):
+        path = src_dir / f"n{level}.csv"
+        if not path.exists():
+            raise FileNotFoundError(f"Thiếu {path} — tải từ github.com/stephenmk/yomitan-jlpt-vocab/original_data")
+        with path.open(encoding="utf-8", newline="") as f:
+            for row in csv.DictReader(f):
+                if not row["jmdict_seq"]:  # vài mục N1 chưa gắn được JMdict (依, 於…) → bỏ
+                    continue
+                key = (int(row["jmdict_seq"]), row["kana"])
+                out[key] = max(out.get(key, 0), level)
+    return out
 
 
 def load_unihan_vi(src: Path, cache: Path) -> dict[str, list[str]]:
