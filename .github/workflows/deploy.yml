@@ -42,6 +42,8 @@ jobs:
         env:
           SITE_URL: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # Bản chính để Google index là Cloudflare Pages → bản GitHub Pages gắn noindex mọi trang (tránh trùng lặp nội dung)
+          PUBLIC_NOINDEX: "1"
           # Tùy chọn: Settings → Variables → GSC_VERIFICATION = mã meta của Google Search Console
           PUBLIC_GSC_VERIFICATION: ${{ vars.GSC_VERIFICATION }}
           # Luyện dịch: URL Cloudflare Worker chấm bài (worker/README.md); trống → nút "Chấm bài" bị tắt

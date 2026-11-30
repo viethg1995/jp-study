@@ -20,7 +20,9 @@ interface Props {
   fullTitle?: boolean; // true: dùng nguyên title, không nối " · 日本語"
   jsonLd?: Record<string, unknown>;
 }
-const { title, description, pattern = false, noindex = false, fullTitle = false, jsonLd } = Astro.props;
+const { title, description, pattern = false, fullTitle = false, jsonLd } = Astro.props;
+// PUBLIC_NOINDEX=1 (bản GitHub Pages trong deploy.yml): noindex toàn site, chỉ bản Cloudflare lên Google.
+const noindex = Astro.props.noindex === true || import.meta.env.PUBLIC_NOINDEX === "1";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const pageTitle = fullTitle ? title : `${title} · 日本語`;
 const desc = clip(description ?? DEFAULT_DESCRIPTION);
