@@ -39,11 +39,13 @@ const navOf = (i: number): { prev: NavLink; next: NavLink } => {
 
 // Học theo phần: bài dài chia 2–3 phần liên tiếp (≤ 20 từ giữ nguyên). Lọc bằng CSS (global.css, data-part),
 // script cuối file giới hạn Trước/Sau, số đếm, Ngẫu nhiên trong phần và ghi URL ?phan=N.
+// "Chưa thuộc (N)": các từ chưa bấm "Đã thuộc" (lib/known.ts) — mọi bài đều có, kể cả bài ngắn; URL ?phan=chua-thuoc.
 const parts = partNumbers(entries);
 const partSizes = parts.reduce<number[]>((acc, p) => ((acc[p - 1] = (acc[p - 1] ?? 0) + 1), acc), []);
 const partOptions = [
   { id: "part-all", label: "Tất cả" },
-  ...partSizes.map((size, i) => ({ id: `part-${i + 1}`, label: `Phần ${i + 1} (${size})` })),
+  ...(partSizes.length > 1 ? partSizes.map((size, i) => ({ id: `part-${i + 1}`, label: `Phần ${i + 1} (${size})` })) : []),
+  { id: "part-unknown", label: `Chưa thuộc (${entries.length})` },
 ];
 
 const toggles = [
@@ -114,7 +116,7 @@ const description = clip(
           { id: "focus-kana", label: "Hiragana" },
         ]}
       />
-      {partSizes.length > 1 && <Segmented name="part" label="Học theo phần" checked="part-all" options={partOptions} wrap />}
+      <Segmented name="part" label="Học theo phần" checked="part-all" options={partOptions} wrap />
     </div>
     {
       toggles.map((t) => (
@@ -126,12 +128,25 @@ const description = clip(
     }
   </fieldset>
 
-  <div class="word-list mt-4 grid gap-3 md:grid-cols-2">
+  <div class="word-list mt-4 grid gap-3 md:grid-cols-2" data-lesson={`${route}/${n}`}>
     {entries.map((w, i) => <WordCard word={w} index={i + 1} total={entries.length} conjHref={conj.has(w.id) ? `${base}/${conj.get(w.id)}` : null} counterHref={counters.has(w.id) ? `${base}/${counters.get(w.id)}` : null} part={parts[i] ?? 1} {...navOf(i)} />)}
+  </div>
+  <div data-known-done hidden class="known-done mx-auto mt-4 max-w-3xl rounded-lg border border-line bg-surface px-4 py-10 text-center">
+    <p class="text-lg font-semibold text-ink">Đã thuộc hết bài này</p>
+    <p class="mt-1 text-sm text-ink-muted">Không còn từ nào chưa thuộc.</p>
+    <button
+      type="button"
+      data-known-reset
+      class="mt-4 rounded-md border border-primary px-4 py-2 text-sm font-semibold text-primary hover:bg-primary-soft"
+    >
+      Học lại tất cả
+    </button>
   </div>
 </Base>
 
 <script>
+  import { keepOnLoad, nextAfterRemoval, parseKnown, serializeKnown, unknownIds } from "../../lib/known";
+  import { KEYS, readSession, writeSession } from "../../lib/storage";
   // 1) Chế độ Lưới: click một thẻ → chuyển sang "Từng thẻ" và mở đúng thẻ đó (không lật).
   // 2) Nút Trước/Sau (data-step) đi theo thứ tự đang chọn: tuần tự hoặc ngẫu nhiên (xáo trộn mỗi lần bật).
   // Không JS: link #id vẫn chạy tuần tự + quay vòng.
@@ -143,16 +158,28 @@ const description = clip(
   // Học theo phần: `order` chỉ gồm thẻ của phần đang chọn (thẻ khác bị CSS ẩn theo data-part).
   const partOf = new Map(ids.map((id) => [id, document.getElementById(id)?.dataset.part ?? "1"]));
   const partRadios = [...document.querySelectorAll<HTMLInputElement>('input[name="part"]')];
+
+  // Đã thuộc (lib/known.ts, sessionStorage jp:known): chỉ giữ khi TẢI LẠI trang; mở trang bằng link / Back / bài khác
+  // → reset rỗng (ghi đè luôn danh sách của bài cũ). "Chưa thuộc" là một lựa chọn của "Học theo phần".
+  const lessonKey = document.querySelector<HTMLElement>(".word-list")?.dataset.lesson ?? location.pathname;
+  const navType = (performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined)?.type;
+  const known = new Set(keepOnLoad(navType) ? parseKnown(readSession(KEYS.known), lessonKey).filter((id) => ids.includes(id)) : []);
+  const saveKnown = (): void => writeSession(KEYS.known, serializeKnown(lessonKey, known, ids));
+  saveKnown();
+
+  /** Phần đang chọn: "1" | "2" | "3" | "unknown" (Chưa thuộc) | null (Tất cả). */
   const selectedPart = (): string | null => {
     const r = partRadios.find((x) => x.checked);
     return r && r.id !== "part-all" ? r.id.slice("part-".length) : null;
   };
   const inPart = (): string[] => {
     const p = selectedPart();
+    if (p === "unknown") return unknownIds(ids, known);
     return p ? ids.filter((id) => partOf.get(id) === p) : [...ids];
   };
-  // ?phan=N khi mở trang (link chia sẻ) → chọn sẵn phần đó
-  const phan = new URLSearchParams(location.search).get("phan");
+  // ?phan=N khi mở trang (link chia sẻ) → chọn sẵn phần đó; ?phan=chua-thuoc → Chưa thuộc
+  const phanParam = new URLSearchParams(location.search).get("phan");
+  const phan = phanParam === "chua-thuoc" ? "unknown" : phanParam;
   const initial = phan ? (document.getElementById(`part-${phan}`) as HTMLInputElement | null) : null;
   if (initial && partRadios.includes(initial)) initial.checked = true;
   let order = inPart();
@@ -162,8 +189,9 @@ const description = clip(
   const syncQuizLink = (): void => {
     if (!quizLink) return;
     const p = selectedPart();
-    quizLink.setAttribute("href", p ? `${quizBase}&phan=${p}` : quizBase);
-    quizLink.textContent = p ? "Luyện tập phần này →" : "Luyện tập bài này →";
+    const isPart = p !== null && p !== "unknown"; // Chưa thuộc: quiz vẫn nạp cả bài như bình thường
+    quizLink.setAttribute("href", isPart ? `${quizBase}&phan=${p}` : quizBase);
+    quizLink.textContent = isPart ? "Luyện tập phần này →" : "Luyện tập bài này →";
   };
   syncQuizLink();
 
@@ -235,46 +263,148 @@ const description = clip(
     document.querySelectorAll(".example-vi.is-revealed").forEach((el) => el.classList.remove("is-revealed"));
   });
 
-  // Chuyển ±1 thẻ theo thứ tự đang chọn, quay vòng. `slide` (khi vuốt): thẻ mới trượt vào từ phía vuốt.
-  const step = (d: number, slide = false): void => {
+  // Thẻ cách thẻ đang xem d bước theo thứ tự đang chọn, quay vòng.
+  const neighbor = (d: number): string => {
     const i = order.indexOf(current());
     const k = order.length;
-    const id = order[(i + d + k) % k] ?? "";
-    go(id);
-    if (!slide) return;
-    const el = document.getElementById(id);
-    if (!el) return;
-    el.classList.remove("swipe-in-next", "swipe-in-prev");
-    void el.offsetWidth; // reflow → chạy lại animation khi vuốt liên tục
-    el.classList.add(d > 0 ? "swipe-in-next" : "swipe-in-prev");
+    return order[(i + d + k) % k] ?? "";
   };
-  list?.addEventListener("animationend", (e) => (e.target as HTMLElement).classList.remove("swipe-in-next", "swipe-in-prev"));
+  const step = (d: number): void => {
+    if (order.length > 0) go(neighbor(d)); // "Chưa thuộc" đã hết → không còn thẻ để chuyển
+  };
 
-  // Vuốt ngang ở chế độ Từng thẻ: trái → thẻ sau, phải → thẻ trước. Chỉ nhận khi kéo ngang ≥ 50px và rõ ràng
-  // theo chiều ngang (|dx| ≥ 1.5|dy|) → cuộn dọc mặt sau và chạm để lật vẫn như cũ.
-  let touch: { x: number; y: number; t: number } | null = null;
+  // Vuốt ngang ở chế độ Từng thẻ (kéo theo tay): khi bắt đầu kéo ngang, tạo BẢN SAO thẻ đang xem đè lên đúng chỗ,
+  // bản sao bám ngón tay; bên dưới lộ sẵn thẻ sẽ tới (kéo trái → thẻ sau, phải → thẻ trước).
+  // Thả tay: kéo ≥ 1/3 bề ngang thẻ HOẶC hất nhanh → bản sao bay ra, thẻ bên dưới thành thẻ hiện tại (go: URL + Back);
+  // không đủ → bản sao trượt về giữa rồi biến mất, giữ thẻ cũ (không ghi lịch sử).
+  // Kéo dọc → bỏ qua (trình duyệt cuộn; CSS touch-action: pan-y). Bản sao bỏ mọi id/for → không trùng id.
+  const FLICK = 0.5; // px/ms
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  interface Drag {
+    x0: number;
+    y0: number;
+    from: string;
+    card: HTMLElement;
+    w: number; // bề ngang thẻ, đo lúc chạm (sau đó thẻ gốc bị ẩn dưới bản sao → offsetWidth = 0)
+    ghost: HTMLElement | null;
+    dir: number; // +1 thẻ sau, -1 thẻ trước, 0 chưa rõ
+    dx: number;
+    lastX: number;
+    lastT: number;
+    vx: number;
+  }
+  let drag: Drag | null = null;
+  let busy = false; // đang chạy hiệu ứng thả tay
+  // Hiện thẻ id ở dưới bản sao (chưa đổi `cur`, chưa ghi URL): mặt trước + số thứ tự của chính nó.
+  const preview = (id: string): void => {
+    document.querySelector(".word-card.is-current")?.classList.remove("is-current");
+    const el = document.getElementById(id);
+    el?.classList.add("is-current");
+    const flip = document.getElementById(`flip-${id}`) as HTMLInputElement | null;
+    if (flip) flip.checked = false;
+    const pos = el?.querySelector(".card-pos");
+    if (pos) pos.textContent = `${order.indexOf(id) + 1} / ${order.length}`;
+  };
+  const makeGhost = (card: HTMLElement): HTMLElement => {
+    const g = card.cloneNode(true) as HTMLElement;
+    g.removeAttribute("id");
+    g.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
+    g.querySelectorAll("[for]").forEach((n) => n.removeAttribute("for"));
+    g.classList.remove("is-current");
+    g.classList.add("swipe-ghost");
+    g.setAttribute("aria-hidden", "true");
+    g.inert = true;
+    Object.assign(g.style, {
+      top: `${card.offsetTop}px`,
+      left: `${card.offsetLeft}px`,
+      width: `${card.offsetWidth}px`,
+      height: `${card.offsetHeight}px`,
+    });
+    list?.append(g);
+    document.documentElement.classList.add("is-swiping"); // bản sao bay ra ngoài không làm trang tràn ngang
+    return g;
+  };
+  const place = (g: HTMLElement, dx: number, w: number): void => {
+    g.style.transform = `translateX(${dx}px) rotate(${(dx / w) * 6}deg)`;
+  };
+  // Chạy chuyển động thả tay rồi gọi done (không có hiệu ứng nếu máy bật giảm chuyển động)
+  const animate = (g: HTMLElement, dx: number, w: number, opacity: string, ms: number, done: () => void): void => {
+    busy = true;
+    const finish = (): void => {
+      g.remove();
+      document.documentElement.classList.remove("is-swiping");
+      busy = false;
+      done();
+    };
+    if (reduceMotion.matches) return finish();
+    g.style.transition = `transform ${ms}ms ease-out, opacity ${ms}ms ease-out`;
+    requestAnimationFrame(() => {
+      place(g, dx, w);
+      g.style.opacity = opacity;
+    });
+    window.setTimeout(finish, ms + 30);
+  };
   list?.addEventListener(
     "touchstart",
     (e) => {
       const p = e.touches[0];
-      touch = viewSingle?.checked && e.touches.length === 1 && p ? { x: p.clientX, y: p.clientY, t: e.timeStamp } : null;
+      const card = document.getElementById(current());
+      drag =
+        viewSingle?.checked && !busy && order.length > 0 && e.touches.length === 1 && p && card
+          ? { x0: p.clientX, y0: p.clientY, from: current(), card, w: card.offsetWidth, ghost: null, dir: 0, dx: 0, lastX: p.clientX, lastT: e.timeStamp, vx: 0 }
+          : null;
     },
     { passive: true },
   );
   list?.addEventListener(
-    "touchend",
+    "touchmove",
     (e) => {
-      const p = e.changedTouches[0];
-      const s = touch;
-      touch = null;
-      if (!s || !p || e.timeStamp - s.t > 800) return;
-      const dx = p.clientX - s.x;
-      const dy = p.clientY - s.y;
-      if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy) * 1.5) return;
-      step(dx < 0 ? 1 : -1, true);
+      const p = e.touches[0];
+      const d = drag;
+      if (!d || !p) return;
+      const dx = p.clientX - d.x0;
+      const dy = p.clientY - d.y0;
+      if (!d.ghost) {
+        if (Math.max(Math.abs(dx), Math.abs(dy)) < 10) return;
+        if (Math.abs(dx) < Math.abs(dy) * 1.2) {
+          drag = null; // kéo dọc → để trình duyệt cuộn
+          return;
+        }
+        d.ghost = makeGhost(d.card);
+      }
+      const dt = e.timeStamp - d.lastT;
+      if (dt > 0) d.vx = 0.6 * ((p.clientX - d.lastX) / dt) + 0.4 * d.vx;
+      d.lastX = p.clientX;
+      d.lastT = e.timeStamp;
+      d.dx = dx;
+      const dir = dx < 0 ? 1 : dx > 0 ? -1 : d.dir;
+      if (dir !== d.dir && dir !== 0) {
+        d.dir = dir;
+        preview(neighbor(dir));
+      }
+      place(d.ghost, dx, d.w);
     },
     { passive: true },
   );
+  const release = (e: TouchEvent): void => {
+    const d = drag;
+    drag = null;
+    if (!d?.ghost) return;
+    const g = d.ghost;
+    const w = d.w;
+    const vx = e.timeStamp - d.lastT > 100 ? 0 : d.vx; // dừng tay rồi mới thả → không tính hất
+    const flick = Math.abs(vx) > FLICK && Math.sign(vx) === Math.sign(d.dx) && Math.abs(d.dx) > 20;
+    const commit = e.type === "touchend" && d.dir !== 0 && (Math.abs(d.dx) >= w / 3 || flick);
+    if (commit) {
+      const target = neighbor(d.dir);
+      go(target);
+      animate(g, -d.dir * (w + 80), w, "0", 250, () => {});
+    } else {
+      animate(g, 0, w, "1", 200, () => show(d.from));
+    }
+  };
+  list?.addEventListener("touchend", release, { passive: true });
+  list?.addEventListener("touchcancel", release, { passive: true });
 
   // Nút bảng "Hiển thị" (mobile): tóm tắt lựa chọn đang bật, vd "Từng thẻ · Ngẫu nhiên · Kanji · Phần 2"
   const summary = document.querySelector<HTMLElement>("[data-display-summary]");
@@ -324,14 +454,70 @@ const description = clip(
     r.addEventListener("change", () => {
       const u = new URL(location.href);
       const p = selectedPart();
-      if (p) u.searchParams.set("phan", p);
+      if (p) u.searchParams.set("phan", p === "unknown" ? "chua-thuoc" : p);
       else u.searchParams.delete("phan");
       u.hash = "";
       history.replaceState(null, "", u);
       syncQuizLink();
       reorder(random?.checked ? shuffle() : inPart());
+      renderKnown();
     });
   }
   // Nút Back/Forward của trình duyệt → hiện lại thẻ theo #id (không cuộn)
   window.addEventListener("popstate", () => show(fromHash() ?? order[0] ?? ""));
+
+  // ---------------------------------------------------------------- Đã thuộc: nút, nhãn "Chưa thuộc (N)", khung hết bài
+  const knownDone = document.querySelector<HTMLElement>("[data-known-done]");
+  const unknownLabel = document.getElementById("part-unknown")?.closest("label");
+  const renderKnown = (): void => {
+    for (const id of ids) {
+      const card = document.getElementById(id);
+      card?.classList.toggle("is-known", known.has(id));
+      card?.querySelector("[data-known]")?.setAttribute("aria-pressed", String(known.has(id)));
+    }
+    // Nhãn radio = <input> + chữ → chỉ thay nút chữ, giữ nguyên input
+    const text = [...(unknownLabel?.childNodes ?? [])].find((x) => x.nodeType === Node.TEXT_NODE && x.textContent?.trim());
+    if (text) text.textContent = `Chưa thuộc (${ids.length - known.size})`;
+    if (knownDone) knownDone.hidden = !(selectedPart() === "unknown" && order.length === 0);
+    updateCounter();
+    syncSummary();
+  };
+  document.querySelectorAll<HTMLElement>("[data-known]").forEach((b) => (b.hidden = false));
+  document.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>("[data-known]");
+    const id = btn?.closest<HTMLElement>(".word-card")?.id;
+    if (!btn || !id) return;
+    e.preventDefault();
+    if (known.has(id)) known.delete(id);
+    else known.add(id);
+    saveKnown();
+    // Đang học "Chưa thuộc" mà vừa đánh dấu thuộc → bỏ thẻ khỏi lượt, sang thẻ chưa thuộc kế tiếp
+    if (selectedPart() === "unknown" && known.has(id)) {
+      const before = order;
+      order = order.filter((x) => !known.has(x));
+      const next = nextAfterRemoval(before, order, id);
+      if (next) go(next);
+    }
+    renderKnown();
+  });
+  // "Học lại tất cả" (khung hết bài): xóa dấu, về Tất cả
+  document.querySelector("[data-known-reset]")?.addEventListener("click", () => {
+    known.clear();
+    saveKnown();
+    const all = document.getElementById("part-all") as HTMLInputElement | null;
+    if (all) {
+      all.checked = true;
+      all.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    renderKnown();
+  });
+  // Back lấy trang từ bộ nhớ đệm (bfcache: script không chạy lại) → vẫn tính là vào lại trang → reset
+  window.addEventListener("pageshow", (e) => {
+    if (!e.persisted) return;
+    known.clear();
+    saveKnown();
+    if (selectedPart() === "unknown") reorder(random?.checked ? shuffle() : inPart());
+    renderKnown();
+  });
+  renderKnown();
 </script>

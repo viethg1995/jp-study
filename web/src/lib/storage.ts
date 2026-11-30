@@ -4,6 +4,7 @@
 
 export const KEYS = {
   quizWrong: "jp:quiz:wrong", // câu quiz hay sai (Q10): JSON lib/quiz/wrong.ts
+  known: "jp:known", // sessionStorage — từ đã thuộc của bài từ vựng đang mở: JSON lib/known.ts
 } as const;
 
 /** Thử ghi/xóa một key tạm: false khi bị chặn (chế độ riêng tư chặn hẳn, iframe…) → tính năng cần lưu thì ẩn đi. */
@@ -30,5 +31,22 @@ export function writeString(key: string, value: string): void {
     localStorage.setItem(key, value);
   } catch {
     /* bị chặn → bỏ qua, chỉ mất ghi nhớ */
+  }
+}
+
+// sessionStorage: sống theo tab (mất khi đóng tab), dùng cho trạng thái tạm của một trang (vd từ đã thuộc).
+export function readSession(key: string): string | null {
+  try {
+    return sessionStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+export function writeSession(key: string, value: string): void {
+  try {
+    sessionStorage.setItem(key, value);
+  } catch {
+    /* bị chặn → bỏ qua, tính năng vẫn chạy trong bộ nhớ của trang */
   }
 }

@@ -22,7 +22,19 @@ const btn =
   <a href={prev.href} data-step="-1" class:list={[btn, "border-line text-primary hover:bg-primary-soft"]} rel="prev">
     ← {prev.label}
   </a>
-  <span class="card-pos text-xs text-ink-faint tabular-nums">{index} / {total}</span>
+  <div class="flex min-w-0 flex-col items-center gap-1">
+    {/* Nút "Đã thuộc" (lib/known.ts): cần JS + lưu tạm → ẩn sẵn, script LessonView bỏ `hidden`. */}
+    <button
+      type="button"
+      data-known
+      aria-pressed="false"
+      hidden
+      class="rounded-full border border-line px-3 py-1 text-xs font-medium whitespace-nowrap text-ink-muted transition hover:border-primary hover:text-primary aria-pressed:border-primary aria-pressed:bg-primary-soft aria-pressed:text-primary"
+    >
+      <span class="known-off">Đã thuộc</span><span class="known-on">✓ Đã thuộc</span>
+    </button>
+    <span class="card-pos text-xs text-ink-faint tabular-nums">{index} / {total}</span>
+  </div>
   <a
     href={next.href}
     data-step="1"

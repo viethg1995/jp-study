@@ -72,7 +72,7 @@ Kiểm tra kiểu dữ liệu: `npm run check` (`wrangler types` + `tsc`).
 | `PROVIDERS` | Thứ tự thử, mặc định `openai-compat,gemini,workers-ai,anthropic`. Nhà nào thiếu key hoặc binding thì tự bỏ qua. |
 | `OPENAI_COMPAT_BASE_URL` / `OPENAI_COMPAT_MODEL` | Server chính, gọi `POST {BASE_URL}/chat/completions` với `response_format: json_schema`. Model phải hỗ trợ structured output (đã thử: `claude-sonnet-5-5`, `deepseek-v4-flash`). |
 | `GEMINI_MODEL` / `WORKERS_AI_MODEL` / `ANTHROPIC_MODEL` | Tên model. Tên model và hạn mức free **thay đổi theo thời gian**, nên kiểm tra trang của từng nhà trước khi deploy. |
-| `ALLOWED_ORIGINS` | Origin được phép gọi (CORS). Trang khác gọi vào sẽ bị trả 403. |
+| `ALLOWED_ORIGINS` | Origin được phép gọi (CORS). Trang khác gọi vào sẽ bị trả 403. Hỗ trợ wildcard một cấp `https://*.lu-jp.pages.dev` cho preview PR. |
 | `MAX_ANSWER_CHARS` | Độ dài bài làm tối đa, phải khớp `MAX_ANSWER_CHARS` ở `web/src/lib/translation.ts`. |
 
 Giới hạn tần suất: khối `ratelimits` (6 lần / 60 giây / IP).
