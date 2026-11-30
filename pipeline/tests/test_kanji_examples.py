@@ -100,3 +100,95 @@ def test_parse_pinned_examples() -> None:
     assert parse_pinned_examples("# by: user\n待|待合|まちあい\n") == {"待": [("待合", "まちあい")]}
     with pytest.raises(ValueError):
         parse_pinned_examples("待|物置|ものおき\n")  # từ không chứa chữ
+
+
+def test_masu_and_dictionary_form_not_duplicated() -> None:
+    """教えます (Minna) đã có → không lấy 教える (JMdict); 生まれます giữ, bỏ 生まれる (N3);
+    勉強します giữ, bỏ danh từ 勉強 (Minna bài khác / JMdict)."""
+    from jp_pipeline.dictionaries import JmEntry
+    from jp_pipeline.schemas import KanjiEntry, PartOfSpeech, VocabEntry, VocabProvenance
+    from jp_pipeline.transform.kanji_examples import build_examples, masu_alternates
+
+    def v(vid: str, kanji: str, kana: str, pos: str, book: str = "minna") -> VocabEntry:
+        return VocabEntry(
+            id=vid, legacy_id="x", book=book, lesson=1, kana=kana, kanji=kanji, display="kanji", han_viet=None,
+            meaning_vi="nghĩa", senses=[], pos=PartOfSpeech.of(pos), kanji_refs=[], same_word=[],
+            provenance=VocabProvenance(kanji="source", han_viet="source", pos="source", meaning="source"),
+            review="user",
+        )
+
+    def jm(kanji: str, pos: str = "noun") -> JmEntry:
+        return JmEntry(seq=1, kanji=[kanji], common=True, common_reading=True, uk=False, pos=[pos], gloss=["x"])
+
+    def entry(c: str, refs: list[str]) -> KanjiEntry:
+        return KanjiEntry(id=f"k-{c}", char=c, han_viet=[], han_viet_source=None, meaning_vi=None,
+                          meaning_vi_source=None, meanings_en=[], on=kd[c].on, kun=kd[c].kun, strokes=None,
+                          grade=None, jlpt_old=None, radical=None, first_lesson=None, vocab_refs=refs)
+
+    kd = {"教": ki("教", ["キョウ"], ["おし.える"]), "生": KD["生"], "勉": ki("勉", ["ベン"], []),
+          "強": ki("強", ["キョウ"], ["つよ.い"]), "室": ki("室", ["シツ"], [])}
+    vocab = [
+        v("mn-07-007", "教えます", "おしえます", "V2"),
+        v("mn-22-006", "生まれます", "うまれます", "V2"),
+        v("n3-134", "生まれる", "うまれる", "V2", book="n3"),
+        v("mn-03-001", "勉強", "べんきょう", "N"),
+        v("mn-04-005", "勉強します", "べんきょうします", "V3"),
+    ]
+    assert masu_alternates(vocab[0], "教えます", "おしえます") == {"教える"}
+    assert masu_alternates(vocab[4], "勉強します", "べんきょうします") == {"勉強する", "勉強"}
+    assert masu_alternates(vocab[2], "生まれる", "うまれる") == set()
+
+    dic = {"おしえる": [jm("教える", "Ichidan verb")], "きょうしつ": [jm("教室")],
+           "べんきょう": [jm("勉強", "noun")]}
+    out, _ = build_examples([entry("教", ["mn-07-007"]), entry("生", ["mn-22-006", "n3-134"]),
+                             entry("勉", ["mn-03-001", "mn-04-005"])], vocab, dic, kd, {})
+    words = {o.char: [x.word for x in o.examples] for o in out}
+    assert "教えます" in words["教"] and "教える" not in words["教"] and "教室" in words["教"]
+    assert words["生"] == ["生まれます"]
+    assert words["勉"] == ["勉強します"]
+
+
+def test_variant_spelling_and_na_ni_not_duplicated() -> None:
+    """暑い, 熱い (tách dấu phẩy) · 引っ越し/引越し, 届/届け (cùng mục JMdict) · 自由に/自由な/自由 (đuôi な/に)."""
+    from jp_pipeline.dictionaries import JmEntry
+    from jp_pipeline.schemas import KanjiEntry, PartOfSpeech, VocabEntry, VocabProvenance
+    from jp_pipeline.transform.kanji_examples import build_examples
+
+    def v(vid: str, kanji: str, kana: str, pos: str = "N", book: str = "minna") -> VocabEntry:
+        return VocabEntry(
+            id=vid, legacy_id="x", book=book, lesson=1, kana=kana, kanji=kanji, display="kanji", han_viet=None,
+            meaning_vi="nghĩa", senses=[], pos=PartOfSpeech.of(pos), kanji_refs=[], same_word=[],
+            provenance=VocabProvenance(kanji="source", han_viet="source", pos="source", meaning="source"),
+            review="user",
+        )
+
+    def jm(forms: list[str], seq: int, pos: str = "noun") -> JmEntry:
+        return JmEntry(seq=seq, kanji=forms, common=True, common_reading=True, uk=False, pos=[pos], gloss=["x"])
+
+    def entry(c: str, refs: list[str]) -> KanjiEntry:
+        return KanjiEntry(id=f"k-{c}", char=c, han_viet=[], han_viet_source=None, meaning_vi=None,
+                          meaning_vi_source=None, meanings_en=[], on=kd[c].on, kun=kd[c].kun, strokes=None,
+                          grade=None, jlpt_old=None, radical=None, first_lesson=None, vocab_refs=refs)
+
+    kd = {"暑": ki("暑", ["ショ"], ["あつ.い"]), "熱": ki("熱", ["ネツ"], ["あつ.い"]),
+          "引": ki("引", ["イン"], ["ひ.く"]), "越": ki("越", ["エツ"], ["こ.す"]),
+          "届": ki("届", [], ["とど.ける"]), "由": ki("由", ["ユ", "ユウ"], ["よし"]),
+          "自": ki("自", ["ジ", "シ"], ["みずか.ら"])}
+    vocab = [
+        v("mn-08-017", "暑い, 熱い", "あつい", "Ai"),
+        v("mn-24-012", "引っ越し", "ひっこし"),
+        v("n3-043", "引越し", "ひっこし", book="n3"),
+        v("mn-48-009", "自由に", "じゆうに"),
+        v("n3-225", "自由な", "じゆうな", book="n3"),
+    ]
+    dic = {"あつい": [jm(["暑い"], 1, "adjective (keiyoushi)"), jm(["熱い"], 2, "adjective (keiyoushi)")],
+           "ひっこし": [jm(["引っ越し", "引越し", "引越"], 3)], "とどけ": [jm(["届け", "届"], 4)],
+           "じゆう": [jm(["自由"], 5)]}
+    out, _ = build_examples([entry("暑", ["mn-08-017"]), entry("熱", ["mn-08-017"]),
+                             entry("引", ["mn-24-012", "n3-043"]), entry("届", []),
+                             entry("由", ["mn-48-009", "n3-225"])], vocab, dic, kd, {})
+    words = {o.char: [x.word for x in o.examples] for o in out}
+    assert words["暑"] == ["暑い"] and words["熱"] == ["熱い"]
+    assert words["引"] == ["引っ越し"]
+    assert words["届"] == ["届け"]
+    assert words["由"] == ["自由に"]

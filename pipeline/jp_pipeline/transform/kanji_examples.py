@@ -13,6 +13,7 @@ chưa có → null (web hiện nghĩa tiếng Anh). Không tự bịa nghĩa.
 
 from __future__ import annotations
 
+import re
 from collections.abc import Iterable
 from functools import cache
 
@@ -20,6 +21,7 @@ from pydantic import BaseModel
 
 from jp_pipeline.dictionaries import JmEntry, KanjiInfo
 from jp_pipeline.schemas import KanjiEntry, KanjiExample, ReadingType, VocabEntry
+from jp_pipeline.transform.conjugation import _entry_kind, conjugate_verb
 from jp_pipeline.transform.vocab_text import join_senses
 
 MIN_EXAMPLES = 5
@@ -204,6 +206,23 @@ def _clean(s: str) -> str:
     return s.replace("～", "").replace("〜", "").strip()
 
 
+_VARIANT_SEP = re.compile(r"[/,、]")  # nhiều cách viết trong giáo trình: 夫/主人, 暑い, 熱い (không tách ， trong ２，３日)
+
+
+def _lemma(w: str) -> str:
+    """Bỏ đuôi な/に: 大変な, 自由に, 一緒に → cùng từ với 大変, 自由, 一緒."""
+    return w[:-1] if len(w) >= 2 and w[-1] in "なに" else w
+
+
+def _known(words: set[str], w: str) -> bool:
+    return w in words or _lemma(w) in words
+
+
+def _spellings(jm: dict[str, list[JmEntry]], w: str, kana: str) -> set[str]:
+    """Các cách viết chữ Hán cùng mục JMdict với (w, kana): 引っ越し → {引っ越し, 引越し, …}."""
+    return {f for e in jm.get(kata_to_hira(kana), []) if w in e.kanji for f in e.kanji}
+
+
 def jm_candidates(
     jm: dict[str, list[JmEntry]], chars: set[str], *, all_forms: bool = False
 ) -> dict[str, list[tuple[str, str, JmEntry]]]:
@@ -291,19 +310,27 @@ def build_examples(
         exs: list[KanjiExample] = []
         words: set[str] = set()
         seen_wk: set[tuple[str, str]] = set()  # từ giáo trình: khử trùng theo chữ + cách đọc (人 ひと / じん / にん)
+        picks: list[tuple[VocabEntry, str, str]] = []
         for vid in k.vocab_refs:
             v = by_id.get(vid)
             if v is None or v.kanji is None:
                 continue
-            # "夫/主人" — chọn phương án chứa chữ đang xét (kana cùng vị trí nếu số phương án khớp)
-            ks, ns = v.kanji.split("/"), v.kana.split("/")
+            # "夫/主人", "暑い, 熱い" — chọn phương án chứa chữ đang xét (kana cùng vị trí nếu số phương án khớp)
+            ks, ns = _VARIANT_SEP.split(v.kanji), _VARIANT_SEP.split(v.kana)
             i = next((n for n, x in enumerate(ks) if k.char in x), 0)
-            w = _clean(ks[i])
-            kana = _clean(ns[i] if len(ns) == len(ks) else ns[0])
-            if not w or (w, kana) in seen_wk:
+            picks.append((v, _clean(ks[i]), _clean(ns[i] if len(ns) == len(ks) else ns[0])))
+        # động từ Minna thể ます đã có → dạng từ điển (教える) và danh từ của Nします (勉強) coi là cùng từ:
+        # bỏ bản giáo trình khác (N3 生まれる, Minna 電話) và chặn JMdict chọn lại
+        alt = {a for v, w, kana in picks if w for a in masu_alternates(v, w, kana)}
+        words.update(alt)
+        for v, w, kana in picks:
+            if (not w or (w, kana) in seen_wk or (_lemma(w), _lemma(kana)) in seen_wk
+                    or (w in alt and not w.endswith("ます"))):
                 continue
-            seen_wk.add((w, kana))
-            words.add(w)
+            # cùng từ: biến thể chính tả cùng mục JMdict (引っ越し/引越し), đuôi な/に (自由に/自由な)
+            sibs = _spellings(jm, w, kana)
+            seen_wk.update({(w, kana), (_lemma(w), _lemma(kana)), *((f, kana) for f in sibs)})
+            words.update({w, _lemma(w), *sibs})
             t, r = classify(w, kana, k.char, kanjidic)
             exs.append(KanjiExample(word=w, kana=kana, reading_type=t, reading=r, meaning_vi=v.meaning_vi,
                                     meaning_vi_source="vocab", meaning_en=None, vocab_id=v.id, source="vocab"))
@@ -313,7 +340,7 @@ def build_examples(
             others_known = all(ch in chars or not is_kanji(ch) for ch in w)
             return (0 if e.common else 1, 0 if others_known else 1, abs(len(w) - 2), len(kana), w, kana)
 
-        pool = sorted((c for c in cands.get(k.char, []) if c[0] not in words), key=rank)
+        pool = sorted((c for c in cands.get(k.char, []) if not _known(words, c[0])), key=rank)
         classified = [(c, *classify(c[0], c[1], k.char, kanjidic)) for c in pool]
 
         def take(
@@ -325,7 +352,7 @@ def build_examples(
         ) -> None:
             nonlocal added, untranslated
             w, kana, e = c
-            words.add(w)
+            words.update({w, _lemma(w), *e.kanji})  # cả biến thể chính tả cùng mục (届/届け)
             vi = translations.get((w, kana))
             untranslated += vi is None
             added += 1
@@ -336,7 +363,7 @@ def build_examples(
 
         # (a) mỗi loại âm chữ có → ≥1 ví dụ (chỉ lấy từ thông dụng, tránh từ hiếm cho đủ chỉ tiêu)
         if "on" in has_types and not any(x.reading_type == "on" for x in exs):
-            pick = next((x for x in classified if x[1] == "on" and x[0][2].common and x[0][0] not in words), None)
+            pick = next((x for x in classified if x[1] == "on" and x[0][2].common and not _known(words, x[0][0])), None)
             if pick:
                 take(*pick)
         # (a') Kun: từ có okurigana (代わる) trước; mỗi âm Kun một ví dụ (lượt 1 theo âm gốc か/よ/しろ, lượt 2
@@ -382,7 +409,7 @@ def build_examples(
                     if n_kun >= KUN_TARGET or (n_kun and len(exs) >= MAX_EXAMPLES):
                         break
                     kk = key(c[0], r)
-                    if c[0] in words or kk is None or kk in seen:
+                    if _known(words, c[0]) or kk is None or kk in seen:
                         continue
                     seen.add(kk)
                     take(c, t, r)
@@ -391,13 +418,13 @@ def build_examples(
             for c, t, r in classified:
                 if len(exs) >= MIN_EXAMPLES:
                     break
-                if c[0] in words or (t is not None) != want_known:
+                if _known(words, c[0]) or (t is not None) != want_known:
                     continue
                 take(c, t, r)
 
         # (b') ví dụ ghim (enrichment/kanji/pinned/examples.txt) — luôn có, nối thêm nếu chưa có
         for w, kana in pinned.get(k.char, []):
-            if w in words:
+            if _known(words, w):
                 continue
             c = next((x for x in all_cands.get(k.char, []) if x[0] == w and x[1] == kana), None)
             if c is None:
@@ -416,7 +443,7 @@ def build_examples(
                 if (t, g) in cov:
                     continue
                 hits = [(c, tt, r) for c, tt, r in classified
-                        if tt == t and r and c[2].common_reading and c[0] not in words and groups.of(r, t) == g]
+                        if tt == t and r and c[2].common_reading and not _known(words, c[0]) and groups.of(r, t) == g]
                 if t == "kun":  # sort ổn định: giữ thứ tự `rank` trong cùng nhóm
                     hits.sort(key=lambda x: (_okurigana(x[0][0], k.char) is None, not _is_verb_adj(x[0][2])))
                 if hits:
@@ -450,6 +477,22 @@ def build_examples(
 
     return out, ExampleReport(below_min=below, jmdict_added=added, readings_filled=filled, readings_removed=removed,
                               readings_without_example=without, untranslated=untranslated, unclassified=unclassified)
+
+
+def masu_alternates(v: VocabEntry, w: str, kana: str) -> set[str]:
+    """Động từ Minna thể ます → các cách viết cùng từ: dạng từ điển (教えます → 教える) và, với Nします,
+    danh từ N (勉強します → 勉強). Không phải động từ thể ます / không chia được → rỗng."""
+    kind = _entry_kind(v.pos.code.split("/"))
+    if v.book != "minna" or kind not in ("V1", "V2", "V3") or not w.endswith("ます") or not kana.endswith("ます"):
+        return set()
+    try:
+        forms = {f.form: f for f in conjugate_verb(kind, kana[:-2], w[:-2])}
+    except ValueError:
+        return set()
+    out = {x for x in (forms["dict"].kanji,) if x}
+    if kind == "V3" and w.endswith("します") and len(w) > 3:
+        out.add(w[:-3])
+    return out
 
 
 def _is_verb_adj(e: JmEntry) -> bool:
