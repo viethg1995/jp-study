@@ -125,6 +125,18 @@ body:has(#part-2:checked) .word-list .word-card:not([data-part="2"]),
 body:has(#part-3:checked) .word-list .word-card:not([data-part="3"]) {
   display: none !important;
 }
+/* Học "Chưa thuộc" (LessonView, lib/known.ts): ẩn thẻ đã thuộc ở cả Lưới và Từng thẻ (script gắn .is-known). */
+body:has(#part-unknown:checked) .word-list .word-card.is-known:not(.swipe-ghost) {
+  display: none !important;
+}
+/* Nút "Đã thuộc" (CardNav): đổi chữ theo aria-pressed */
+[data-known] .known-on,
+[data-known][aria-pressed="true"] .known-off {
+  display: none;
+}
+[data-known][aria-pressed="true"] .known-on {
+  display: inline;
+}
 body:has(#view-single:checked) .word-list {
   grid-template-columns: minmax(0, 1fr);
   max-width: 48rem; /* 768px — chỉ PC/tablet; điện thoại thẻ vốn rộng hết màn hình */
@@ -252,34 +264,26 @@ body:has(#view-single:checked) .word-card:has(.flip-toggle:focus-visible) {
     transition: none;
   }
 }
-/* Vuốt ngang chuyển thẻ (script LessonView): trình duyệt chỉ tự xử lý cuộn dọc trong thẻ;
-   thẻ mới trượt vào từ phía vuốt. */
+/* Vuốt ngang chuyển thẻ (script LessonView): trình duyệt chỉ tự xử lý cuộn dọc trong thẻ.
+   Khi kéo, script đặt BẢN SAO thẻ (.swipe-ghost) đè đúng chỗ thẻ, bám theo ngón tay; thẻ kế tiếp hiện bên dưới. */
+body:has(#view-single:checked) .word-list {
+  position: relative; /* mốc toạ độ cho bản sao */
+}
 body:has(#view-single:checked) .word-list .word-card {
   touch-action: pan-y;
 }
-@keyframes swipe-in-next {
-  from {
-    opacity: 0;
-    transform: translateX(48px);
-  }
+/* Chỉ trong lúc vuốt (script thêm/bỏ class trên <html>): cắt bản sao ở mép cột nội dung (<main>, Base.astro) →
+   trang không rộng ra / lắc ngang. Không đặt trên <html>: overflow của gốc bị đổi thành hidden cho cả khung nhìn. */
+html.is-swiping main {
+  overflow-x: clip;
 }
-@keyframes swipe-in-prev {
-  from {
-    opacity: 0;
-    transform: translateX(-48px);
-  }
-}
-.word-card.swipe-in-next {
-  animation: swipe-in-next 0.2s ease-out;
-}
-.word-card.swipe-in-prev {
-  animation: swipe-in-prev 0.2s ease-out;
-}
-@media (prefers-reduced-motion: reduce) {
-  .word-card.swipe-in-next,
-  .word-card.swipe-in-prev {
-    animation: none;
-  }
+body:has(#view-single:checked) .word-list .word-card.swipe-ghost {
+  display: flex !important;
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  will-change: transform;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-ink) 15%, transparent);
 }
 
 /* ---------------------------------------------------------------- Bảng "Hiển thị" thu gọn (mobile)

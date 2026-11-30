@@ -51,9 +51,11 @@ test("Ngẫu nhiên chỉ xáo trong phần", async ({ page }) => {
   }
 });
 
-test("bài ngắn (Minna bài 25, 9 từ) không có thanh chọn phần", async ({ page }) => {
+test("bài ngắn (Minna bài 25, 9 từ): không chia phần, chỉ có Tất cả · Chưa thuộc", async ({ page }) => {
   await page.goto("vocabulary/25/");
   await openDisplayOptions(page);
-  await expect(page.locator('input[name="part"]')).toHaveCount(0);
+  await expect(page.locator('input[name="part"]')).toHaveCount(2);
+  await expect(page.locator("#part-1")).toHaveCount(0);
+  await expect(page.locator("label:has(#part-unknown)")).toHaveText("Chưa thuộc (9)");
   await expect(page.locator(visibleCards)).toHaveCount(9);
 });
