@@ -28,6 +28,7 @@ MIN_EXAMPLES = 5
 MAX_EXAMPLES = 7  # bổ sung ví dụ Kun được vượt MIN_EXAMPLES tới mức này
 KUN_TARGET = 3  # số ví dụ Kun nhắm tới (mỗi âm Kun khác nhau một từ)
 MAX_WORD_LEN = 4  # từ JMdict bổ sung: tối đa 4 ký tự
+TOPUP_PER_TYPE = 5  # bước (e): tối thiểu số ví dụ cho MỖI loại âm (On, Kun) — chỉ nối thêm
 _RENDAKU = dict(zip("かきくけこさしすせそたちつてとはひふへほ", "がぎぐげござじずぜぞだぢづでどばびぶべぼ", strict=True))
 _HANDAKU = dict(zip("はひふへほ", "ぱぴぷぺぽ", strict=True))
 _SOKUON_END = set("つくちき")
@@ -200,6 +201,8 @@ class ExampleReport(BaseModel):
     readings_without_example: dict[str, list[str]] = {}  # âm còn giữ nhưng chỉ có từ hiếm → chưa có ví dụ
     untranslated: int  # từ JMdict chưa có nghĩa tiếng Việt
     unclassified: int  # ví dụ không xác định được On/Kun
+    topup_added: int = 0  # từ thêm ở bước (e) cho đủ TOPUP_PER_TYPE ví dụ mỗi loại âm
+    below_per_type: dict[str, dict[str, int]] = {}  # sau bước (e) vẫn thiếu: {字: {"on"|"kun": số ví dụ có}}
 
 
 def _clean(s: str) -> str:
@@ -291,7 +294,9 @@ def build_examples(
     kanjidic: dict[str, KanjiInfo],
     translations: dict[tuple[str, str], tuple[str, str]],
     pinned: dict[str, list[tuple[str, str]]] | None = None,
+    jlpt: dict[tuple[int, str], int] | None = None,
 ) -> tuple[list[KanjiEntry], ExampleReport]:
+    """`jlpt` ({(jmdict_seq, kana): cấp 5..1}): có → bước (e) bổ sung mỗi loại âm tới TOPUP_PER_TYPE ví dụ."""
     chars = {k.char for k in kanji}
     pinned = pinned or {}
     if unknown := set(pinned) - chars:
@@ -302,7 +307,8 @@ def build_examples(
     below: dict[str, int] = {}
     removed: dict[str, list[str]] = {}
     without: dict[str, list[str]] = {}
-    added = untranslated = unclassified = filled = 0
+    short_type: dict[str, dict[str, int]] = {}
+    added = untranslated = unclassified = filled = topped = 0
     out: list[KanjiEntry] = []
 
     for k in kanji:
@@ -463,6 +469,33 @@ def build_examples(
                     no_example.append(g)
                 else:
                     drop.update(forms)
+        # (e) bổ sung tới TOPUP_PER_TYPE ví dụ cho mỗi loại âm (On/Kun) chữ có — chỉ NỐI THÊM sau mọi bước
+        # trên (ví dụ cũ giữ nguyên). Ưu tiên từ JLPT N5 → N1, rồi từ thông dụng khác; không lấy từ hiếm.
+        if jlpt is not None:
+            jl = jlpt
+            seen_c = {(c[0], c[1]) for c, _, _ in classified}
+            extra = [  # từ JLPT ngoài bộ ứng viên thường (dài > MAX_WORD_LEN, cách viết thông dụng khác)
+                c for c in all_cands.get(k.char, [])
+                if (c[2].seq, c[1]) in jl and not c[2].uk and c[2].gloss and (c[0], c[1]) not in seen_c
+                and (c[0] == c[2].kanji[0] or c[0] in c[2].common_kanji)
+            ]
+            topup_pool = [*classified, *((c, *classify(c[0], c[1], k.char, kanjidic)) for c in extra)]
+            topup_pool.sort(key=lambda x: (-jl.get((x[0][2].seq, x[0][1]), 0), *rank(x[0])))
+            kept_types = {t for t, rs in (("on", k.on), ("kun", k.kun)) if any(x not in drop for x in rs)}
+            for t in ("on", "kun"):
+                if t not in kept_types:
+                    continue
+                need = TOPUP_PER_TYPE - sum(x.reading_type == t for x in exs)
+                for c, tt, r in topup_pool:
+                    if need <= 0:
+                        break
+                    if tt != t or not r or _known(words, c[0]) or not (c[2].common_reading or (c[2].seq, c[1]) in jl):
+                        continue
+                    take(c, tt, r)
+                    topped += 1
+                    need -= 1
+                if need > 0:
+                    short_type.setdefault(k.char, {})[t] = TOPUP_PER_TYPE - need
         update: dict[str, object] = {"examples": exs}
         if drop:
             removed[k.char] = [x for x in (*k.on, *k.kun) if x in drop]
@@ -476,7 +509,8 @@ def build_examples(
         out.append(k.model_copy(update=update))
 
     return out, ExampleReport(below_min=below, jmdict_added=added, readings_filled=filled, readings_removed=removed,
-                              readings_without_example=without, untranslated=untranslated, unclassified=unclassified)
+                              readings_without_example=without, untranslated=untranslated, unclassified=unclassified,
+                              topup_added=topped, below_per_type=short_type)
 
 
 def masu_alternates(v: VocabEntry, w: str, kana: str) -> set[str]:
