@@ -74,7 +74,8 @@ export default {
     const url = new URL(request.url);
     const origin = request.headers.get("origin") ?? "";
     const allowed = env.ALLOWED_ORIGINS.split(",").map((s) => s.trim()).filter(Boolean);
-    const cors = corsHeaders(allowed.includes(origin) ? origin : null);
+    const originOk = isAllowedOrigin(origin, allowed);
+    const cors = corsHeaders(originOk ? origin : null);
 
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
     if (url.pathname === "/health") {
@@ -84,7 +85,7 @@ export default {
 
     const fail = (code: ErrorCode): Response =>
       json({ ok: false, error: code, message_vi: MESSAGES[code] }, STATUS[code], cors);
-    if (!allowed.includes(origin)) return fail("origin");
+    if (!originOk) return fail("origin");
 
     const ip = request.headers.get("cf-connecting-ip") ?? "unknown";
     if (env.RATE_LIMITER) {
@@ -199,6 +200,24 @@ async function verifyTurnstile(secret: string, token: string, ip: string): Promi
   const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
   const out = (await res.json()) as { success?: boolean };
   return out.success === true;
+}
+
+/**
+ * Origin khớp chính xác một mục, hoặc khớp mục wildcard dạng `https://*.lu-jp.pages.dev`.
+ * `*` chỉ thay cho đúng MỘT nhãn DNS (vd `feat-bo-thu`, `a1b2c3d4`), không khớp tên miền gốc
+ * và không khớp nhiều cấp (`a.b.lu-jp.pages.dev`) → preview Cloudflare Pages gọi được, trang lạ thì không.
+ */
+function isAllowedOrigin(origin: string, allowed: string[]): boolean {
+  if (!origin) return false;
+  return allowed.some((entry) => {
+    const star = entry.indexOf("://*.");
+    if (star === -1) return entry === origin;
+    const scheme = entry.slice(0, star + 3); // "https://"
+    const suffix = entry.slice(star + 4); // ".lu-jp.pages.dev"
+    if (!origin.startsWith(scheme) || !origin.endsWith(suffix)) return false;
+    const label = origin.slice(scheme.length, origin.length - suffix.length);
+    return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label);
+  });
 }
 
 function corsHeaders(origin: string | null): Record<string, string> {

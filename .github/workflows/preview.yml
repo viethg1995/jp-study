@@ -1,0 +1,74 @@
+# Preview Cloudflare Pages cho mỗi PR vào main: build web/ rồi deploy lên nhánh preview
+# (https://<tên-nhánh>.<project>.pages.dev), comment link lên PR. Không đụng production.
+# Chỉ chạy với PR từ nhánh trong repo (PR từ fork không có secrets → bỏ qua).
+# Không dùng pull_request_target: trigger đó chạy code PR với quyền đọc secrets.
+name: Preview PR
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  preview:
+    if: github.event.pull_request.head.repo.full_name == github.repository && vars.CF_PAGES_PROJECT != ''
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - run: npm ci
+
+      # SITE_URL giữ production: sitemap/canonical của bản preview trỏ về site chính (preview đã noindex sẵn).
+      - run: npm run build
+        env:
+          SITE_URL: ${{ vars.CF_PAGES_SITE_URL }}
+          BASE_PATH: /
+          PUBLIC_GRADER_URL: ${{ vars.GRADER_URL }}
+          PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+
+      # Tên nhánh do người tạo PR đặt → làm sạch trước khi đưa vào lệnh (chỉ còn a-z0-9 và "-").
+      - id: branch
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          slug=$(printf '%s' "$HEAD_REF" | tr '[:upper:]' '[:lower:]' | sed -E 's/[^a-z0-9]+/-/g; s/^-+//; s/-+$//')
+          echo "name=${slug:-pr-${{ github.event.pull_request.number }}}" >> "$GITHUB_OUTPUT"
+
+      - id: deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: web
+          command: pages deploy dist --project-name=${{ vars.CF_PAGES_PROJECT }} --branch=${{ steps.branch.outputs.name }} --commit-hash=${{ github.event.pull_request.head.sha }} --commit-dirty=true
+
+      # Sửa lại comment cũ của bot (nếu có) thay vì comment mới mỗi lần push.
+      - name: Comment link preview lên PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          PR: ${{ github.event.pull_request.number }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          ALIAS_URL: ${{ steps.deploy.outputs.pages-deployment-alias-url }}
+          DEPLOY_URL: ${{ steps.deploy.outputs.deployment-url }}
+        run: |
+          body=$(printf '### 🔍 Preview Cloudflare Pages\n\n| | Link |\n|---|---|\n| Theo nhánh (luôn là bản mới nhất) | %s |\n| Commit `%s` | %s |\n\nChấm bài dùng được trên preview (tiêu hạn mức AI như production).\n' \
+            "${ALIAS_URL:-(không có)}" "${SHA:0:7}" "${DEPLOY_URL:-(không có)}")
+          gh pr comment "$PR" --edit-last --create-if-none --body "$body"
