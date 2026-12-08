@@ -78,6 +78,9 @@ export default defineConfig({
   site: SITE,
   base: BASE,
   trailingSlash: "ignore",
+  // Tải trước trang đích khi rê chuột/focus vào link nội bộ → chuyển trang gần như tức thì.
+  // "hover" (không dùng "viewport"): sidebar có nhiều link, tải hết sẽ tốn băng thông trên mobile.
+  prefetch: { prefetchAll: true, defaultStrategy: "hover" },
   integrations: [sitemap(), fontsWoff2Only()],
   vite: {
     plugins: [tailwindcss()],

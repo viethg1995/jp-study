@@ -1,0 +1,6 @@
+# Header HTTP cho Cloudflare Pages (GitHub Pages bỏ qua file này).
+# File trong /_astro/ có hash nội dung trong tên → nội dung đổi thì tên đổi → cache vĩnh viễn an toàn.
+# Mặc định Pages trả max-age=0, must-revalidate: mỗi lần chuyển trang trình duyệt phải hỏi lại CSS/JS/font
+# (CSS chặn render → chậm thêm 1 vòng mạng). HTML và JSON quiz (tên cố định) giữ mặc định.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
