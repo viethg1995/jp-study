@@ -4,7 +4,7 @@
 //   Bài từ vựng:      chữ gặp lần đầu ở bài từ vựng (Minna 1–25 / 26–50 / từ vựng N3)
 // Trang (pages/) lấy dữ liệu rồi truyền vào.
 import type { KanjiEntry } from "../../lib/schemas";
-import { groupSize, levelGroups, type KanjiGroup } from "../../lib/kanji";
+import { groupSize, kanjiDeckHref, levelGroups, type KanjiGroup } from "../../lib/kanji";
 import { LEVEL_LABEL, levelTabs, type Level } from "../../lib/levels";
 import Base from "../../layouts/Base.astro";
 import LevelTabs from "../ui/LevelTabs.astro";
@@ -60,13 +60,22 @@ const title = `Kanji ${LEVEL_LABEL[level]}`;
               <div id={`${g.id}-${l.lesson}`} class="mt-5 scroll-mt-20">
                 <div class="mb-2 flex items-baseline justify-between gap-3">
                   <h2 class="text-sm font-semibold text-ink-muted">{l.label}</h2>
-                  <a
-                    href={`${base}/kanji/quiz/?cap=${level}&xep=${g.id.slice(0, 2)}&tu=${l.lesson}&den=${l.lesson}`}
-                    class="text-xs text-primary hover:underline"
-                    data-lesson-quiz
-                  >
-                    Luyện tập →
-                  </a>
+                  <span class="flex gap-3">
+                    <a
+                      href={`${base}/${kanjiDeckHref(level, `${g.id.slice(0, 2)}-${l.lesson}`)}`}
+                      class="text-xs text-primary hover:underline"
+                      data-lesson-flashcard
+                    >
+                      Flashcard →
+                    </a>
+                    <a
+                      href={`${base}/kanji/quiz/?cap=${level}&xep=${g.id.slice(0, 2)}&tu=${l.lesson}&den=${l.lesson}`}
+                      class="text-xs text-primary hover:underline"
+                      data-lesson-quiz
+                    >
+                      Luyện tập →
+                    </a>
+                  </span>
                 </div>
                 <ul class="grid grid-cols-[repeat(auto-fill,minmax(4.25rem,1fr))] gap-2">
                   {l.items.map((k) => (

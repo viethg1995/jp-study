@@ -1,0 +1,21 @@
+---
+// Flashcard Kanji theo bài: /kanji/n5/gt-3/ (giáo trình Kanji bài 3), /kanji/n5/tv-3/ (bài từ vựng 3).
+// Danh sách chữ mỗi bài = đúng nhóm trên trang /kanji/<cấp>/ (lib/kanji.ts kanjiDeckPages).
+import type { GetStaticPaths } from "astro";
+import { getCollection } from "astro:content";
+import KanjiDeckView from "../../../components/kanji/KanjiDeckView.astro";
+import { kanjiDeckPages, n3VocabLessonMap, type KanjiDeckPage } from "../../../lib/kanji";
+
+export const getStaticPaths = (async () => {
+  const all = (await getCollection("kanji")).map((k) => k.data);
+  const n3VocabLesson = n3VocabLessonMap(all, (await getCollection("vocabularyN3")).map((l) => l.data));
+  return kanjiDeckPages(all, n3VocabLesson).map((page) => ({ params: { level: page.level, deck: page.slug }, props: { page } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  page: KanjiDeckPage;
+}
+const { page } = Astro.props;
+---
+
+<KanjiDeckView page={page} />

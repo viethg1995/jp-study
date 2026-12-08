@@ -22,7 +22,7 @@ Mọi truy cập `localStorage`/`sessionStorage` đi qua `src/lib/storage.ts`. M
 | Key | Nội dung |
 |-----|----------|
 | `jp:quiz:wrong` | Câu quiz hay sai (Q10): `{"v":1,"items":{"<id câu>":{"w":số lần sai,"s":số lần đúng liên tiếp,"t":giây}}}` — mọi trang quiz dùng chung; đúng 3 lần liên tiếp → xóa; tối đa 1.000 câu (`lib/quiz/wrong.ts`) |
-| `jp:known` | **sessionStorage** — từ đã thuộc của bài từ vựng đang mở (nút "Đã thuộc" ở chế độ Từng thẻ): `{"v":1,"lesson":"vocabulary/n3/1","items":["n3-001",…]}`. Chỉ giữ khi tải lại trang (F5); mọi cách vào trang khác (link, Back, bài khác) → reset rỗng (`lib/known.ts`) |
+| `jp:known` | **sessionStorage** — từ / chữ đã thuộc của bài flashcard đang mở (nút "Đã thuộc" ở chế độ Từng thẻ, từ vựng và Kanji, script `components/ui/card-deck.ts`): `{"v":1,"lesson":"vocabulary/n3/1","items":["n3-001",…]}` (Kanji: `"lesson":"kanji/n5/gt-3","items":["k-日",…]`). Chỉ giữ khi tải lại trang (F5); mọi cách vào trang khác (link, Back, bài khác) → reset rỗng (`lib/known.ts`) |
 | `jp:probe` | Khóa tạm để thử localStorage có dùng được không (`storageAvailable`, ghi rồi xóa ngay) |
 
 ## Lệnh

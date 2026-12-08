@@ -178,3 +178,56 @@ export function kanjiNavs(all: KanjiEntry[], n3VocabLesson: Map<string, number>)
   }
   return out;
 }
+
+/** Một trang flashcard Kanji = một bài của một cách xếp (gt/tv) ở một cấp. URL `kanji/<cấp>/<gt|tv>-<bài>/`. */
+export interface KanjiDeckPage {
+  level: "n5" | "n4" | "n3";
+  view: "gt" | "tv";
+  lesson: number;
+  slug: string; // "gt-3"
+  title: string; // "Kanji N5 · Bài 3"
+  viewLabel: string; // "Giáo trình Kanji" | "Bài từ vựng"
+  items: KanjiEntry[];
+  listHref: string; // tương đối với BASE_URL, vd "kanji/n5/#gt-n5-3"
+  quizHref: string; // quiz lọc đúng bài, vd "kanji/quiz/?cap=n5&xep=gt&tu=3&den=3"
+  prev: string | null; // slug bài trước cùng cách xếp + cấp
+  next: string | null;
+}
+
+export function kanjiDeckHref(level: string, slug: string): string {
+  return `kanji/${level}/${slug}/`;
+}
+
+/** Mọi trang flashcard Kanji — chữ mỗi bài lấy đúng từ levelGroups (khớp trang /kanji/<cấp>/). */
+export function kanjiDeckPages(all: KanjiEntry[], n3VocabLesson: Map<string, number>): KanjiDeckPage[] {
+  const out: KanjiDeckPage[] = [];
+  for (const level of ["n5", "n4", "n3"] as const) {
+    const { book, vocab } = levelGroups(all, n3VocabLesson, level);
+    for (const [view, g] of [["gt", book], ["tv", vocab]] as const) {
+      if (!g) continue;
+      const lessons = g.lessons.filter((l) => l.items.length > 0);
+      lessons.forEach((l, i) => {
+        out.push({
+          level,
+          view,
+          lesson: l.lesson,
+          slug: `${view}-${l.lesson}`,
+          title: `${view === "gt" ? "Kanji" : "Từ vựng"} ${g.title} · Bài ${l.lesson}`,
+          viewLabel: view === "gt" ? "Giáo trình Kanji" : "Bài từ vựng",
+          items: l.items,
+          listHref: `kanji/${level}/#${g.id}-${l.lesson}`,
+          quizHref: `kanji/quiz/?cap=${level}&xep=${view}&tu=${l.lesson}&den=${l.lesson}`,
+          prev: lessons[i - 1] ? `${view}-${lessons[i - 1]!.lesson}` : null,
+          next: lessons[i + 1] ? `${view}-${lessons[i + 1]!.lesson}` : null,
+        });
+      });
+    }
+  }
+  return out;
+}
+
+/** Từ ví dụ trên mặt sau thẻ Kanji: tối đa `max` từ, ưu tiên từ giáo trình (có vocab_id) rồi giữ thứ tự dữ liệu. */
+export function deckExamples(k: KanjiEntry, max = 3): KanjiEntry["examples"] {
+  const withMeaning = k.examples.filter((x) => (x.meaning_vi ?? x.meaning_en) !== null);
+  return [...withMeaning.filter((x) => x.vocab_id !== null), ...withMeaning.filter((x) => x.vocab_id === null)].slice(0, max);
+}

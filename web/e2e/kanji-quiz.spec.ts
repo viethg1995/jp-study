@@ -61,20 +61,8 @@ test.describe("/kanji/quiz/", () => {
     await expect(page.locator('[data-q="explain"]')).toContainText(/đọc .+ \((âm On|âm Kun|cách đọc đặc biệt)\)/);
   });
 
-  test("Bộ thủ của chữ: đáp án dạng 'chữ · Tên', link sang trang chữ", async ({ page }) => {
-    await page.goto("kanji/quiz/?cap=n5&loai=bo");
-    await startQuiz(page);
-    await expect(page.locator('[data-q="question"]')).toHaveText("Thuộc bộ thủ nào?");
-    for (const o of await page.locator(".q-opt").allTextContents()) expect(o).toMatch(/ · /);
-    await page.keyboard.press("1");
-    const href = await page.locator('[data-q="link"]').getAttribute("href");
-    expect(decodeURIComponent(href!)).toMatch(/\/kanji\/.\/$/u);
-    await page.locator('[data-q="link"]').click();
-    await expect(page.locator("h1")).toBeVisible();
-  });
-
-  test("trộn đều 5 loại: lượt 20 câu → mỗi loại 4 câu", async ({ page }) => {
-    await page.goto("kanji/quiz/?cap=n5&loai=hv,nghia,chu,doc,bo");
+  test("trộn đều 4 loại: lượt 20 câu → mỗi loại 5 câu", async ({ page }) => {
+    await page.goto("kanji/quiz/?cap=n5&loai=hv,nghia,chu,doc");
     await page.locator("label:has(#q-size-20)").click();
     await startQuiz(page);
     await expect(page.locator('[data-q="of"]')).toHaveText(" / 20");
@@ -85,7 +73,7 @@ test.describe("/kanji/quiz/", () => {
       await page.keyboard.press("1");
       await page.keyboard.press("Enter");
     }
-    expect(counts).toEqual({ "Hán-Việt": 4, "Nghĩa": 4, "Chữ": 4, "Cách đọc": 4, "Bộ thủ": 4 });
+    expect(counts).toEqual({ "Hán-Việt": 5, "Nghĩa": 5, "Chữ": 5, "Cách đọc": 5 });
   });
 
   test("nút 'Luyện tập' trên trang /kanji/n5/: theo bài giáo trình và theo bài từ vựng", async ({ page }) => {

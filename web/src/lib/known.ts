@@ -1,7 +1,7 @@
-// Từ đã thuộc của bài từ vựng đang mở (nút "Đã thuộc" ở chế độ Từng thẻ, LessonView).
+// Từ / chữ đã thuộc của bài flashcard đang mở (nút "Đã thuộc" ở chế độ Từng thẻ — từ vựng và Kanji).
 // Lưu sessionStorage key jp:known (qua lib/storage.ts): {"v":1,"lesson":"vocabulary/n3/1","items":[id…]}.
 // Chỉ nhớ MỘT bài: giữ khi tải lại trang (F5); mọi cách vào trang khác (link, Back, bài khác) → reset rỗng.
-// File này chỉ có hàm thuần (unit test known.test.ts); đọc/ghi storage ở LessonView.
+// File này chỉ có hàm thuần (unit test known.test.ts); đọc/ghi storage ở components/ui/card-deck.ts.
 
 interface KnownData {
   v: 1;
