@@ -1,0 +1,102 @@
+---
+// Flashcard Kanji của MỘT bài (plan/kanji-flashcard.md): /kanji/<cấp>/<gt|tv>-<bài>/.
+// Cùng cơ chế với flashcard từ vựng (LessonView): Lưới / Từng thẻ, thứ tự, học theo phần, "Đã thuộc" —
+// script dùng chung ui/card-deck.ts, CSS ở global.css (.word-list / .word-card).
+import type { KanjiDeckPage } from "../../lib/kanji";
+import Base from "../../layouts/Base.astro";
+import { clip } from "../../lib/seo";
+import { kanjiDeckHref } from "../../lib/kanji";
+import { partNumbers } from "../../lib/vocab-parts";
+import type { NavLink } from "../ui/CardNav.astro";
+import Segmented from "../ui/Segmented.astro";
+import KanjiCard from "./KanjiCard.astro";
+
+interface Props {
+  page: KanjiDeckPage;
+}
+const { page: p } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const items = p.items;
+const idOf = (i: number): string => `k-${items[(i + items.length) % items.length]?.char}`;
+const navOf = (i: number): { prev: NavLink; next: NavLink } => ({
+  prev: { href: `#${idOf(i - 1)}`, label: "Trước" },
+  next: { href: `#${idOf(i + 1)}`, label: "Sau" },
+});
+// Bài dài (bài từ vựng N5 tới 39 chữ) chia phần như từ vựng: ≤ 20 giữ nguyên, 21–35 → 2, > 35 → 3
+const parts = partNumbers(items);
+const partSizes = parts.reduce<number[]>((acc, n) => ((acc[n - 1] = (acc[n - 1] ?? 0) + 1), acc), []);
+const partOptions = [
+  { id: "part-all", label: "Tất cả" },
+  ...(partSizes.length > 1 ? partSizes.map((size, i) => ({ id: `part-${i + 1}`, label: `Phần ${i + 1} (${size})` })) : []),
+  { id: "part-unknown", label: `Chưa thuộc (${items.length})` },
+];
+const navLink = "rounded px-2 py-1 whitespace-nowrap text-primary hover:bg-primary-soft";
+const description = clip(
+  `Flashcard ${p.title} (${p.viewLabel}): ${items.length} chữ Hán — ${items
+    .slice(0, 10)
+    .map((k) => `${k.char}${k.han_viet[0] ? ` ${k.han_viet[0]}` : ""}`)
+    .join(", ")}. Lật thẻ xem âm Hán-Việt, nghĩa, âm On/Kun, từ ví dụ.`,
+);
+---
+
+<Base title={`Flashcard ${p.title}`} description={description}>
+  <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
+    {p.prev && <a href={`${base}/${kanjiDeckHref(p.level, p.prev)}`} class={navLink}>← Bài {p.prev.split("-")[1]}</a>}
+    <a href={`${base}/${p.listHref}`} class={navLink} title="Về danh sách Kanji">Danh sách</a>
+    {p.next && <a href={`${base}/${kanjiDeckHref(p.level, p.next)}`} class={navLink}>Bài {p.next.split("-")[1]} →</a>}
+  </nav>
+
+  <div class="flex flex-wrap items-baseline justify-between gap-2">
+    <h1 class="text-2xl font-bold">
+      {p.title} <span class="text-base font-normal text-ink-faint">· {p.viewLabel} · {items.length} chữ</span>
+    </h1>
+    <a href={`${base}/${p.quizHref}`} class="rounded-md border border-primary px-3 py-1 text-sm font-semibold text-primary hover:bg-primary-soft" data-lesson-quiz>
+      Luyện tập bài này →
+    </a>
+  </div>
+
+  <fieldset class="mt-3 flex flex-wrap gap-x-6 gap-y-2 rounded-lg border border-line bg-surface px-4 py-3 text-sm text-ink-muted">
+    <legend class="px-1 text-xs text-ink-faint">Hiển thị</legend>
+    <div id="display-opts" class="flex w-full flex-wrap items-center gap-x-6 gap-y-2">
+      <Segmented
+        name="view"
+        label="Chế độ xem"
+        checked="view-grid"
+        options={[
+          { id: "view-grid", label: "Lưới" },
+          { id: "view-single", label: "Từng thẻ" },
+        ]}
+      />
+      <Segmented
+        name="order"
+        label="Thứ tự"
+        checked="order-seq"
+        options={[
+          { id: "order-seq", label: "Tuần tự" },
+          { id: "order-random", label: "Ngẫu nhiên" },
+        ]}
+      />
+      <Segmented name="part" label="Học theo phần" checked="part-all" options={partOptions} wrap />
+    </div>
+  </fieldset>
+
+  <div class="word-list kanji-list mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-lesson={kanjiDeckHref(p.level, p.slug).replace(/\/$/, "")}>
+    {
+      items.map((k, i) => (
+        <KanjiCard kanji={k} index={i + 1} total={items.length} part={parts[i] ?? 1} detailHref={`${base}/kanji/${k.char}/?ds=${p.view}-${p.level}.${p.lesson}`} {...navOf(i)} />
+      ))
+    }
+  </div>
+  <div data-known-done hidden class="known-done mx-auto mt-4 max-w-3xl rounded-lg border border-line bg-surface px-4 py-10 text-center">
+    <p class="text-lg font-semibold text-ink">Đã thuộc hết bài này</p>
+    <p class="mt-1 text-sm text-ink-muted">Không còn chữ nào chưa thuộc.</p>
+    <button type="button" data-known-reset class="mt-4 rounded-md border border-primary px-4 py-2 text-sm font-semibold text-primary hover:bg-primary-soft">
+      Học lại tất cả
+    </button>
+  </div>
+</Base>
+
+<script>
+  // Lưới / Từng thẻ, thứ tự, học theo phần, vuốt, "Đã thuộc": script dùng chung với flashcard từ vựng
+  import "../ui/card-deck";
+</script>

@@ -30,12 +30,12 @@ describe("summarizeWrong", () => {
     ]);
   });
 
-  test("Kanji (gồm r-of), Bộ thủ, Chia thể, Đếm số, Số đếm — đúng trang và tham số", () => {
+  test("Kanji (bỏ qua r-of cũ — loại câu đã gỡ), Bộ thủ, Chia thể, Đếm số, Số đếm — đúng trang và tham số", () => {
     const g = summarizeWrong(
       store("n-num:ten-10", "c-to:mn-05-001:te", "r-name:30", "r-of:k-問", "k-hv:k-学", "n-ctr:c-hon-3", "c-group:mn-05-001", "k-read:k-大:大学"),
     );
     assert.deepEqual(g, [
-      { label: "Kanji", href: "kanji/quiz/?loai=hv,doc,bo&on=sai", count: 3 },
+      { label: "Kanji", href: "kanji/quiz/?loai=hv,doc&on=sai", count: 2 },
       { label: "Bộ thủ", href: "kanji/bo-thu/quiz/?loai=ten&on=sai", count: 1 },
       { label: "Chia thể", href: "chia-the/quiz/?loai=chia,nhom&on=sai", count: 2 },
       { label: "Đếm số", href: "dem-so/quiz/?o=tat-ca&on=sai", count: 1 },

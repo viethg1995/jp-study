@@ -5,7 +5,6 @@
 //   k-char  HỌC · học → 学           nhiễu: chữ giống hình; loại chữ cùng âm VÀ cùng nghĩa
 //   k-read  [[大]]学 → だいがく        nhiễu: thay âm của chữ bằng âm On/Kun khác của nó (たいがく, おおがく),
 //                                     rồi lỗi đọc máy sinh (kana.ts) — Q5-3: ≤ 3 từ/chữ, mỗi từ hỏi 1 lần
-//   r-of    問 → 口 · Khẩu           nhiễu: thành phần khác của chữ (門) → bộ có số nét gần (Q5-5)
 //   r-name  氵 → Thủy · nước         (trang bộ thủ) nhiễu: bộ có số nét gần
 //   r-char  Thủy · nước → 水 氵      (trang bộ thủ) chiều ngược
 // Đóng gói: chữ theo [xếp theo × cấp × loại] (Q5-2), bộ thủ theo loại (Q5-1).
@@ -22,9 +21,9 @@ export const KANJI_LEVELS: readonly KanjiLevel[] = ["n5", "n4", "n3"];
 export type KanjiView = "gt" | "tv";
 export const KANJI_VIEWS: readonly KanjiView[] = ["gt", "tv"];
 export const KANJI_VIEW_LABEL: Record<KanjiView, string> = { gt: "Giáo trình Kanji", tv: "Bài từ vựng" };
-export const KANJI_KINDS = { hv: "k-hv", nghia: "k-mean", chu: "k-char", doc: "k-read", bo: "r-of" } as const;
+export const KANJI_KINDS = { hv: "k-hv", nghia: "k-mean", chu: "k-char", doc: "k-read" } as const;
 export type KanjiKindSlug = keyof typeof KANJI_KINDS;
-export const KANJI_KIND_LABEL: Record<KanjiKindSlug, string> = { hv: "Hán-Việt", nghia: "Nghĩa", chu: "Chữ", doc: "Cách đọc", bo: "Bộ thủ" };
+export const KANJI_KIND_LABEL: Record<KanjiKindSlug, string> = { hv: "Hán-Việt", nghia: "Nghĩa", chu: "Chữ", doc: "Cách đọc" };
 export const RADICAL_KINDS = { ten: "r-name", chu: "r-char" } as const;
 export type RadicalKindSlug = keyof typeof RADICAL_KINDS;
 export const RADICAL_KIND_LABEL: Record<RadicalKindSlug, string> = { ten: "Tên bộ", chu: "Chữ của bộ" };
@@ -124,8 +123,6 @@ function readingStem(r: string): string {
   return [...stem].map((c) => (c >= "ァ" && c <= "ヶ" ? String.fromCharCode(c.charCodeAt(0) - 0x60) : c)).join("");
 }
 
-const cap = (s: string): string => s.toLowerCase().replace(/(^|\s)(\p{L})/gu, (_, a: string, b: string) => a + b.toUpperCase());
-
 export function kanjiHref(char: string): string {
   return `kanji/${char}/`;
 }
@@ -151,9 +148,6 @@ interface Ctx {
   /** Chữ thuộc deck (có bài theo cách xếp + cấp) và bài của nó. */
   mine: KanjiEntry[];
   lessons: Map<string, number[]>;
-  radicalOf: Map<number, Radical>;
-  /** Chữ bộ thủ hoặc biến thể (亻, 氵) → bộ. */
-  radicalByChar: Map<string, Radical>;
   /** Nhớ đệm compSet — so giống hình chạy O(n²) lúc build. */
   comps: Map<string, Set<string>>;
 }
@@ -356,81 +350,18 @@ function readItems(ctx: Ctx): QuizItem[] {
   return out;
 }
 
-const radLabel = (r: Radical, shown = r.char): string => `${shown} · ${r.name_vi}`;
-
-function ofItems(ctx: Ctx): QuizItem[] {
-  const used = new Set(ctx.src.kanji.map((k) => k.radical));
-  const out: QuizItem[] = [];
-  for (const k of ctx.mine) {
-    const rad = k.radical === null ? undefined : ctx.radicalOf.get(k.radical);
-    if (!rad) continue;
-    // chữ chính là bộ thủ (口, 木, 人) → câu hỏi tự trả lời
-    if (ctx.radicalByChar.get(k.char) === rad) continue;
-    const comps = ctx.src.components.get(k.char) ?? [];
-    const isRad = (c: KanjiComponent): boolean => ctx.radicalByChar.get(c.char) === rad || ctx.radicalByChar.get(c.original ?? "") === rad;
-    // hiện dạng trong chữ (亻 của 何) — trừ khi dạng đó là một bộ KHÁC (書: KanjiVG ghi 日, gốc 曰 → hiện 曰, không thì nhầm bộ Nhật)
-    const form = comps.find(isRad)?.char;
-    const shown = form && (ctx.radicalByChar.get(form) ?? rad) === rad ? form : rad.char;
-    const answer = radLabel(rad, shown);
-    const others: string[] = [];
-    const otherChars: string[] = [];
-    for (const c of comps) {
-      if (isRad(c)) continue;
-      const r = ctx.radicalByChar.get(c.char) ?? ctx.radicalByChar.get(c.original ?? "");
-      const label = r ? radLabel(r, c.char) : c.name_vi ? `${c.char} · ${cap(c.name_vi)}` : null;
-      if (label) {
-        others.push(label);
-        otherChars.push(c.char);
-      }
-    }
-    const near = ctx.src.radicals
-      .filter((r) => r !== rad)
-      .map((r) => ({ r, score: Math.abs(r.strokes - rad.strokes) * 10 + (used.has(r.number) ? 0 : 5) + r.number / 1000 }))
-      .sort((a, b) => a.score - b.score)
-      .map((x) => radLabel(x.r));
-    const seen = new Set([answer]);
-    const pool: string[] = [];
-    for (const v of [...others, ...near]) {
-      const ch = v.split(" · ")[0]!;
-      if (seen.has(v) || ctx.radicalByChar.get(ch) === rad || [...seen].some((s) => s.split(" · ")[0] === ch)) continue;
-      seen.add(v);
-      pool.push(v);
-      if (pool.length >= POOL_SIZE) break;
-    }
-    const b = base(ctx, "r-of", k);
-    out.push({
-      ...b,
-      prompt: k.char,
-      promptLang: "ja",
-      question: "Thuộc bộ thủ nào?",
-      answer,
-      accepted: [],
-      pool,
-      explain:
-        `${k.char}${k.han_viet.length ? ` (${k.han_viet.join(", ")})` : ""}: bộ ${rad.name_vi.toUpperCase()} ${rad.char}` +
-        `${shown !== rad.char ? ` (dạng ${shown})` : ""}, bộ số ${rad.number}` +
-        `${otherChars.length ? ` · ${otherChars.join(", ")} chỉ là thành phần` : ""}`,
-    });
-  }
-  return out;
-}
-
 function ctxOf(src: KanjiSource, view: KanjiView, level: KanjiLevel): Ctx {
   const lessons = new Map<string, number[]>();
   for (const k of src.kanji) {
     const ls = lessonsOf(k, view, level, src.n3VocabLesson);
     if (ls.length) lessons.set(k.char, ls);
   }
-  const radicalByChar = new Map<string, Radical>();
-  for (const r of src.radicals) for (const c of [r.char, ...r.variants]) if (!radicalByChar.has(c)) radicalByChar.set(c, r);
   return {
     src,
     view,
     level,
     mine: src.kanji.filter((k) => lessons.has(k.char)),
     lessons,
-    radicalOf: new Map(src.radicals.map((r) => [r.number, r])),
-    radicalByChar,
     comps: new Map(),
   };
 }
@@ -439,7 +370,7 @@ function ctxOf(src: KanjiSource, view: KanjiView, level: KanjiLevel): Ctx {
 export function buildKanjiDeck(src: KanjiSource, view: KanjiView, level: KanjiLevel, slug: KanjiKindSlug): { items: QuizItem[]; dropped: DeckIssue[] } {
   const ctx = ctxOf(src, view, level);
   const items =
-    slug === "hv" ? hvItems(ctx) : slug === "nghia" ? meanItems(ctx) : slug === "chu" ? charItems(ctx) : slug === "doc" ? readItems(ctx) : ofItems(ctx);
+    slug === "hv" ? hvItems(ctx) : slug === "nghia" ? meanItems(ctx) : slug === "chu" ? charItems(ctx) : readItems(ctx);
   return finalizeDeck(items.filter((it) => !leaks(it)).sort((a, b) => a.id.localeCompare(b.id)));
 }
 

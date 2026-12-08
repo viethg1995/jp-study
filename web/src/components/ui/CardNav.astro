@@ -1,7 +1,7 @@
 ---
 // Nút Trước / Sau của chế độ "Từng thẻ" — link #id (CSS :target), chạy được cả khi tắt JS.
-// Quay vòng trong bài: thẻ cuối → thẻ đầu, thẻ đầu → thẻ cuối.
-// data-step: script ở LessonView dùng để đi theo thứ tự đang chọn (tuần tự / ngẫu nhiên).
+// Dùng chung cho thẻ từ vựng và thẻ Kanji. Quay vòng trong bài: thẻ cuối → thẻ đầu, thẻ đầu → thẻ cuối.
+// data-step: script ui/card-deck.ts dùng để đi theo thứ tự đang chọn (tuần tự / ngẫu nhiên).
 // Chỉ hiện khi bật chế độ Từng thẻ (global.css .card-nav).
 export interface NavLink {
   href: string;
@@ -23,7 +23,7 @@ const btn =
     ← {prev.label}
   </a>
   <div class="flex min-w-0 flex-col items-center gap-1">
-    {/* Nút "Đã thuộc" (lib/known.ts): cần JS + lưu tạm → ẩn sẵn, script LessonView bỏ `hidden`. */}
+    {/* Nút "Đã thuộc" (lib/known.ts): cần JS + lưu tạm → ẩn sẵn, script card-deck.ts bỏ `hidden`. */}
     <button
       type="button"
       data-known

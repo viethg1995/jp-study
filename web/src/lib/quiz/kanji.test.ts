@@ -45,7 +45,7 @@ function sizeOk(name: string, items: QuizItem[]): void {
   assert.ok(gzipSync(json).length < 90_000, `${gzipSync(json).length} byte gzip`);
 }
 
-describe("30 deck chữ (xếp theo × cấp × loại)", () => {
+describe("24 deck chữ (xếp theo × cấp × loại)", () => {
   for (const view of KANJI_VIEWS) {
     for (const level of KANJI_LEVELS) {
       for (const slug of SLUGS) {
@@ -183,31 +183,6 @@ describe("k-read (Q5-3)", () => {
     const q = deck("tv", "n5", "doc").find((x) => rubyForms(x.prompt).text === "大学")!;
     assert.equal(q.answer, "だいがく");
     assert.ok(q.pool.includes("たいがく") || q.pool.includes("おおがく"), q.pool.join(" "));
-  });
-});
-
-describe("r-of (Q5-5)", () => {
-  test("問 → 口 · Khẩu, nhiễu đầu là thành phần 門; giải thích nói rõ", () => {
-    const q = byChar(deck("tv", "n5", "bo"), "問")!;
-    assert.equal(q.answer, "口 · Khẩu");
-    assert.equal(q.pool[0], "門 · Môn");
-    assert.match(q.explain!, /門 chỉ là thành phần/);
-  });
-  test("chữ dùng biến thể hiện dạng biến thể: 何 → 亻 · Nhân", () => {
-    assert.equal(byChar(deck("tv", "n5", "bo"), "何")!.answer, "亻 · Nhân");
-  });
-  test("dạng trong chữ là một bộ khác thì hiện chữ bộ gốc: 書 → 曰 · Viết (không phải 日)", () => {
-    assert.equal(byChar(deck("gt", "n5", "bo"), "書")!.answer, "曰 · Viết");
-  });
-  test("chữ chính là bộ thủ (口, 木, 人) không có câu r-of", () => {
-    for (const ch of "口木人") assert.equal(byChar(deck("tv", "n5", "bo"), ch), undefined, ch);
-  });
-  test("không nhiễu nào là bộ đúng dưới dạng khác (人 khi đáp án 亻)", () => {
-    for (const q of deck("tv", "n5", "bo")) {
-      const ans = q.answer.split(" · ")[1];
-      for (const p of q.pool) assert.notEqual(p.split(" · ")[1], ans === "Nhân" ? undefined : ans, `${q.id}: ${p}`);
-      assert.ok(!q.pool.some((p) => p.split(" · ")[0] === q.answer.split(" · ")[0]), q.id);
-    }
   });
 });
 

@@ -31,7 +31,6 @@ const KIND_HINT: Record<KanjiKindSlug, string> = {
   nghia: "学 → học",
   chu: "HỌC · học → 学",
   doc: "大学 → だいがく",
-  bo: "問 → 口 (Khẩu)",
 };
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
@@ -42,7 +41,7 @@ const chip =
 const kindLabels = Object.fromEntries(slugs.map((s) => [KANJI_KINDS[s], KANJI_KIND_LABEL[s]]));
 ---
 
-<Base title="Luyện tập Kanji" description="Luyện Kanji N5–N3: âm Hán-Việt, nghĩa, nhận mặt chữ, cách đọc trong từ, bộ thủ — chọn theo bài giáo trình Kanji hoặc bài từ vựng.">
+<Base title="Luyện tập Kanji" description="Luyện Kanji N5–N3: âm Hán-Việt, nghĩa, nhận mặt chữ, cách đọc trong từ — chọn theo bài giáo trình Kanji hoặc bài từ vựng.">
   <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
     <a href={`${base}/kanji/`} class={navLink}>Kanji</a>
     <a href={`${base}/kanji/bo-thu/quiz/`} class={navLink}>Luyện bộ thủ</a>

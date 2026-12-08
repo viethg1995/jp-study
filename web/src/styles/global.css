@@ -118,14 +118,14 @@ body:has(#focus-kana:checked) .headword .hw-kanji {
 .card-nav {
   display: none;
 }
-/* Học theo phần (LessonView, tối đa 3 phần): ẩn thẻ khác phần ở cả Lưới và Từng thẻ.
+/* Học theo phần (LessonView + KanjiDeckView, tối đa 3 phần): ẩn thẻ khác phần ở cả Lưới và Từng thẻ.
    !important để thắng `.is-current` / `:target` của chế độ Từng thẻ (trường hợp không JS). */
 body:has(#part-1:checked) .word-list .word-card:not([data-part="1"]),
 body:has(#part-2:checked) .word-list .word-card:not([data-part="2"]),
 body:has(#part-3:checked) .word-list .word-card:not([data-part="3"]) {
   display: none !important;
 }
-/* Học "Chưa thuộc" (LessonView, lib/known.ts): ẩn thẻ đã thuộc ở cả Lưới và Từng thẻ (script gắn .is-known). */
+/* Học "Chưa thuộc" (ui/card-deck.ts, lib/known.ts): ẩn thẻ đã thuộc ở cả Lưới và Từng thẻ (script gắn .is-known). */
 body:has(#part-unknown:checked) .word-list .word-card.is-known:not(.swipe-ghost) {
   display: none !important;
 }
@@ -264,7 +264,7 @@ body:has(#view-single:checked) .word-card:has(.flip-toggle:focus-visible) {
     transition: none;
   }
 }
-/* Vuốt ngang chuyển thẻ (script LessonView): trình duyệt chỉ tự xử lý cuộn dọc trong thẻ.
+/* Vuốt ngang chuyển thẻ (script ui/card-deck.ts): trình duyệt chỉ tự xử lý cuộn dọc trong thẻ.
    Khi kéo, script đặt BẢN SAO thẻ (.swipe-ghost) đè đúng chỗ thẻ, bám theo ngón tay; thẻ kế tiếp hiện bên dưới. */
 body:has(#view-single:checked) .word-list {
   position: relative; /* mốc toạ độ cho bản sao */
@@ -284,6 +284,55 @@ body:has(#view-single:checked) .word-list .word-card.swipe-ghost {
   pointer-events: none;
   will-change: transform;
   box-shadow: 0 8px 24px color-mix(in srgb, var(--color-ink) 15%, transparent);
+}
+
+/* ---------------------------------------------------------------- Thẻ Kanji (KanjiCard, flashcard theo bài)
+   Dùng chung khung thẻ từ vựng ở trên. Mặt sau Từng thẻ: đầu thẻ căn giữa, khối thông tin căn trái rộng cố định
+   ở giữa thẻ → On/Kun và các từ ví dụ thẳng mép, không lệch dòng. */
+.kanji-card .headword .kanji-char {
+  font-size: 56px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+.kanji-card .kanji-hv {
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+.kanji-card .kanji-back-char {
+  display: none; /* Lưới: chữ đã ở mặt trước */
+}
+body:has(#view-single:checked) .kanji-card .headword .kanji-char {
+  font-size: clamp(96px, 30vw, 150px);
+}
+body:has(#view-single:checked) .kanji-card .card-front .headword {
+  padding-inline: 0;
+}
+body:has(#view-single:checked) .kanji-card .kanji-head {
+  margin-top: auto; /* cùng .flip-hint margin-top:auto → nội dung nằm giữa thẻ */
+  padding-inline: 4.5rem; /* chừa chỗ "Chi tiết →" ở góc, giữ cân hai bên */
+  text-align: center;
+}
+body:has(#view-single:checked) .kanji-card .kanji-back-char {
+  display: block;
+  font-size: clamp(44px, 12vw, 56px);
+  line-height: 1.15;
+}
+body:has(#view-single:checked) .kanji-card .kanji-hv {
+  margin-top: 0.25rem;
+  font-size: clamp(24px, 6.5vw, 30px);
+  line-height: 1.3;
+}
+body:has(#view-single:checked) .kanji-card .kanji-mean {
+  margin-top: 0.125rem;
+  font-size: clamp(16px, 4.3vw, 19px);
+}
+body:has(#view-single:checked) .kanji-card .kanji-info {
+  width: 100%;
+  max-width: 26rem;
+  margin-top: 1.5rem;
+  margin-inline: auto;
+  text-align: left;
+  font-size: clamp(15px, 4vw, 17px);
 }
 
 /* ---------------------------------------------------------------- Bảng "Hiển thị" thu gọn (mobile)
@@ -315,7 +364,7 @@ body:has(#toggle-furigana:checked):not(:has(#focus-kana:checked)) .headword .hw-
   visibility: hidden;
 }
 /* + Hiện furigana từ vựng (chỉ có tác dụng khi đang Ẩn furigana): trả lại cách đọc của từ của thẻ
-   (tiêu đề + từ tô xanh trong câu); chữ Hán khác trong câu vẫn ẩn. Khóa / bỏ chọn: script ở LessonView. */
+   (tiêu đề + từ tô xanh trong câu); chữ Hán khác trong câu vẫn ẩn. Khóa / bỏ chọn: script ui/card-deck.ts. */
 body:has(#toggle-furigana:checked):has(#toggle-vocab-reading:checked) .headword .hw-kana,
 body:has(#toggle-furigana:checked):has(#toggle-vocab-reading:checked) .sentence .target rt {
   display: revert;
@@ -327,7 +376,7 @@ body:has(#toggle-vi:checked) .example-vi {
 body:has(#toggle-vi:checked) .example-vi {
   cursor: pointer;
 }
-/* Desktop: rê chuột để xem. Cảm ứng: chạm để bật/tắt (.is-revealed, JS ở LessonView) —
+/* Desktop: rê chuột để xem. Cảm ứng: chạm để bật/tắt (.is-revealed, JS ở ui/card-deck.ts) —
    không dùng :hover trên cảm ứng vì :hover "dính" sau khi chạm. */
 @media (hover: hover) {
   body:has(#toggle-vi:checked) .example-vi:hover {

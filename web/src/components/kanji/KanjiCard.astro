@@ -1,0 +1,78 @@
+---
+// Thẻ Kanji 2 mặt (flashcard theo bài — KanjiDeckView). Cùng khung với thẻ từ vựng (class word-card, .flip-toggle,
+// .card-faces, CardNav) để dùng chung CSS + script ui/card-deck.ts.
+//   Mặt trước: chữ Hán (số nét ở góc phải)
+//   Mặt sau  : (chữ nhỏ) HÁN-VIỆT · nghĩa căn giữa; khối căn trái thẳng cột: On / Kun · ≤ 3 từ ví dụ; "Chi tiết →" góc phải
+import type { KanjiEntry } from "../../lib/schemas";
+import { deckExamples, kunReadings } from "../../lib/kanji";
+import CardNav, { type NavLink } from "../ui/CardNav.astro";
+
+interface Props {
+  kanji: KanjiEntry;
+  index: number;
+  total: number;
+  prev: NavLink;
+  next: NavLink;
+  part: number;
+  detailHref: string;
+}
+const { kanji: k, index, total, prev, next, part, detailHref } = Astro.props;
+const id = `k-${k.char}`;
+const flipId = `flip-${id}`;
+const examples = deckExamples(k);
+const on = k.on.join("、");
+const kun = kunReadings(k.kun).join("、");
+// Tô chữ đang học trong từ ví dụ: 会社員 → [会]社員
+const split = (w: string): { t: string; hit: boolean }[] => w.split(new RegExp(`(${k.char})`)).filter(Boolean).map((t) => ({ t, hit: t === k.char }));
+---
+
+<article class="word-card kanji-card relative flex scroll-mt-20 flex-col rounded-lg border border-line bg-surface p-4 sm:p-5" id={id} data-part={part}>
+  <input type="checkbox" id={flipId} class="flip-toggle sr-only" aria-label="Lật thẻ" />
+
+  <label for={flipId} class="card-faces">
+    <div class="card-front relative">
+      {k.strokes !== null && <span class="absolute top-0 right-0 text-xs text-ink-faint">{k.strokes} nét</span>}
+      <h2 class="headword jp flex flex-col" lang="ja">
+        <span class="hw-kanji kanji-char">{k.char}</span>
+      </h2>
+      <p class="flip-hint text-xs text-ink-faint">Nhấn để xem nghĩa</p>
+    </div>
+
+    <div class="card-back relative">
+      <a href={detailHref} class="kanji-detail absolute top-0 right-0 text-xs text-primary hover:underline">Chi tiết →</a>
+      {/* Đầu mặt sau (căn giữa ở Từng thẻ): chữ nhỏ (chỉ Từng thẻ — Lưới đã có ở mặt trước) · HÁN-VIỆT · nghĩa */}
+      <div class="kanji-head pr-16">
+        <span class="kanji-back-char jp text-ink" lang="ja">{k.char}</span>
+        <p class="kanji-hv text-base text-ink">{k.han_viet.length ? k.han_viet.join(", ") : "—"}</p>
+        {k.meaning_vi && <p class="kanji-mean text-sm text-ink-muted">{k.meaning_vi}</p>}
+      </div>
+      {/* Khối thông tin căn trái, thẳng cột: On / Kun rồi từ ví dụ (từ | cách đọc | nghĩa) */}
+      <div class="kanji-info mt-3 text-sm">
+        <dl class="kanji-readings grid grid-cols-[2.5rem_minmax(0,1fr)] gap-y-0.5">
+          <dt class="text-ink-faint">On</dt>
+          <dd class="jp text-ink" lang="ja">{on || "—"}</dd>
+          <dt class="text-ink-faint">Kun</dt>
+          <dd class="jp text-ink" lang="ja">{kun || "—"}</dd>
+        </dl>
+        {
+          examples.length > 0 && (
+            <div class="kanji-examples mt-3 grid grid-cols-[auto_auto_minmax(0,1fr)] gap-x-4 gap-y-1 border-t border-line pt-3">
+              {examples.map((x) => (
+                <>
+                  <span class="jp text-ink" lang="ja">
+                    {split(x.word).map((s) => (s.hit ? <span class="font-bold text-primary">{s.t}</span> : s.t))}
+                  </span>
+                  <span class="jp text-ink-faint" lang="ja">{x.kana}</span>
+                  <span class="text-ink-muted">{x.meaning_vi ?? x.meaning_en}</span>
+                </>
+              ))}
+            </div>
+          )
+        }
+      </div>
+      <p class="flip-hint text-xs text-ink-faint">Nhấn để xem chữ</p>
+    </div>
+  </label>
+
+  <CardNav index={index} total={total} prev={prev} next={next} />
+</article>
