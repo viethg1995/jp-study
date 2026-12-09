@@ -307,8 +307,10 @@ body:has(#view-single:checked) .kanji-card .headword .kanji-char {
 body:has(#view-single:checked) .kanji-card .card-front .headword {
   padding-inline: 0;
 }
-body:has(#view-single:checked) .kanji-card .kanji-head {
+body:has(#view-single:checked) .kanji-card .kanji-left {
   margin-top: auto; /* cùng .flip-hint margin-top:auto → nội dung nằm giữa thẻ */
+}
+body:has(#view-single:checked) .kanji-card .kanji-head {
   padding-inline: 4.5rem; /* chừa chỗ "Chi tiết →" ở góc, giữ cân hai bên */
   text-align: center;
 }
@@ -333,6 +335,129 @@ body:has(#view-single:checked) .kanji-card .kanji-info {
   margin-inline: auto;
   text-align: left;
   font-size: clamp(15px, 4vw, 17px);
+}
+
+/* Cột phải + hình động cách viết chỉ dùng ở bố cục 2 cột bên dưới */
+.kanji-card .kanji-right,
+.kanji-card .kanji-anim {
+  display: none;
+}
+/* Lật sang mặt sau → đổi tên keyframes của hình động (StrokeAnim) → cách viết chạy lại từ nét 1 */
+.kanji-card:has(.flip-toggle:checked) {
+  --so-draw: so-draw-b;
+}
+/* PC (≥ 1024px), Từng thẻ: mặt sau chia 2 cột 2 : 3, 3 khung viền — trái chữ + âm, phải ≤ 8 ví dụ nhóm theo âm.
+   Thẻ Kanji rộng hơn thẻ từ vựng (60rem) để 3 cột ví dụ không xuống dòng. Màn hẹp hơn giữ bố cục 1 cột ở trên. */
+@media (min-width: 64rem) {
+  body:has(#view-single:checked) .word-list.kanji-list {
+    max-width: 60rem;
+  }
+  /* Cao hơn thẻ từ vựng (clamp(24rem, 62vh, 34rem)): đủ 8 ví dụ + 3 dải nhóm âm mà không phải cuộn */
+  body:has(#view-single:checked) .kanji-card {
+    height: clamp(28rem, 70vh, 40rem);
+  }
+  /* 3 khung viền: trái trên (chữ · HÁN-VIỆT · nghĩa), trái dưới (On / Kun / Nét), phải (ví dụ).
+     padding-top chừa chỗ "Chi tiết →" ở góc phải trên (vẫn absolute như bố cục 1 cột). */
+  body:has(#view-single:checked) .kanji-card .card-back {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: 1.5rem;
+    align-items: center;
+    padding-top: 1.75rem;
+    text-align: left;
+  }
+  body:has(#view-single:checked) .kanji-card .kanji-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 0;
+  }
+  body:has(#view-single:checked) .kanji-card .kanji-head,
+  body:has(#view-single:checked) .kanji-card .kanji-info,
+  body:has(#view-single:checked) .kanji-card .kanji-right {
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+  }
+  body:has(#view-single:checked) .kanji-card .kanji-head {
+    padding: 1rem;
+  }
+  body:has(#view-single:checked) .kanji-card .kanji-back-char {
+    font-size: 72px;
+  }
+  /* Có dữ liệu nét → hình động cách viết thay chữ tĩnh */
+  body:has(#view-single:checked) .kanji-card .kanji-anim {
+    display: block;
+    margin-bottom: 0.25rem;
+  }
+  body:has(#view-single:checked) .kanji-card .kanji-head:has(.kanji-anim) .kanji-back-char {
+    display: none;
+  }
+  body:has(#view-single:checked) .kanji-card .kanji-info {
+    max-width: none;
+    margin: 0;
+    padding: 0 1rem;
+  }
+  /* Bảng On / Kun: mỗi dòng kẻ dưới (dòng cuối không — đã có viền khung) */
+  body:has(#view-single:checked) .kanji-card .kanji-readings {
+    row-gap: 0;
+  }
+  body:has(#view-single:checked) .kanji-card .kanji-readings > * {
+    padding-block: 0.4rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  body:has(#view-single:checked) .kanji-card .kanji-readings > :nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+  body:has(#view-single:checked) .kanji-card .kanji-examples {
+    display: none;
+  }
+  body:has(#view-single:checked) .kanji-card .kanji-detail {
+    font-size: 14px;
+  }
+  /* Khung phải: MỘT lưới chung cho mọi nhóm âm (nhóm + hàng dùng display: contents) → cột từ / cách đọc / nghĩa
+     thẳng hàng giữa nhóm On và Kun. Tiêu đề nhóm = dải nền xám nhạt trải hết bề ngang khung, kẻ ngang trên/dưới. */
+  body:has(#view-single:checked) .kanji-card .kanji-right {
+    display: grid;
+    grid-template-columns: auto auto minmax(0, 1fr);
+    column-gap: 0; /* khoảng cách cột = padding ô → đường kẻ dòng liền mạch */
+    row-gap: 0;
+    align-content: start;
+    max-height: 100%;
+    overflow-y: auto; /* phòng chữ có nhiều nhóm âm — thẻ không cao thêm */
+    padding: 0 1rem;
+    font-size: 17px;
+  }
+  /* Bảng ví dụ: mỗi dòng kẻ dưới; dòng cuối mỗi nhóm không kẻ (dải tiêu đề nhóm kế tiếp / viền khung đã có) */
+  body:has(#view-single:checked) .kanji-card .kanji-group-rows > span {
+    padding: 0.25rem 1.25rem 0.25rem 0;
+    border-bottom: 1px solid var(--color-line);
+  }
+  body:has(#view-single:checked) .kanji-card .kanji-group-rows > span:nth-child(3n) {
+    padding-right: 0;
+  }
+  body:has(#view-single:checked) .kanji-card .kanji-group-rows > span:nth-last-child(-n + 3) {
+    border-bottom: 0;
+  }
+  body:has(#view-single:checked) .kanji-card .kanji-group,
+  body:has(#view-single:checked) .kanji-card .kanji-group-rows {
+    display: contents;
+  }
+  body:has(#view-single:checked) .kanji-card .kanji-group-title {
+    grid-column: 1 / -1;
+    margin: 0 -1rem;
+    padding: 0.25rem 1rem;
+    border-block: 1px solid var(--color-line);
+    background: var(--color-surface-sunken);
+    font-size: 13px;
+  }
+  body:has(#view-single:checked) .kanji-card .kanji-group:first-child .kanji-group-title {
+    margin-top: 0;
+    border-top: 0;
+  }
+  body:has(#view-single:checked) .kanji-card .card-back .flip-hint {
+    grid-column: 1 / -1;
+  }
 }
 
 /* ---------------------------------------------------------------- Bảng "Hiển thị" thu gọn (mobile)

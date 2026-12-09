@@ -76,3 +76,53 @@ test("mobile/desktop: không cuộn ngang ở Lưới và Từng thẻ", async (
   await page.locator(current).locator(".card-front").click();
   await noScroll();
 });
+
+test("PC Từng thẻ: mặt sau 2 cột 2 : 3, ví dụ nhóm theo âm thẳng cột, không tràn; màn hẹp giữ 1 cột", async ({ page }, info) => {
+  await page.goto("kanji/n5/gt-1/");
+  await page.locator("label:has(#view-single)").click();
+  await page.locator(current).locator(".card-front").click(); // 一: đủ 3 nhóm On / Kun / đặc biệt
+  const back = page.locator(current).locator(".card-back");
+  const right = back.locator(".kanji-right");
+  if (info.project.name !== "desktop") {
+    await expect(right).toBeHidden();
+    await expect(back.locator(".kanji-examples")).toBeVisible();
+    return;
+  }
+  await expect(right).toBeVisible();
+  await expect(back.locator(".kanji-examples")).toBeHidden();
+  // offset* (không tính transform) — đo ngay khi thẻ còn đang xoay lúc lật vẫn đúng
+  const [l, r] = await Promise.all([back.locator(".kanji-left"), right].map((x) => x.evaluate((e: HTMLElement) => ({ x: e.offsetLeft, w: e.offsetWidth }))));
+  expect(r!.x).toBeGreaterThanOrEqual(l!.x + l!.w - 1); // cột phải nằm bên phải
+  expect(r!.w / l!.w).toBeCloseTo(1.5, 1); // 3 : 2
+  await expect(right.locator(".kanji-group-title")).toHaveText([/^Âm On/, /^Âm Kun/, /^Cách đọc đặc biệt/]);
+  const rows = right.locator(".kanji-group-rows > span:first-child");
+  expect(await rows.count()).toBeLessThanOrEqual(8);
+  // cột cách đọc thẳng hàng giữa các nhóm
+  const kanaX = await right.locator(".kanji-group-rows > span:nth-child(2)").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().x)));
+  expect(new Set(kanaX).size).toBe(1);
+  expect(await right.evaluate((e) => e.scrollHeight <= e.clientHeight + 1)).toBe(true); // không phải cuộn
+  // Hình động cách viết thay chữ tĩnh; lật sang mặt sau → keyframes so-draw-b (chạy lại); ↻ không lật thẻ
+  await expect(back.locator(".kanji-anim svg")).toBeVisible();
+  await expect(back.locator(".kanji-back-char")).toBeHidden();
+  await expect(back.locator(".kanji-anim-count")).toHaveText("1 nét");
+  const anim = back.locator(".kanji-anim svg path[pathLength]").first();
+  expect(await anim.evaluate((e) => getComputedStyle(e).animationName)).toBe("so-draw-b");
+  await back.locator("[data-so-replay]").click();
+  await expect(page.locator(current).locator(".flip-toggle")).toBeChecked();
+  // Bảng On/Kun + ví dụ: mỗi dòng kẻ dưới, dòng cuối nhóm không kẻ
+  const bottoms = await back.locator(".kanji-readings > *").evaluateAll((els) => els.map((e) => getComputedStyle(e).borderBottomStyle));
+  expect(bottoms).toEqual(["solid", "solid", "none", "none"]);
+  const onRows = await right.locator(".kanji-group").first().locator(".kanji-group-rows > span").evaluateAll((els) => els.map((e) => getComputedStyle(e).borderBottomStyle));
+  expect(onRows.slice(0, -3).every((x) => x === "solid") && onRows.slice(-3).every((x) => x === "none")).toBe(true);
+  // 3 khung có viền; "Chi tiết →" ở góc phải trên, phía trên các khung
+  for (const sel of [".kanji-head", ".kanji-info", ".kanji-right"]) {
+    expect(await back.locator(sel).evaluate((e) => getComputedStyle(e).borderTopStyle), sel).toBe("solid");
+  }
+  const pos = await back.evaluate((b: HTMLElement) => {
+    const d = b.querySelector<HTMLElement>(".kanji-detail")!;
+    const tops = [".kanji-head", ".kanji-right"].map((s) => b.querySelector<HTMLElement>(s)!.offsetTop);
+    return { right: b.offsetWidth - d.offsetLeft - d.offsetWidth, bottom: d.offsetTop + d.offsetHeight, top: Math.min(...tops) };
+  });
+  expect(pos.right).toBeLessThanOrEqual(1);
+  expect(pos.bottom).toBeLessThanOrEqual(pos.top);
+});

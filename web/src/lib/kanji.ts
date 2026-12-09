@@ -231,3 +231,39 @@ export function deckExamples(k: KanjiEntry, max = 3): KanjiEntry["examples"] {
   const withMeaning = k.examples.filter((x) => (x.meaning_vi ?? x.meaning_en) !== null);
   return [...withMeaning.filter((x) => x.vocab_id !== null), ...withMeaning.filter((x) => x.vocab_id === null)].slice(0, max);
 }
+
+export type DeckReadingType = "on" | "kun" | "other";
+export interface DeckExampleGroup {
+  type: DeckReadingType;
+  title: string; // "Âm On" | "Âm Kun" | "Cách đọc đặc biệt"
+  readings: string; // "ニン", "まか(せる)、まか(す)", "" (nhóm đặc biệt)
+  items: KanjiEntry["examples"];
+}
+
+/** Nghĩa ngắn cho một dòng ví dụ: nghĩa đầu tiên (trước " / "); `full` = nghĩa đầy đủ khi bị rút gọn, không thì null. */
+export function shortMeaning(m: string): { text: string; full: string | null } {
+  const text = m.split(" / ")[0] ?? m;
+  return { text, full: text === m ? null : m };
+}
+
+/**
+ * Ví dụ trên mặt sau thẻ Kanji (bố cục 2 cột, PC): tối đa `max` từ, nhóm theo âm On → Kun → đặc biệt.
+ * Mỗi nhóm có trước tối đa `minPerGroup` từ (âm Kun không bị âm On chiếm hết chỗ), phần còn lại theo thứ tự ưu tiên
+ * chung. Trong nhóm (và thứ tự ưu tiên): từ giáo trình (có vocab_id) trước, rồi giữ thứ tự dữ liệu. Chỉ từ có nghĩa.
+ */
+export function deckExampleGroups(k: KanjiEntry, max = 8, minPerGroup = 2): DeckExampleGroup[] {
+  const typeOf = (x: KanjiEntry["examples"][number]): DeckReadingType => x.reading_type ?? "other";
+  const ranked = deckExamples(k, Number.POSITIVE_INFINITY);
+  const picked = new Set<KanjiEntry["examples"][number]>();
+  const types: DeckReadingType[] = ["on", "kun", "other"];
+  for (const t of types) for (const x of ranked.filter((e) => typeOf(e) === t).slice(0, minPerGroup)) if (picked.size < max) picked.add(x);
+  for (const x of ranked) if (picked.size < max) picked.add(x);
+  const meta: Record<DeckReadingType, { title: string; readings: string }> = {
+    on: { title: "Âm On", readings: k.on.join("、") },
+    kun: { title: "Âm Kun", readings: kunReadings(k.kun).join("、") },
+    other: { title: "Cách đọc đặc biệt", readings: "" },
+  };
+  return types
+    .map((t) => ({ type: t, ...meta[t], items: ranked.filter((x) => picked.has(x) && typeOf(x) === t) }))
+    .filter((g) => g.items.length > 0);
+}

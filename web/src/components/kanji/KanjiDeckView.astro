@@ -2,6 +2,7 @@
 // Flashcard Kanji của MỘT bài (plan/kanji-flashcard.md): /kanji/<cấp>/<gt|tv>-<bài>/.
 // Cùng cơ chế với flashcard từ vựng (LessonView): Lưới / Từng thẻ, thứ tự, học theo phần, "Đã thuộc" —
 // script dùng chung ui/card-deck.ts, CSS ở global.css (.word-list / .word-card).
+import type { KanjiStroke } from "../../content.config";
 import type { KanjiDeckPage } from "../../lib/kanji";
 import Base from "../../layouts/Base.astro";
 import { clip } from "../../lib/seo";
@@ -13,8 +14,9 @@ import KanjiCard from "./KanjiCard.astro";
 
 interface Props {
   page: KanjiDeckPage;
+  strokes: Record<string, KanjiStroke[]>; // nét KanjiVG theo chữ (hình động cách viết, PC)
 }
-const { page: p } = Astro.props;
+const { page: p, strokes } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const items = p.items;
 const idOf = (i: number): string => `k-${items[(i + items.length) % items.length]?.char}`;
@@ -83,7 +85,7 @@ const description = clip(
   <div class="word-list kanji-list mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-lesson={kanjiDeckHref(p.level, p.slug).replace(/\/$/, "")}>
     {
       items.map((k, i) => (
-        <KanjiCard kanji={k} index={i + 1} total={items.length} part={parts[i] ?? 1} detailHref={`${base}/kanji/${k.char}/?ds=${p.view}-${p.level}.${p.lesson}`} {...navOf(i)} />
+        <KanjiCard kanji={k} strokes={strokes[k.char] ?? []} index={i + 1} total={items.length} part={parts[i] ?? 1} detailHref={`${base}/kanji/${k.char}/?ds=${p.view}-${p.level}.${p.lesson}`} {...navOf(i)} />
       ))
     }
   </div>
@@ -99,4 +101,16 @@ const description = clip(
 <script>
   // Lưới / Từng thẻ, thứ tự, học theo phần, vuốt, "Đã thuộc": script dùng chung với flashcard từ vựng
   import "../ui/card-deck";
+  // "↻ Viết lại" (mặt sau thẻ, PC): chạy lại hình động cách viết — đặt --so-draw = none rồi bỏ đi.
+  // Chặn mặc định để bấm nút không lật thẻ (nút nằm trong <label> bao thẻ).
+  document.addEventListener("click", (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLElement>("[data-so-replay]");
+    const svg = btn?.closest(".kanji-card")?.querySelector<SVGSVGElement>(".kanji-anim svg");
+    if (!btn || !svg) return;
+    e.preventDefault();
+    e.stopPropagation();
+    svg.style.setProperty("--so-draw", "none");
+    void svg.getBoundingClientRect(); // ép trình duyệt áp "none" trước khi trả lại
+    svg.style.removeProperty("--so-draw");
+  });
 </script>

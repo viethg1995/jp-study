@@ -2,13 +2,18 @@
 // Thẻ Kanji 2 mặt (flashcard theo bài — KanjiDeckView). Cùng khung với thẻ từ vựng (class word-card, .flip-toggle,
 // .card-faces, CardNav) để dùng chung CSS + script ui/card-deck.ts.
 //   Mặt trước: chữ Hán (số nét ở góc phải)
-//   Mặt sau  : (chữ nhỏ) HÁN-VIỆT · nghĩa căn giữa; khối căn trái thẳng cột: On / Kun · ≤ 3 từ ví dụ; "Chi tiết →" góc phải
-import type { KanjiEntry } from "../../lib/schemas";
-import { deckExamples, kunReadings } from "../../lib/kanji";
+//   Mặt sau  : Lưới + màn < 1024px: (chữ nhỏ) HÁN-VIỆT · nghĩa căn giữa; On / Kun · ≤ 3 từ ví dụ thẳng cột; "Chi tiết →" góc phải
+//              Từng thẻ trên PC (≥ 1024px, global.css): 2 cột 2 : 3, 3 khung viền — trái trên hình động cách viết
+//              (StrokeAnim, chạy lại mỗi lần lật + "↻ Viết lại") · N nét · HÁN-VIỆT · nghĩa, trái dưới bảng On/Kun, phải ≤ 8 ví dụ nhóm theo âm (deckExampleGroups), nghĩa ngắn (rê chuột xem đủ);
+//              "Chi tiết →" luôn ở góc phải trên
+import type { KanjiEntry, KanjiStroke } from "../../lib/schemas";
+import { deckExampleGroups, deckExamples, kunReadings, shortMeaning } from "../../lib/kanji";
 import CardNav, { type NavLink } from "../ui/CardNav.astro";
+import StrokeAnim from "./StrokeAnim.astro";
 
 interface Props {
   kanji: KanjiEntry;
+  strokes: KanjiStroke[]; // KanjiVG; rỗng → không có hình động, giữ chữ tĩnh
   index: number;
   total: number;
   prev: NavLink;
@@ -16,10 +21,11 @@ interface Props {
   part: number;
   detailHref: string;
 }
-const { kanji: k, index, total, prev, next, part, detailHref } = Astro.props;
+const { kanji: k, strokes, index, total, prev, next, part, detailHref } = Astro.props;
 const id = `k-${k.char}`;
 const flipId = `flip-${id}`;
 const examples = deckExamples(k);
+const groups = deckExampleGroups(k);
 const on = k.on.join("、");
 const kun = kunReadings(k.kun).join("、");
 // Tô chữ đang học trong từ ví dụ: 会社員 → [会]社員
@@ -39,37 +45,92 @@ const split = (w: string): { t: string; hit: boolean }[] => w.split(new RegExp(`
     </div>
 
     <div class="card-back relative">
-      <a href={detailHref} class="kanji-detail absolute top-0 right-0 text-xs text-primary hover:underline">Chi tiết →</a>
-      {/* Đầu mặt sau (căn giữa ở Từng thẻ): chữ nhỏ (chỉ Từng thẻ — Lưới đã có ở mặt trước) · HÁN-VIỆT · nghĩa */}
-      <div class="kanji-head pr-16">
-        <span class="kanji-back-char jp text-ink" lang="ja">{k.char}</span>
-        <p class="kanji-hv text-base text-ink">{k.han_viet.length ? k.han_viet.join(", ") : "—"}</p>
-        {k.meaning_vi && <p class="kanji-mean text-sm text-ink-muted">{k.meaning_vi}</p>}
+      {/* Cột trái (PC Từng thẻ) / toàn bộ nội dung (Lưới, màn hẹp) */}
+      <div class="kanji-left">
+        {/* Đầu mặt sau: chữ nhỏ (chỉ Từng thẻ — Lưới đã có ở mặt trước) · HÁN-VIỆT · nghĩa */}
+        <div class="kanji-head pr-16">
+          <span class="kanji-back-char jp text-ink" lang="ja">{k.char}</span>
+          {
+            strokes.length > 0 && (
+              <div class="kanji-anim">
+                <div class="relative mx-auto w-28">
+                  <StrokeAnim char={k.char} strokes={strokes} />
+                  <button
+                    type="button"
+                    data-so-replay
+                    class="absolute -right-9 bottom-0 rounded-md border border-line px-1.5 py-0.5 text-sm text-primary hover:bg-primary-soft"
+                    title="Viết lại"
+                    aria-label="Viết lại hình động cách viết"
+                  >
+                    ↻
+                  </button>
+                </div>
+                <p class="kanji-anim-count mt-1 text-xs text-ink-faint">{strokes.length} nét</p>
+              </div>
+            )
+          }
+          <p class="kanji-hv text-base text-ink">{k.han_viet.length ? k.han_viet.join(", ") : "—"}</p>
+          {k.meaning_vi && <p class="kanji-mean text-sm text-ink-muted">{k.meaning_vi}</p>}
+        </div>
+        <div class="kanji-info mt-3 text-sm">
+          <dl class="kanji-readings grid grid-cols-[2.5rem_minmax(0,1fr)] gap-y-0.5">
+            <dt class="text-ink-faint">On</dt>
+            <dd class="jp text-ink" lang="ja">{on || "—"}</dd>
+            <dt class="text-ink-faint">Kun</dt>
+            <dd class="jp text-ink" lang="ja">{kun || "—"}</dd>
+          </dl>
+          {/* Ví dụ gọn (Lưới, màn hẹp): ≤ 3 từ thẳng cột từ | cách đọc | nghĩa */}
+          {
+            examples.length > 0 && (
+              <div class="kanji-examples mt-3 grid grid-cols-[auto_auto_minmax(0,1fr)] gap-x-4 gap-y-1 border-t border-line pt-3">
+                {examples.map((x) => (
+                  <>
+                    <span class="jp text-ink" lang="ja">
+                      {split(x.word).map((s) => (s.hit ? <span class="font-bold text-primary">{s.t}</span> : s.t))}
+                    </span>
+                    <span class="jp text-ink-faint" lang="ja">{x.kana}</span>
+                    <span class="text-ink-muted">{x.meaning_vi ?? x.meaning_en}</span>
+                  </>
+                ))}
+              </div>
+            )
+          }
+        </div>
+        <a href={detailHref} class="kanji-detail absolute top-0 right-0 text-xs text-primary hover:underline">Chi tiết →</a>
       </div>
-      {/* Khối thông tin căn trái, thẳng cột: On / Kun rồi từ ví dụ (từ | cách đọc | nghĩa) */}
-      <div class="kanji-info mt-3 text-sm">
-        <dl class="kanji-readings grid grid-cols-[2.5rem_minmax(0,1fr)] gap-y-0.5">
-          <dt class="text-ink-faint">On</dt>
-          <dd class="jp text-ink" lang="ja">{on || "—"}</dd>
-          <dt class="text-ink-faint">Kun</dt>
-          <dd class="jp text-ink" lang="ja">{kun || "—"}</dd>
-        </dl>
-        {
-          examples.length > 0 && (
-            <div class="kanji-examples mt-3 grid grid-cols-[auto_auto_minmax(0,1fr)] gap-x-4 gap-y-1 border-t border-line pt-3">
-              {examples.map((x) => (
-                <>
-                  <span class="jp text-ink" lang="ja">
-                    {split(x.word).map((s) => (s.hit ? <span class="font-bold text-primary">{s.t}</span> : s.t))}
-                  </span>
-                  <span class="jp text-ink-faint" lang="ja">{x.kana}</span>
-                  <span class="text-ink-muted">{x.meaning_vi ?? x.meaning_en}</span>
-                </>
-              ))}
-            </div>
-          )
-        }
-      </div>
+      {/* Cột phải (chỉ PC Từng thẻ): ≤ 8 ví dụ nhóm theo âm */}
+      {
+        groups.length > 0 && (
+          <div class="kanji-right">
+            {groups.map((g) => (
+              <section class="kanji-group" data-reading={g.type}>
+                <h3 class="kanji-group-title text-ink-faint">
+                  {g.title}
+                  {g.readings && (
+                    <span class="jp ml-2 text-ink-muted" lang="ja">
+                      {g.readings}
+                    </span>
+                  )}
+                </h3>
+                <div class="kanji-group-rows grid grid-cols-[auto_auto_minmax(0,1fr)] gap-x-5">
+                  {g.items.map((x) => {
+                    const m = shortMeaning(x.meaning_vi ?? x.meaning_en ?? "");
+                    return (
+                      <>
+                        <span class="jp text-ink" lang="ja">
+                          {split(x.word).map((s) => (s.hit ? <span class="font-bold text-primary">{s.t}</span> : s.t))}
+                        </span>
+                        <span class="jp text-ink-faint" lang="ja">{x.kana}</span>
+                        <span class="truncate text-ink-muted" title={m.full ?? undefined}>{m.text}</span>
+                      </>
+                    );
+                  })}
+                </div>
+              </section>
+            ))}
+          </div>
+        )
+      }
       <p class="flip-hint text-xs text-ink-faint">Nhấn để xem chữ</p>
     </div>
   </label>

@@ -1,10 +1,11 @@
 ---
 // Cách viết một chữ Hán từ KanjiVG (viewBox 0 0 109 109) — 3 kiểu, thuần CSS, không JS:
-//   1. Hình động: nét lần lượt hiện theo thứ tự; "Viết lại" = checkbox đổi qua lại 2 keyframes giống hệt
-//      nhau → trình duyệt chạy lại animation. Bật/tắt số thứ tự nét bằng :has().
+//   1. Hình động (StrokeAnim, dùng chung với thẻ flashcard): "Viết lại" = checkbox đổi --so-draw qua lại 2 keyframes
+//      giống hệt nhau → trình duyệt chạy lại animation. Bật/tắt số thứ tự nét bằng :has() → --so-nums.
 //   2. Tô màu từng nét: mỗi nét một màu (8 màu xoay vòng) + số thứ tự cùng màu.
 //   3. Bảng từng nét: ô n vẽ nét 1…n, nét mới tô xanh, chấm tròn ở điểm đặt bút.
 import type { KanjiStroke } from "../../content.config";
+import StrokeAnim from "./StrokeAnim.astro";
 
 interface Props {
   char: string;
@@ -18,7 +19,6 @@ const start = (d: string): [number, number] | null => {
   return m ? [Number(m[1]), Number(m[2])] : null;
 };
 const color = (i: number): string => `var(--color-stroke-${(i % 8) + 1})`;
-const STEP = 0.7; // giây giữa 2 nét
 ---
 
 <section class="so rounded-lg border border-line bg-surface p-4 sm:p-6" aria-label={`Cách viết chữ ${char}`}>
@@ -40,12 +40,7 @@ const STEP = 0.7; // giây giữa 2 nét
 
   <div class="mt-4 grid grid-cols-2 gap-4 sm:max-w-md">
     <figure>
-      <svg viewBox="0 0 109 109" class="so-box so-anim" role="img" aria-label={`Hình động thứ tự viết chữ ${char}`} style={`--step:${STEP}s`}>
-        <path d="M54.5 0V109M0 54.5H109" class="so-guide" />
-        <g class="so-ghost">{strokes.map((s) => <path d={s.d} />)}</g>
-        <g class="so-ink">{strokes.map((s, i) => <path d={s.d} pathLength="1" style={`--i:${i}`} />)}</g>
-        <g class="so-num">{strokes.map((s, i) => <text x={s.num[0]} y={s.num[1]}>{i + 1}</text>)}</g>
-      </svg>
+      <StrokeAnim char={char} strokes={strokes} />
       <figcaption class="mt-1 text-center text-xs text-ink-faint">Hình động</figcaption>
     </figure>
     <figure>
@@ -116,52 +111,21 @@ const STEP = 0.7; // giây giữa 2 nét
     stroke-width: 0.6;
     stroke-dasharray: 2 2;
   }
-  .so-ghost path {
-    stroke: var(--color-surface-sunken);
-    stroke-width: 3.5;
-  }
   .so-ink path {
     stroke: var(--color-ink);
     stroke-width: 3.5;
   }
-  .so-num text,
   .so-num-color text {
     font-size: 8px;
     font-family: var(--font-sans);
     stroke: none;
   }
-  .so-num text {
-    fill: var(--color-ink-faint);
-    display: none;
+  /* Hình động (StrokeAnim): điều khiển qua biến CSS kế thừa */
+  .so:has(.so-nums:checked) {
+    --so-nums: inline;
   }
-  .so:has(.so-nums:checked) .so-num text {
-    display: inline;
-  }
-
-  /* Hình động: mỗi nét vẽ dần (pathLength=1 → dasharray 1), trễ theo thứ tự nét */
-  .so-anim .so-ink path {
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;
-    animation: so-draw-a 0.5s ease-in-out calc(var(--i) * var(--step)) both;
-  }
-  .so:has(.so-replay:checked) .so-anim .so-ink path {
-    animation-name: so-draw-b;
-  }
-  @keyframes so-draw-a {
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-  @keyframes so-draw-b {
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .so-anim .so-ink path {
-      animation: none;
-      stroke-dashoffset: 0;
-    }
+  .so:has(.so-replay:checked) {
+    --so-draw: so-draw-b;
   }
 
   /* Bảng từng nét */
