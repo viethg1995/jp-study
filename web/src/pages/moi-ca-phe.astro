@@ -1,0 +1,280 @@
+---
+// Trang "Mời cà phê" (ủng hộ): phong cách zine / neo-brutalism (styles/zine.css), KHÔNG theo phong cách Nhật của site.
+// QR + tên chủ tài khoản cấu hình ở lib/contact.ts (null → "QR đang pha").
+import Base from "../layouts/Base.astro";
+import { DONATE_METHODS } from "../lib/contact";
+import "../styles/zine.css";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const MARQUEE = ["MỜI CÀ PHÊ", "コーヒーおごって", "☕", "ありがとう", "✦", "TIẾP SỨC CHO TRANG", "がんばろう", "✦"];
+
+// Hóa đơn vui: tiền ủng hộ đi đâu (không ghi số tiền)
+const RECEIPT = [
+  { item: "☕ Cà phê × 1", note: "nuôi AI chấm bài Luyện dịch" },
+  { item: "🌐 Tên miền riêng", note: "để trang có địa chỉ dễ nhớ" },
+  { item: "📚 Bài học mới", note: "ví dụ, Kanji, bài luyện tập" },
+  { item: "😴 Giấc ngủ của admin", note: "không hoàn lại" },
+];
+
+const NOTES = [
+  { emoji: "📣", text: "Chia sẻ trang cho hội bạn đang học tiếng Nhật." },
+  { emoji: "🐞", text: "Thấy sai nghĩa, cách đọc, ví dụ? Báo mình ngay.", href: "lien-he/" },
+  { emoji: "🔥", text: "Học đều mỗi ngày. Bạn đỗ JLPT là mình vui rồi!" },
+];
+---
+
+<Base
+  title="Mời cà phê"
+  description="Mời người làm trang học tiếng Nhật một ly cà phê: mỗi đóng góp giúp trả chi phí AI chấm bài luyện dịch, duy trì trang và bổ sung bài học mới."
+>
+  <div class="zine">
+    <div class="z-marquee" aria-hidden="true">
+      <div class="z-marquee-track">
+        {[0, 1].map(() => MARQUEE.map((t) => <span>{t}</span>))}
+      </div>
+    </div>
+
+    <section class="z-hero">
+      <span class="z-sticker sticker-cup" aria-hidden="true">☕</span>
+      <p class="z-kicker">Mời cà phê</p>
+      <h1 class="z-title">
+        Mời mình một <span class="z-hl">ly cà phê</span> nhé!
+        <span class="z-jp" lang="ja">コーヒーおごって！</span>
+      </h1>
+      <p class="z-lead">
+        Trang này miễn phí, không quảng cáo, không bắt đăng ký. Mình làm trong thời gian rảnh và trả tiền AI chấm bài bằng
+        tiền túi. Nếu trang giúp bạn học tốt hơn, một ly cà phê sẽ giúp trang sống lâu hơn.
+      </p>
+    </section>
+
+    <section class="z-section give" aria-labelledby="give-title">
+      <h2 id="give-title" class="z-h2">Quét là xong</h2>
+      <div class="give-grid">
+        {
+          DONATE_METHODS.map((m) => (
+            <figure class="polaroid">
+              <span class="z-tape" aria-hidden="true" />
+              {m.qr ? (
+                <img
+                  src={`${base}/${m.qr}`}
+                  alt={`Mã QR ${m.label}${m.holder ? ` của ${m.holder}` : ""}`}
+                  width="348"
+                  height="369"
+                  class="qr qr-img"
+                  loading="lazy"
+                />
+              ) : (
+                <div class="qr qr-empty">
+                  <span aria-hidden="true">☕</span>
+                  QR đang pha…
+                </div>
+              )}
+              <figcaption>
+                <span class="pay">{m.label}</span>
+                {m.holder && <span class="holder">{m.holder}</span>}
+              </figcaption>
+            </figure>
+          ))
+        }
+
+        <div class="receipt" aria-label="Tiền ủng hộ dùng để làm gì">
+          <p class="r-head">*** HÓA ĐƠN ***<br />Quán Cà Phê 日本語</p>
+          <ul>
+            {
+              RECEIPT.map((r) => (
+                <li>
+                  <span class="r-item">{r.item}</span>
+                  <span class="r-note">{r.note}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="r-total"><span>TỔNG</span><span>tùy tâm 💛</span></p>
+          <p class="r-foot">Cảm ơn quý khách!<br />Hẹn gặp lại ở bài sau ✦</p>
+          <span class="z-stamp r-stamp" aria-hidden="true">感謝</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="z-section" aria-labelledby="free-title">
+      <h2 id="free-title" class="z-h2 h2-alt">Hết tiền? Vẫn giúp được!</h2>
+      <ul class="z-notes">
+        {
+          NOTES.map((n) => (
+            <li class="z-note">
+              <span class="z-tape" aria-hidden="true" />
+              <span class="z-note-emoji" aria-hidden="true">{n.emoji}</span>
+              {n.href ? (
+                <a href={`${base}/${n.href}`} class="note-link">
+                  {n.text} <span aria-hidden="true">→</span>
+                </a>
+              ) : (
+                n.text
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <p class="z-outro">
+      <span class="z-jp-big" lang="ja">ありがとう！</span>
+      Cảm ơn bạn đã ghé quán.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .sticker-cup {
+    top: -0.5rem;
+    right: 0;
+  }
+  @media (max-width: 639px) {
+    .sticker-cup {
+      width: 4rem;
+      height: 4rem;
+      font-size: 1.75rem;
+      top: -1.25rem;
+    }
+  }
+
+  .give-grid {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: 2rem;
+    align-items: start;
+    justify-items: center;
+  }
+  @media (min-width: 768px) {
+    .give-grid {
+      grid-template-columns: auto 1fr;
+      justify-items: stretch;
+    }
+  }
+
+  /* Polaroid chứa QR */
+  .polaroid {
+    position: relative;
+    width: 17rem;
+    padding: 0.875rem 0.875rem 1rem;
+    background: var(--z-paper);
+    border: var(--z-line);
+    box-shadow: var(--z-shadow);
+    transform: rotate(-3deg);
+  }
+  .qr {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    border: 2px solid var(--z-ink);
+  }
+  .qr-img {
+    aspect-ratio: auto;
+    height: auto;
+    border: none;
+  }
+  .qr-empty {
+    display: grid;
+    place-content: center;
+    gap: 0.25rem;
+    text-align: center;
+    font-weight: 700;
+    background: repeating-linear-gradient(
+      45deg,
+      var(--color-fun-sun-soft) 0 12px,
+      var(--color-fun-peach) 12px 24px
+    );
+  }
+  .qr-empty span {
+    font-size: 3rem;
+  }
+  .polaroid figcaption {
+    margin-top: 0.75rem;
+    text-align: center;
+  }
+  .pay {
+    display: inline-block;
+    background: var(--color-fun-plum);
+    color: var(--z-paper);
+    font-weight: 700;
+    padding: 0.125rem 0.75rem;
+    transform: rotate(2deg);
+  }
+  .holder {
+    display: block;
+    margin-top: 0.375rem;
+    font-weight: 700;
+  }
+
+  /* Hóa đơn in nhiệt */
+  .receipt {
+    position: relative;
+    width: 100%;
+    max-width: 24rem;
+    padding: 1.25rem 1.25rem 1.5rem;
+    background: var(--z-paper);
+    border: var(--z-line);
+    box-shadow: var(--z-shadow);
+    /* Không dùng monospace: font mono của máy (Consolas…) vẽ lệch dấu tiếng Việt */
+    font-family: var(--font-sans);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.875rem;
+    transform: rotate(1.5deg);
+  }
+  .r-head {
+    text-align: center;
+    font-weight: 700;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px dashed var(--z-ink);
+  }
+  .receipt ul {
+    padding-block: 0.5rem;
+  }
+  .receipt li {
+    padding-block: 0.5rem;
+  }
+  .r-item {
+    display: block;
+    font-weight: 700;
+  }
+  .r-note {
+    display: block;
+    padding-left: 1.75rem;
+    opacity: 0.75;
+  }
+  .r-total {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 0.75rem;
+    border-block: 2px dashed var(--z-ink);
+    font-weight: 700;
+    font-size: 1rem;
+  }
+  .r-foot {
+    margin-top: 0.75rem;
+    text-align: center;
+  }
+  .r-stamp {
+    position: absolute;
+    top: -1.5rem;
+    right: -1rem;
+    width: 4.5rem;
+    height: 4.5rem;
+    font-size: 1.25rem;
+    background: var(--z-paper);
+  }
+
+  .h2-alt {
+    background: var(--color-fun-coral);
+    transform: rotate(1deg);
+  }
+  .note-link {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .note-link:hover {
+    color: var(--color-fun-plum);
+  }
+</style>

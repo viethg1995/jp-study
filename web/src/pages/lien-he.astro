@@ -1,0 +1,285 @@
+---
+// Trang liên hệ: phong cách zine / neo-brutalism (styles/zine.css), mỗi kênh là một tấm bưu thiếp.
+// Link cấu hình ở lib/contact.ts (null → bưu thiếp đóng dấu "ĐANG CẬP NHẬT").
+import Base from "../layouts/Base.astro";
+import { CONTACT_LINKS } from "../lib/contact";
+import "../styles/zine.css";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const MARQUEE = ["LIÊN HỆ", "連絡してね", "✉", "GÓP Ý", "BÁO LỖI", "✦", "HỢP TÁC", "よろしく", "✦"];
+
+// Ký hiệu trên tem của từng kênh
+const STAMP: Record<string, { mark: string; tone: string }> = {
+  facebook: { mark: "f", tone: "tone-sky" },
+  linkedin: { mark: "in", tone: "tone-violet" },
+  whatsapp: { mark: "wa", tone: "tone-mint" },
+};
+
+// Font monospace của máy (Consolas…) vẽ lệch dấu tiếng Việt → chỉ dùng cho tên tài khoản toàn ASCII.
+const isAsciiHandle = (s: string): boolean => /^[\x21-\x7e]+$/.test(s);
+
+const REASONS = [
+  { emoji: "🐞", text: "Thấy sai nghĩa, cách đọc, âm Hán-Việt hay câu ví dụ (gửi kèm link trang giúp mình nhé)." },
+  { emoji: "💡", text: "Có ý tưởng tính năng mới, hoặc muốn thêm phần học nào đó." },
+  { emoji: "🤝", text: "Muốn hợp tác: trung tâm, giáo viên, hay chỉ đơn giản là rủ nhau học." },
+];
+---
+
+<Base
+  title="Liên hệ"
+  description="Liên hệ với người làm trang học tiếng Nhật: báo lỗi dữ liệu (nghĩa, cách đọc, ví dụ), góp ý tính năng hoặc hợp tác."
+>
+  <div class="zine">
+    <div class="z-marquee marquee-alt" aria-hidden="true">
+      <div class="z-marquee-track">
+        {[0, 1].map(() => MARQUEE.map((t) => <span>{t}</span>))}
+      </div>
+    </div>
+
+    <section class="z-hero">
+      <span class="z-sticker sticker-mail" aria-hidden="true">✉️</span>
+      <p class="z-kicker">Liên hệ</p>
+      <h1 class="z-title">
+        Gửi <span class="z-hl">thư tay</span> cho mình!
+        <span class="z-jp" lang="ja">連絡してね！</span>
+      </h1>
+      <p class="z-lead">Không có form, không có bot trả lời tự động. Nhắn thẳng cho người làm trang qua một trong các kênh dưới đây.</p>
+    </section>
+
+    <section class="z-section" aria-labelledby="post-title">
+      <h2 id="post-title" class="z-h2">Chọn bưu thiếp</h2>
+      <ul class="cards">
+        {
+          CONTACT_LINKS.map((c, i) => {
+            const s = STAMP[c.id] ?? { mark: "✉", tone: "tone-sky" };
+            const handleText = c.handle ?? (c.url ? c.url.replace(/^https?:\/\/(www\.)?/, "") : "…");
+            const body = (
+              <>
+                <div class="pc-msg">
+                  <p class="pc-to">Gửi: Admin 日本語</p>
+                  <p class="pc-via">Qua {c.label}</p>
+                  <p class:list={["pc-url", { "is-handle": isAsciiHandle(handleText) }]}>{handleText}</p>
+                  {c.qr && (
+                    <img
+                      src={`${base}/${c.qr}`}
+                      alt={`Mã QR ${c.label}`}
+                      width="160"
+                      height="160"
+                      class="pc-qr"
+                      loading="lazy"
+                    />
+                  )}
+                </div>
+                <div class="pc-side">
+                  <span class={`pc-tem ${s.tone}`} aria-hidden="true">
+                    {s.mark}
+                  </span>
+                  <span class="pc-postmark" aria-hidden="true">
+                    日本語
+                    <br />
+                    POST
+                  </span>
+                </div>
+                {!c.url && !c.qr && (
+                  <span class="z-stamp pc-pending">
+                    ĐANG
+                    <br />
+                    CẬP NHẬT
+                  </span>
+                )}
+              </>
+            );
+            return (
+              <li class:list={["pc-wrap", i % 2 ? "tilt-r" : "tilt-l"]}>
+                {c.url ? (
+                  <a href={c.url} target="_blank" rel="noopener" class="z-card postcard">
+                    {body}
+                  </a>
+                ) : (
+                  <div class:list={["z-card postcard", { "is-pending": !c.qr }]}>{body}</div>
+                )}
+              </li>
+            );
+          })
+        }
+      </ul>
+    </section>
+
+    <section class="z-section" aria-labelledby="why-title">
+      <h2 id="why-title" class="z-h2 h2-alt">Khi nào nên nhắn?</h2>
+      <ul class="z-notes">
+        {
+          REASONS.map((r) => (
+            <li class="z-note">
+              <span class="z-tape" aria-hidden="true" />
+              <span class="z-note-emoji" aria-hidden="true">{r.emoji}</span>
+              {r.text}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <p class="z-outro">
+      <span class="z-jp-big" lang="ja">よろしくね！</span>
+      Hoặc <a href={`${base}/moi-ca-phe/`} class="outro-link">mời mình ly cà phê ☕</a> ·
+      <a href={`${base}/chinh-sach-quyen-rieng-tu/`} class="outro-link">Chính sách quyền riêng tư</a>
+    </p>
+  </div>
+</Base>
+
+<style>
+  .marquee-alt {
+    background: var(--color-fun-sky);
+    transform: rotate(1.5deg);
+  }
+  .sticker-mail {
+    top: -0.5rem;
+    right: 0;
+    background: var(--color-fun-sun);
+  }
+  @media (max-width: 639px) {
+    .sticker-mail {
+      width: 4rem;
+      height: 4rem;
+      font-size: 1.75rem;
+      top: -1.25rem;
+    }
+  }
+
+  .cards {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2rem;
+  }
+  @media (min-width: 768px) {
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .tilt-l {
+    transform: rotate(-1.5deg);
+  }
+  .tilt-r {
+    transform: rotate(1.5deg);
+  }
+
+  /* Bưu thiếp: bên trái lời nhắn (dòng kẻ), bên phải tem + dấu bưu điện */
+  .postcard {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1rem;
+    min-height: 11rem;
+    padding: 1.25rem;
+    background: var(--color-fun-sun-soft);
+    color: var(--z-ink);
+    overflow: hidden;
+  }
+  .pc-msg {
+    border-right: 2px dashed var(--z-ink);
+    padding-right: 1rem;
+    min-width: 0;
+  }
+  .pc-msg p {
+    padding-block: 0.375rem;
+    border-bottom: 2px solid color-mix(in srgb, var(--z-ink) 25%, transparent);
+  }
+  .pc-to {
+    font-size: 0.875rem;
+  }
+  .pc-via {
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+  .pc-url {
+    font-size: 0.875rem;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+  }
+  .pc-url.is-handle {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+    font-weight: 400;
+  }
+  .pc-side {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .pc-tem {
+    display: grid;
+    place-items: center;
+    width: 3.75rem;
+    height: 4.5rem;
+    border: 2px solid var(--z-ink);
+    outline: 4px dotted var(--z-paper);
+    outline-offset: -1px;
+    color: var(--z-paper);
+    font-size: 1.75rem;
+    font-weight: 700;
+  }
+  .tone-sky {
+    background: var(--color-fun-sky);
+  }
+  .tone-violet {
+    background: var(--color-fun-violet);
+  }
+  .tone-mint {
+    background: var(--color-fun-mint);
+  }
+  .pc-qr {
+    display: block;
+    width: 10rem;
+    height: auto;
+    margin-top: 0.75rem;
+    border: 2px solid var(--z-ink);
+    background: var(--z-paper);
+    image-rendering: pixelated; /* QR phóng to từ ảnh nhỏ: giữ cạnh sắc */
+  }
+  .pc-postmark {
+    display: grid;
+    place-items: center;
+    width: 4rem;
+    height: 4rem;
+    border: 2px solid color-mix(in srgb, var(--z-ink) 55%, transparent);
+    border-radius: 999px;
+    color: color-mix(in srgb, var(--z-ink) 55%, transparent);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    transform: rotate(10deg);
+  }
+  .is-pending .pc-msg,
+  .is-pending .pc-side {
+    opacity: 0.45;
+  }
+  .pc-pending {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    translate: -50% -50%;
+    width: 8.5rem;
+    height: 8.5rem;
+    background: color-mix(in srgb, var(--z-paper) 80%, transparent);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  .h2-alt {
+    background: var(--color-fun-mint);
+    color: var(--z-ink);
+    transform: rotate(1deg);
+  }
+  .outro-link {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+  .outro-link:hover {
+    color: var(--color-fun-plum);
+  }
+</style>

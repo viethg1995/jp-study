@@ -117,6 +117,15 @@ export const NAV: NavItem[] = [
     href: "sensei/",
     extra: true,
   },
+  {
+    id: "donate",
+    label: "Mời cà phê",
+    glyph: "茶",
+    glyphMeaning: "茶 — trà, mời một ly nhé",
+    description: "Mời người làm trang một ly cà phê",
+    href: "moi-ca-phe/",
+    extra: true,
+  },
 ];
 
 /** Mục đang mở: so đường dẫn hiện tại (đã bỏ BASE_URL) với href. */
