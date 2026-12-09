@@ -1,0 +1,46 @@
+---
+// Cụm nút nổi góc phải dưới, gắn trong Base nên có ở mọi trang:
+// 💬 Liên hệ · ¥ Mời cà phê (luôn hiện; nút ứng với trang đang mở thì ẩn) + "↑ Lên đầu" (hiện khi đã cuộn).
+// Gom chung một khung fixed để các nút tự xếp chồng, không đè nhau.
+import BackToTop from "./BackToTop.astro";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const here = Astro.url.pathname.replace(/\/?$/, "/");
+
+const links = [
+  // icon: SVG đen trong public/, dùng làm mask-image để tô bằng currentColor (text-primary). size: px.
+  { id: "contact", href: `${base}/lien-he/`, label: "Liên hệ", icon: `${base}/lien-he/message-svgrepo-com.svg`, size: 24 },
+  { id: "donate", href: `${base}/moi-ca-phe/`, label: "Mời cà phê", icon: `${base}/moi-ca-phe/yen-symbol-svgrepo-com.svg`, size: 18 },
+].filter((l) => l.href !== here);
+---
+
+<div class="pointer-events-none fixed right-4 bottom-4 z-30 flex flex-col items-end gap-2 md:right-6 md:bottom-6 print:hidden">
+  {
+    links.map((l) => (
+      <a
+        href={l.href}
+        data-dock-link={l.id}
+        aria-label={l.label}
+        class="group pointer-events-auto relative grid size-11 place-items-center rounded-full border border-line bg-surface text-primary shadow-md transition-colors hover:bg-primary-soft"
+      >
+        <span
+          aria-hidden="true"
+          class="dock-icon bg-current"
+          style={`--icon: url("${l.icon}"); width: ${l.size}px; height: ${l.size}px;`}
+        />
+        <span class="pointer-events-none absolute right-full mr-2 rounded-md border border-line bg-surface px-2 py-1 text-xs font-medium whitespace-nowrap text-ink opacity-0 shadow-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+          {l.label}
+        </span>
+      </a>
+    ))
+  }
+  <BackToTop />
+</div>
+
+<style>
+  .dock-icon {
+    display: block;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+  }
+</style>

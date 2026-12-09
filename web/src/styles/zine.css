@@ -1,0 +1,256 @@
+/* Phong cách "zine / neo-brutalism" cho trang vui /moi-ca-phe/ và /lien-he/ (KHÔNG theo phong cách Nhật của site).
+   Viền đen dày, bóng khối lệch không mờ, màu neon (--color-fun-*), sticker xoay nghiêng, băng chữ chạy.
+   Chỉ dùng token qua var() (gate check:tokens). Chuyển động tắt khi prefers-reduced-motion. */
+
+.zine {
+  --z-ink: var(--color-fun-ink);
+  --z-paper: var(--color-surface);
+  --z-line: 3px solid var(--z-ink);
+  --z-shadow: 6px 6px 0 var(--z-ink);
+  --z-shadow-sm: 4px 4px 0 var(--z-ink);
+  color: var(--z-ink);
+  overflow-x: clip; /* sticker xoay / marquee không làm trang cuộn ngang ở 375px */
+  padding-bottom: 1rem;
+}
+
+/* ---------- Băng chữ chạy ---------- */
+.z-marquee {
+  margin: 0.5rem -1rem 2.5rem;
+  transform: rotate(-2deg);
+  background: var(--color-fun-lime);
+  border-block: var(--z-line);
+  overflow: hidden;
+  white-space: nowrap;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+.z-marquee-track {
+  display: inline-flex;
+  padding-block: 0.5rem;
+  animation: z-marquee 22s linear infinite;
+}
+.z-marquee-track span {
+  padding-inline: 0.75rem;
+}
+@keyframes z-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Hero ---------- */
+.z-hero {
+  position: relative;
+  padding-top: 0.5rem;
+}
+@media (min-width: 640px) {
+  .z-hero {
+    padding-right: 6.5rem; /* chừa chỗ cho sticker góc phải, tiêu đề không chui xuống dưới */
+  }
+}
+.z-kicker {
+  display: inline-block;
+  transform: rotate(-3deg);
+  background: var(--z-ink);
+  color: var(--color-fun-lime);
+  padding: 0.25rem 0.75rem;
+  font-weight: 700;
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.z-title {
+  margin-top: 1rem;
+  font-size: clamp(2.6rem, 11vw, 5.5rem);
+  line-height: 0.95;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.z-title .z-jp {
+  display: block;
+  margin-top: 0.2em;
+  font-size: 0.8em; /* "コーヒーおごって！" vừa một dòng ở 375px */
+  white-space: nowrap;
+  font-family: var(--font-jp);
+  color: var(--z-paper);
+  -webkit-text-stroke: 2px var(--z-ink);
+  paint-order: stroke fill;
+  text-shadow: 5px 5px 0 var(--color-fun-pink);
+}
+/* Bút dạ quang: chỉ tô nửa dưới chữ → không đè lên dòng phía trên */
+.z-title .z-hl {
+  background: linear-gradient(transparent 52%, var(--color-fun-sun) 52%, var(--color-fun-sun) 92%, transparent 92%);
+  padding-inline: 0.1em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.z-lead {
+  margin-top: 1.25rem;
+  max-width: 36rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+/* ---------- Sticker ---------- */
+.z-sticker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  height: 5.5rem;
+  border: var(--z-line);
+  border-radius: 999px;
+  background: var(--color-fun-pink);
+  box-shadow: var(--z-shadow-sm);
+  font-size: 2.5rem;
+  transform: rotate(12deg);
+  animation: z-wobble 3.5s ease-in-out infinite;
+}
+@keyframes z-wobble {
+  50% {
+    transform: rotate(-6deg) scale(1.05);
+  }
+}
+
+/* ---------- Khối chung ---------- */
+.z-section {
+  margin-top: 3rem;
+}
+.z-h2 {
+  display: inline-block;
+  font-size: 1.5rem;
+  font-weight: 700;
+  background: var(--color-fun-violet);
+  color: var(--z-paper);
+  border: var(--z-line);
+  box-shadow: var(--z-shadow-sm);
+  padding: 0.25rem 0.75rem;
+  transform: rotate(-1.5deg);
+}
+.z-card {
+  background: var(--z-paper);
+  border: var(--z-line);
+  box-shadow: var(--z-shadow);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+a.z-card:hover,
+.z-card.is-hover:hover {
+  transform: translate(-3px, -3px) rotate(-0.5deg);
+  box-shadow: 9px 9px 0 var(--z-ink);
+}
+.z-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: var(--z-line);
+  box-shadow: var(--z-shadow-sm);
+  background: var(--color-fun-sun);
+  color: var(--z-ink);
+  font-weight: 700;
+  padding: 0.6rem 1.1rem;
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+.z-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--z-ink);
+}
+.z-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 0 0 0 var(--z-ink);
+}
+.zine a:focus-visible {
+  outline: 3px dashed var(--color-fun-violet);
+  outline-offset: 4px;
+}
+
+/* ---------- Con dấu ハンコ ---------- */
+.z-stamp {
+  display: inline-grid;
+  place-items: center;
+  border: 3px solid var(--color-fun-coral-deep);
+  color: var(--color-fun-coral-deep);
+  border-radius: 999px;
+  font-family: var(--font-jp);
+  font-weight: 700;
+  transform: rotate(-14deg);
+  opacity: 0.9;
+}
+
+/* ---------- Sticky note ---------- */
+.z-notes {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+@media (min-width: 640px) {
+  .z-notes {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.z-note {
+  position: relative;
+  padding: 1.5rem 1rem 1rem;
+  border: var(--z-line);
+  box-shadow: var(--z-shadow-sm);
+  font-weight: 700;
+  line-height: 1.45;
+}
+.z-note:nth-child(3n + 1) {
+  background: var(--color-fun-sun-soft);
+  transform: rotate(-2deg);
+}
+.z-note:nth-child(3n + 2) {
+  background: var(--color-fun-pink-soft);
+  transform: rotate(1.5deg);
+}
+.z-note:nth-child(3n) {
+  background: var(--color-fun-sky-soft);
+  transform: rotate(-1deg);
+}
+.z-note-emoji {
+  display: block;
+  font-size: 1.75rem;
+  margin-bottom: 0.25rem;
+}
+
+/* Băng keo washi */
+.z-tape {
+  position: absolute;
+  top: -0.75rem;
+  left: 50%;
+  width: 5rem;
+  height: 1.5rem;
+  translate: -50% 0;
+  rotate: -4deg;
+  background: color-mix(in srgb, var(--color-fun-mint) 70%, transparent);
+  border-inline: 2px dashed color-mix(in srgb, var(--z-ink) 25%, transparent);
+}
+
+/* ---------- Kết trang ---------- */
+.z-outro {
+  margin-top: 3.5rem;
+  text-align: center;
+  font-weight: 700;
+}
+.z-outro .z-jp-big {
+  display: block;
+  font-family: var(--font-jp);
+  font-size: clamp(1.75rem, 7vw, 3rem);
+  color: var(--color-fun-plum);
+  text-shadow: 3px 3px 0 var(--color-fun-lime);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .z-marquee-track,
+  .z-sticker {
+    animation: none;
+  }
+  .z-card,
+  .z-btn {
+    transition: none;
+  }
+}

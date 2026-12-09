@@ -1,0 +1,83 @@
+---
+// Chính sách quyền riêng tư — mô tả đúng những gì site đang làm (không backend, localStorage, Worker chấm bài).
+// Thêm dịch vụ bên thứ ba (quảng cáo, analytics…) → cập nhật trang này + PRIVACY_UPDATED ở lib/contact.ts.
+import Base from "../layouts/Base.astro";
+import { PRIVACY_UPDATED } from "../lib/contact";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<Base
+  title="Chính sách quyền riêng tư"
+  description="Chính sách quyền riêng tư của trang học tiếng Nhật: không cần tài khoản, tiến độ học lưu trên trình duyệt của bạn, bài luyện dịch được gửi tới AI để chấm."
+>
+  <article class="prose-policy mx-auto max-w-2xl text-ink">
+    <h1 class="text-2xl font-bold">Chính sách quyền riêng tư</h1>
+    <p class="mt-4">
+      Trang này là trang học tiếng Nhật miễn phí. Mình cố gắng thu thập ít dữ liệu nhất có thể. Dưới đây là những gì xảy ra
+      với dữ liệu khi bạn dùng trang.
+    </p>
+
+    <h2>1. Không cần tài khoản</h2>
+    <p>Bạn không cần đăng ký hay đăng nhập. Trang không thu thập tên, email hay số điện thoại của bạn.</p>
+
+    <h2>2. Dữ liệu lưu trên trình duyệt của bạn</h2>
+    <p>
+      Một số tính năng lưu dữ liệu nhỏ trong bộ nhớ của trình duyệt (Web Storage), ví dụ danh sách câu luyện
+      tập hay sai, từ đã đánh dấu "Đã thuộc". Dữ liệu này chỉ nằm trên máy của bạn, không gửi lên máy chủ nào. Bạn có thể
+      xóa bất cứ lúc nào bằng cách xóa dữ liệu trang web trong cài đặt trình duyệt.
+    </p>
+
+    <h2>3. Phần Luyện dịch (AI chấm bài)</h2>
+    <p>Khi bạn bấm "Chấm bài":</p>
+    <ul>
+      <li>
+        đề bài và bài làm của bạn được gửi tới máy chủ chấm bài của trang (chạy trên Cloudflare Workers), rồi chuyển tới một
+        nhà cung cấp AI để chấm, ví dụ Google Gemini, Cloudflare Workers AI, Anthropic Claude hoặc dịch vụ tương thích
+        OpenAI;
+      </li>
+      <li>kết quả chấm được lưu tạm tối đa 30 ngày để cùng một bài làm không phải chấm lại;</li>
+      <li>địa chỉ IP được dùng tạm thời để giới hạn số lần chấm, chống lạm dụng;</li>
+      <li>trang dùng Cloudflare Turnstile để phân biệt người dùng thật với bot.</li>
+    </ul>
+    <p>Vì vậy, đừng nhập thông tin cá nhân (tên thật, số điện thoại, địa chỉ…) vào ô bài làm.</p>
+
+    <h2>4. Lưu trữ trang</h2>
+    <p>
+      Trang được lưu trữ trên Cloudflare Pages và GitHub Pages. Các dịch vụ này có thể ghi nhật ký kỹ thuật (địa chỉ IP,
+      loại trình duyệt, thời điểm truy cập) để vận hành và bảo mật, theo chính sách riêng của họ.
+    </p>
+
+    <h2>5. Cookie, quảng cáo và phân tích</h2>
+    <p>
+      Hiện tại trang không dùng cookie quảng cáo và không đặt quảng cáo. Nếu sau này trang có quảng cáo (ví dụ Google
+      AdSense) hoặc công cụ thống kê lượt truy cập, mình sẽ cập nhật chính sách này trước khi bật.
+    </p>
+
+    <h2>6. Liên hệ</h2>
+    <p>
+      Có câu hỏi về quyền riêng tư? Liên hệ qua trang <a href={`${base}/lien-he/`} class="text-primary underline">Liên hệ</a>.
+    </p>
+
+    <p class="mt-8 text-sm text-ink-muted">Cập nhật lần cuối: {PRIVACY_UPDATED}</p>
+  </article>
+</Base>
+
+<style>
+  .prose-policy h2 {
+    margin-top: 1.75rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  .prose-policy p,
+  .prose-policy ul {
+    margin-top: 0.75rem;
+  }
+  .prose-policy ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+  }
+  .prose-policy li + li {
+    margin-top: 0.25rem;
+  }
+</style>

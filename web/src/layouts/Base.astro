@@ -2,7 +2,7 @@
 // Khung trang: header (logo + ☰ trên điện thoại + slot "header") · menu trái (Sidebar) · nội dung.
 // <head> gồm thẻ SEO: description, canonical (bỏ query ?ds=…), Open Graph/Twitter, JSON-LD (tùy chọn).
 import Sidebar from "../components/layout/Sidebar.astro";
-import BackToTop from "../components/layout/BackToTop.astro";
+import CornerDock from "../components/layout/CornerDock.astro";
 import { DEFAULT_DESCRIPTION, SITE_NAME, clip } from "../lib/seo";
 import "../styles/global.css";
 // CSS @font-face của Noto Sans JP (~200 KB) tách thành file riêng, nạp KHÔNG chặn render.
@@ -78,9 +78,16 @@ const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION as string | undefined;
       <main class:list={["relative min-w-0 px-4 py-6", { "bg-seigaiha": pattern }]}>
         <div class="relative mx-auto max-w-5xl">
           <slot />
+          <footer class="mt-12 border-t border-line pt-4 text-sm text-ink-muted">
+            <nav aria-label="Thông tin trang" class="flex flex-wrap gap-x-4 gap-y-1">
+              <a href={`${base}/lien-he/`} class="hover:text-primary">Liên hệ</a>
+              <a href={`${base}/chinh-sach-quyen-rieng-tu/`} class="hover:text-primary">Chính sách quyền riêng tư</a>
+              <a href={`${base}/moi-ca-phe/`} class="hover:text-primary">Mời cà phê</a>
+            </nav>
+          </footer>
         </div>
       </main>
     </div>
-    <BackToTop />
+    <CornerDock />
   </body>
 </html>
