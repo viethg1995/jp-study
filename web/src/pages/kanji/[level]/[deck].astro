@@ -4,18 +4,25 @@
 import type { GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
 import KanjiDeckView from "../../../components/kanji/KanjiDeckView.astro";
+import type { KanjiStroke } from "../../../content.config";
 import { kanjiDeckPages, n3VocabLessonMap, type KanjiDeckPage } from "../../../lib/kanji";
 
 export const getStaticPaths = (async () => {
   const all = (await getCollection("kanji")).map((k) => k.data);
   const n3VocabLesson = n3VocabLessonMap(all, (await getCollection("vocabularyN3")).map((l) => l.data));
-  return kanjiDeckPages(all, n3VocabLesson).map((page) => ({ params: { level: page.level, deck: page.slug }, props: { page } }));
+  const strokeMap = new Map((await getCollection("strokes")).map((s) => [s.data.char, s.data.strokes]));
+  return kanjiDeckPages(all, n3VocabLesson).map((page) => ({
+    params: { level: page.level, deck: page.slug },
+    // nét KanjiVG của các chữ trong bài (hình động cách viết ở mặt sau thẻ, PC); chữ không có dữ liệu → không có khóa
+    props: { page, strokes: Object.fromEntries(page.items.flatMap((k) => (strokeMap.has(k.char) ? [[k.char, strokeMap.get(k.char)!]] : []))) },
+  }));
 }) satisfies GetStaticPaths;
 
 interface Props {
   page: KanjiDeckPage;
+  strokes: Record<string, KanjiStroke[]>;
 }
-const { page } = Astro.props;
+const { page, strokes } = Astro.props;
 ---
 
-<KanjiDeckView page={page} />
+<KanjiDeckView page={page} strokes={strokes} />

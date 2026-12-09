@@ -43,3 +43,27 @@ test("kanjiDeckPages: mỗi bài trên trang cấp có đúng một trang flashc
     if (firstJm >= 0) assert.ok(ex.slice(firstJm).every((x) => x.vocab_id === null), k.char);
   }
 });
+
+test("deckExampleGroups: ≤ 8 từ, nhóm On → Kun → đặc biệt, mỗi nhóm có trước tối đa 2, từ giáo trình trước", async () => {
+  const { loadKanjiSource } = await import("../test/data.ts");
+  const { deckExampleGroups, deckExamples, shortMeaning } = await import("./kanji.ts");
+  for (const k of loadKanjiSource().kanji) {
+    const gs = deckExampleGroups(k);
+    const items = gs.flatMap((g) => g.items);
+    const all = deckExamples(k, Number.POSITIVE_INFINITY);
+    assert.equal(items.length, Math.min(8, all.length), k.char);
+    assert.equal(new Set(items).size, items.length, `${k.char} trùng ví dụ`);
+    const order = ["on", "kun", "other"];
+    assert.deepEqual(gs.map((g) => g.type), order.filter((t) => gs.some((g) => g.type === t)), k.char);
+    for (const g of gs) {
+      assert.ok(g.items.every((x) => (x.reading_type ?? "other") === g.type), `${k.char} ${g.type}`);
+      // nhóm có ≥ 2 ứng viên thì được ít nhất 2 chỗ (khi chưa đầy vì nhóm trước)
+      const avail = all.filter((x) => (x.reading_type ?? "other") === g.type).length;
+      if (all.length >= 6) assert.ok(g.items.length >= Math.min(2, avail), `${k.char} ${g.type}`);
+      const firstJm = g.items.findIndex((x) => x.vocab_id === null);
+      if (firstJm >= 0) assert.ok(g.items.slice(firstJm).every((x) => x.vocab_id === null), `${k.char} ${g.type} thứ tự`);
+    }
+  }
+  assert.deepEqual(shortMeaning("Dài ra / Kéo dài"), { text: "Dài ra", full: "Dài ra / Kéo dài" });
+  assert.deepEqual(shortMeaning("vị trí"), { text: "vị trí", full: null });
+});

@@ -1,0 +1,82 @@
+---
+// Hình động thứ tự viết một chữ Hán (KanjiVG, viewBox 0 0 109 109) — thuần CSS, dùng chung cho trang chi tiết
+// (StrokeOrder) và mặt sau thẻ flashcard (KanjiCard). Nét lần lượt vẽ dần theo thứ tự.
+// Điều khiển từ component cha qua biến CSS (kế thừa xuống, không phụ thuộc scope style):
+//   --so-draw : tên keyframes. Đổi so-draw-a ↔ so-draw-b (2 keyframes giống hệt) → trình duyệt chạy lại hình động.
+//               Đặt "none" rồi bỏ đi (JS) cũng chạy lại.
+//   --so-nums : "inline" để hiện số thứ tự nét (mặc định ẩn).
+import type { KanjiStroke } from "../../content.config";
+
+interface Props {
+  char: string;
+  strokes: KanjiStroke[];
+  class?: string;
+}
+const { char, strokes, class: cls } = Astro.props;
+const STEP = 0.7; // giây giữa 2 nét
+---
+
+<svg viewBox="0 0 109 109" class:list={["so-anim", cls]} role="img" aria-label={`Hình động thứ tự viết chữ ${char}`} style={`--step:${STEP}s`}>
+  <path d="M54.5 0V109M0 54.5H109" class="so-anim-guide" />
+  <g class="so-anim-ghost">{strokes.map((s) => <path d={s.d} />)}</g>
+  <g class="so-anim-ink">{strokes.map((s, i) => <path d={s.d} pathLength="1" style={`--i:${i}`} />)}</g>
+  <g class="so-anim-num">{strokes.map((s, i) => <text x={s.num[0]} y={s.num[1]}>{i + 1}</text>)}</g>
+</svg>
+
+<style>
+  .so-anim {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border: 1px solid var(--color-line);
+    border-radius: 0.375rem;
+    background: var(--color-surface);
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .so-anim-guide {
+    stroke: var(--color-line);
+    stroke-width: 0.6;
+    stroke-dasharray: 2 2;
+  }
+  .so-anim-ghost path {
+    stroke: var(--color-surface-sunken);
+    stroke-width: 3.5;
+  }
+  .so-anim-ink path {
+    stroke: var(--color-ink);
+    stroke-width: 3.5;
+    /* pathLength=1 → dasharray 1: mỗi nét vẽ dần, trễ theo thứ tự nét */
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation-name: var(--so-draw, so-draw-a);
+    animation-duration: 0.5s;
+    animation-timing-function: ease-in-out;
+    animation-delay: calc(var(--i) * var(--step));
+    animation-fill-mode: both;
+  }
+  .so-anim-num text {
+    display: var(--so-nums, none);
+    font-size: 8px;
+    font-family: var(--font-sans);
+    fill: var(--color-ink-faint);
+    stroke: none;
+  }
+  @keyframes so-draw-a {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes so-draw-b {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .so-anim-ink path {
+      animation: none;
+      stroke-dashoffset: 0;
+    }
+  }
+</style>
