@@ -1,0 +1,46 @@
+# Xuất report Cloudflare Web Analytics hằng tháng (lượt xem theo ngày, top trang, nguồn, quốc gia, thiết bị).
+# Kết quả: tóm tắt top 20 trang hiện ở trang Summary của lần chạy + file CSV tải ở mục Artifacts (giữ 90 ngày).
+# Không commit report vào repo để số liệu truy cập không lộ công khai.
+# Cần: secret CF_ANALYTICS_TOKEN (quyền Account Analytics: Read), secret CLOUDFLARE_ACCOUNT_ID (đã có),
+#      variable CF_WEB_ANALYTICS_SITE_TAG (siteTag của site trong Web Analytics).
+name: Analytics report
+
+on:
+  schedule:
+    - cron: "0 2 1 * *" # 02:00 UTC ngày 1 hằng tháng → report tháng trước
+  workflow_dispatch:
+    inputs:
+      month:
+        description: "Tháng cần xuất (YYYY-MM), bỏ trống = tháng trước"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+
+      - id: run
+        env:
+          CF_ANALYTICS_TOKEN: ${{ secrets.CF_ANALYTICS_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CF_SITE_TAG: ${{ vars.CF_WEB_ANALYTICS_SITE_TAG }}
+          MONTH: ${{ inputs.month }}
+        run: |
+          if [ -n "$MONTH" ]; then LABEL="$MONTH"; else LABEL=$(date -u -d "$(date -u +%Y-%m-01) -1 month" +%Y-%m); fi
+          node .github/scripts/cf-analytics-report.mjs "$LABEL" "report/$LABEL"
+          echo "label=$LABEL" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: analytics-${{ steps.run.outputs.label }}
+          path: report/${{ steps.run.outputs.label }}
+          retention-days: 90
