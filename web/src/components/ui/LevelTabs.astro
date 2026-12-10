@@ -20,7 +20,7 @@ const { tabs, label } = Astro.props;
         aria-current={t.active ? "page" : undefined}
         class:list={[
           "rounded px-2.5 py-1",
-          t.active ? "bg-primary font-semibold text-surface" : "text-primary hover:bg-primary-soft",
+          t.active ? "bg-primary font-semibold text-on-primary" : "text-primary hover:bg-primary-soft",
         ]}
       >
         {t.label}

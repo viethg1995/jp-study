@@ -6,6 +6,7 @@ export const KEYS = {
   quizWrong: "jp:quiz:wrong", // câu quiz hay sai (Q10): JSON lib/quiz/wrong.ts
   known: "jp:known", // sessionStorage — từ đã thuộc của bài từ vựng đang mở: JSON lib/known.ts
   fontScale: "jp:font-scale", // cỡ chữ toàn site: "s" | "m" | "l" (lib/font-scale.ts, plan/co-chu)
+  theme: "jp:theme", // giao diện: "system" | "light" | "dark" (lib/theme.ts, plan/che-do-toi)
 } as const;
 
 /** Script chạy inline trong <head> (Base.astro) TRƯỚC lần vẽ đầu tiên: gắn <html data-fs> từ jp:font-scale → không nháy chữ.
@@ -13,6 +14,13 @@ export const KEYS = {
  *  Key viết thẳng (gate E2/E3 đọc được); test font-scale.test.ts giữ nó khớp KEYS.fontScale. */
 export const FONT_SCALE_BOOT =
   "try{var v=localStorage.getItem('jp:font-scale');if(v==='m'||v==='l')document.documentElement.dataset.fs=v}catch(e){}";
+
+/** Script chạy inline trong <head> (Base.astro) TRƯỚC lần vẽ đầu tiên: gắn <html data-theme="dark"> theo jp:theme
+ *  ("dark", hoặc "system"/thiếu/lạ + hệ điều hành đang tối) → không nháy trắng (plan/che-do-toi). Cùng lý do với
+ *  FONT_SCALE_BOOT. matchMedia nằm ngoài try → storage bị chặn vẫn theo hệ thống. Trang có data-theme-lock luôn sáng.
+ *  Test theme.test.ts giữ key khớp KEYS.theme và logic khớp effectiveTheme. */
+export const THEME_BOOT =
+  "(function(){var d=document.documentElement,v=null;if(d.dataset.themeLock)return;try{v=localStorage.getItem('jp:theme')}catch(e){}if(v==='dark'||(v!=='light'&&matchMedia('(prefers-color-scheme: dark)').matches))d.dataset.theme='dark'})()";
 
 /** Thử ghi/xóa một key tạm: false khi bị chặn (chế độ riêng tư chặn hẳn, iframe…) → tính năng cần lưu thì ẩn đi. */
 export function storageAvailable(): boolean {

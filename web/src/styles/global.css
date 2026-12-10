@@ -133,7 +133,7 @@ body:has(#focus-kana:checked) .headword .hw-kanji {
   padding: 0.25rem 0.5rem;
   border-radius: 0.25rem;
   background: var(--color-ink);
-  color: var(--color-surface);
+  color: var(--color-on-ink);
   font-size: 0.75rem;
   white-space: nowrap;
   opacity: 0;
@@ -344,7 +344,7 @@ body:has(#view-single:checked) .word-list .word-card.swipe-ghost {
   z-index: 2;
   pointer-events: none;
   will-change: transform;
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-ink) 15%, transparent);
+  box-shadow: var(--shadow-drag);
 }
 
 /* ---------------------------------------------------------------- Thẻ Kanji (KanjiCard, flashcard theo bài)
@@ -637,7 +637,7 @@ body:has(#toggle-vi:checked) .example-vi.is-revealed {
 .nav-item[aria-current="page"] .nav-glyph {
   border-color: var(--color-primary);
   background: var(--color-primary);
-  color: var(--color-surface);
+  color: var(--color-on-primary);
 }
 .nav-disabled {
   cursor: default;
@@ -777,7 +777,7 @@ body:has(#nav-open:focus-visible) .nav-burger {
 
 /* ---------------------------------------------------------------- Họa tiết 青海波 (seigaiha) — nền trang chủ
    Thuần CSS (radial-gradient), 0KB. Phủ phần trên của <main class="bg-seigaiha">, mờ dần xuống dưới (mask).
-   Màu: token --color-pattern-wave (xanh rất nhạt) / --color-pattern-gap (trắng). */
+   Màu: token --color-pattern-wave (xanh rất nhạt) / --color-pattern-gap (trắng; chế độ tối: xanh rất tối / nền trang). */
 .bg-seigaiha::before {
   --w: var(--color-pattern-wave);
   --g: var(--color-pattern-gap);
@@ -786,6 +786,11 @@ body:has(#nav-open:focus-visible) .nav-burger {
   inset: 0 0 auto 0;
   height: 44rem;
   pointer-events: none;
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+}
+/* Họa tiết 青海波 dùng chung: nền trang chủ + sóng đáy rèm đổi giao diện (Q7). Màu: --w (sóng) / --g (khe giữa sóng). */
+.bg-seigaiha::before,
+.theme-waves {
   background-color: var(--w);
   background-image:
     radial-gradient(circle at 100% 150%, var(--w) 24%, var(--g) 24%, var(--g) 28%, var(--w) 28%, var(--w) 36%, var(--g) 36%, var(--g) 40%, transparent 40%),
@@ -794,7 +799,6 @@ body:has(#nav-open:focus-visible) .nav-burger {
     radial-gradient(circle at 100% 50%, var(--g) 5%, var(--w) 5%, var(--w) 15%, var(--g) 15%, var(--g) 20%, var(--w) 20%, var(--w) 29%, var(--g) 29%, var(--g) 34%, var(--w) 34%, var(--w) 44%, var(--g) 44%, var(--g) 49%, transparent 49%),
     radial-gradient(circle at 0 50%, var(--g) 5%, var(--w) 5%, var(--w) 15%, var(--g) 15%, var(--g) 20%, var(--w) 20%, var(--w) 29%, var(--g) 29%, var(--g) 34%, var(--w) 34%, var(--w) 44%, var(--g) 44%, var(--g) 49%, transparent 49%);
   background-size: 80px 40px;
-  mask-image: linear-gradient(to bottom, black 55%, transparent);
 }
 /* Quầng sáng sau tiêu đề → chữ đọc rõ trên nền sóng */
 .hero-glow {
@@ -806,4 +810,165 @@ body:has(#nav-open:focus-visible) .nav-burger {
 body:has(#kview-book:checked) .kview-vocab,
 body:has(#kview-vocab:checked) .kview-book {
   display: none;
+}
+
+/* ---------------------------------------------------------------- Animation đổi giao diện (plan/che-do-toi Q7)
+   lib/theme-anim.ts: lớp phủ khóa tương tác chứa rèm + hình mặt trời / mặt trăng chạy theo vòng cung.
+   Rèm là một khung cảnh (phương án B): bầu trời chuyển màu, sao (đêm) / mây (ngày), núi Phú Sĩ, sóng 青海波 ở đáy,
+   quầng sáng mép rèm.
+   Nội dung rèm tĩnh → trình duyệt vẽ một lần; rèm và hình chỉ animate transform, sao nhấp nháy chỉ animate opacity của
+   2 nhóm → mượt cả khi trang bận. --soft (px): độ rộng mép mềm của rèm, script đặt theo cỡ hình. */
+.theme-anim-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  cursor: wait;
+}
+.theme-curtain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  overflow: hidden;
+  will-change: transform;
+}
+/* Đêm (quét trái → phải): trời xanh đêm, nhạt dần xuống nền tối; mép mềm ở đầu bên phải */
+.theme-curtain-dark {
+  background: linear-gradient(to bottom, var(--color-sky-night), var(--color-curtain-dark) 75%);
+  -webkit-mask-image: linear-gradient(to right, black calc(100% - var(--soft)), transparent);
+  mask-image: linear-gradient(to right, black calc(100% - var(--soft)), transparent);
+}
+/* Ngày (quét phải → trái): trời xanh nhạt xuống nền sáng; mép mềm ở đầu bên trái */
+.theme-curtain-light {
+  background: linear-gradient(to bottom, var(--color-sky-day), var(--color-curtain-light) 75%);
+  -webkit-mask-image: linear-gradient(to left, black calc(100% - var(--soft)), transparent);
+  mask-image: linear-gradient(to left, black calc(100% - var(--soft)), transparent);
+}
+/* Sao: 1 nhóm đứng yên + 2 nhóm nhấp nháy lệch pha (chỉ 2 lớp animate opacity) */
+.theme-stars {
+  position: absolute;
+  inset: 0;
+}
+.theme-stars-a {
+  animation: theme-twinkle 1.3s ease-in-out infinite alternate;
+}
+.theme-stars-b {
+  animation: theme-twinkle 1.3s ease-in-out 0.65s infinite alternate;
+}
+@keyframes theme-twinkle {
+  to {
+    opacity: 0.2;
+  }
+}
+.theme-star {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--color-star);
+  box-shadow: 0 0 0.375rem var(--color-star);
+}
+/* Mây: thân bo tròn + 2 cụm tròn (::before / ::after); --s: hệ số cỡ */
+.theme-cloud {
+  position: absolute;
+  width: calc(8rem * var(--s, 1));
+  height: calc(2.25rem * var(--s, 1));
+  border-radius: 999px;
+  background: var(--color-cloud);
+  opacity: 0.92;
+}
+.theme-cloud::before,
+.theme-cloud::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: inherit;
+}
+.theme-cloud::before {
+  width: 45%;
+  height: 160%;
+  left: 18%;
+  bottom: 30%;
+}
+.theme-cloud::after {
+  width: 34%;
+  height: 120%;
+  left: 52%;
+  bottom: 35%;
+}
+/* Núi Phú Sĩ đứng ở đáy rèm, sau sóng; vị trí / cỡ do script tính (fujiLayout). Đêm: chàm thẫm, tuyết bạc ánh trăng;
+   ngày: xanh xám, chân núi ửng hồng bình minh, tuyết trắng. */
+.theme-fuji {
+  position: absolute;
+  bottom: 0;
+}
+.theme-fuji svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.theme-curtain-dark .theme-fuji {
+  --fuji-top: var(--color-fuji-night-top);
+  --fuji-base: var(--color-fuji-night-base);
+  --fuji-snow: var(--color-fuji-night-snow);
+}
+.theme-curtain-light .theme-fuji {
+  --fuji-top: var(--color-fuji-day-top);
+  --fuji-base: var(--color-fuji-day-base);
+  --fuji-snow: var(--color-fuji-day-snow);
+}
+/* Sóng 青海波 ở đáy rèm, mờ dần lên trên */
+.theme-waves {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(4.5rem, 12vh, 9rem); /* màn thấp: sóng thấp lại, không che núi */
+  -webkit-mask-image: linear-gradient(to top, black 45%, transparent);
+  mask-image: linear-gradient(to top, black 45%, transparent);
+}
+.theme-curtain-dark .theme-waves {
+  --w: var(--color-wave-night);
+  --g: var(--color-curtain-dark);
+}
+.theme-curtain-light .theme-waves {
+  --w: var(--color-wave-day);
+  --g: var(--color-curtain-light);
+}
+/* Quầng sáng dọc mép rèm, ngay sau mép mềm: ánh trăng (đêm) / nắng ấm (ngày) */
+.theme-edge-glow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--soft) * 5);
+}
+.theme-curtain-dark .theme-edge-glow {
+  right: var(--soft);
+  background: linear-gradient(to right, transparent, color-mix(in srgb, var(--color-moon) 14%, transparent));
+}
+.theme-curtain-light .theme-edge-glow {
+  left: var(--soft);
+  background: linear-gradient(to left, transparent, color-mix(in srgb, var(--color-sun) 30%, transparent));
+}
+.theme-orb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+.theme-orb svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.theme-orb-sun {
+  filter: drop-shadow(0 0 1.5rem color-mix(in srgb, var(--color-sun) 70%, transparent));
+}
+.theme-orb-moon {
+  filter: drop-shadow(0 0 1.25rem color-mix(in srgb, var(--color-moon) 55%, transparent));
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-stars-a,
+  .theme-stars-b {
+    animation: none;
+  }
 }

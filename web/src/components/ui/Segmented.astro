@@ -17,7 +17,7 @@ interface Props {
 }
 const { name, label, options, checked, wrap = false } = Astro.props;
 // label `relative`: input sr-only (position: absolute) neo trong nút, không tràn ngang trang
-const item = "relative cursor-pointer px-3 py-1 whitespace-nowrap has-checked:bg-primary has-checked:text-surface has-focus-visible:outline-2 has-focus-visible:outline-primary";
+const item = "relative cursor-pointer px-3 py-1 whitespace-nowrap has-checked:bg-primary has-checked:text-on-primary has-focus-visible:outline-2 has-focus-visible:outline-primary";
 ---
 
 <div class:list={["flex gap-x-3 gap-y-1.5 [html[data-fs]_&]:flex-wrap", wrap ? "items-baseline" : "items-center"]} role="radiogroup" aria-label={label}>

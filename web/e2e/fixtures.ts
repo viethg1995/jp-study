@@ -80,6 +80,10 @@ export async function presetFontScale(page: Page, fs: "s" | "m" | "l"): Promise<
   await page.addInitScript((v) => localStorage.setItem("jp:font-scale", v), fs);
 }
 
+export async function presetTheme(page: Page, theme: "system" | "light" | "dark"): Promise<void> {
+  await page.addInitScript((v) => localStorage.setItem("jp:theme", v), theme);
+}
+
 /** Cả trang không cuộn ngang (bảng cuộn ngang bên trong khung vẫn được phép). */
 export async function expectNoHorizontalScroll(page: Page, where = ""): Promise<void> {
   const [sw, cw] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);

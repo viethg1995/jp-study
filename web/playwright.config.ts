@@ -19,6 +19,9 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}${BASE}`,
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
+    // Chế độ tối mặc định "Theo hệ thống" (plan/che-do-toi): ghim sáng để kết quả không phụ thuộc máy chạy test;
+    // spec giao diện (theme.spec.ts) tự đổi bằng page.emulateMedia.
+    colorScheme: "light",
   },
   projects: [
     { name: "desktop", use: { browserName: "chromium", viewport: { width: 1280, height: 900 } } },

@@ -1,9 +1,9 @@
 ---
 // Cụm nút nổi góc phải dưới, gắn trong Base nên có ở mọi trang:
-// Aa Cỡ chữ (FontScalePicker) · 💬 Liên hệ · ¥ Mời cà phê (luôn hiện; nút ứng với trang đang mở thì ẩn) + "↑ Lên đầu" (hiện khi đã cuộn).
+// Aa Hiển thị: cỡ chữ + giao diện sáng/tối (DisplayPicker) · 💬 Liên hệ · ¥ Mời cà phê (luôn hiện; nút ứng với trang đang mở thì ẩn) + "↑ Lên đầu" (hiện khi đã cuộn).
 // Gom chung một khung fixed để các nút tự xếp chồng, không đè nhau.
 import BackToTop from "./BackToTop.astro";
-import FontScalePicker from "./FontScalePicker.astro";
+import DisplayPicker from "./DisplayPicker.astro";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const here = Astro.url.pathname.replace(/\/?$/, "/");
@@ -16,7 +16,7 @@ const links = [
 ---
 
 <div class="corner-dock pointer-events-none fixed right-4 bottom-4 z-30 flex flex-col items-end gap-2 md:right-6 md:bottom-6 print:hidden">
-  <FontScalePicker />
+  <DisplayPicker />
   {
     links.map((l) => (
       <a
