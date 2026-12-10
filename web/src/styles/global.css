@@ -313,6 +313,12 @@ body:has(#view-single:checked) .word-card:has(.flip-toggle:focus-visible) {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
+/* Lưới → Từng thẻ: thẻ đang hiện đổi transform (none → rotateY) → không tắt transition thì trông như tự lật.
+   Script ui/card-deck.ts gắn tạm .no-flip-anim trong lúc chuyển chế độ. */
+body:has(#view-single:checked) .word-list.no-flip-anim .card-front,
+body:has(#view-single:checked) .word-list.no-flip-anim .card-back {
+  transition: none;
+}
 @media (prefers-reduced-motion: reduce) {
   body:has(#view-single:checked) .card-front,
   body:has(#view-single:checked) .card-back {
