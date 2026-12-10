@@ -1,0 +1,169 @@
+---
+// Nút "Aa" Hiển thị, nằm trên cùng CornerDock → có ở mọi trang. Popover 2 dòng:
+//  · Cỡ chữ 小 Tiểu / 中 Trung / 大 Đại (plan/co-chu Q3) — hệ số ở global.css (html[data-fs]), lưu jp:font-scale (lib/font-scale.ts)
+//  · Giao diện Hệ thống / Sáng / Tối (plan/che-do-toi Q4); đổi bằng tay → animation mặt trời / mặt trăng (Q7, lib/theme-anim.ts) — màu ở tokens.css (html[data-theme="dark"]), lưu jp:theme (lib/theme.ts)
+// Bấm → popover phía trên nút; chọn là áp ngay (popover vẫn mở để thử tiếp); Esc / bấm ra ngoài / bấm lại "Aa" để đóng.
+// Trang luôn sáng (Base forceLight → <html data-theme-lock>): dòng Giao diện bị khóa, kèm chú thích.
+const SCALES = [
+  { value: "s", glyph: "小", label: "Tiểu", size: "0.75rem" },
+  { value: "m", glyph: "中", label: "Trung", size: "0.9375rem" },
+  { value: "l", glyph: "大", label: "Đại", size: "1.125rem" },
+];
+// Icon SVG nét currentColor (ký tự ◐ ☀ ☾ phụ thuộc font, ◐ hiện rất nhỏ trên nhiều máy)
+const THEMES = [
+  { value: "system", label: "Hệ thống", icon: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17z" fill="currentColor"/>' },
+  {
+    value: "light",
+    label: "Sáng",
+    icon: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/>',
+  },
+  { value: "dark", label: "Tối", icon: '<path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z"/>' },
+];
+const option =
+  "relative flex min-w-16 cursor-pointer flex-col items-center gap-1 px-3 py-1.5 whitespace-nowrap text-ink hover:bg-primary-soft has-checked:bg-primary has-checked:text-on-primary has-focus-visible:outline-2 has-focus-visible:outline-primary has-disabled:cursor-not-allowed has-disabled:opacity-50 has-disabled:hover:bg-transparent";
+---
+
+<div class="pointer-events-auto relative" data-fs-root>
+  <button
+    type="button"
+    data-fs-toggle
+    aria-label="Hiển thị: cỡ chữ, giao diện sáng / tối"
+    aria-expanded="false"
+    aria-controls="fs-pop"
+    class="group relative grid size-11 place-items-center rounded-full border border-line bg-surface text-primary shadow-md transition-colors hover:bg-primary-soft aria-expanded:bg-primary-soft"
+  >
+    <span aria-hidden="true" class="flex items-baseline font-bold leading-none">
+      <span class="text-xs">A</span><span class="text-lg">A</span>
+    </span>
+    <span class="pointer-events-none absolute right-full mr-2 rounded-md border border-line bg-surface px-2 py-1 text-xs font-medium whitespace-nowrap text-ink opacity-0 shadow-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 group-aria-expanded:hidden">
+      Hiển thị
+    </span>
+  </button>
+  <div
+    id="fs-pop"
+    data-fs-pop
+    hidden
+    role="group"
+    aria-label="Hiển thị"
+    class="fs-pop absolute right-0 bottom-full mb-2 flex flex-col gap-3 rounded-lg border border-line bg-surface p-3"
+  >
+    <div>
+      <p class="mb-2 text-xs font-medium text-ink-muted">Cỡ chữ</p>
+      <div role="radiogroup" aria-label="Cỡ chữ" class="inline-flex overflow-hidden rounded-md border border-line">
+        {
+          SCALES.map((o) => (
+            <label class={option}>
+              <input type="radio" name="font-scale" value={o.value} class="sr-only" data-fs-option />
+              <span aria-hidden="true" class="flex h-6 items-baseline gap-1 leading-none font-bold">
+                <span class="jp">{o.glyph}</span>
+                <span style={`font-size: ${o.size}`}>A</span>
+              </span>
+              <span class="text-xs">{o.label}</span>
+            </label>
+          ))
+        }
+      </div>
+    </div>
+    <div data-theme-row>
+      <p class="mb-2 text-xs font-medium text-ink-muted">Giao diện</p>
+      <div role="radiogroup" aria-label="Giao diện" class="inline-flex overflow-hidden rounded-md border border-line">
+        {
+          THEMES.map((o) => (
+            <label class={option}>
+              <input type="radio" name="theme" value={o.value} class="sr-only" data-theme-option />
+              <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5 h-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={o.icon} />
+              <span class="text-xs">{o.label}</span>
+            </label>
+          ))
+        }
+      </div>
+      <p data-theme-locked hidden class="mt-1.5 text-xs text-ink-faint">Trang này luôn hiển thị sáng.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  import { KEYS } from "../../lib/storage";
+  import { applyFontScale, currentFontScale, parseFontScale, setFontScale, type FontScale } from "../../lib/font-scale";
+  import { effectiveTheme, getThemePref, initTheme, parseThemePref, setThemePref, themeLocked, type ThemePref } from "../../lib/theme";
+  import { playThemeChange, prefersReducedMotion } from "../../lib/theme-anim";
+
+  const root = document.querySelector<HTMLElement>("[data-fs-root]");
+  const toggle = root?.querySelector<HTMLButtonElement>("[data-fs-toggle]");
+  const pop = root?.querySelector<HTMLElement>("[data-fs-pop]");
+  const radios = [...(root?.querySelectorAll<HTMLInputElement>("[data-fs-option]") ?? [])];
+  const themeRadios = [...(root?.querySelectorAll<HTMLInputElement>("[data-theme-option]") ?? [])];
+
+  const markTheme = (v: ThemePref): void => {
+    for (const r of themeRadios) r.checked = r.value === v;
+  };
+  initTheme(markTheme);
+
+  if (root && toggle && pop) {
+    const mark = (v: FontScale): void => {
+      for (const r of radios) r.checked = r.value === v;
+    };
+    const open = (yes: boolean): void => {
+      pop.hidden = !yes;
+      toggle.setAttribute("aria-expanded", String(yes));
+      if (yes) radios.find((r) => r.checked)?.focus();
+    };
+    mark(currentFontScale());
+    markTheme(getThemePref());
+    if (themeLocked()) {
+      for (const r of themeRadios) r.disabled = true;
+      root.querySelector<HTMLElement>("[data-theme-locked]")!.hidden = false;
+    }
+
+    toggle.addEventListener("click", () => open(toggle.getAttribute("aria-expanded") !== "true"));
+    for (const r of radios) {
+      r.addEventListener("change", () => {
+        if (!r.checked) return;
+        // Giữ chỗ đang đọc: phần tử ở mép trên màn hình trước khi đổi cỡ → sau khi đổi cuộn bù đúng độ lệch.
+        const header = document.querySelector("body > header")?.getBoundingClientRect().bottom ?? 0;
+        const anchor = scrollY > 0 ? document.elementFromPoint(innerWidth / 2, header + 8) : null;
+        const before = anchor?.getBoundingClientRect().top ?? 0;
+        setFontScale(parseFontScale(r.value));
+        if (anchor) scrollBy(0, anchor.getBoundingClientRect().top - before);
+      });
+    }
+    for (const r of themeRadios) {
+      r.addEventListener("change", () => {
+        if (!r.checked) return;
+        const pref = parseThemePref(r.value);
+        // Q7: chế độ thật sự đổi → mặt trời / mặt trăng chạy 2s, màu lan theo; không đổi / giảm chuyển động → áp ngay
+        const target = effectiveTheme(pref, matchMedia("(prefers-color-scheme: dark)").matches);
+        const now = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+        if (themeLocked() || target === now || prefersReducedMotion()) {
+          setThemePref(pref);
+          return;
+        }
+        open(false);
+        void playThemeChange(target, () => setThemePref(pref));
+      });
+    }
+    document.addEventListener("click", (e) => {
+      if (!pop.hidden && !root.contains(e.target as Node)) open(false);
+    });
+    root.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && !pop.hidden) {
+        open(false);
+        toggle.focus();
+      }
+    });
+    // Đổi cỡ ở tab khác → tab này đổi theo (giao diện: initTheme lo)
+    addEventListener("storage", (e) => {
+      if (e.key !== KEYS.fontScale) return;
+      const v = parseFontScale(e.newValue);
+      applyFontScale(v);
+      mark(v);
+    });
+  }
+</script>
+
+<style>
+  .fs-pop {
+    box-shadow: var(--shadow-popover);
+    max-width: calc(100vw - 2rem);
+  }
+</style>

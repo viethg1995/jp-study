@@ -43,7 +43,7 @@
   position: relative;
   padding-top: 0.5rem;
 }
-@media (min-width: 640px) {
+@media (min-width: 40rem) {
   .z-hero {
     padding-right: 6.5rem; /* chừa chỗ cho sticker góc phải, tiêu đề không chui xuống dưới */
   }
@@ -186,7 +186,7 @@ a.z-card:hover,
   gap: 1.25rem;
   margin-top: 1.5rem;
 }
-@media (min-width: 640px) {
+@media (min-width: 40rem) {
   .z-notes {
     grid-template-columns: repeat(3, 1fr);
   }

@@ -301,7 +301,7 @@ export function mountQuiz(root: HTMLElement): QuizController {
     progressbar.setAttribute("aria-valuenow", String(pct));
   }
 
-  /** Đề ngắn (nowrap) rộng hơn thẻ → thu cỡ chữ cho vừa, tối thiểu 20px. */
+  /** Đề ngắn (nowrap) rộng hơn thẻ → thu cỡ chữ cho vừa, tối thiểu 1.25rem (20px ở cỡ chữ gốc). */
   function fitPrompt(): void {
     prompt.style.fontSize = "";
     if (!prompt.classList.contains("whitespace-nowrap")) return;
@@ -309,7 +309,8 @@ export function mountQuiz(root: HTMLElement): QuizController {
     const w = prompt.getBoundingClientRect().width;
     if (box > 0 && w > box) {
       const size = parseFloat(getComputedStyle(prompt).fontSize);
-      prompt.style.fontSize = `${Math.max(20, Math.floor((size * box) / w))}px`;
+      const minPx = 1.25 * parseFloat(getComputedStyle(document.documentElement).fontSize);
+      prompt.style.fontSize = `${Math.max(minPx, Math.floor((size * box) / w))}px`;
     }
   }
   window.addEventListener("resize", () => {

@@ -277,6 +277,17 @@ const syncSummary = (): void => {
 syncSummary();
 document.getElementById("display-opts")?.addEventListener("change", syncSummary);
 
+// Lưới → Từng thẻ: mặt thẻ đổi transform (none → rotateY) có transition → thẻ đang hiện trông như tự lật.
+// Tắt transition (.no-flip-anim), ép tính style ngay để thẻ về mặt trước tức thì, gỡ class ở frame sau.
+// Gọi SAU khi #view-single đã được check.
+const settleFaces = (): void => {
+  if (!list) return;
+  list.classList.add("no-flip-anim");
+  void list.offsetWidth;
+  requestAnimationFrame(() => list.classList.remove("no-flip-anim"));
+};
+viewSingle?.addEventListener("change", settleFaces);
+
 document.addEventListener("click", (e) => {
   const t = e.target as HTMLElement;
   const stepLink = t.closest<HTMLAnchorElement>(".card-nav a[data-step]");
@@ -290,6 +301,7 @@ document.addEventListener("click", (e) => {
     if (card && !t.closest("a, .tip")) {
       e.preventDefault(); // chặn label lật thẻ
       viewSingle.checked = true;
+      settleFaces();
       syncSummary(); // đổi bằng code không phát sự kiện change
       go(card.id, true); // từ Lưới sang: cuộn tới thẻ một lần
     }

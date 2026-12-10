@@ -4,6 +4,7 @@
 import Sidebar from "../components/layout/Sidebar.astro";
 import CornerDock from "../components/layout/CornerDock.astro";
 import { DEFAULT_DESCRIPTION, SITE_NAME, clip } from "../lib/seo";
+import { FONT_SCALE_BOOT, THEME_BOOT } from "../lib/storage";
 import "../styles/global.css";
 // CSS @font-face của Noto Sans JP (~200 KB) tách thành file riêng, nạp KHÔNG chặn render.
 // Nếu gộp vào bundle chung thì trình duyệt phải tải xong mới vẽ trang. Lý do dùng font tĩnh: xem fonts.css.
@@ -19,8 +20,9 @@ interface Props {
   noindex?: boolean; // trang không cần lên Google (404…)
   fullTitle?: boolean; // true: dùng nguyên title, không nối " · 日本語"
   jsonLd?: Record<string, unknown>;
+  forceLight?: boolean; // trang luôn sáng, bỏ qua chế độ tối (trang vui: bảng màu fun / zine không có bản tối — plan/che-do-toi D3)
 }
-const { title, description, pattern = false, fullTitle = false, jsonLd } = Astro.props;
+const { title, description, pattern = false, fullTitle = false, jsonLd, forceLight = false } = Astro.props;
 // PUBLIC_NOINDEX=1 (bản GitHub Pages trong deploy.yml): noindex toàn site, chỉ bản Cloudflare lên Google.
 const noindex = Astro.props.noindex === true || import.meta.env.PUBLIC_NOINDEX === "1";
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -33,10 +35,14 @@ const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION as string | undefined;
 ---
 
 <!doctype html>
-<html lang="vi">
+<html lang="vi" data-theme-lock={forceLight ? "light" : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Cỡ chữ đã chọn (jp:font-scale) → <html data-fs> trước khi vẽ, tránh nháy chữ nhỏ rồi mới to (plan/co-chu) -->
+    <script is:inline set:html={FONT_SCALE_BOOT} />
+    <!-- Giao diện đã chọn (jp:theme; "Theo hệ thống" theo hệ điều hành) → <html data-theme="dark"> trước khi vẽ, không nháy trắng (plan/che-do-toi) -->
+    <script is:inline set:html={THEME_BOOT} />
     <title>{pageTitle}</title>
     <meta name="description" content={desc} />
     {noindex && <meta name="robots" content="noindex" />}

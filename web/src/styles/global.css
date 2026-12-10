@@ -6,8 +6,45 @@
 }
 
 html {
+  --fs: 1; /* hệ số cỡ chữ (plan/co-chu): Q2 đổi theo data-fs; nhân vào vw trong clamp() để chữ to theo */
   font-family: var(--font-sans);
   -webkit-text-size-adjust: 100%;
+}
+
+/* Cỡ chữ 小 Tiểu / 中 Trung / 大 Đại (plan/co-chu). data-fs do script đầu trang (FONT_SCALE_BOOT, lib/storage.ts) gắn
+   trước lần vẽ đầu tiên. Mọi cỡ chữ/khung tính bằng rem nên đổi font-size của <html> là cả trang to theo.
+   Hệ số CHỈ đặt ở đây; dùng % để vẫn theo cỡ chữ mặc định người dùng chỉnh trong trình duyệt.
+   Điện thoại (< 40rem) giảm bậc để màn 375px không phải cuộn ngang. */
+html[data-fs="m"] {
+  --fs: 1.2;
+  font-size: 120%;
+}
+html[data-fs="l"] {
+  --fs: 1.4;
+  font-size: 140%;
+}
+/* Cụm nút nổi góc phải dưới (CornerDock: Aa + popup chọn cỡ chữ, Liên hệ, Mời cà phê, Lên đầu) giữ cỡ gốc ở MỌI
+   thiết bị — đổi cỡ chữ chỉ đổi menu + nội dung (user chốt 2026-12-10). */
+.corner-dock {
+  zoom: calc(1 / var(--fs));
+}
+/* Điện thoại: header cũng giữ cỡ gốc — to theo chữ thì header xuống 3 dòng.
+   --header-h đổi theo để menu trượt / vị trí cuộn vẫn khớp header. */
+@media (max-width: 39.99rem) {
+  body > header {
+    zoom: calc(1 / var(--fs));
+  }
+  html[data-fs] {
+    --header-h: calc(3.5rem / var(--fs) + 1px);
+  }
+  html[data-fs="m"] {
+    --fs: 1.15;
+    font-size: 115%;
+  }
+  html[data-fs="l"] {
+    --fs: 1.25;
+    font-size: 125%;
+  }
 }
 
 body {
@@ -61,14 +98,14 @@ ruby rt {
 .headword .hw-kanji,
 body:has(#focus-kana:checked) .headword .hw-kana {
   order: 1;
-  font-size: 28px;
+  font-size: 1.75rem;
   font-weight: 700;
   color: var(--color-ink);
 }
 .headword .hw-kana,
 body:has(#focus-kana:checked) .headword .hw-kanji {
   order: 0;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 400;
   color: var(--color-ink-faint);
 }
@@ -78,11 +115,11 @@ body:has(#focus-kana:checked) .headword .hw-kanji {
   position: relative;
   display: inline-block;
   min-width: 2rem;
-  padding: 1px 6px;
+  padding: 0.0625rem 0.375rem;
   border: 1px solid var(--color-line);
-  border-radius: 4px;
-  font-size: 11px;
-  line-height: 16px;
+  border-radius: 0.25rem;
+  font-size: 0.6875rem;
+  line-height: 1rem;
   text-align: center;
   color: var(--color-ink-faint);
   cursor: help;
@@ -90,14 +127,14 @@ body:has(#focus-kana:checked) .headword .hw-kanji {
 .tip::after {
   content: attr(data-tip);
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 0.375rem);
   right: 0;
   z-index: 20;
-  padding: 4px 8px;
-  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
   background: var(--color-ink);
-  color: var(--color-surface);
-  font-size: 12px;
+  color: var(--color-on-ink);
+  font-size: 0.75rem;
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
@@ -146,7 +183,7 @@ body:has(#view-single:checked) .word-list {
    Nội dung mặt sau dài quá thì cuộn bên trong thẻ (.card-back). */
 body:has(#view-single:checked) .word-card {
   display: none;
-  height: clamp(24rem, 62vh, 34rem);
+  height: clamp(24rem, calc(62vh * var(--fs)), 34rem); /* × --fs: cỡ chữ lớn → thẻ cao theo (plan/co-chu) */
 }
 /* Thẻ đang xem: có JS → .is-current (đổi bằng history.pushState, KHÔNG cuộn trang);
    không JS → :target theo URL #id (chưa chọn → thẻ đầu tiên). */
@@ -158,6 +195,24 @@ body:has(#view-single:checked) .word-list.js-cards .word-card.is-current {
 body:has(#view-single:checked) .card-nav {
   display: flex;
   margin-top: auto; /* đẩy nút xuống đáy thẻ → vị trí nút cố định khi chuyển thẻ */
+}
+/* Điện thoại + cỡ chữ Trung/Đại (plan/co-chu Q4): 3 khối không vừa một hàng → "Đã thuộc · 1 / N" lên hàng riêng,
+   Trước / Sau chia đôi hàng dưới. */
+@media (max-width: 39.99rem) {
+  html[data-fs] .card-nav {
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+  }
+  html[data-fs] .card-nav > div {
+    order: -1;
+    flex: 1 0 100%;
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+  html[data-fs] .card-nav > a {
+    flex: 1 1 0;
+  }
 }
 
 /* ---------------------------------------------------------------- Thẻ 2 mặt (chỉ ở chế độ Từng thẻ)
@@ -200,11 +255,11 @@ body:has(#view-single:checked) .card-front .headword {
 body:has(#view-single:checked) .headword .hw-solo,
 body:has(#view-single:checked) .headword .hw-kanji,
 body:has(#view-single:checked):has(#focus-kana:checked) .headword .hw-kana {
-  font-size: clamp(44px, 12vw, 56px); /* PC 56px; điện thoại ~44px như cũ để từ dài không tràn thẻ */
+  font-size: clamp(2.75rem, calc(12vw * var(--fs)), 3.5rem); /* PC 56px; điện thoại ~44px như cũ để từ dài không tràn thẻ */
 }
 body:has(#view-single:checked) .headword .hw-kana,
 body:has(#view-single:checked):has(#focus-kana:checked) .headword .hw-kanji {
-  font-size: clamp(18px, 4.8vw, 22px);
+  font-size: clamp(1.125rem, calc(4.8vw * var(--fs)), 1.375rem);
 }
 body:has(#view-single:checked) .card-back {
   transform: rotateY(180deg);
@@ -225,7 +280,7 @@ body:has(#view-single:checked) .card-back {
 }
 body:has(#view-single:checked) .card-back .back-meaning {
   margin-top: auto; /* cùng .flip-hint margin-top:auto → khối nội dung nằm giữa thẻ */
-  font-size: clamp(22px, 6vw, 29px);
+  font-size: clamp(1.375rem, calc(6vw * var(--fs)), 1.8125rem);
   font-weight: 700;
   line-height: 1.35;
 }
@@ -235,18 +290,18 @@ body:has(#view-single:checked) .card-back .back-meaning > span {
 }
 body:has(#view-single:checked) .card-back .back-hv {
   margin-top: 0.5rem;
-  font-size: clamp(15px, 4.2vw, 20px);
+  font-size: clamp(0.9375rem, calc(4.2vw * var(--fs)), 1.25rem);
 }
 body:has(#view-single:checked) .card-back .example {
   margin-top: 1.25rem;
   padding-top: 1.25rem;
 }
 body:has(#view-single:checked) .card-back .example-jp {
-  font-size: clamp(22px, 6vw, 34px);
+  font-size: clamp(1.375rem, calc(6vw * var(--fs)), 2.125rem);
 }
 body:has(#view-single:checked) .card-back .example-vi {
   margin-top: 0.25rem;
-  font-size: clamp(17px, 4.5vw, 28px);
+  font-size: clamp(1.0625rem, calc(4.5vw * var(--fs)), 1.75rem);
 }
 body:has(#view-single:checked) .flip-hint {
   display: block;
@@ -257,6 +312,12 @@ body:has(#view-single:checked) .flip-hint {
 body:has(#view-single:checked) .word-card:has(.flip-toggle:focus-visible) {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;
+}
+/* Lưới → Từng thẻ: thẻ đang hiện đổi transform (none → rotateY) → không tắt transition thì trông như tự lật.
+   Script ui/card-deck.ts gắn tạm .no-flip-anim trong lúc chuyển chế độ. */
+body:has(#view-single:checked) .word-list.no-flip-anim .card-front,
+body:has(#view-single:checked) .word-list.no-flip-anim .card-back {
+  transition: none;
 }
 @media (prefers-reduced-motion: reduce) {
   body:has(#view-single:checked) .card-front,
@@ -283,14 +344,14 @@ body:has(#view-single:checked) .word-list .word-card.swipe-ghost {
   z-index: 2;
   pointer-events: none;
   will-change: transform;
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-ink) 15%, transparent);
+  box-shadow: var(--shadow-drag);
 }
 
 /* ---------------------------------------------------------------- Thẻ Kanji (KanjiCard, flashcard theo bài)
    Dùng chung khung thẻ từ vựng ở trên. Mặt sau Từng thẻ: đầu thẻ căn giữa, khối thông tin căn trái rộng cố định
    ở giữa thẻ → On/Kun và các từ ví dụ thẳng mép, không lệch dòng. */
 .kanji-card .headword .kanji-char {
-  font-size: 56px;
+  font-size: 3.5rem;
   font-weight: 500;
   line-height: 1.1;
 }
@@ -302,7 +363,7 @@ body:has(#view-single:checked) .word-list .word-card.swipe-ghost {
   display: none; /* Lưới: chữ đã ở mặt trước */
 }
 body:has(#view-single:checked) .kanji-card .headword .kanji-char {
-  font-size: clamp(96px, 30vw, 150px);
+  font-size: clamp(6rem, calc(30vw * var(--fs)), 9.375rem);
 }
 body:has(#view-single:checked) .kanji-card .card-front .headword {
   padding-inline: 0;
@@ -316,17 +377,17 @@ body:has(#view-single:checked) .kanji-card .kanji-head {
 }
 body:has(#view-single:checked) .kanji-card .kanji-back-char {
   display: block;
-  font-size: clamp(44px, 12vw, 56px);
+  font-size: clamp(2.75rem, calc(12vw * var(--fs)), 3.5rem);
   line-height: 1.15;
 }
 body:has(#view-single:checked) .kanji-card .kanji-hv {
   margin-top: 0.25rem;
-  font-size: clamp(24px, 6.5vw, 30px);
+  font-size: clamp(1.5rem, calc(6.5vw * var(--fs)), 1.875rem);
   line-height: 1.3;
 }
 body:has(#view-single:checked) .kanji-card .kanji-mean {
   margin-top: 0.125rem;
-  font-size: clamp(16px, 4.3vw, 19px);
+  font-size: clamp(1rem, calc(4.3vw * var(--fs)), 1.1875rem);
 }
 body:has(#view-single:checked) .kanji-card .kanji-info {
   width: 100%;
@@ -334,7 +395,7 @@ body:has(#view-single:checked) .kanji-card .kanji-info {
   margin-top: 1.5rem;
   margin-inline: auto;
   text-align: left;
-  font-size: clamp(15px, 4vw, 17px);
+  font-size: clamp(0.9375rem, calc(4vw * var(--fs)), 1.0625rem);
 }
 
 /* Cột phải + hình động cách viết chỉ dùng ở bố cục 2 cột bên dưới */
@@ -383,7 +444,7 @@ body:has(#view-single:checked) .kanji-card .kanji-info {
     padding: 1rem;
   }
   body:has(#view-single:checked) .kanji-card .kanji-back-char {
-    font-size: 72px;
+    font-size: 4.5rem;
   }
   /* Có dữ liệu nét → hình động cách viết thay chữ tĩnh */
   body:has(#view-single:checked) .kanji-card .kanji-anim {
@@ -413,7 +474,7 @@ body:has(#view-single:checked) .kanji-card .kanji-info {
     display: none;
   }
   body:has(#view-single:checked) .kanji-card .kanji-detail {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   /* Khung phải: MỘT lưới chung cho mọi nhóm âm (nhóm + hàng dùng display: contents) → cột từ / cách đọc / nghĩa
      thẳng hàng giữa nhóm On và Kun. Tiêu đề nhóm = dải nền xám nhạt trải hết bề ngang khung, kẻ ngang trên/dưới. */
@@ -426,7 +487,7 @@ body:has(#view-single:checked) .kanji-card .kanji-info {
     max-height: 100%;
     overflow-y: auto; /* phòng chữ có nhiều nhóm âm — thẻ không cao thêm */
     padding: 0 1rem;
-    font-size: 17px;
+    font-size: 1.0625rem;
   }
   /* Bảng ví dụ: mỗi dòng kẻ dưới; dòng cuối mỗi nhóm không kẻ (dải tiêu đề nhóm kế tiếp / viền khung đã có) */
   body:has(#view-single:checked) .kanji-card .kanji-group-rows > span {
@@ -449,7 +510,7 @@ body:has(#view-single:checked) .kanji-card .kanji-info {
     padding: 0.25rem 1rem;
     border-block: 1px solid var(--color-line);
     background: var(--color-surface-sunken);
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   body:has(#view-single:checked) .kanji-card .kanji-group:first-child .kanji-group-title {
     margin-top: 0;
@@ -528,7 +589,7 @@ body:has(#toggle-vi:checked) .example-vi.is-revealed {
   position: sticky;
   top: var(--header-h);
   flex-shrink: 0;
-  width: 15rem;
+  width: min(15rem, 280px); /* cỡ chữ Trung/Đại: chữ menu to theo nhưng menu rộng tối đa 280px, chừa chỗ nội dung (plan/co-chu Q4) */
   height: calc(100vh - var(--header-h));
   overflow-y: auto;
   border-right: 1px solid var(--color-line);
@@ -576,7 +637,7 @@ body:has(#toggle-vi:checked) .example-vi.is-revealed {
 .nav-item[aria-current="page"] .nav-glyph {
   border-color: var(--color-primary);
   background: var(--color-primary);
-  color: var(--color-surface);
+  color: var(--color-on-primary);
 }
 .nav-disabled {
   cursor: default;
@@ -592,7 +653,7 @@ body:has(#toggle-vi:checked) .example-vi.is-revealed {
   border: 1px solid var(--color-line);
   border-radius: 0.25rem;
   color: var(--color-ink-faint);
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 400;
 }
 .nav-children {
@@ -667,7 +728,7 @@ body:has(#nav-open:focus-visible) .nav-burger {
   display: none;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 48rem) {
   /* CSS ngoài layer đè class md:hidden của Tailwind → ẩn ☰ tại đây */
   .nav-burger {
     display: none;
@@ -683,7 +744,7 @@ body:has(#nav-open:focus-visible) .nav-burger {
   }
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 47.99rem) {
   .sidebar {
     position: fixed;
     bottom: 0;
@@ -716,7 +777,7 @@ body:has(#nav-open:focus-visible) .nav-burger {
 
 /* ---------------------------------------------------------------- Họa tiết 青海波 (seigaiha) — nền trang chủ
    Thuần CSS (radial-gradient), 0KB. Phủ phần trên của <main class="bg-seigaiha">, mờ dần xuống dưới (mask).
-   Màu: token --color-pattern-wave (xanh rất nhạt) / --color-pattern-gap (trắng). */
+   Màu: token --color-pattern-wave (xanh rất nhạt) / --color-pattern-gap (trắng; chế độ tối: xanh rất tối / nền trang). */
 .bg-seigaiha::before {
   --w: var(--color-pattern-wave);
   --g: var(--color-pattern-gap);
@@ -725,6 +786,11 @@ body:has(#nav-open:focus-visible) .nav-burger {
   inset: 0 0 auto 0;
   height: 44rem;
   pointer-events: none;
+  mask-image: linear-gradient(to bottom, black 55%, transparent);
+}
+/* Họa tiết 青海波 dùng chung: nền trang chủ + sóng đáy rèm đổi giao diện (Q7). Màu: --w (sóng) / --g (khe giữa sóng). */
+.bg-seigaiha::before,
+.theme-waves {
   background-color: var(--w);
   background-image:
     radial-gradient(circle at 100% 150%, var(--w) 24%, var(--g) 24%, var(--g) 28%, var(--w) 28%, var(--w) 36%, var(--g) 36%, var(--g) 40%, transparent 40%),
@@ -733,7 +799,6 @@ body:has(#nav-open:focus-visible) .nav-burger {
     radial-gradient(circle at 100% 50%, var(--g) 5%, var(--w) 5%, var(--w) 15%, var(--g) 15%, var(--g) 20%, var(--w) 20%, var(--w) 29%, var(--g) 29%, var(--g) 34%, var(--w) 34%, var(--w) 44%, var(--g) 44%, var(--g) 49%, transparent 49%),
     radial-gradient(circle at 0 50%, var(--g) 5%, var(--w) 5%, var(--w) 15%, var(--g) 15%, var(--g) 20%, var(--w) 20%, var(--w) 29%, var(--g) 29%, var(--g) 34%, var(--w) 34%, var(--w) 44%, var(--g) 44%, var(--g) 49%, transparent 49%);
   background-size: 80px 40px;
-  mask-image: linear-gradient(to bottom, black 55%, transparent);
 }
 /* Quầng sáng sau tiêu đề → chữ đọc rõ trên nền sóng */
 .hero-glow {
@@ -745,4 +810,165 @@ body:has(#nav-open:focus-visible) .nav-burger {
 body:has(#kview-book:checked) .kview-vocab,
 body:has(#kview-vocab:checked) .kview-book {
   display: none;
+}
+
+/* ---------------------------------------------------------------- Animation đổi giao diện (plan/che-do-toi Q7)
+   lib/theme-anim.ts: lớp phủ khóa tương tác chứa rèm + hình mặt trời / mặt trăng chạy theo vòng cung.
+   Rèm là một khung cảnh (phương án B): bầu trời chuyển màu, sao (đêm) / mây (ngày), núi Phú Sĩ, sóng 青海波 ở đáy,
+   quầng sáng mép rèm.
+   Nội dung rèm tĩnh → trình duyệt vẽ một lần; rèm và hình chỉ animate transform, sao nhấp nháy chỉ animate opacity của
+   2 nhóm → mượt cả khi trang bận. --soft (px): độ rộng mép mềm của rèm, script đặt theo cỡ hình. */
+.theme-anim-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  overflow: hidden;
+  cursor: wait;
+}
+.theme-curtain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  overflow: hidden;
+  will-change: transform;
+}
+/* Đêm (quét trái → phải): trời xanh đêm, nhạt dần xuống nền tối; mép mềm ở đầu bên phải */
+.theme-curtain-dark {
+  background: linear-gradient(to bottom, var(--color-sky-night), var(--color-curtain-dark) 75%);
+  -webkit-mask-image: linear-gradient(to right, black calc(100% - var(--soft)), transparent);
+  mask-image: linear-gradient(to right, black calc(100% - var(--soft)), transparent);
+}
+/* Ngày (quét phải → trái): trời xanh nhạt xuống nền sáng; mép mềm ở đầu bên trái */
+.theme-curtain-light {
+  background: linear-gradient(to bottom, var(--color-sky-day), var(--color-curtain-light) 75%);
+  -webkit-mask-image: linear-gradient(to left, black calc(100% - var(--soft)), transparent);
+  mask-image: linear-gradient(to left, black calc(100% - var(--soft)), transparent);
+}
+/* Sao: 1 nhóm đứng yên + 2 nhóm nhấp nháy lệch pha (chỉ 2 lớp animate opacity) */
+.theme-stars {
+  position: absolute;
+  inset: 0;
+}
+.theme-stars-a {
+  animation: theme-twinkle 1.3s ease-in-out infinite alternate;
+}
+.theme-stars-b {
+  animation: theme-twinkle 1.3s ease-in-out 0.65s infinite alternate;
+}
+@keyframes theme-twinkle {
+  to {
+    opacity: 0.2;
+  }
+}
+.theme-star {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--color-star);
+  box-shadow: 0 0 0.375rem var(--color-star);
+}
+/* Mây: thân bo tròn + 2 cụm tròn (::before / ::after); --s: hệ số cỡ */
+.theme-cloud {
+  position: absolute;
+  width: calc(8rem * var(--s, 1));
+  height: calc(2.25rem * var(--s, 1));
+  border-radius: 999px;
+  background: var(--color-cloud);
+  opacity: 0.92;
+}
+.theme-cloud::before,
+.theme-cloud::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: inherit;
+}
+.theme-cloud::before {
+  width: 45%;
+  height: 160%;
+  left: 18%;
+  bottom: 30%;
+}
+.theme-cloud::after {
+  width: 34%;
+  height: 120%;
+  left: 52%;
+  bottom: 35%;
+}
+/* Núi Phú Sĩ đứng ở đáy rèm, sau sóng; vị trí / cỡ do script tính (fujiLayout). Đêm: chàm thẫm, tuyết bạc ánh trăng;
+   ngày: xanh xám, chân núi ửng hồng bình minh, tuyết trắng. */
+.theme-fuji {
+  position: absolute;
+  bottom: 0;
+}
+.theme-fuji svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.theme-curtain-dark .theme-fuji {
+  --fuji-top: var(--color-fuji-night-top);
+  --fuji-base: var(--color-fuji-night-base);
+  --fuji-snow: var(--color-fuji-night-snow);
+}
+.theme-curtain-light .theme-fuji {
+  --fuji-top: var(--color-fuji-day-top);
+  --fuji-base: var(--color-fuji-day-base);
+  --fuji-snow: var(--color-fuji-day-snow);
+}
+/* Sóng 青海波 ở đáy rèm, mờ dần lên trên */
+.theme-waves {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(4.5rem, 12vh, 9rem); /* màn thấp: sóng thấp lại, không che núi */
+  -webkit-mask-image: linear-gradient(to top, black 45%, transparent);
+  mask-image: linear-gradient(to top, black 45%, transparent);
+}
+.theme-curtain-dark .theme-waves {
+  --w: var(--color-wave-night);
+  --g: var(--color-curtain-dark);
+}
+.theme-curtain-light .theme-waves {
+  --w: var(--color-wave-day);
+  --g: var(--color-curtain-light);
+}
+/* Quầng sáng dọc mép rèm, ngay sau mép mềm: ánh trăng (đêm) / nắng ấm (ngày) */
+.theme-edge-glow {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--soft) * 5);
+}
+.theme-curtain-dark .theme-edge-glow {
+  right: var(--soft);
+  background: linear-gradient(to right, transparent, color-mix(in srgb, var(--color-moon) 14%, transparent));
+}
+.theme-curtain-light .theme-edge-glow {
+  left: var(--soft);
+  background: linear-gradient(to left, transparent, color-mix(in srgb, var(--color-sun) 30%, transparent));
+}
+.theme-orb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+.theme-orb svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.theme-orb-sun {
+  filter: drop-shadow(0 0 1.5rem color-mix(in srgb, var(--color-sun) 70%, transparent));
+}
+.theme-orb-moon {
+  filter: drop-shadow(0 0 1.25rem color-mix(in srgb, var(--color-moon) 55%, transparent));
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-stars-a,
+  .theme-stars-b {
+    animation: none;
+  }
 }

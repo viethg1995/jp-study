@@ -45,7 +45,7 @@ const lessonGroups: ComboGroup[] = [
 ].filter((g) => g.options.length > 0);
 const ROMAN: Record<string, string> = { V1: "I", V2: "II", V3: "III" };
 const chip =
-  "min-w-9 cursor-pointer rounded-md border border-line px-2.5 py-1 text-center has-checked:border-primary has-checked:bg-primary has-checked:text-surface has-focus-visible:outline-2 has-focus-visible:outline-primary";
+  "min-w-9 cursor-pointer rounded-md border border-line px-2.5 py-1 text-center has-checked:border-primary has-checked:bg-primary has-checked:text-on-primary has-focus-visible:outline-2 has-focus-visible:outline-primary";
 ---
 
 <Base title={`Chia thể · ${info.name_vi}`} description={`Bảng chia ${info.name_vi.toLowerCase()} tiếng Nhật: tra nhanh các thể của từng từ trong giáo trình, kèm furigana và quy tắc chia.`}>
@@ -96,7 +96,7 @@ const chip =
   <div id="cf-root" data-kind="all" data-src={`${base}/chia-the/${GROUP_SLUG[group]}/`}>
   {
     sections.map((s) => (
-      <section id={s.id} class="cf-section mt-6 scroll-mt-20 sm:scroll-mt-36" style={`contain-intrinsic-size: auto ${s.items.length * 70 + 30}px`}>
+      <section id={s.id} class="cf-section mt-6 scroll-mt-20 sm:scroll-mt-36" style={`contain-intrinsic-size: auto ${(s.items.length * 70 + 30) / 16}rem`}>
         <h2 class="mb-2 text-sm font-semibold text-ink-muted">{s.title}</h2>
         <ul class="divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface">
           {s.items.map((e) => (

@@ -12,7 +12,7 @@ from jp_pipeline.transform.vocab_review import (
     apply_pos_decision,
     parse_meaning_decisions,
 )
-from jp_pipeline.transform.vocab_text import normalize_slots, split_senses
+from jp_pipeline.transform.vocab_text import capitalize_vi, normalize_slots, split_senses
 
 
 @pytest.mark.parametrize(
@@ -33,18 +33,39 @@ def test_normalize_slots(raw: str, want: str) -> None:
 
 def test_split_senses_trailing_context() -> None:
     s = split_senses("gọi [điện thoại]")
-    assert [(x.text, x.context) for x in s] == [("gọi", "điện thoại")]
+    assert [(x.text, x.context) for x in s] == [("Gọi", "điện thoại")]
     s = split_senses("tham gia [trận đấu]; dự [tiệc]")
-    assert [(x.text, x.context) for x in s] == [("tham gia", "trận đấu"), ("dự", "tiệc")]
+    assert [(x.text, x.context) for x in s] == [("Tham gia", "trận đấu"), ("Dự", "tiệc")]
     s = split_senses("được nướng [bánh mì ～],[thịt ～]")
     assert s[0].context == "bánh mì ～, thịt ～"
 
 
 def test_split_senses_inner_bracket_kept() -> None:
-    assert split_senses("món [cơm] ca-ri")[0].text == "món [cơm] ca-ri"
+    assert split_senses("món [cơm] ca-ri")[0].text == "Món [cơm] ca-ri"
     assert split_senses("[tiền thừa] ra, chạy ra")[0].context is None
     # ';' trong ngoặc không tách
     assert len(split_senses("có (a; b)")) == 1
+
+
+@pytest.mark.parametrize(
+    ("raw", "want"),
+    [
+        ("tôi", "Tôi"),
+        ("Mỹ", "Mỹ"),
+        ("ngày, mặt trời / Nhật Bản", "Ngày, mặt trời / Nhật Bản"),
+        ("làm lạnh / làm bình tĩnh lại", "Làm lạnh / Làm bình tĩnh lại"),
+        ("anh/chị", "Anh/chị"),  # '/' không cách → không phải ranh giới nghĩa
+        ("(tôi) đến từ ～", "(Tôi) đến từ ～"),
+        ("[tiền thừa] ra", "[Tiền thừa] ra"),
+        ("có (a / b)", "Có (a / b)"),  # ' / ' trong ngoặc không tách
+        ("～ tuổi", "～ tuổi"),  # chỗ trống, số → giữ nguyên
+        ("2,3 ngày", "2,3 ngày"),
+        ("đường cao tốc", "Đường cao tốc"),
+        ("", ""),
+    ],
+)
+def test_capitalize_vi(raw: str, want: str) -> None:
+    assert capitalize_vi(raw) == want
 
 
 class _A:

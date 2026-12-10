@@ -1,20 +1,22 @@
 ---
 // Cụm nút nổi góc phải dưới, gắn trong Base nên có ở mọi trang:
-// 💬 Liên hệ · ¥ Mời cà phê (luôn hiện; nút ứng với trang đang mở thì ẩn) + "↑ Lên đầu" (hiện khi đã cuộn).
+// Aa Hiển thị: cỡ chữ + giao diện sáng/tối (DisplayPicker) · 💬 Liên hệ · ¥ Mời cà phê (luôn hiện; nút ứng với trang đang mở thì ẩn) + "↑ Lên đầu" (hiện khi đã cuộn).
 // Gom chung một khung fixed để các nút tự xếp chồng, không đè nhau.
 import BackToTop from "./BackToTop.astro";
+import DisplayPicker from "./DisplayPicker.astro";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const here = Astro.url.pathname.replace(/\/?$/, "/");
 
 const links = [
-  // icon: SVG đen trong public/, dùng làm mask-image để tô bằng currentColor (text-primary). size: px.
-  { id: "contact", href: `${base}/lien-he/`, label: "Liên hệ", icon: `${base}/lien-he/message-svgrepo-com.svg`, size: 24 },
-  { id: "donate", href: `${base}/moi-ca-phe/`, label: "Mời cà phê", icon: `${base}/moi-ca-phe/yen-symbol-svgrepo-com.svg`, size: 18 },
+  // icon: SVG đen trong public/, dùng làm mask-image để tô bằng currentColor (text-primary). size: rem (to theo cỡ chữ).
+  { id: "contact", href: `${base}/lien-he/`, label: "Liên hệ", icon: `${base}/lien-he/message-svgrepo-com.svg`, size: 1.5 },
+  { id: "donate", href: `${base}/moi-ca-phe/`, label: "Mời cà phê", icon: `${base}/moi-ca-phe/yen-symbol-svgrepo-com.svg`, size: 1.125 },
 ].filter((l) => l.href !== here);
 ---
 
-<div class="pointer-events-none fixed right-4 bottom-4 z-30 flex flex-col items-end gap-2 md:right-6 md:bottom-6 print:hidden">
+<div class="corner-dock pointer-events-none fixed right-4 bottom-4 z-30 flex flex-col items-end gap-2 md:right-6 md:bottom-6 print:hidden">
+  <DisplayPicker />
   {
     links.map((l) => (
       <a
@@ -26,7 +28,7 @@ const links = [
         <span
           aria-hidden="true"
           class="dock-icon bg-current"
-          style={`--icon: url("${l.icon}"); width: ${l.size}px; height: ${l.size}px;`}
+          style={`--icon: url("${l.icon}"); width: ${l.size}rem; height: ${l.size}rem;`}
         />
         <span class="pointer-events-none absolute right-full mr-2 rounded-md border border-line bg-surface px-2 py-1 text-xs font-medium whitespace-nowrap text-ink opacity-0 shadow-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
           {l.label}

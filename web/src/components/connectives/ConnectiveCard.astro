@@ -20,7 +20,7 @@ const grammar = [...new Set(c.grammar_refs.map(grammarLabel))];
 const structure = splitStructure(c.connects_vi);
 ---
 
-<article id={c.id} class="cn-card scroll-mt-20 max-md:scroll-mt-[196px] rounded-lg border border-line bg-surface" data-type={c.type} data-level={c.level}>
+<article id={c.id} class="cn-card scroll-mt-20 max-md:scroll-mt-[12.25rem] rounded-lg border border-line bg-surface" data-type={c.type} data-level={c.level}>
   <header class="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-4 pt-3">
     <h3 class="text-2xl font-bold text-ink"><RubyText ruby={c.ruby} /></h3>
     {c.kana !== c.text && c.ruby === c.text && <span class="jp text-sm text-ink-faint" lang="ja">{c.kana}</span>}
@@ -50,7 +50,7 @@ const structure = splitStructure(c.connects_vi);
     {
       c.examples.map((e) => (
         <li class="px-4 py-2.5">
-          <p class="text-[17px] text-ink">
+          <p class="text-[1.0625rem] text-ink">
             <Furigana ruby={e.ruby} />
           </p>
           <p class="mt-0.5 text-sm text-ink-muted">{e.vi}</p>

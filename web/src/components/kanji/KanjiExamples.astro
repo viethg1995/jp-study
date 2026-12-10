@@ -34,7 +34,7 @@ const parts = (w: string): { t: string; hit: boolean }[] =>
   <div class="grid gap-x-6 lg:grid-cols-2">
   {
     groups.map((g) => (
-      <div class="mt-4">
+      <div class="mt-4 min-w-0">
         <h3 class="flex flex-wrap items-baseline gap-x-2 text-sm font-semibold text-ink-muted">
           <span>
             {g.title}
@@ -61,7 +61,7 @@ const parts = (w: string): { t: string; hit: boolean }[] =>
                 <span class="jp text-sm text-ink-faint" lang="ja">
                   {e.kana}
                 </span>
-                <span class="min-w-0 flex-1 truncate text-sm text-ink-muted">
+                <span class="min-w-0 flex-[1_1_4rem] truncate text-sm text-ink-muted">
                   {e.meaning_vi ?? <span class="italic text-ink-faint">{e.meaning_en}</span>}
                 </span>
                 {e.badge && <span class="shrink-0 text-xs text-ink-faint">{e.badge}</span>}
@@ -70,11 +70,11 @@ const parts = (w: string): { t: string; hit: boolean }[] =>
             return (
               <li>
                 {e.href ? (
-                  <a href={e.href} class="flex items-baseline gap-3 px-4 py-2.5 hover:bg-surface-sunken">
+                  <a href={e.href} class="flex flex-wrap items-baseline gap-x-3 px-4 py-2.5 hover:bg-surface-sunken">
                     {body}
                   </a>
                 ) : (
-                  <div class="flex items-baseline gap-3 px-4 py-2.5">{body}</div>
+                  <div class="flex flex-wrap items-baseline gap-x-3 px-4 py-2.5">{body}</div>
                 )}
               </li>
             );

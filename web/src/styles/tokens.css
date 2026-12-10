@@ -62,6 +62,64 @@
   --p-cat-6: #6a3fbf;
   --p-cat-7: #a8267a;
   --p-cat-8: #7a4a24;
+  /* Bóng đổ / lớp phủ — tách thành primitive để chế độ tối đặt lại được (plan/che-do-toi) */
+  --p-scrim: rgb(26 26 28 / 0.35);
+  --p-overlay: rgb(0 0 0 / 0.45);
+  --p-shadow-modal: 0 24px 64px rgb(0 0 0 / 0.25);
+  --p-shadow-popover: 0 8px 24px rgb(0 0 0 / 0.12);
+  --p-shadow-drag: 0 8px 24px rgb(26 26 28 / 0.15); /* thẻ đang kéo (vuốt flashcard) */
+  /* Hình mặt trời / mặt trăng của animation đổi giao diện (plan/che-do-toi Q7) — màu vật thể, như nhau ở hai chế độ */
+  --p-sun: #ffc23d;
+  --p-moon: #eef1fa;
+  --p-moon-shade: #c9d0e3;
+  /* Khung cảnh trên rèm (phương án B): trời đêm / trời ngày, sao, mây, sóng 青海波, núi Phú Sĩ */
+  --p-sky-night: #0b1532;
+  --p-sky-day: #cfe2ff;
+  --p-star: #fff6d8;
+  --p-cloud: #ffffff;
+  --p-wave-night: #17234d;
+  --p-fuji-night-top: #2a3566;
+  --p-fuji-night-base: #121833;
+  --p-fuji-night-snow: #c9d2ea;
+  --p-fuji-day-top: #7f95bd;
+  --p-fuji-day-base: #e8c4cc;
+
+  /* ---- Chế độ tối (plan/che-do-toi): "sumi" tối, không đen tuyệt đối. Tăng tương phản 1 bậc (user 2026-12-10):
+     thẻ/trang ≥ 1.19, viền/thẻ ≥ 1.7, ink-muted ≥ 10:1 trên thẻ. Áp qua khối html[data-theme="dark"] cuối file. */
+  --p-dark-canvas: #0c0c0f;
+  --p-dark-surface: #1f1f25;
+  --p-dark-sunken: #2a2a31;
+  --p-dark-line: #45454f;
+  --p-dark-line-strong: #55555f;
+  --p-dark-ink: #f7f7fa;
+  --p-dark-ink-muted: #cfcfd8;
+  --p-dark-ink-faint: #a0a0ab;
+  --p-dark-blue: #94aeff;
+  --p-dark-blue-strong: #b3c4ff;
+  --p-dark-blue-soft: #1b2547;
+  --p-dark-blue-line: #2b3a6b;
+  --p-dark-on-primary: #0d0f1a;
+  --p-dark-red: #ff4d57;
+  --p-dark-red-strong: #ff6b73;
+  --p-dark-red-soft: #3a1518;
+  --p-dark-green: #4cc38a;
+  --p-dark-yellow: #f0b54a;
+  --p-dark-yellow-soft: #3a2c0c;
+  --p-dark-wave: #171f3a;
+  --p-dark-scrim: rgb(0 0 0 / 0.55);
+  --p-dark-overlay: rgb(0 0 0 / 0.65);
+  --p-dark-shadow-modal: 0 24px 64px rgb(0 0 0 / 0.6);
+  --p-dark-shadow-popover: 0 8px 24px rgb(0 0 0 / 0.45);
+  --p-dark-shadow-drag: 0 8px 24px rgb(0 0 0 / 0.5);
+  /* Màu nét Kanji trên nền tối — tương phản ≥ 4.5:1 trên surface/sunken tối (test theme-tokens.test.ts) */
+  --p-cat-dark-1: #7f9cff;
+  --p-cat-dark-2: #4fd1dc;
+  --p-cat-dark-3: #4cc38a;
+  --p-cat-dark-4: #c5d34a;
+  --p-cat-dark-5: #f0a24a;
+  --p-cat-dark-6: #b293ff;
+  --p-cat-dark-7: #f07ac4;
+  --p-cat-dark-8: #d29a6b;
 }
 
 @theme {
@@ -92,6 +150,9 @@
   --color-primary-strong: var(--p-blue-800);
   --color-primary-soft: var(--p-blue-50);
   --color-primary-line: var(--p-blue-100);
+  /* Chữ / icon đặt TRÊN nền đặc (không dùng text-surface cho việc này: ở chế độ tối surface là xám đậm) */
+  --color-on-primary: var(--p-gray-0); /* trên bg-primary / bg-primary-strong */
+  --color-on-ink: var(--p-gray-0); /* trên bg-ink (tooltip đen) */
   --color-brand: var(--p-red-600); /* dấu nhận diện (logo) */
   --color-danger: var(--p-red-700);
   --color-danger-soft: var(--p-red-50);
@@ -120,7 +181,7 @@
   --color-fun-plum: var(--p-fun-plum);
   --color-fun-amber: var(--p-fun-amber);
   --color-fun-lime: var(--p-fun-lime);
-  --color-scrim: rgb(26 26 28 / 0.35); /* nền mờ sau menu trượt trên điện thoại */
+  --color-scrim: var(--p-scrim); /* nền mờ sau menu trượt trên điện thoại */
 }
 
 /* "static": luôn xuất biến dù không có class Tailwind nào dùng — component đọc qua var() trong style */
@@ -135,7 +196,71 @@
   --color-stroke-7: var(--p-cat-7);
   --color-stroke-8: var(--p-cat-8);
   /* Modal: nền che phía sau + bóng */
-  --color-overlay: rgb(0 0 0 / 0.45);
-  --shadow-modal: 0 24px 64px rgb(0 0 0 / 0.25);
-  --shadow-popover: 0 8px 24px rgb(0 0 0 / 0.12);
+  --color-overlay: var(--p-overlay);
+  --shadow-modal: var(--p-shadow-modal);
+  --shadow-popover: var(--p-shadow-popover);
+  --shadow-drag: var(--p-shadow-drag);
+  /* Animation đổi giao diện (Q7): đọc qua var() trong SVG / rèm do lib/theme-anim.ts tạo */
+  --color-sun: var(--p-sun);
+  --color-moon: var(--p-moon);
+  --color-moon-shade: var(--p-moon-shade);
+  /* Rèm của animation (Q7): màu nền trang của chế độ SẮP chuyển sang — cố định, không theo chế độ đang áp */
+  --color-curtain-dark: var(--p-dark-canvas);
+  --color-curtain-light: var(--p-gray-25);
+  --color-sky-night: var(--p-sky-night);
+  --color-sky-day: var(--p-sky-day);
+  --color-star: var(--p-star);
+  --color-cloud: var(--p-cloud);
+  --color-wave-night: var(--p-wave-night);
+  --color-wave-day: var(--p-blue-100);
+  --color-fuji-night-top: var(--p-fuji-night-top);
+  --color-fuji-night-base: var(--p-fuji-night-base);
+  --color-fuji-night-snow: var(--p-fuji-night-snow);
+  --color-fuji-day-top: var(--p-fuji-day-top);
+  --color-fuji-day-base: var(--p-fuji-day-base);
+  --color-fuji-day-snow: var(--p-gray-0);
+}
+
+/* ---------------------------------------------------------------- Chế độ tối (plan/che-do-toi)
+   data-theme do script đầu trang (THEME_BOOT, lib/storage.ts) gắn trước lần vẽ đầu; "Theo hệ thống" cũng quy ra
+   thuộc tính này → CSS không cần @media (prefers-color-scheme), token chỉ khai báo một lần.
+   Mọi semantic token màu ở @theme phải được đặt lại ở đây, trừ danh sách SAME_IN_BOTH trong theme-tokens.test.ts
+   (fun-*: chỉ dùng ở trang luôn sáng). */
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --color-canvas: var(--p-dark-canvas);
+  --color-surface: var(--p-dark-surface);
+  --color-surface-sunken: var(--p-dark-sunken);
+  --color-line: var(--p-dark-line);
+  --color-line-strong: var(--p-dark-line-strong);
+  --color-ink: var(--p-dark-ink);
+  --color-ink-muted: var(--p-dark-ink-muted);
+  --color-ink-faint: var(--p-dark-ink-faint);
+  --color-primary: var(--p-dark-blue);
+  --color-primary-strong: var(--p-dark-blue-strong);
+  --color-primary-soft: var(--p-dark-blue-soft);
+  --color-primary-line: var(--p-dark-blue-line);
+  --color-on-primary: var(--p-dark-on-primary);
+  --color-on-ink: var(--p-dark-canvas);
+  --color-brand: var(--p-dark-red);
+  --color-danger: var(--p-dark-red-strong);
+  --color-danger-soft: var(--p-dark-red-soft);
+  --color-success: var(--p-dark-green);
+  --color-notice: var(--p-dark-yellow);
+  --color-notice-soft: var(--p-dark-yellow-soft);
+  --color-pattern-wave: var(--p-dark-wave);
+  --color-pattern-gap: var(--p-dark-canvas);
+  --color-scrim: var(--p-dark-scrim);
+  --color-stroke-1: var(--p-cat-dark-1);
+  --color-stroke-2: var(--p-cat-dark-2);
+  --color-stroke-3: var(--p-cat-dark-3);
+  --color-stroke-4: var(--p-cat-dark-4);
+  --color-stroke-5: var(--p-cat-dark-5);
+  --color-stroke-6: var(--p-cat-dark-6);
+  --color-stroke-7: var(--p-cat-dark-7);
+  --color-stroke-8: var(--p-cat-dark-8);
+  --color-overlay: var(--p-dark-overlay);
+  --shadow-modal: var(--p-dark-shadow-modal);
+  --shadow-popover: var(--p-dark-shadow-popover);
+  --shadow-drag: var(--p-dark-shadow-drag);
 }

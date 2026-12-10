@@ -50,7 +50,7 @@ const btn = "rounded-md px-4 py-2 text-sm font-semibold";
   {items && <script type="application/json" data-quiz-items set:html={JSON.stringify(items)} />}
   {kindLabels && <script type="application/json" data-quiz-kinds set:html={JSON.stringify(kindLabels)} />}
 
-  <fieldset class="rounded-lg border border-line bg-surface px-4 pt-1 pb-3 text-sm text-ink-muted">
+  <fieldset class="min-w-0 rounded-lg border border-line bg-surface px-4 pt-1 pb-3 text-sm text-ink-muted">
     <legend class="px-1 text-xs text-ink-faint">
       Tùy chọn luyện tập
     </legend>
@@ -146,7 +146,7 @@ const btn = "rounded-md px-4 py-2 text-sm font-semibold";
 
   <div data-q="start-bar" class="mt-4 flex justify-end">
     <!-- disabled tới khi script gắn xong (runner bật) — bấm sớm lúc JS chưa tải sẽ không có tác dụng -->
-    <button type="button" data-q="start" class:list={[btn, "bg-primary px-6 text-surface hover:bg-primary-strong disabled:opacity-40"]} disabled>Bắt đầu →</button>
+    <button type="button" data-q="start" class:list={[btn, "bg-primary px-6 text-on-primary hover:bg-primary-strong disabled:opacity-40"]} disabled>Bắt đầu →</button>
   </div>
 
   <p data-q="loading" class="mt-6 hidden rounded-lg border border-line bg-surface p-6 text-center text-ink-muted">Đang tải câu hỏi…</p>
@@ -174,7 +174,7 @@ const btn = "rounded-md px-4 py-2 text-sm font-semibold";
             aria-expanded="false"
             aria-controls="q-info"
           >
-            <svg viewBox="0 0 20 20" class="size-[18px]" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <svg viewBox="0 0 20 20" class="size-[1.125rem]" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
               <circle cx="10" cy="10" r="8.2"></circle>
               <path d="M10 9v5" stroke-linecap="round"></path>
               <circle cx="10" cy="6.2" r="0.6" fill="currentColor"></circle>
@@ -210,7 +210,7 @@ const btn = "rounded-md px-4 py-2 text-sm font-semibold";
     <div data-q="finish-confirm" class="mt-3 flex flex-wrap items-center gap-2 rounded-md border border-primary-line bg-primary-soft px-3 py-2 text-sm" hidden>
       <span class="mr-auto text-ink">Kết thúc lượt? Đã làm <b data-q="done-count" class="tabular-nums">0</b> câu.</span>
       <button type="button" data-q="finish-cancel" class="rounded-md border border-line bg-surface px-3 py-1 text-ink hover:border-primary-line">Làm tiếp</button>
-      <button type="button" data-q="finish-ok" class="rounded-md bg-primary px-3 py-1 font-semibold text-surface hover:bg-primary-strong">Kết thúc</button>
+      <button type="button" data-q="finish-ok" class="rounded-md bg-primary px-3 py-1 font-semibold text-on-primary hover:bg-primary-strong">Kết thúc</button>
     </div>
 
     <p class="mt-4 text-center"><span data-q="prompt" class="font-bold text-ink"></span></p>
@@ -235,7 +235,7 @@ const btn = "rounded-md px-4 py-2 text-sm font-semibold";
         class="jp w-full rounded-md border border-line bg-surface px-3 py-3 text-center text-xl text-ink placeholder:text-base placeholder:text-ink-faint focus:border-primary focus:outline-2 focus:outline-primary disabled:bg-surface-sunken data-[state=right]:border-success data-[state=right]:text-success data-[state=wrong]:border-danger data-[state=wrong]:bg-danger-soft data-[state=wrong]:text-danger"
       />
       <div class="mt-2 flex justify-center gap-2">
-        <button type="submit" data-q="type-submit" class:list={[btn, "bg-primary text-surface hover:bg-primary-strong disabled:hidden"]}>Trả lời</button>
+        <button type="submit" data-q="type-submit" class:list={[btn, "bg-primary text-on-primary hover:bg-primary-strong disabled:hidden"]}>Trả lời</button>
         <button type="button" data-q="type-giveup" class:list={[btn, "border border-line text-ink hover:bg-primary-soft disabled:hidden"]}>Không biết</button>
       </div>
     </form>
@@ -250,7 +250,7 @@ const btn = "rounded-md px-4 py-2 text-sm font-semibold";
 
     <div class="mt-5 flex items-center justify-between gap-2">
       <p class="kbd-hint text-xs text-ink-faint" data-q="kbd-hint">Phím 1–4 để chọn · Enter: câu tiếp</p>
-      <button type="button" data-q="next" class:list={[btn, "ml-auto shrink-0 whitespace-nowrap bg-primary text-surface hover:bg-primary-strong disabled:invisible"]} disabled>Câu tiếp →</button>
+      <button type="button" data-q="next" class:list={[btn, "ml-auto shrink-0 whitespace-nowrap bg-primary text-on-primary hover:bg-primary-strong disabled:invisible"]} disabled>Câu tiếp →</button>
     </div>
   </section>
 
@@ -265,7 +265,7 @@ const btn = "rounded-md px-4 py-2 text-sm font-semibold";
     </div>
     <div class="mt-6 flex flex-wrap justify-center gap-2">
       <button type="button" data-q="retry" class:list={[btn, "hidden border border-primary text-primary hover:bg-primary-soft"]}>Làm lại câu sai</button>
-      <button type="button" data-q="restart" class:list={[btn, "bg-primary text-surface hover:bg-primary-strong"]}>Lượt mới</button>
+      <button type="button" data-q="restart" class:list={[btn, "bg-primary text-on-primary hover:bg-primary-strong"]}>Lượt mới</button>
       <button type="button" data-q="setup" class:list={[btn, "border border-line text-ink hover:bg-primary-soft"]}>Đổi tùy chọn</button>
     </div>
   </section>

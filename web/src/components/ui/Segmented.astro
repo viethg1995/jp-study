@@ -1,5 +1,7 @@
 ---
 // Nhóm nút chọn một (radio) dạng segmented — thuần CSS; trang/CSS đọc trạng thái qua :has(#id:checked).
+// Cỡ chữ Trung/Đại (html[data-fs], plan/co-chu): không vừa → nhóm nút xuống dòng dưới nhãn, dải liền vẫn không vừa thì
+// tự xuống dòng bên trong. Chỉ bật khi có data-fs để cỡ Tiểu giữ nguyên bố cục cũ.
 // Nhãn có class `seg-label` để khung chứa căn thẳng cột nhãn (vd bảng tùy chọn quiz).
 interface Option {
   id: string;
@@ -15,12 +17,12 @@ interface Props {
 }
 const { name, label, options, checked, wrap = false } = Astro.props;
 // label `relative`: input sr-only (position: absolute) neo trong nút, không tràn ngang trang
-const item = "relative cursor-pointer px-3 py-1 whitespace-nowrap has-checked:bg-primary has-checked:text-surface has-focus-visible:outline-2 has-focus-visible:outline-primary";
+const item = "relative cursor-pointer px-3 py-1 whitespace-nowrap has-checked:bg-primary has-checked:text-on-primary has-focus-visible:outline-2 has-focus-visible:outline-primary";
 ---
 
-<div class:list={["flex gap-3", wrap ? "items-baseline" : "items-center"]} role="radiogroup" aria-label={label}>
+<div class:list={["flex gap-x-3 gap-y-1.5 [html[data-fs]_&]:flex-wrap", wrap ? "items-baseline" : "items-center"]} role="radiogroup" aria-label={label}>
   <span class="seg-label shrink-0">{label}:</span>
-  <div class:list={wrap ? "flex flex-wrap gap-1.5" : "inline-flex overflow-hidden rounded-md border border-line"}>
+  <div class:list={wrap ? "flex flex-wrap gap-1.5" : "inline-flex overflow-hidden rounded-md border border-line [html[data-fs]_&]:flex-wrap"}>
     {
       options.map((o) => (
         <label class:list={[item, wrap && "rounded-md border border-line has-checked:border-primary"]}>

@@ -18,7 +18,7 @@ from pydantic import BaseModel
 from jp_pipeline.dictionaries import KanjiInfo
 from jp_pipeline.schemas import KanjiEntry, KanjiLessonRef, Radical, VocabEntry
 from jp_pipeline.transform.vocab_auto import cjk_chars, kanji_forms, normalize_han_viet
-from jp_pipeline.transform.vocab_text import join_senses
+from jp_pipeline.transform.vocab_text import capitalize_vi, join_senses
 
 # Số nét theo nhóm bộ thủ Khang Hy (chuẩn): (bộ đầu, bộ cuối, số nét)
 KANGXI_STROKE_RANGES = [
@@ -308,7 +308,7 @@ def build_kanji(
                 char=ch,
                 han_viet=hv,
                 han_viet_source=hv_src,  # type: ignore[arg-type]
-                meaning_vi=meaning,
+                meaning_vi=capitalize_vi(meaning) if meaning else None,
                 meaning_vi_source=m_src,  # type: ignore[arg-type]
                 meanings_en=info.meanings_en if info else [],
                 on=info.on if info else [],
