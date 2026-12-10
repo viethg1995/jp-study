@@ -55,13 +55,39 @@ def join_senses(meaning: str) -> str:
     return SENSE_SEP.join(_split_top(meaning))
 
 
+def _capitalize_one(s: str) -> str:
+    """Viết hoa chữ cái đầu của một cụm nghĩa. Mở đầu bằng '(' / '[' → hoa chữ đầu bên trong ('(Tôi) đến từ ～').
+    Mở đầu bằng ～, số hay ký hiệu khác → giữ nguyên ('～ tuổi', '2,3 ngày')."""
+    i = 1 if s[:1] in "([" else 0
+    if i < len(s) and s[i].isalpha() and s[i].islower():
+        return s[:i] + s[i].upper() + s[i + 1:]
+    return s
+
+
+def capitalize_vi(meaning: str) -> str:
+    """Viết hoa chữ cái đầu MỖI cụm nghĩa cách bằng ' / ' (bỏ qua ' / ' trong () hoặc []):
+    'ngày, mặt trời / nhật bản' → 'Ngày, mặt trời / Nhật bản'. Chỉ đổi chữ đầu, phần còn lại giữ nguyên."""
+    parts, depth, start = [], 0, 0
+    for i, ch in enumerate(meaning):
+        if ch in "([":
+            depth += 1
+        elif ch in ")]":
+            depth = max(0, depth - 1)
+        elif depth == 0 and meaning.startswith(SENSE_SEP, i):
+            parts.append(meaning[start:i])
+            start = i + len(SENSE_SEP)
+    parts.append(meaning[start:])
+    return SENSE_SEP.join(_capitalize_one(p) for p in parts)
+
+
 def split_senses(meaning: str) -> list[Sense]:
+    """Nghĩa → senses; text mỗi nghĩa viết hoa chữ đầu (capitalize_vi), ngữ cảnh giữ nguyên."""
     out: list[Sense] = []
     for part in _split_top(meaning):
         m = _TRAILING_CONTEXT.match(part)
         if m:
             ctx = ", ".join(c.strip() for c in re.findall(r"\[([^\[\]]*)\]", m.group("ctx")) if c.strip())
-            out.append(Sense(text=m.group("text").strip(), context=ctx or None))
+            out.append(Sense(text=capitalize_vi(m.group("text").strip()), context=ctx or None))
         else:
-            out.append(Sense(text=part, context=None))
+            out.append(Sense(text=capitalize_vi(part), context=None))
     return out
