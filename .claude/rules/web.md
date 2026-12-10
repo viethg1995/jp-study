@@ -12,6 +12,7 @@ paths:
 - **Astro ghim 7.3.8** (bản 7.4+ đòi Node ≥ 22.23.4, máy đang Node 22.21). Nâng Node rồi mới nâng Astro.
 - Schema zod ở `web/src/lib/schemas.ts` (chỉ import `astro/zod`, để Node chạy được gate) phải khớp `schemas.py` — `npm run check:schema` so với `data/_schema/`; gate **không** so ràng buộc (min/max/regex) và danh sách `POS_CODES`, phần đó vẫn phải tự giữ khớp. `content.config.ts` chỉ khai báo collection. Parser ruby ở `web/src/lib/ruby.ts` phải khớp `transform/examples.py`.
 - **SEO:** mỗi trang truyền `description` cho `Base` (trang động tự soạn từ dữ liệu, cắt bằng `clip()` ở `lib/seo.ts`); `Base` tự sinh canonical (bỏ query), Open Graph, favicon. Mỗi trang đúng một `<h1>`. `sitemap.xml` do integration trong `astro.config.mjs` ghi lúc build (bỏ 404 và endpoint `.json`); `robots.txt` ở `pages/robots.txt.ts`. Trang không cần index → `noindex`.
+- **Cỡ chữ** (plan/co-chu): kích thước chữ / khung viết bằng `rem` / `em`, px chỉ cho viền, outline, bóng (đổi `font-size` của `<html>` thì cả trang to theo). `clamp(a, Nvw, b)` → `clamp(a-rem, calc(Nvw * var(--fs)), b-rem)`. Media query viết bằng `rem` (luôn tính theo 16px, không theo cỡ chữ chọn). Khối nhiều cột cần gập khi chữ to → container query (`@container` + `@xs:`…). CSS chỉ riêng cho cỡ lớn → `html[data-fs] …`. CornerDock (nút nổi + popup cỡ chữ) giữ cỡ gốc ở mọi thiết bị, header giữ cỡ gốc trên điện thoại (`zoom: calc(1 / var(--fs))`). `<fieldset>` chứa hàng flex → thêm `min-w-0`.
 - Công tắc hiển thị (ẩn furigana, che bản dịch, lọc chờ duyệt) làm bằng CSS `:has()` + checkbox — không cần JS.
 - Stack: script thường (tương tác), Tailwind CSS, Pagefind (tìm kiếm), `@vite-pwa/astro` (offline), `localStorage` (trạng thái).
 
@@ -23,6 +24,7 @@ Mọi truy cập `localStorage`/`sessionStorage` đi qua `src/lib/storage.ts`. M
 |-----|----------|
 | `jp:quiz:wrong` | Câu quiz hay sai (Q10): `{"v":1,"items":{"<id câu>":{"w":số lần sai,"s":số lần đúng liên tiếp,"t":giây}}}` — mọi trang quiz dùng chung; đúng 3 lần liên tiếp → xóa; tối đa 1.000 câu (`lib/quiz/wrong.ts`) |
 | `jp:known` | **sessionStorage** — từ / chữ đã thuộc của bài flashcard đang mở (nút "Đã thuộc" ở chế độ Từng thẻ, từ vựng và Kanji, script `components/ui/card-deck.ts`): `{"v":1,"lesson":"vocabulary/n3/1","items":["n3-001",…]}` (Kanji: `"lesson":"kanji/n5/gt-3","items":["k-日",…]`). Chỉ giữ khi tải lại trang (F5); mọi cách vào trang khác (link, Back, bài khác) → reset rỗng (`lib/known.ts`) |
+| `jp:font-scale` | Cỡ chữ toàn site ([plan/co-chu](../../plan/co-chu/README.md)): `"s"` Tiểu · `"m"` Trung · `"l"` Đại; thiếu/lạ → Tiểu. Script đầu trang `FONT_SCALE_BOOT` (trong `lib/storage.ts`, nhúng inline ở `Base.astro`) gắn `<html data-fs>` trước khi vẽ; đọc/ghi qua `lib/font-scale.ts`, nút "Aa" trong CornerDock |
 | `jp:probe` | Khóa tạm để thử localStorage có dùng được không (`storageAvailable`, ghi rồi xóa ngay) |
 
 ## Lệnh

@@ -39,7 +39,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
   {
     groups.map((g) => (
-      <section id={`net-${g.strokes}`} class="mt-8 scroll-mt-20">
+      <section id={`net-${g.strokes}`} class="@container mt-8 scroll-mt-20">
         <div class="flex items-baseline justify-between gap-3">
           <h2 class="text-lg font-bold">
             {g.strokes} nét <span class="text-sm font-normal text-ink-faint">· {g.items.length} bộ</span>
@@ -48,7 +48,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
             Luyện tập →
           </a>
         </div>
-        <ul class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+        <ul class="mt-3 grid grid-cols-1 gap-2 @xs:grid-cols-2 @xl:grid-cols-3 @3xl:grid-cols-4">
           {g.items.map((r) => {
             const d = info.get(r.number);
             const n = d?.total ?? 0;

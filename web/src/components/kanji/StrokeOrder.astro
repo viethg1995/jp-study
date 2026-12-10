@@ -66,7 +66,7 @@ const color = (i: number): string => `var(--color-stroke-${(i % 8) + 1})`;
               <path d={cur.d} class="so-cur" />
               {p && <circle cx={p[0]} cy={p[1]} r="5" class="so-dot" />}
             </svg>
-            <span class="block text-center text-[11px] text-ink-faint">{i + 1}</span>
+            <span class="block text-center text-[0.6875rem] text-ink-faint">{i + 1}</span>
           </li>
         );
       })

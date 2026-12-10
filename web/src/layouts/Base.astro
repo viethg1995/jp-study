@@ -4,6 +4,7 @@
 import Sidebar from "../components/layout/Sidebar.astro";
 import CornerDock from "../components/layout/CornerDock.astro";
 import { DEFAULT_DESCRIPTION, SITE_NAME, clip } from "../lib/seo";
+import { FONT_SCALE_BOOT } from "../lib/storage";
 import "../styles/global.css";
 // CSS @font-face của Noto Sans JP (~200 KB) tách thành file riêng, nạp KHÔNG chặn render.
 // Nếu gộp vào bundle chung thì trình duyệt phải tải xong mới vẽ trang. Lý do dùng font tĩnh: xem fonts.css.
@@ -37,6 +38,8 @@ const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION as string | undefined;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Cỡ chữ đã chọn (jp:font-scale) → <html data-fs> trước khi vẽ, tránh nháy chữ nhỏ rồi mới to (plan/co-chu) -->
+    <script is:inline set:html={FONT_SCALE_BOOT} />
     <title>{pageTitle}</title>
     <meta name="description" content={desc} />
     {noindex && <meta name="robots" content="noindex" />}

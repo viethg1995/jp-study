@@ -96,7 +96,7 @@ const chip =
   <div id="cf-root" data-kind="all" data-src={`${base}/chia-the/${GROUP_SLUG[group]}/`}>
   {
     sections.map((s) => (
-      <section id={s.id} class="cf-section mt-6 scroll-mt-20 sm:scroll-mt-36" style={`contain-intrinsic-size: auto ${s.items.length * 70 + 30}px`}>
+      <section id={s.id} class="cf-section mt-6 scroll-mt-20 sm:scroll-mt-36" style={`contain-intrinsic-size: auto ${(s.items.length * 70 + 30) / 16}rem`}>
         <h2 class="mb-2 text-sm font-semibold text-ink-muted">{s.title}</h2>
         <ul class="divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface">
           {s.items.map((e) => (

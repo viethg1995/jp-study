@@ -50,7 +50,7 @@ const btn = "rounded-md px-4 py-2 text-sm font-semibold";
   {items && <script type="application/json" data-quiz-items set:html={JSON.stringify(items)} />}
   {kindLabels && <script type="application/json" data-quiz-kinds set:html={JSON.stringify(kindLabels)} />}
 
-  <fieldset class="rounded-lg border border-line bg-surface px-4 pt-1 pb-3 text-sm text-ink-muted">
+  <fieldset class="min-w-0 rounded-lg border border-line bg-surface px-4 pt-1 pb-3 text-sm text-ink-muted">
     <legend class="px-1 text-xs text-ink-faint">
       Tùy chọn luyện tập
     </legend>
@@ -174,7 +174,7 @@ const btn = "rounded-md px-4 py-2 text-sm font-semibold";
             aria-expanded="false"
             aria-controls="q-info"
           >
-            <svg viewBox="0 0 20 20" class="size-[18px]" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <svg viewBox="0 0 20 20" class="size-[1.125rem]" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
               <circle cx="10" cy="10" r="8.2"></circle>
               <path d="M10 9v5" stroke-linecap="round"></path>
               <circle cx="10" cy="6.2" r="0.6" fill="currentColor"></circle>

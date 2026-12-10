@@ -74,3 +74,14 @@ export async function backToSetup(page: Page): Promise<void> {
   await page.locator('[data-q="setup"]').click();
   await expect(page.locator('[data-q="start"]')).toBeVisible();
 }
+
+/** Đặt cỡ chữ trước khi trang tải — như người dùng đã chọn từ lần trước (plan/co-chu). */
+export async function presetFontScale(page: Page, fs: "s" | "m" | "l"): Promise<void> {
+  await page.addInitScript((v) => localStorage.setItem("jp:font-scale", v), fs);
+}
+
+/** Cả trang không cuộn ngang (bảng cuộn ngang bên trong khung vẫn được phép). */
+export async function expectNoHorizontalScroll(page: Page, where = ""): Promise<void> {
+  const [sw, cw] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+  expect(sw, `cuộn ngang ${where}`).toBeLessThanOrEqual(cw);
+}

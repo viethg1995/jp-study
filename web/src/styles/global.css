@@ -6,8 +6,45 @@
 }
 
 html {
+  --fs: 1; /* hệ số cỡ chữ (plan/co-chu): Q2 đổi theo data-fs; nhân vào vw trong clamp() để chữ to theo */
   font-family: var(--font-sans);
   -webkit-text-size-adjust: 100%;
+}
+
+/* Cỡ chữ 小 Tiểu / 中 Trung / 大 Đại (plan/co-chu). data-fs do script đầu trang (FONT_SCALE_BOOT, lib/storage.ts) gắn
+   trước lần vẽ đầu tiên. Mọi cỡ chữ/khung tính bằng rem nên đổi font-size của <html> là cả trang to theo.
+   Hệ số CHỈ đặt ở đây; dùng % để vẫn theo cỡ chữ mặc định người dùng chỉnh trong trình duyệt.
+   Điện thoại (< 40rem) giảm bậc để màn 375px không phải cuộn ngang. */
+html[data-fs="m"] {
+  --fs: 1.2;
+  font-size: 120%;
+}
+html[data-fs="l"] {
+  --fs: 1.4;
+  font-size: 140%;
+}
+/* Cụm nút nổi góc phải dưới (CornerDock: Aa + popup chọn cỡ chữ, Liên hệ, Mời cà phê, Lên đầu) giữ cỡ gốc ở MỌI
+   thiết bị — đổi cỡ chữ chỉ đổi menu + nội dung (user chốt 2026-12-10). */
+.corner-dock {
+  zoom: calc(1 / var(--fs));
+}
+/* Điện thoại: header cũng giữ cỡ gốc — to theo chữ thì header xuống 3 dòng.
+   --header-h đổi theo để menu trượt / vị trí cuộn vẫn khớp header. */
+@media (max-width: 39.99rem) {
+  body > header {
+    zoom: calc(1 / var(--fs));
+  }
+  html[data-fs] {
+    --header-h: calc(3.5rem / var(--fs) + 1px);
+  }
+  html[data-fs="m"] {
+    --fs: 1.15;
+    font-size: 115%;
+  }
+  html[data-fs="l"] {
+    --fs: 1.25;
+    font-size: 125%;
+  }
 }
 
 body {
@@ -61,14 +98,14 @@ ruby rt {
 .headword .hw-kanji,
 body:has(#focus-kana:checked) .headword .hw-kana {
   order: 1;
-  font-size: 28px;
+  font-size: 1.75rem;
   font-weight: 700;
   color: var(--color-ink);
 }
 .headword .hw-kana,
 body:has(#focus-kana:checked) .headword .hw-kanji {
   order: 0;
-  font-size: 14px;
+  font-size: 0.875rem;
   font-weight: 400;
   color: var(--color-ink-faint);
 }
@@ -78,11 +115,11 @@ body:has(#focus-kana:checked) .headword .hw-kanji {
   position: relative;
   display: inline-block;
   min-width: 2rem;
-  padding: 1px 6px;
+  padding: 0.0625rem 0.375rem;
   border: 1px solid var(--color-line);
-  border-radius: 4px;
-  font-size: 11px;
-  line-height: 16px;
+  border-radius: 0.25rem;
+  font-size: 0.6875rem;
+  line-height: 1rem;
   text-align: center;
   color: var(--color-ink-faint);
   cursor: help;
@@ -90,14 +127,14 @@ body:has(#focus-kana:checked) .headword .hw-kanji {
 .tip::after {
   content: attr(data-tip);
   position: absolute;
-  top: calc(100% + 6px);
+  top: calc(100% + 0.375rem);
   right: 0;
   z-index: 20;
-  padding: 4px 8px;
-  border-radius: 4px;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
   background: var(--color-ink);
   color: var(--color-surface);
-  font-size: 12px;
+  font-size: 0.75rem;
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
@@ -146,7 +183,7 @@ body:has(#view-single:checked) .word-list {
    Nội dung mặt sau dài quá thì cuộn bên trong thẻ (.card-back). */
 body:has(#view-single:checked) .word-card {
   display: none;
-  height: clamp(24rem, 62vh, 34rem);
+  height: clamp(24rem, calc(62vh * var(--fs)), 34rem); /* × --fs: cỡ chữ lớn → thẻ cao theo (plan/co-chu) */
 }
 /* Thẻ đang xem: có JS → .is-current (đổi bằng history.pushState, KHÔNG cuộn trang);
    không JS → :target theo URL #id (chưa chọn → thẻ đầu tiên). */
@@ -158,6 +195,24 @@ body:has(#view-single:checked) .word-list.js-cards .word-card.is-current {
 body:has(#view-single:checked) .card-nav {
   display: flex;
   margin-top: auto; /* đẩy nút xuống đáy thẻ → vị trí nút cố định khi chuyển thẻ */
+}
+/* Điện thoại + cỡ chữ Trung/Đại (plan/co-chu Q4): 3 khối không vừa một hàng → "Đã thuộc · 1 / N" lên hàng riêng,
+   Trước / Sau chia đôi hàng dưới. */
+@media (max-width: 39.99rem) {
+  html[data-fs] .card-nav {
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+  }
+  html[data-fs] .card-nav > div {
+    order: -1;
+    flex: 1 0 100%;
+    flex-direction: row;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+  html[data-fs] .card-nav > a {
+    flex: 1 1 0;
+  }
 }
 
 /* ---------------------------------------------------------------- Thẻ 2 mặt (chỉ ở chế độ Từng thẻ)
@@ -200,11 +255,11 @@ body:has(#view-single:checked) .card-front .headword {
 body:has(#view-single:checked) .headword .hw-solo,
 body:has(#view-single:checked) .headword .hw-kanji,
 body:has(#view-single:checked):has(#focus-kana:checked) .headword .hw-kana {
-  font-size: clamp(44px, 12vw, 56px); /* PC 56px; điện thoại ~44px như cũ để từ dài không tràn thẻ */
+  font-size: clamp(2.75rem, calc(12vw * var(--fs)), 3.5rem); /* PC 56px; điện thoại ~44px như cũ để từ dài không tràn thẻ */
 }
 body:has(#view-single:checked) .headword .hw-kana,
 body:has(#view-single:checked):has(#focus-kana:checked) .headword .hw-kanji {
-  font-size: clamp(18px, 4.8vw, 22px);
+  font-size: clamp(1.125rem, calc(4.8vw * var(--fs)), 1.375rem);
 }
 body:has(#view-single:checked) .card-back {
   transform: rotateY(180deg);
@@ -225,7 +280,7 @@ body:has(#view-single:checked) .card-back {
 }
 body:has(#view-single:checked) .card-back .back-meaning {
   margin-top: auto; /* cùng .flip-hint margin-top:auto → khối nội dung nằm giữa thẻ */
-  font-size: clamp(22px, 6vw, 29px);
+  font-size: clamp(1.375rem, calc(6vw * var(--fs)), 1.8125rem);
   font-weight: 700;
   line-height: 1.35;
 }
@@ -235,18 +290,18 @@ body:has(#view-single:checked) .card-back .back-meaning > span {
 }
 body:has(#view-single:checked) .card-back .back-hv {
   margin-top: 0.5rem;
-  font-size: clamp(15px, 4.2vw, 20px);
+  font-size: clamp(0.9375rem, calc(4.2vw * var(--fs)), 1.25rem);
 }
 body:has(#view-single:checked) .card-back .example {
   margin-top: 1.25rem;
   padding-top: 1.25rem;
 }
 body:has(#view-single:checked) .card-back .example-jp {
-  font-size: clamp(22px, 6vw, 34px);
+  font-size: clamp(1.375rem, calc(6vw * var(--fs)), 2.125rem);
 }
 body:has(#view-single:checked) .card-back .example-vi {
   margin-top: 0.25rem;
-  font-size: clamp(17px, 4.5vw, 28px);
+  font-size: clamp(1.0625rem, calc(4.5vw * var(--fs)), 1.75rem);
 }
 body:has(#view-single:checked) .flip-hint {
   display: block;
@@ -290,7 +345,7 @@ body:has(#view-single:checked) .word-list .word-card.swipe-ghost {
    Dùng chung khung thẻ từ vựng ở trên. Mặt sau Từng thẻ: đầu thẻ căn giữa, khối thông tin căn trái rộng cố định
    ở giữa thẻ → On/Kun và các từ ví dụ thẳng mép, không lệch dòng. */
 .kanji-card .headword .kanji-char {
-  font-size: 56px;
+  font-size: 3.5rem;
   font-weight: 500;
   line-height: 1.1;
 }
@@ -302,7 +357,7 @@ body:has(#view-single:checked) .word-list .word-card.swipe-ghost {
   display: none; /* Lưới: chữ đã ở mặt trước */
 }
 body:has(#view-single:checked) .kanji-card .headword .kanji-char {
-  font-size: clamp(96px, 30vw, 150px);
+  font-size: clamp(6rem, calc(30vw * var(--fs)), 9.375rem);
 }
 body:has(#view-single:checked) .kanji-card .card-front .headword {
   padding-inline: 0;
@@ -316,17 +371,17 @@ body:has(#view-single:checked) .kanji-card .kanji-head {
 }
 body:has(#view-single:checked) .kanji-card .kanji-back-char {
   display: block;
-  font-size: clamp(44px, 12vw, 56px);
+  font-size: clamp(2.75rem, calc(12vw * var(--fs)), 3.5rem);
   line-height: 1.15;
 }
 body:has(#view-single:checked) .kanji-card .kanji-hv {
   margin-top: 0.25rem;
-  font-size: clamp(24px, 6.5vw, 30px);
+  font-size: clamp(1.5rem, calc(6.5vw * var(--fs)), 1.875rem);
   line-height: 1.3;
 }
 body:has(#view-single:checked) .kanji-card .kanji-mean {
   margin-top: 0.125rem;
-  font-size: clamp(16px, 4.3vw, 19px);
+  font-size: clamp(1rem, calc(4.3vw * var(--fs)), 1.1875rem);
 }
 body:has(#view-single:checked) .kanji-card .kanji-info {
   width: 100%;
@@ -334,7 +389,7 @@ body:has(#view-single:checked) .kanji-card .kanji-info {
   margin-top: 1.5rem;
   margin-inline: auto;
   text-align: left;
-  font-size: clamp(15px, 4vw, 17px);
+  font-size: clamp(0.9375rem, calc(4vw * var(--fs)), 1.0625rem);
 }
 
 /* Cột phải + hình động cách viết chỉ dùng ở bố cục 2 cột bên dưới */
@@ -383,7 +438,7 @@ body:has(#view-single:checked) .kanji-card .kanji-info {
     padding: 1rem;
   }
   body:has(#view-single:checked) .kanji-card .kanji-back-char {
-    font-size: 72px;
+    font-size: 4.5rem;
   }
   /* Có dữ liệu nét → hình động cách viết thay chữ tĩnh */
   body:has(#view-single:checked) .kanji-card .kanji-anim {
@@ -413,7 +468,7 @@ body:has(#view-single:checked) .kanji-card .kanji-info {
     display: none;
   }
   body:has(#view-single:checked) .kanji-card .kanji-detail {
-    font-size: 14px;
+    font-size: 0.875rem;
   }
   /* Khung phải: MỘT lưới chung cho mọi nhóm âm (nhóm + hàng dùng display: contents) → cột từ / cách đọc / nghĩa
      thẳng hàng giữa nhóm On và Kun. Tiêu đề nhóm = dải nền xám nhạt trải hết bề ngang khung, kẻ ngang trên/dưới. */
@@ -426,7 +481,7 @@ body:has(#view-single:checked) .kanji-card .kanji-info {
     max-height: 100%;
     overflow-y: auto; /* phòng chữ có nhiều nhóm âm — thẻ không cao thêm */
     padding: 0 1rem;
-    font-size: 17px;
+    font-size: 1.0625rem;
   }
   /* Bảng ví dụ: mỗi dòng kẻ dưới; dòng cuối mỗi nhóm không kẻ (dải tiêu đề nhóm kế tiếp / viền khung đã có) */
   body:has(#view-single:checked) .kanji-card .kanji-group-rows > span {
@@ -449,7 +504,7 @@ body:has(#view-single:checked) .kanji-card .kanji-info {
     padding: 0.25rem 1rem;
     border-block: 1px solid var(--color-line);
     background: var(--color-surface-sunken);
-    font-size: 13px;
+    font-size: 0.8125rem;
   }
   body:has(#view-single:checked) .kanji-card .kanji-group:first-child .kanji-group-title {
     margin-top: 0;
@@ -528,7 +583,7 @@ body:has(#toggle-vi:checked) .example-vi.is-revealed {
   position: sticky;
   top: var(--header-h);
   flex-shrink: 0;
-  width: 15rem;
+  width: min(15rem, 280px); /* cỡ chữ Trung/Đại: chữ menu to theo nhưng menu rộng tối đa 280px, chừa chỗ nội dung (plan/co-chu Q4) */
   height: calc(100vh - var(--header-h));
   overflow-y: auto;
   border-right: 1px solid var(--color-line);
@@ -592,7 +647,7 @@ body:has(#toggle-vi:checked) .example-vi.is-revealed {
   border: 1px solid var(--color-line);
   border-radius: 0.25rem;
   color: var(--color-ink-faint);
-  font-size: 10px;
+  font-size: 0.625rem;
   font-weight: 400;
 }
 .nav-children {
@@ -667,7 +722,7 @@ body:has(#nav-open:focus-visible) .nav-burger {
   display: none;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 48rem) {
   /* CSS ngoài layer đè class md:hidden của Tailwind → ẩn ☰ tại đây */
   .nav-burger {
     display: none;
@@ -683,7 +738,7 @@ body:has(#nav-open:focus-visible) .nav-burger {
   }
 }
 
-@media (max-width: 767.98px) {
+@media (max-width: 47.99rem) {
   .sidebar {
     position: fixed;
     bottom: 0;

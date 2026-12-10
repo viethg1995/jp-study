@@ -5,7 +5,14 @@
 export const KEYS = {
   quizWrong: "jp:quiz:wrong", // câu quiz hay sai (Q10): JSON lib/quiz/wrong.ts
   known: "jp:known", // sessionStorage — từ đã thuộc của bài từ vựng đang mở: JSON lib/known.ts
+  fontScale: "jp:font-scale", // cỡ chữ toàn site: "s" | "m" | "l" (lib/font-scale.ts, plan/co-chu)
 } as const;
+
+/** Script chạy inline trong <head> (Base.astro) TRƯỚC lần vẽ đầu tiên: gắn <html data-fs> từ jp:font-scale → không nháy chữ.
+ *  Viết thành chuỗi ở đây vì script inline không import được module và chỉ file này được dùng localStorage (gate E1).
+ *  Key viết thẳng (gate E2/E3 đọc được); test font-scale.test.ts giữ nó khớp KEYS.fontScale. */
+export const FONT_SCALE_BOOT =
+  "try{var v=localStorage.getItem('jp:font-scale');if(v==='m'||v==='l')document.documentElement.dataset.fs=v}catch(e){}";
 
 /** Thử ghi/xóa một key tạm: false khi bị chặn (chế độ riêng tư chặn hẳn, iframe…) → tính năng cần lưu thì ẩn đi. */
 export function storageAvailable(): boolean {
