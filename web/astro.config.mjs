@@ -1,5 +1,5 @@
 // @ts-check
-import { readFileSync, readdirSync, unlinkSync, writeFileSync } from "node:fs";
+import { cpSync, createReadStream, existsSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
@@ -74,6 +74,42 @@ function fontsWoff2Only() {
   };
 }
 
+/**
+ * Audio TTS từ vựng (plan/audio-tu-vung): file sinh trong pipeline ở data/audio/vocab/ (không chép vào public/
+ * để khỏi trùng file trong git). Build: copy sang dist/audio/vocab/. Dev: phục vụ trực tiếp từ data/.
+ * @returns {import("astro").AstroIntegration}
+ */
+function vocabAudio() {
+  const src = fileURLToPath(new URL("../data/audio/vocab/", import.meta.url));
+  return {
+    name: "jp-vocab-audio",
+    hooks: {
+      "astro:server:setup": ({ server }) => {
+        const prefix = `${BASE.replace(/\/?$/, "/")}audio/vocab/`;
+        server.middlewares.use((req, res, next) => {
+          const url = (req.url ?? "").split("?")[0] ?? "";
+          if (!url.startsWith(prefix)) return next();
+          const name = decodeURIComponent(url.slice(prefix.length));
+          const file = join(src, name);
+          if (!/^[\w-]+\.mp3$/.test(name) || !existsSync(file)) return next();
+          res.setHeader("Content-Type", "audio/mpeg");
+          res.setHeader("Content-Length", String(statSync(file).size));
+          createReadStream(file).pipe(res);
+        });
+      },
+      "astro:build:done": ({ dir, logger }) => {
+        if (!existsSync(src)) {
+          logger.warn("không có data/audio/vocab/ — bỏ qua audio");
+          return;
+        }
+        const out = join(fileURLToPath(dir), "audio", "vocab");
+        cpSync(src, out, { recursive: true, filter: (p) => !/\.(?!mp3$)[^/\\]+$/.test(p) });
+        logger.info(`audio: copy ${readdirSync(out).length} file mp3`);
+      },
+    },
+  };
+}
+
 export default defineConfig({
   site: SITE,
   base: BASE,
@@ -81,7 +117,7 @@ export default defineConfig({
   // Tải trước trang đích khi rê chuột/focus vào link nội bộ → chuyển trang gần như tức thì.
   // "hover" (không dùng "viewport"): sidebar có nhiều link, tải hết sẽ tốn băng thông trên mobile.
   prefetch: { prefetchAll: true, defaultStrategy: "hover" },
-  integrations: [sitemap(), fontsWoff2Only()],
+  integrations: [sitemap(), fontsWoff2Only(), vocabAudio()],
   vite: {
     plugins: [tailwindcss()],
   },

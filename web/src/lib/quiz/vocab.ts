@@ -4,8 +4,10 @@
 //   v-mean  {先生|せんせい} → nghĩa     nhiễu: nghĩa từ cùng từ loại, bài gần nhất
 //   v-word  nghĩa → {先生|せんせい}     nhiễu: từ cùng từ loại; từ đồng nghĩa vào "Cũng đúng"
 //   v-hv    学生 → HỌC SINH            nhiễu: âm Hán-Việt từ có chung chữ, cùng số âm tiết
+//   v-listen nghe audio → nghĩa       chỉ từ có file mp3 (plan/audio-tu-vung Q4); nghĩa của từ đồng âm vào "Cũng đúng"
 //   v-cloze câu ví dụ có chỗ trống     từ đích giữ nguyên dạng (Q4-2) hoặc đã chia (Q4b: nhiễu = từ khác cùng thể
 //                                      + dạng chia sai của chính từ); gợi ý = câu dịch
+import { speechFromKana } from "../audio";
 import { parseRuby } from "../ruby";
 import type { VocabEntry, VocabExample } from "../schemas";
 import { badForms, type ConjRow, type ConjTable, shownText as conjText } from "./conjugation";
@@ -18,9 +20,9 @@ import { type DeckIssue, finalizeDeck, leaks, rubyForms } from "./validate";
 export type VocabLevel = "n5" | "n4" | "n3";
 export const VOCAB_LEVELS: readonly VocabLevel[] = ["n5", "n4", "n3"];
 /** Chữ trên URL / tên file → kind. */
-export const VOCAB_KINDS = { doc: "v-read", nghia: "v-mean", tu: "v-word", hv: "v-hv", dien: "v-cloze" } as const;
+export const VOCAB_KINDS = { doc: "v-read", nghia: "v-mean", tu: "v-word", hv: "v-hv", dien: "v-cloze", nghe: "v-listen" } as const;
 export type VocabKindSlug = keyof typeof VOCAB_KINDS;
-export const VOCAB_KIND_LABEL: Record<VocabKindSlug, string> = { doc: "Đọc", nghia: "Nghĩa", tu: "Từ", hv: "Hán-Việt", dien: "Điền từ" };
+export const VOCAB_KIND_LABEL: Record<VocabKindSlug, string> = { doc: "Đọc", nghia: "Nghĩa", tu: "Từ", hv: "Hán-Việt", dien: "Điền từ", nghe: "Nghe" };
 /** Khoảng bài mỗi cấp (D6): N5 = Minna 1–25, N4 = Minna 26–50, N3 = sách N3 1–14. */
 export const LEVEL_LESSONS: Record<VocabLevel, { from: number; to: number; label: string }> = {
   n5: { from: 1, to: 25, label: "N5" },
@@ -311,6 +313,43 @@ function hvItems(level: VocabLevel, mine: readonly VocabEntry[]): QuizItem[] {
       answer,
       accepted: [],
       pool,
+    };
+  });
+}
+
+/** Nghe → chọn nghĩa. Chỉ từ có audio (`audioIds`). Từ đồng âm (cùng kana: はし 橋/箸) nghe không phân biệt được
+ *  → nghĩa của chúng vào "Cũng đúng", không làm nhiễu. */
+function listenItems(level: VocabLevel, mine: readonly VocabEntry[], audioIds: ReadonlySet<string>): QuizItem[] {
+  const withMeaning = mine.filter(meaningOk);
+  const meaningsByKana = new Map<string, Set<string>>();
+  for (const e of withMeaning) {
+    const k = speechFromKana(e.kana);
+    (meaningsByKana.get(k) ?? meaningsByKana.set(k, new Set()).get(k)!).add(cleanMeaning(e.meaning_vi));
+  }
+  const eligible = withMeaning.filter((e) => audioIds.has(e.id));
+  return groupBy(eligible, (e) => `${speechFromKana(e.kana)}|${cleanMeaning(e.meaning_vi)}`).map((g) => {
+    const e = g.first;
+    const say = speechFromKana(e.kana);
+    const answer = cleanMeaning(e.meaning_vi);
+    const homophones = [...(meaningsByKana.get(say) ?? [])].filter((m) => m !== answer);
+    const pool = nearest(
+      e,
+      withMeaning,
+      (x) => cleanMeaning(x.meaning_vi),
+      (x) => synonymous(e, x) || speechFromKana(x.kana) === say,
+      new Set([answer, ...homophones]),
+      POOL_SIZE,
+      true,
+    );
+    return {
+      ...baseItem("v-listen", g, level),
+      prompt: shownRuby(e),
+      promptLang: "ja",
+      question: "Nghe và chọn nghĩa đúng",
+      answer,
+      accepted: homophones,
+      pool,
+      audio: { src: `audio/vocab/${e.id}.mp3`, say },
     };
   });
 }
@@ -618,6 +657,7 @@ export function buildVocabDeck(
   level: VocabLevel,
   slug: VocabKindSlug,
   conj: readonly ConjTable[] = [],
+  audioIds: ReadonlySet<string> = new Set(),
 ): { items: QuizItem[]; dropped: DeckIssue[] } {
   const mine = all.filter((e) => levelOf(e) === level);
   indexParts(mine);
@@ -630,7 +670,9 @@ export function buildVocabDeck(
           ? wordItems(level, mine)
           : slug === "hv"
             ? hvItems(level, mine)
-            : clozeItems(level, mine, conj);
+            : slug === "nghe"
+              ? listenItems(level, mine, audioIds)
+              : clozeItems(level, mine, conj);
   // câu tự lộ đáp án (hỏi "đĩa CD" → CD; chỗ trống mà furigana câu chứa cách đọc đáp án) → bỏ trước khi kiểm
   return finalizeDeck(items.filter((it) => !leaks(it)).sort((a, b) => a.id.localeCompare(b.id)));
 }

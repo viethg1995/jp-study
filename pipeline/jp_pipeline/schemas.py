@@ -747,3 +747,48 @@ class ConnectiveFile(_Strict):
     schema_version: int = CONNECTIVE_SCHEMA_VERSION
     functions: list[ConnectiveFunctionDef]
     connectives: list[Connective]
+
+
+# ---------------------------------------------------------------- audio TTS (plan/audio-tu-vung)
+
+AUDIO_SCHEMA_VERSION = 1
+AUDIO_ID = re.compile(r"^(mn-\d{2}-\d{3}|n3-\d{3})(-e\d+)?$")  # id từ vựng hoặc id câu ví dụ
+# text = gửi chữ như data (đã đối chiếu cách đọc với kana) · text-unchecked = không đối chiếu được
+# (kana có số/chữ Latin) · kana = từ không có kanji · kana-fallback = engine đọc chữ sai → đọc theo kana
+# override = văn bản ép trong enrichment/audio/overrides.txt
+AudioMode = Literal["text", "text-unchecked", "kana", "kana-fallback", "override"]
+
+
+class AudioItem(_Strict):
+    id: str = Field(description="ID từ vựng (mn-LL-NNN) hoặc câu ví dụ (mn-LL-NNN-eK) — trùng ID trong data/vocabulary")
+    file: str = Field(description="Đường dẫn tương đối trong data/audio/, vd 'vocab/mn-01-001.mp3'")
+    text: str = Field(description="Văn bản thực sự gửi engine TTS")
+    kana: str = Field(description="Cách đọc kỳ vọng (kana trong data, câu ví dụ ghép từ furigana)")
+    mode: AudioMode
+    hash: str = Field(description="sha1 rút gọn của nguồn + giọng + engine — đổi thì sinh lại file")
+    source: Literal["tts"] = "tts"
+    review: ReviewStatus = Field(description="auto = chưa ai nghe; user = người đã nghe duyệt")
+
+    @field_validator("id")
+    @classmethod
+    def _aid(cls, v: str) -> str:
+        if not AUDIO_ID.match(v):
+            raise ValueError(f"id audio không đúng dạng: {v!r}")
+        return v
+
+
+class AudioManifest(_Strict):
+    schema_version: int = AUDIO_SCHEMA_VERSION
+    engine: str = Field(description="Tên + phiên bản engine, vd 'VOICEVOX 0.26.2'")
+    voice: str = Field(description="Tên giọng để ghi credit, vd 'No.7（アナウンス）'")
+    speaker: int = Field(description="ID style của engine")
+    speed: float
+    kbps: int
+    items: list[AudioItem] = Field(description="Sắp theo id, không trùng")
+
+    @model_validator(mode="after")
+    def _sorted_unique(self) -> AudioManifest:
+        ids = [i.id for i in self.items]
+        if ids != sorted(set(ids)):
+            raise ValueError("items phải sắp theo id và không trùng")
+        return self

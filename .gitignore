@@ -8,6 +8,7 @@ sources/grammar/pdf/
 sources/kanji/*.pdf
 *.pdf
 *.mp3
+!data/audio/**/*.mp3
 *.m4a
 *.mp4
 *.zip

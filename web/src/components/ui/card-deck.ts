@@ -78,8 +78,11 @@ const updateCounter = (): void => {
 const show = (id: string): void => {
   document.querySelector(".word-card.is-current")?.classList.remove("is-current");
   document.getElementById(id)?.classList.add("is-current");
+  const changed = cur !== id;
   cur = id;
   updateCounter();
+  // Báo thẻ đang mở đổi (tự đọc từ — plan/audio-tu-vung Q4, WordCard.astro)
+  if (changed) document.dispatchEvent(new CustomEvent("deck:show", { detail: id }));
 };
 const go = (id: string, scroll = false): void => {
   const flip = document.getElementById(`flip-${id}`) as HTMLInputElement | null;

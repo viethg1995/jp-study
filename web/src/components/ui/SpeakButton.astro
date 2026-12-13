@@ -1,0 +1,57 @@
+---
+// Nút 🔊 nghe cách đọc (plan/audio-tu-vung Q3). Có `src` → phát file mp3; không có / lỗi → Web Speech đọc `say`.
+// Không có src và máy không có giọng tiếng Nhật → nút ẩn (thuộc tính hidden, script bỏ ẩn khi có giọng).
+// Nằm trong <label> thẻ lật: click bị chặn ở pha capture → không lật thẻ, không chuyển Lưới → Từng thẻ.
+interface Props {
+  say: string; // văn bản đọc dự phòng (kana)
+  src?: string | null; // URL mp3
+  label?: string;
+  primary?: boolean; // nút chính của thẻ — phím P đọc nút này (WordCard)
+  class?: string;
+}
+const { say, src = null, label = "Nghe cách đọc", primary = false, class: cls = "" } = Astro.props;
+---
+
+<button
+  type="button"
+  class:list={["speak-btn", cls]}
+  data-say={say}
+  data-src={src ?? undefined}
+  data-speak-primary={primary ? "" : undefined}
+  aria-label={label}
+  title={primary ? `${label} (P)` : label}
+  hidden={src ? undefined : true}
+>
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"></path>
+    <path class="speak-wave" d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+    <path class="speak-wave speak-wave-2" d="M18.5 5.5a9 9 0 0 1 0 13"></path>
+  </svg>
+</button>
+
+<script>
+  import { jaVoice, play } from "../../lib/audio-player";
+
+  // Bắt ở pha capture: chặn label lật thẻ + handler click khác của flashcard (card-deck.ts).
+  window.addEventListener(
+    "click",
+    (e) => {
+      const btn = (e.target as HTMLElement).closest<HTMLButtonElement>(".speak-btn");
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+      play(btn.dataset.src ?? null, btn.dataset.say ?? "", btn);
+    },
+    true,
+  );
+
+  // Nút không có file: chỉ hiện khi máy có giọng tiếng Nhật (danh sách giọng có thể tải sau → voiceschanged).
+  const revealSpeechOnly = (): void => {
+    if (!jaVoice()) return;
+    document.querySelectorAll<HTMLButtonElement>(".speak-btn[hidden]:not([data-src])").forEach((b) => {
+      b.hidden = false;
+    });
+  };
+  revealSpeechOnly();
+  if ("speechSynthesis" in window) window.speechSynthesis.addEventListener("voiceschanged", revealSpeechOnly);
+</script>

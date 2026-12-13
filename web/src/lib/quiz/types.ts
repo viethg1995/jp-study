@@ -32,6 +32,11 @@ export interface QuizItem {
   href: string;
   /** Giá trị để lọc: { level: "n5", lesson: [5, 30], group: "V1" }. Mảng = nhiều giá trị (khớp nếu một giá trị khớp). */
   tags: Record<string, TagValue | TagValue[]>;
+  /**
+   * Câu nghe (v-listen, plan/audio-tu-vung Q4): đề là âm thanh — runner hiện nút 🔊 thay cho `prompt`, tự phát khi hiện câu,
+   * `prompt` chỉ lộ ra sau khi trả lời. `src` tương đối với BASE_URL; `say` = kana cho Web Speech khi lỗi tải.
+   */
+  audio?: { src: string; say: string };
 }
 
 /** File JSON tĩnh một deck (tải lười). */

@@ -1,0 +1,137 @@
+import io
+import math
+import struct
+import wave
+
+import pytest
+
+from jp_pipeline.schemas import AudioItem, AudioManifest, VocabEntry, VocabExample
+from jp_pipeline.transform.audio_text import (
+    checkable,
+    clean,
+    example_text,
+    parse_overrides,
+    same_reading,
+    source_hash,
+    word_text,
+)
+
+
+def _entry(id_: str, kana: str, kanji: str | None, examples: list[VocabExample] | None = None) -> VocabEntry:
+    return VocabEntry.model_validate({
+        "id": id_, "legacy_id": "x", "lesson": int(id_[3:5]), "kana": kana, "kanji": kanji,
+        "display": "kanji" if kanji else "kana", "han_viet": None, "meaning_vi": "x",
+        "senses": [{"text": "x", "context": None}], "pos": {"code": "N", "label": "Danh từ"},
+        "kanji_refs": [], "same_word": [], "examples": examples or [],
+        "provenance": {"kanji": None, "han_viet": None, "pos": "source", "meaning": "source"},
+        "review": "auto",
+    })
+
+
+def _ex(id_: str, ruby: str) -> VocabExample:
+    return VocabExample(id=id_, ruby=ruby, vi="x", max_lesson=1, source="ai-draft", review="auto")
+
+
+def test_clean() -> None:
+    assert clean("～さん") == "さん"
+    assert clean("～が、～") == "が"
+    assert clean("夫 /主人") == "夫、主人"
+    assert clean("おじいさん／ おじいちゃん") == "おじいさん、おじいちゃん"
+    assert clean("もう すこし") == "もう すこし"
+
+
+def test_checkable() -> None:
+    assert checkable("じゅぎょうは、くじからです。")
+    assert not checkable("じゅぎょうは９じからです。")
+    assert not checkable("ATM")
+
+
+def test_word_text_modes() -> None:
+    assert word_text(_entry("mn-07-011", "はし", "箸"), {}).mode == "text"
+    t = word_text(_entry("mn-01-005", "～さん", None), {})
+    assert (t.text, t.mode) == ("さん", "kana")
+    t = word_text(_entry("mn-01-007", "～じん", "～人"), {})
+    assert (t.text, t.kana, t.mode) == ("人", "じん", "text")
+    assert word_text(_entry("mn-02-022", "CD", None), {}).mode == "kana"
+    assert word_text(_entry("mn-45-011", "119ばん", "119番"), {}).mode == "text-unchecked"
+    t = word_text(_entry("mn-05-035", "ついたち", "１日"), {"mn-05-035": "ついたち"})
+    assert (t.text, t.mode) == ("ついたち", "override")
+
+
+def test_example_text() -> None:
+    t = example_text(_ex("mn-01-001-e1", "[[{私|わたし}]]は{学生|がくせい}です。"), {})
+    assert (t.text, t.kana, t.mode) == ("私は学生です。", "わたしはがくせいです。", "text")
+    t = example_text(_ex("mn-30-013-e1", "[[{授業|じゅぎょう}]]は９{時|じ}からです。"), {})
+    assert t.mode == "text-unchecked"
+
+
+def test_hash_changes_with_inputs() -> None:
+    t = word_text(_entry("mn-07-011", "はし", "箸"), {})
+    h = source_hash(t, "VOICEVOX 0.26.2", 30, 0.95, 48)
+    assert h == source_hash(t, "VOICEVOX 0.26.2", 30, 0.95, 48)
+    assert h != source_hash(t, "VOICEVOX 0.26.2", 14, 0.95, 48)
+    assert h != source_hash(word_text(_entry("mn-07-011", "はし", "橋"), {}), "VOICEVOX 0.26.2", 30, 0.95, 48)
+
+
+def test_same_reading() -> None:
+    # センセエ (engine đọc 先生) ≡ センセイ (engine đọc せんせい)
+    assert same_reading([("s", "e"), ("", "N"), ("s", "e"), ("", "e")], [("s", "e"), ("", "N"), ("s", "e"), ("", "i")])
+    # ワタシワ ≡ わたしは ; ギンコオエ ≡ ぎんこうへ ; ゴハンオ ≡ ごはんを
+    assert same_reading([("w", "a"), ("t", "a"), ("sh", "I"), ("w", "a")], [("w", "a"), ("t", "a"), ("sh", "i"), ("h", "a")])
+    assert same_reading([("k", "o"), ("", "o"), ("", "e")], [("k", "o"), ("", "u"), ("h", "e")])
+    assert same_reading([("", "o")], [("w", "o")])
+    # 人 ヒト ≠ じん
+    assert not same_reading([("h", "i"), ("t", "o")], [("j", "i"), ("", "N")])
+
+
+def test_parse_overrides() -> None:
+    assert parse_overrides("# chú thích\n\nmn-05-035|ついたち|１日\nmn-07-011|aq:ハ'シ\n") == {
+        "mn-05-035": "ついたち", "mn-07-011": "aq:ハ'シ"}
+    with pytest.raises(ValueError):
+        parse_overrides("mn-05-035")
+    with pytest.raises(ValueError):
+        parse_overrides("a|x\na|y")
+
+
+def test_manifest_sorted_unique() -> None:
+    item = AudioItem(id="mn-01-001", file="vocab/mn-01-001.mp3", text="私", kana="わたし",
+                     mode="text", hash="0" * 16, review="auto")
+    base = {"engine": "VOICEVOX", "voice": "v", "speaker": 30, "speed": 0.95, "kbps": 48}
+    AudioManifest(**base, items=[item])
+    with pytest.raises(ValueError):
+        AudioManifest(**base, items=[item, item])
+    with pytest.raises(ValueError):
+        AudioItem(id="k-日", file="x", text="x", kana="x", mode="text", hash="x", review="auto")
+
+
+def test_wav_to_mp3() -> None:
+    pytest.importorskip("lameenc")
+    from jp_pipeline.enrich.tts import wav_to_mp3
+
+    rate = 24000
+    pcm = [0] * 4800 + [int(8000 * math.sin(i / 10)) for i in range(rate)] + [0] * 4800
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(rate)
+        w.writeframes(struct.pack(f"<{len(pcm)}h", *pcm))
+    mp3 = wav_to_mp3(buf.getvalue(), 48)
+    assert mp3[:3] == b"ID3" or mp3[0] == 0xFF
+    # 1 giây tiếng (đã cắt lặng 0,2s mỗi đầu) ở 48 kbps ≈ 6 KB
+    assert 4000 < len(mp3) < 9000
+
+
+def test_review_pick_and_reviewed() -> None:
+    from jp_pipeline.transform.audio_text import ReviewRow, parse_reviewed, pick_review, review_html
+
+    rows = [ReviewRow(f"mn-01-{i:03}", "Minna 1", "text", "x", "x", "x", f"vocab/mn-01-{i:03}.mp3", "h") for i in range(1, 41)]
+    rows[0] = ReviewRow("mn-01-001", "Minna 1", "kana-fallback", "人", "じん", "người", "vocab/mn-01-001.mp3", "h")
+    picked = pick_review(rows, set(), 0.05)
+    assert rows[0] in picked and len(picked) == 1 + 2  # đáng ngờ + 5% của 39 ≈ 2
+    assert pick_review(rows, set(), 0.05) == picked  # cố định theo seed
+    assert rows[0] not in pick_review(rows, {"mn-01-001"}, 0.05)
+    assert "mn-01-001 h" in review_html(picked, "file:///x")
+    assert parse_reviewed("# c\nmn-01-001 abc  # ok\n") == {"mn-01-001": "abc"}
+    with pytest.raises(ValueError):
+        parse_reviewed("mn-01-001")

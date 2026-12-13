@@ -3,6 +3,7 @@
 // Trang (pages/) lấy dữ liệu rồi truyền vào — component không gọi getCollection.
 import type { VocabEntry } from "../../content.config";
 import Base from "../../layouts/Base.astro";
+import { audioCredit } from "../../lib/audio-index";
 import { clip } from "../../lib/seo";
 import { partNumbers } from "../../lib/vocab-parts";
 import Segmented from "../ui/Segmented.astro";
@@ -52,6 +53,7 @@ const toggles = [
   { id: "toggle-furigana", label: "Ẩn furigana" },
   { id: "toggle-vocab-reading", label: "Hiện furigana từ vựng" }, // chỉ dùng được khi đang Ẩn furigana
   { id: "toggle-vi", label: "Che bản dịch (rê chuột để xem)" },
+  { id: "toggle-autoplay", label: "Tự đọc khi sang thẻ (Từng thẻ)" }, // lưu jp:audio:auto (lib/audio-auto.ts)
 ];
 const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
 const book = route === "vocabulary" ? "みんなの日本語" : "N3";
@@ -142,6 +144,7 @@ const description = clip(
       Học lại tất cả
     </button>
   </div>
+  <p class="audio-credit mt-6 text-center text-xs text-ink-faint">Âm thanh: giọng đọc tổng hợp {audioCredit}</p>
 </Base>
 
 <script>

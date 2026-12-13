@@ -1,0 +1,121 @@
+{
+  "$defs": {
+    "AudioItem": {
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "description": "Đường dẫn tương đối trong data/audio/, vd 'vocab/mn-01-001.mp3'",
+          "title": "File",
+          "type": "string"
+        },
+        "hash": {
+          "description": "sha1 rút gọn của nguồn + giọng + engine — đổi thì sinh lại file",
+          "title": "Hash",
+          "type": "string"
+        },
+        "id": {
+          "description": "ID từ vựng (mn-LL-NNN) hoặc câu ví dụ (mn-LL-NNN-eK) — trùng ID trong data/vocabulary",
+          "title": "Id",
+          "type": "string"
+        },
+        "kana": {
+          "description": "Cách đọc kỳ vọng (kana trong data, câu ví dụ ghép từ furigana)",
+          "title": "Kana",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "text",
+            "text-unchecked",
+            "kana",
+            "kana-fallback",
+            "override"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "review": {
+          "description": "auto = chưa ai nghe; user = người đã nghe duyệt",
+          "enum": [
+            "auto",
+            "ai",
+            "user"
+          ],
+          "title": "Review",
+          "type": "string"
+        },
+        "source": {
+          "const": "tts",
+          "default": "tts",
+          "title": "Source",
+          "type": "string"
+        },
+        "text": {
+          "description": "Văn bản thực sự gửi engine TTS",
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "file",
+        "text",
+        "kana",
+        "mode",
+        "hash",
+        "review"
+      ],
+      "title": "AudioItem",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "engine": {
+      "description": "Tên + phiên bản engine, vd 'VOICEVOX 0.26.2'",
+      "title": "Engine",
+      "type": "string"
+    },
+    "items": {
+      "description": "Sắp theo id, không trùng",
+      "items": {
+        "$ref": "#/$defs/AudioItem"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "kbps": {
+      "title": "Kbps",
+      "type": "integer"
+    },
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "speaker": {
+      "description": "ID style của engine",
+      "title": "Speaker",
+      "type": "integer"
+    },
+    "speed": {
+      "title": "Speed",
+      "type": "number"
+    },
+    "voice": {
+      "description": "Tên giọng để ghi credit, vd 'No.7（アナウンス）'",
+      "title": "Voice",
+      "type": "string"
+    }
+  },
+  "required": [
+    "engine",
+    "voice",
+    "speaker",
+    "speed",
+    "kbps",
+    "items"
+  ],
+  "title": "AudioManifest",
+  "type": "object"
+}

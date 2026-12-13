@@ -430,3 +430,28 @@ export type ConnectiveExample = z.infer<typeof connectiveExample>;
 export type ConnectiveFunctionDef = z.infer<typeof connectiveFunctionDef>;
 export type Connective = z.infer<typeof connective>;
 export type ConnectiveFile = z.infer<typeof connectiveFile>;
+
+// ---------------------------------------------------------------- audio TTS (plan/audio-tu-vung) — khớp AudioManifest (schemas.py)
+export const AUDIO_SCHEMA_VERSION = 1;
+export const audioMode = z.enum(["text", "text-unchecked", "kana", "kana-fallback", "override"]);
+export const audioItem = z.object({
+  id: z.string(), // id từ vựng mn-LL-NNN / n3-NNN hoặc id câu ví dụ …-eK
+  file: z.string(), // tương đối trong data/audio/, vd "vocab/mn-01-001.mp3"
+  text: z.string(),
+  kana: z.string(),
+  mode: audioMode,
+  hash: z.string(),
+  source: z.literal("tts").default("tts"),
+  review: reviewStatus,
+});
+export const audioManifest = z.object({
+  schema_version: z.literal(AUDIO_SCHEMA_VERSION),
+  engine: z.string(),
+  voice: z.string(),
+  speaker: z.number().int(),
+  speed: z.number(),
+  kbps: z.number().int(),
+  items: z.array(audioItem),
+});
+export type AudioItem = z.infer<typeof audioItem>;
+export type AudioManifest = z.infer<typeof audioManifest>;

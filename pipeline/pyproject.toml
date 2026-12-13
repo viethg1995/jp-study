@@ -14,6 +14,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]
+audio = ["lameenc>=1.7"]  # build-audio: WAV → mp3 không cần ffmpeg
 
 [project.scripts]
 jp-pipeline = "jp_pipeline.cli:main"

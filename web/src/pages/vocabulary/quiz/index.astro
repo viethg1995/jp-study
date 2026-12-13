@@ -10,6 +10,7 @@ import Base from "../../../layouts/Base.astro";
 import type { ParamDef } from "../../../lib/quiz/params";
 import { LEVEL_LESSONS, VOCAB_KIND_LABEL, VOCAB_KINDS, VOCAB_LEVELS, type VocabKindSlug, levelOf } from "../../../lib/quiz/vocab";
 import { partCount } from "../../../lib/vocab-parts";
+import { audioCredit } from "../../../lib/audio-index";
 
 // Số phần mỗi bài theo cấp: { n5: { "1": 3, … } } — trang ẩn dòng "Phần" khi bài chỉ có 1 phần
 const partsByLevel: Record<string, Record<string, number>> = {};
@@ -33,6 +34,7 @@ const KIND_HINT: Record<VocabKindSlug, string> = {
   tu: "giáo viên → 先生",
   hv: "学生 → HỌC SINH",
   dien: "điền từ vào câu ví dụ",
+  nghe: "🔊 nghe → nghĩa",
 };
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
@@ -94,6 +96,7 @@ const kindLabels = Object.fromEntries(slugs.map((s) => [VOCAB_KINDS[s], VOCAB_KI
   </div>
 
   <script type="application/json" id="q-config" set:html={JSON.stringify({ params, levels: LEVEL_LESSONS, kinds: VOCAB_KINDS, parts: partsByLevel })} />
+  <p class="audio-credit mt-6 text-center text-xs text-ink-faint">Âm thanh: giọng đọc tổng hợp {audioCredit}</p>
 </Base>
 
 <script>

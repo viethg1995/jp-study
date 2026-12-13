@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { gzipSync } from "node:zlib";
+import { loadListenableIds } from "../../test/audio-data.ts";
 import { loadConjugation, loadKanjiSource, loadVocab } from "../../test/data.ts";
 import { chunkFile, chunkPaths, chunkStart, chunkStarts, conjPath, splitByChunk, uniqueById } from "./chunks.ts";
 import { CONJ_GROUP_SLUG, CONJ_GROUPS, buildConjTable } from "./conjugation.ts";
@@ -70,7 +71,7 @@ describe("deck từ vựng: chunk = deck đầy đủ, trong mốc dung lượng
   const tables = CONJ_GROUPS.map((g) => buildConjTable(g, conj.entries, conj.forms));
   for (const level of VOCAB_LEVELS)
     for (const slug of Object.keys(VOCAB_KINDS) as VocabKindSlug[])
-      test(`${level}-${slug}`, () => sameAsFull(`${level}-${slug}`, buildVocabDeck(vocab, level, slug, tables).items, level, LEVEL_LESSONS[level]));
+      test(`${level}-${slug}`, () => sameAsFull(`${level}-${slug}`, buildVocabDeck(vocab, level, slug, tables, loadListenableIds()).items, level, LEVEL_LESSONS[level]));
 });
 
 describe("deck Kanji: chunk = deck đầy đủ, trong mốc dung lượng", () => {
