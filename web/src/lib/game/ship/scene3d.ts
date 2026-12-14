@@ -8,6 +8,7 @@ import { mulberry32 } from "../../quiz/random.ts";
 import { reducedMotion } from "../common/env.ts";
 import { createHost, disposeTree } from "../common/three-host.ts";
 import { BOSS_R, ROCK_R, type SceneOptions, type ShipScene } from "./scene-types.ts";
+import type { ShipModel } from "./ships.ts";
 
 export { webglAvailable } from "../common/env.ts";
 export type { ShipScene } from "./scene-types.ts";
@@ -15,7 +16,7 @@ export type { ShipScene } from "./scene-types.ts";
 // Màu vật thể (WebGL — không phải màu giao diện)
 const C = {
   space: 0x070b22, star: 0xeaf0ff, rockA: 0x9c8672, rockB: 0x5c4a3e, bossA: 0x7a5cc8, bossB: 0x2e1f5c, core: 0xff4d6d,
-  hull: 0xe9eef8, wing: 0x3f7cff, cockpit: 0x39c6ff, flame: 0xffb347, laser: 0x5fe3ff, spark: 0xffc46b, danger: 0xff5a6e,
+  laser: 0x5fe3ff, spark: 0xffc46b, danger: 0xff5a6e,
 };
 const CAM_Z = 10;
 const FOV = 50;
@@ -135,44 +136,103 @@ export function createShipScene(container: HTMLElement, opts: SceneOptions): Shi
     return { pts, speed: L.speed };
   });
 
-  // --- phi thuyền
-  const std = (color: number, extra: THREE.MeshStandardMaterialParameters = {}): THREE.MeshStandardMaterial =>
+  // --- phi thuyền (4 mẫu ở ships.ts — dựng lại khi người chơi đổi tàu)
+  const std = (color: THREE.ColorRepresentation, extra: THREE.MeshStandardMaterialParameters = {}): THREE.MeshStandardMaterial =>
     own(new THREE.MeshStandardMaterial({ color, flatShading: true, roughness: 0.45, metalness: 0.35, ...extra }));
+  /** Vật liệu riêng của tàu: hủy khi đổi tàu (không nằm trong `owned`). */
+  const shipMat = (color: THREE.ColorRepresentation, extra: THREE.MeshStandardMaterialParameters = {}): THREE.MeshStandardMaterial =>
+    new THREE.MeshStandardMaterial({ color, flatShading: true, roughness: 0.45, metalness: 0.35, ...extra });
   const ship = new THREE.Group();
   shipGroup.add(ship);
-  const hullMat = std(C.hull);
-  // thân: tiện tròn, mũi hướng lên (+y)
-  const profile = [
-    [0, 1.05],
-    [0.17, 0.7],
-    [0.26, 0.1],
-    [0.22, -0.45],
-    [0.14, -0.62],
-  ].map(([x, y]) => new THREE.Vector2(x, y));
-  const body = new THREE.Mesh(new THREE.LatheGeometry(profile.reverse(), 10), hullMat);
-  const wingShape = new THREE.Shape();
-  wingShape.moveTo(0, 0.2);
-  wingShape.lineTo(0.95, -0.45);
-  wingShape.lineTo(0.85, -0.62);
-  wingShape.lineTo(0, -0.4);
-  wingShape.lineTo(-0.85, -0.62);
-  wingShape.lineTo(-0.95, -0.45);
-  wingShape.closePath();
-  const wings = new THREE.Mesh(new THREE.ExtrudeGeometry(wingShape, { depth: 0.08, bevelEnabled: false }), std(C.wing));
-  wings.position.z = -0.04;
-  const cockpit = new THREE.Mesh(new THREE.SphereGeometry(0.15, 12, 10), std(C.cockpit, { emissive: 0x0b3c7a, roughness: 0.1, metalness: 0.6 }));
-  cockpit.scale.set(1, 1.9, 0.9);
-  cockpit.position.set(0, 0.35, 0.14);
-  ship.add(body, wings, cockpit);
   const flameTex = tex(glowTexture("rgba(255,245,210,1)", "rgba(255,120,40,0)"));
-  const flames: THREE.Sprite[] = [];
-  for (const ex of [-0.28, 0.28]) {
-    const pod = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.45, 8), std(0x9aa6c4));
-    pod.position.set(ex, -0.38, 0);
-    const f = new THREE.Sprite(own(new THREE.SpriteMaterial({ map: flameTex, color: C.flame, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false })));
-    f.position.set(ex, -0.85, 0);
-    ship.add(pod, f);
-    flames.push(f);
+  let hullMat = shipMat(0xffffff);
+  let flames: THREE.Sprite[] = [];
+  let model: ShipModel | null = null;
+  let flameBig = 1;
+  const lathe = (pts: [number, number][], seg = 10): THREE.LatheGeometry =>
+    new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)).reverse(), seg);
+  const flat = (pts: [number, number][], depth = 0.08): THREE.ExtrudeGeometry => {
+    const sh = new THREE.Shape();
+    pts.forEach(([x, y], i) => (i ? sh.lineTo(x, y) : sh.moveTo(x, y)));
+    sh.closePath();
+    return new THREE.ExtrudeGeometry(sh, { depth, bevelEnabled: false });
+  };
+  function buildShip(m: ShipModel): void {
+    for (const f of flames) f.material.dispose();
+    for (const c of [...ship.children]) {
+      ship.remove(c);
+      disposeTree(c);
+    }
+    model = m;
+    const P = m.palette;
+    hullMat = shipMat(P.hull);
+    const wingMat = shipMat(P.wing);
+    const shadeMat = shipMat(P.hullShade);
+    const glass = shipMat(P.cockpit[1], { emissive: P.cockpit[2], roughness: 0.1, metalness: 0.6 });
+    const add = (o: THREE.Object3D, x = 0, y = 0, z = 0): void => {
+      o.position.set(x, y, z);
+      ship.add(o);
+    };
+    const wings = (pts: [number, number][]): void => add(new THREE.Mesh(flat(pts), wingMat), 0, 0, -0.04);
+    const cockpit = (y: number, r: number, sy: number): void => {
+      const c = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 10), glass);
+      c.scale.set(1, sy, 0.9);
+      add(c, 0, y, 0.14);
+    };
+    let podR = 0.12, podY = -0.38, flameY = -0.85;
+    flameBig = 1;
+    switch (m.shape) {
+      case "classic":
+        add(new THREE.Mesh(lathe([[0, 1.05], [0.17, 0.7], [0.26, 0.1], [0.22, -0.45], [0.14, -0.62]]), hullMat));
+        wings([[0, 0.2], [0.95, -0.45], [0.85, -0.62], [0, -0.4], [-0.85, -0.62], [-0.95, -0.45]]);
+        cockpit(0.35, 0.15, 1.9);
+        break;
+      case "delta":
+        add(new THREE.Mesh(lathe([[0, 1.15], [0.12, 0.7], [0.2, 0.1], [0.18, -0.45], [0.13, -0.58]]), hullMat));
+        wings([[0, 0.85], [1.0, -0.6], [0.55, -0.48], [0, -0.62], [-0.55, -0.48], [-1.0, -0.6]]);
+        add(new THREE.Mesh(flat([[0, 0.2], [0.03, -0.5], [-0.03, -0.5]], 0.32), shipMat(P.wingEdge)), 0, 0, 0.02);
+        cockpit(0.45, 0.11, 2.2);
+        podR = 0.18;
+        flameY = -0.95;
+        flameBig = 1.4;
+        break;
+      case "twin":
+        for (const g of m.guns) {
+          add(new THREE.Mesh(lathe([[0, 0.95], [0.12, 0.6], [0.19, 0.0], [0.16, -0.45], [0.11, -0.6]], 8), hullMat), g);
+          const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.3, 6), shipMat(P.wingEdge));
+          add(barrel, g, 1.02);
+        }
+        add(new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.3, 0.08), wingMat), 0, -0.2, -0.02);
+        add(new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.75, 0.28), hullMat), 0, 0.07);
+        cockpit(0.12, 0.13, 1.6);
+        podR = 0.11;
+        podY = -0.45;
+        flameY = -0.9;
+        break;
+      case "ring": {
+        add(new THREE.Mesh(lathe([[0, 0.9], [0.24, 0.55], [0.32, 0.1], [0.26, -0.35], [0.16, -0.5]], 12), hullMat));
+        wings([[0, -0.05], [0.55, -0.55], [0.35, -0.62], [0, -0.42], [-0.35, -0.62], [-0.55, -0.55]]);
+        cockpit(0.2, 0.17, 1.4);
+        const ring = new THREE.Mesh(
+          new THREE.TorusGeometry(0.62, 0.045, 8, 40),
+          new THREE.MeshBasicMaterial({ color: P.laser, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false }),
+        );
+        ring.rotation.x = Math.PI / 2 - 0.35;
+        add(ring, 0, 0.2);
+        podR = 0.1;
+        podY = -0.32;
+        flameY = -0.78;
+        break;
+      }
+    }
+    flames = m.engines.map((ex) => {
+      add(new THREE.Mesh(new THREE.CylinderGeometry(podR * 0.85, podR, 0.45, 8), shadeMat), ex, podY);
+      const f = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTex, color: P.flame[1], blending: THREE.AdditiveBlending, transparent: true, depthWrite: false }));
+      add(f, ex, flameY);
+      return f;
+    });
+    laserMat.color.set(P.laser);
+    puffMat.color.set(P.flame[1]);
   }
   scene.add(shipGroup);
 
@@ -272,6 +332,16 @@ export function createShipScene(container: HTMLElement, opts: SceneOptions): Shi
   const puffs: { p: THREE.Points; t0: number }[] = [];
   const puffMat = own(new THREE.PointsMaterial({ color: 0xffbe78, size: 0.18, map: sparkTex, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.5 }));
 
+  // đèn lóe khi trùm nổ
+  const blast = new THREE.PointLight(0xfff1c4, 0, 40);
+  scene.add(blast);
+  let blastT0 = -1e9;
+  let disposed = false;
+  const later = (ms: number, fn: () => void): void => {
+    window.setTimeout(() => {
+      if (!disposed) fn();
+    }, ms);
+  };
   let shake = 0;
   let hitFlash = 0;
   let recoil = 0;
@@ -299,6 +369,8 @@ export function createShipScene(container: HTMLElement, opts: SceneOptions): Shi
     }
 
     // tàu
+    const want = opts.ship();
+    if (want !== model) buildShip(want);
     toWorld(st.ship.x, st.ship.y, shipGroup.position);
     const sc = shipGroup.scale.x;
     shipGroup.position.y += Math.sin(t * 2.2) * sc * 0.08 - recoil * sc * 0.15;
@@ -306,14 +378,14 @@ export function createShipScene(container: HTMLElement, opts: SceneOptions): Shi
     recoil = Math.max(0, recoil - dt * 6);
     flames.forEach((f, i) => {
       const k = 0.8 + 0.25 * Math.sin(t * 38 + i * 2) + (calm ? 0 : 0.15 * Math.random());
-      f.scale.set(0.45 * k, 0.95 * k * (1 + speed * 0.3), 1);
+      f.scale.set(0.45 * k * flameBig, 0.95 * k * flameBig * (1 + speed * 0.3), 1);
     });
     hullMat.emissive.setHex(hitFlash > now ? C.danger : 0x000000);
     // vệt hạt động cơ
     if (!calm) {
       const g = new THREE.BufferGeometry();
       const b = shipGroup.position;
-      g.setAttribute("position", new THREE.BufferAttribute(new Float32Array([b.x - 0.28 * sc, b.y - 0.95 * sc, 0, b.x + 0.28 * sc, b.y - 0.95 * sc, 0]), 3));
+      g.setAttribute("position", new THREE.BufferAttribute(new Float32Array((model?.engines ?? [0]).flatMap((ex) => [b.x + ex * sc, b.y - 0.95 * sc, 0])), 3));
       const p = new THREE.Points(g, puffMat);
       scene.add(p);
       puffs.push({ p, t0: now });
@@ -355,6 +427,7 @@ export function createShipScene(container: HTMLElement, opts: SceneOptions): Shi
       halo.scale.setScalar(3.2 + pulse);
     }
 
+    blast.intensity = Math.max(0, 60 * (1 - (now - blastT0) / 700));
     // laser
     for (let i = lasers.length - 1; i >= 0; i--) {
       const l = lasers[i]!;
@@ -406,20 +479,49 @@ export function createShipScene(container: HTMLElement, opts: SceneOptions): Shi
     reset() {
       for (const uid of [...rocks.keys()]) removeRock(uid);
       boss.visible = false;
+      shipGroup.visible = true;
+    },
+    bossDown() {
+      const at = boss.position.clone();
+      const n = calm ? 1 : 5;
+      for (let i = 0; i < n; i++)
+        later(i * 200, () => {
+          const j = i ? new THREE.Vector3((rnd() - 0.5) * bossScale, (rnd() - 0.5) * bossScale, 0) : new THREE.Vector3();
+          explode(at.clone().add(j), true, i % 2 ? C.core : C.spark);
+          if (!calm) shake = Math.max(shake, 0.6);
+        });
+      later(n * 200, () => {
+        blast.position.set(at.x, at.y, 2);
+        blastT0 = performance.now();
+        explode(at, true, C.spark);
+        if (!calm) shake = 1;
+      });
+    },
+    shipDown() {
+      const at = shipGroup.position.clone();
+      shipGroup.visible = false;
+      const n = calm ? 1 : 3;
+      for (let i = 0; i < n; i++)
+        later(i * 180, () => {
+          explode(at.clone().add(new THREE.Vector3((rnd() - 0.5) * 0.6, (rnd() - 0.5) * 0.6, 0)), i === n - 1, C.danger);
+          if (!calm) shake = 1;
+        });
     },
     shoot(uid) {
       const at = uid === -1 ? boss.position.clone() : (rocks.get(uid)?.g.position.clone() ?? null);
       if (!at) return;
-      const from = shipGroup.position.clone().add(new THREE.Vector3(0, shipGroup.scale.x * 1.05, 0));
-      const dir = at.clone().sub(from);
-      const len = dir.length();
-      const beam = new THREE.Mesh(laserGeo, laserMat.clone());
-      const w = shipGroup.scale.x * 0.07;
-      beam.scale.set(w, len, w);
-      beam.position.copy(from).addScaledVector(dir, 0.5);
-      beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
-      scene.add(beam);
-      lasers.push({ m: beam, t0: performance.now() });
+      for (const gx of model?.guns ?? [0]) {
+        const from = shipGroup.position.clone().add(new THREE.Vector3(gx * shipGroup.scale.x, shipGroup.scale.x * 1.05, 0));
+        const dir = at.clone().sub(from);
+        const len = dir.length();
+        const beam = new THREE.Mesh(laserGeo, laserMat.clone());
+        const w = shipGroup.scale.x * 0.07;
+        beam.scale.set(w, len, w);
+        beam.position.copy(from).addScaledVector(dir, 0.5);
+        beam.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+        scene.add(beam);
+        lasers.push({ m: beam, t0: performance.now() });
+      }
       recoil = 1;
       if (uid !== -1) removeRock(uid);
       explode(at, uid === -1, C.spark);
@@ -437,10 +539,13 @@ export function createShipScene(container: HTMLElement, opts: SceneOptions): Shi
       host.start();
     },
     dispose() {
+      disposed = true;
       for (const uid of [...rocks.keys()]) removeRock(uid);
       for (const l of lasers) (l.m.material as THREE.Material).dispose();
       for (const b of bursts) disposeTree(b.pts);
       for (const pf of puffs) pf.p.geometry.dispose();
+      for (const f of flames) f.material.dispose();
+      disposeTree(ship);
       for (const t of textures) t.dispose();
       for (const m of owned) m.dispose();
       laserGeo.dispose();

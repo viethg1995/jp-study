@@ -1,37 +1,24 @@
-// Chế độ + màn của Phi thuyền chữ (plan/phi-thuyen-chu Q2). Màn = một bài của một cấp (N5 = Minna 1–25,
-// N4 = Minna 26–50, N3 = sách N3 1–14 — cùng khoảng bài với quiz từ vựng, lib/quiz/vocab.ts LEVEL_LESSONS).
-import { LEVEL_LESSONS, VOCAB_LEVELS, type VocabKindSlug, type VocabLevel } from "../../quiz/vocab.ts";
+// Luật chơi chung của game phi thuyền (plan/phi-thuyen-chu Q2): sóng, trùm, mạng. Chế độ / cấp / bài thuộc về
+// nguồn đề (source.ts, sources/vocab.ts, sources/kanji.ts — plan/phi-thuyen-kanji Q1).
 
-export type ShipModeId = "doc" | "nghia" | "nghe";
 export type AnswerMode = "type" | "pick";
 
-export interface ShipModeDef {
-  id: ShipModeId;
-  label: string;
-  /** Mô tả ngắn trên màn thiết lập. */
-  desc: string;
-  /** Deck quiz từ vựng dùng làm đề (tên file chunk `<cấp>-<deck>-<bài đầu>.json`). */
-  deck: VocabKindSlug;
-  kind: "v-read" | "v-word" | "v-listen";
-  /** Gõ được không (Nghe: chỉ chọn). */
-  typable: boolean;
-}
-
-export const SHIP_MODES: readonly ShipModeDef[] = [
-  { id: "doc", label: "Đọc chữ", desc: "Thiên thạch mang chữ Hán — trả lời cách đọc", deck: "doc", kind: "v-read", typable: true },
-  { id: "nghia", label: "Nghĩa → từ", desc: "Thiên thạch mang nghĩa tiếng Việt — trả lời từ tiếng Nhật", deck: "tu", kind: "v-word", typable: true },
-  { id: "nghe", label: "Nghe", desc: "Nghe từ — bắn thiên thạch mang nghĩa đúng", deck: "nghe", kind: "v-listen", typable: false },
+/**
+ * Tốc độ người chơi chọn (user 2026-12-15): hệ số nhân thời gian bay / khoảng cách sinh / tốc độ trùm — ×2 = bay lâu
+ * gấp đôi. 3 sóng vẫn nhanh dần như bảng WAVES. Chậm hơn Vừa → tối đa 2★ (SLOW_MAX_STARS).
+ */
+export type ShipSpeed = "rat-cham" | "cham" | "vua" | "nhanh";
+export const SPEEDS: readonly { id: ShipSpeed; label: string; factor: number }[] = [
+  { id: "rat-cham", label: "Rất chậm", factor: 2 },
+  { id: "cham", label: "Chậm", factor: 1.5 },
+  { id: "vua", label: "Vừa", factor: 1 },
+  { id: "nhanh", label: "Nhanh", factor: 0.75 },
 ];
+export const DEFAULT_SPEED: ShipSpeed = "vua";
+export const SLOW_MAX_STARS = 2;
+export const isSpeed = (x: unknown): x is ShipSpeed => SPEEDS.some((s) => s.id === x);
+export const speedFactor = (id: ShipSpeed): number => SPEEDS.find((s) => s.id === id)?.factor ?? 1;
 
-export const shipMode = (id: string | null | undefined): ShipModeDef | null => SHIP_MODES.find((m) => m.id === id) ?? null;
-export const SHIP_KINDS: readonly string[] = SHIP_MODES.map((m) => m.kind);
-
-export { LEVEL_LESSONS, VOCAB_LEVELS, type VocabLevel };
-export const isLevel = (x: string | null | undefined): x is VocabLevel => VOCAB_LEVELS.includes(x as VocabLevel);
-
-/** Số từ một màn (ít hơn nếu bài không đủ — bù từ bài trước tới MIN_WORDS). */
-export const ROUND_WORDS = 20;
-export const MIN_WORDS = 10;
 /** Số từ trùm cuối khi không sai từ nào. */
 export const BOSS_FALLBACK = 5;
 export const START_LIVES = 3;
@@ -61,9 +48,3 @@ export const WAVES: Record<AnswerMode, readonly WaveDef[]> = {
 
 /** Trùm: thời gian bay hết đường (ms) cho mỗi câu còn lại; đúng một câu → lùi lại BOSS_PUSH. */
 export const BOSS = { travelMs: { type: 12000, pick: 9000 } as Record<AnswerMode, number>, push: 0.3, crashReset: 0.35 };
-
-/** Danh sách bài của cấp. */
-export function lessonsOf(level: VocabLevel): number[] {
-  const r = LEVEL_LESSONS[level];
-  return Array.from({ length: r.to - r.from + 1 }, (_, i) => r.from + i);
-}

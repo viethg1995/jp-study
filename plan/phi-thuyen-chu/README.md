@@ -148,3 +148,66 @@ Màu vẫn chỉ dùng token `--color-space-*`, không thêm token mới.
 - **Điện thoại:** thanh tiến độ xuống hàng riêng.
 - **Toàn trang:** chừa `env(safe-area-inset-*)`. Chỉ có tác dụng khi `Base.astro` khai báo `viewport-fit=cover`; hiện chưa có.
 - **e2e:** thêm ca "HUD", nên có 14 ca. Ca "thời gian" dùng `test.slow()` vì tua khoảng 70 giây giờ giả, máy không GPU mất 20–30 giây thật.
+
+## Tốc độ thiên thạch (user yêu cầu 2026-12-15)
+
+Trước đây tốc độ cố định trong `levels.ts` (`WAVES`, `BOSS`) và dùng chung cho game Từ vựng lẫn [Kanji](../phi-thuyen-kanji/README.md). User chốt:
+
+- **4 mức:** Rất chậm ×2 · Chậm ×1,5 · **Vừa ×1** (mặc định, đúng bảng cũ) · Nhanh ×0,75.
+  - Hệ số nhân vào thời gian bay, khoảng cách sinh, tốc độ trùm và mức sàn khi chọn sai (2,5 s).
+  - 3 sóng vẫn nhanh dần như cũ.
+- **Chậm hơn Vừa thì tối đa 2★.** Màn kết quả ghi tốc độ đã chơi.
+- **Lưu và URL:**
+  - Mức chọn lưu ở trường `speed` của `jp:game:ship` / `jp:game:ship-kanji`, mỗi game một mức. Dữ liệu cũ thiếu trường thì tính là Vừa, không đổi phiên bản.
+  - URL có `?toc-do=rat-cham|cham|nhanh`.
+- **Code:** `levels.ts` (`SPEEDS`, `speedFactor`, `SLOW_MAX_STARS`), `session.ts` (tùy chọn `speed`), `progress.ts`, `controller.ts`, `ShipGame.astro` (dòng "Tốc độ thiên thạch" trong cột Tùy chọn).
+- **Test:** thêm 3 unit (`ship.test.ts`) và 1 ca e2e `ship.spec.ts`.
+
+## Nhạc nền, phi thuyền, công tắc âm thanh (user yêu cầu 2026-12-15)
+
+Trước đây chỉ có tiếng hiệu ứng khi bắn và một công tắc "Âm thanh" chung. User chốt (dùng chung game Từ vựng và [Kanji](../phi-thuyen-kanji/README.md); game Cửa hàng không đổi):
+
+- **Nhạc nền tự sinh bằng WebAudio** (`lib/game/common/music.ts`, không file asset):
+  - Lớp đệm + bass + arpeggio + nhịp nhẹ, lặp vô hạn (vòng Am–F–C–G).
+  - Nhịp nhanh dần theo sóng (96 → 126 bpm). Trùm: vòng căng hơn (Am–B♭–Am–E), 132 bpm.
+  - Tạm dừng thì nhạc nhỏ lại; tab ẩn thì im hẳn; kết thúc màn hoặc về thiết lập thì dừng.
+  - AudioContext riêng, không đụng `sfx.ts`.
+- **3 phi thuyền mới mở theo tổng sao của game đang chơi** (`ship/ships.ts`):
+
+  | Tàu | Mở khi | Đặc điểm |
+  |---|---|---|
+  | Tiên phong | có sẵn | tàu cũ |
+  | Chim ưng | 10★ | cánh tam giác, một động cơ lớn, laser cam |
+  | Tuần dương | 30★ | thân đôi, bắn 2 tia xanh lá |
+  | Tinh vân | 60★ | vòng nhẫn năng lượng, laser hồng |
+
+  - Tàu chỉ khác hình thức, luật chơi như nhau.
+  - Có bản vẽ 2D (`drawShip2D`, dùng cả cho hình xem trước ở màn thiết lập) và 3D (`scene3d.ts`, dựng lại khi đổi tàu).
+  - Lớp vẽ đọc tàu đang chọn qua `SceneOptions.ship()`.
+  - "Mở tất cả bài" cũng mở mọi tàu. Tàu đã lưu mà chưa đủ sao thì về Tiên phong.
+- **3 công tắc riêng:** 🎵 Nhạc nền · 💥 Hiệu ứng (bắn, nổ, trúng tàu, thắng/thua) · 🗣️ Đọc từ khi bắn trúng.
+  - Ở màn thiết lập: dòng "Âm thanh" trong cột Tùy chọn.
+  - Trong lúc chơi: nút 🔊 (44px) trên HUD tạm dừng game và mở bảng âm thanh trong màn tạm dừng.
+  - Hai nơi đồng bộ với nhau. Tắt hết thì icon 🔊 mất sóng âm.
+  - Chế độ Nghe vẫn phát câu hỏi dù tắt "Đọc từ", vì đó là đề bài.
+- **Lưu:** thêm trường `music`, `sfx`, `ship` vào `jp:game:ship` / `jp:game:ship-kanji`.
+  - Trường cũ `sound` được đọc thành `sfx`. Thiếu trường thì lấy mặc định (bật, Tiên phong), không đổi phiên bản.
+- **Test:**
+  - 5 unit (`ship.test.ts`): parse 3 công tắc + `sound` cũ, tàu lạ, ngưỡng mở 0/10/30/60, tổng sao, dữ liệu tàu.
+  - 5 ca e2e `ship.spec.ts`: công tắc riêng + lưu, nút 🔊 HUD, dữ liệu cũ, chọn và khóa tàu, 3D mọi tàu.
+
+## Đoạn kết trùm / tàu nổ (user yêu cầu 2026-12-15)
+
+Trước đây bắn câu cuối của trùm thì `boss-hit` và `over` phát cùng lúc, controller chuyển ngay sang màn tổng kết và dừng cảnh, nên không thấy trùm nổ. Hết mạng cũng nhảy thẳng sang tổng kết.
+
+- **Thắng:**
+  - Trùm nổ 5 đợt trong khoảng 1 giây, có sóng xung kích lớn, chớp trắng (2D) hoặc đèn lóe (3D), rung màn hình.
+  - Banner vàng "TRÙM BỊ HẠ!", tiếng nổ nối tiếp.
+  - Khoảng 2 giây sau mới hiện màn tổng kết.
+- **Thua (hết mạng):** phi thuyền nổ tung rồi biến mất, banner đỏ "PHI THUYỀN BỊ HẠ"; khoảng 1,5 giây sau mới tổng kết.
+- **Bấm ✕ Kết thúc lượt:** tổng kết ngay, không có đoạn kết.
+- **Giảm chuyển động:** chỉ nổ một đợt, chờ 0,6 giây.
+- Trong đoạn kết, ô trả lời bị khóa và root có thuộc tính `data-finale="win|lose"`.
+- **Code:** `ShipScene.bossDown()` / `shipDown()` (`scene-types.ts`, `render2d.ts`, `scene3d.ts`), `finale()` trong `controller.ts`.
+- **Test:** 1 ca e2e `ship.spec.ts`, kiểm banner, ô gõ bị khóa, sau 1,5 giây chưa tổng kết, sau 2,1 giây thì có.
+

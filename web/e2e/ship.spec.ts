@@ -129,6 +129,34 @@ test.describe("gõ (2D)", () => {
     await page.locator('[data-screen="summary"] [data-act="setup"]').click();
     await expect(page.locator('input[name="ship-lesson"][value="2"]')).toBeEnabled();
   });
+
+  test("hạ trùm → đoạn kết trùm nổ tung (banner, khóa ô gõ) ~2 s rồi mới tổng kết", async ({ page }) => {
+    test.setTimeout(120_000);
+    await loadDecks(page, ["n5-doc-01.json"]);
+    await page.clock.install();
+    await open(page, "cap=n5&bai=1&che-do=doc&tra-loi=go&seed=3&3d=0");
+    await start(page);
+    const finale = page.locator(`${root}[data-finale="win"]`);
+    while (!(await finale.count())) {
+      if (await page.locator("[data-boss]").isVisible()) {
+        const id = (await page.locator("[data-boss-label]").getAttribute("data-q"))!;
+        await page.locator("#ship-input").fill(typingKeys(items.get(id)!)[0]!);
+        continue;
+      }
+      if ((await page.locator(".ship-rock[data-uid]").count()) > 0) await shootFirst(page);
+      else await page.clock.runFor(300);
+    }
+    await expect(page.locator("[data-banner]")).toHaveText("TRÙM BỊ HẠ!");
+    await expect(page.locator("[data-boss]")).toBeHidden();
+    await expect(page.locator("#ship-input")).toBeDisabled();
+    await expect(page.locator('[data-screen="summary"]')).toBeHidden();
+    await page.clock.runFor(1500);
+    await expect(page.locator('[data-screen="summary"]')).toBeHidden();
+    await page.clock.runFor(600);
+    await expect(page.locator('[data-screen="summary"]')).toBeVisible();
+    await expect(page.locator(root)).not.toHaveAttribute("data-finale");
+    await expect(page.locator("[data-sum-stars]")).toHaveAttribute("aria-label", "3 sao");
+  });
 });
 
 test.describe("chọn (2D)", () => {
@@ -213,6 +241,23 @@ test.describe("thời gian", () => {
     await expect(page.locator('[data-screen="summary"]')).toBeVisible();
     await expect(page.locator("[data-sum-stars]")).toHaveAttribute("aria-label", "0 sao");
   });
+});
+
+test("tốc độ: URL ?toc-do= chọn sẵn, lưu vào tiến độ; đổi mức → lưu; thiên thạch bay chậm hơn", async ({ page }) => {
+  await page.clock.install();
+  await open(page, "cap=n5&bai=1&che-do=nghia&tra-loi=chon&seed=1&3d=0&toc-do=rat-cham");
+  await expect(page.locator('input[name="ship-speed"][value="rat-cham"]')).toBeChecked();
+  await start(page);
+  await expect(page).toHaveURL(/toc-do=rat-cham/);
+  // Rất chậm: chọn 9 s × 2 = 18 s mới chạm tàu — sau 12 s vẫn còn đủ mạng
+  await page.clock.runFor(12_000);
+  await expect(page.locator('[data-hud="lives"]')).toHaveAttribute("aria-label", "Còn 3 mạng");
+  await page.locator('[data-act="quit"]').click();
+  await expect(page.locator("[data-sum-text]")).toContainText("tốc độ rất chậm (tối đa 2★)");
+  await page.locator('[data-screen="summary"] [data-act="setup"]').click();
+  await page.locator('label:has(input[name="ship-speed"][value="nhanh"])').click();
+  const saved = await page.evaluate(() => (JSON.parse(localStorage.getItem("jp:game:ship") ?? "{}") as { speed?: string }).speed);
+  expect(saved).toBe("nhanh");
 });
 
 test("mobile / màn hẹp: không tràn ngang", async ({ page }) => {
@@ -314,4 +359,97 @@ test("lối vào: /vocabulary/, trang bài, quiz, /luyen-tap/", async ({ page })
   await expect(page.locator("[data-ship-entry]")).toBeVisible();
   await page.goto("luyen-tap/");
   await expect(page.locator("[data-ship-entry]")).toBeVisible();
+});
+
+test.describe("âm thanh + phi thuyền (user 2026-12-15)", () => {
+  const saved = (page: Page) =>
+    page.evaluate(() => JSON.parse(localStorage.getItem("jp:game:ship") ?? "{}") as { music?: boolean; sfx?: boolean; speakHit?: boolean; ship?: string });
+
+  test("3 công tắc âm thanh riêng, lưu lại; nút 🔊 trên HUD tạm dừng + mở bảng âm thanh đồng bộ", async ({ page }) => {
+    await loadDecks(page, ["n5-tu-01.json"]);
+    await open(page, "cap=n5&bai=1&che-do=nghia&tra-loi=chon&seed=1&3d=0");
+    for (const id of ["#ship-music", "#ship-sfx", "#ship-speak"]) await expect(page.locator(id)).toBeChecked();
+    await page.locator("#ship-music").uncheck();
+    expect(await saved(page)).toMatchObject({ music: false, sfx: true, speakHit: true });
+    await page.reload();
+    await expect(page.locator("#ship-music")).not.toBeChecked();
+    await expect(page.locator("#ship-sfx")).toBeChecked();
+
+    await start(page);
+    const btn = page.locator('.ship-hud [data-act="sound"]');
+    const box = (await btn.boundingBox())!;
+    expect(box.width).toBeGreaterThanOrEqual(44);
+    await btn.click();
+    await expect(page.locator("[data-paused]")).toBeVisible();
+    const panel = page.locator("[data-sound-panel]");
+    await expect(panel.locator('[data-audio="music"]')).not.toBeChecked();
+    await expect(panel.locator('[data-audio="music"]')).toBeFocused();
+    await panel.locator('[data-audio="sfx"]').uncheck();
+    await panel.locator('[data-audio="speak"]').uncheck();
+    expect(await saved(page)).toMatchObject({ music: false, sfx: false, speakHit: false });
+    await expect(btn).toHaveClass(/is-muted/);
+    await expect(page.locator("#ship-sfx")).not.toBeChecked();
+    await page.locator('[data-paused] [data-act="pause"]').click();
+    await expect(page.locator("[data-paused]")).toBeHidden();
+    await pickRight(page);
+    await expect(page.locator('[data-hud="progress"]')).toHaveText(/^Sóng 1 · 1\/\d+$/);
+    await expectNoHorizontalScroll(page, "HUD có nút âm thanh");
+  });
+
+  test("dữ liệu cũ `sound: false` → tắt Hiệu ứng, Nhạc + Đọc từ vẫn bật", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("jp:game:ship", JSON.stringify({ v: 1, stars: {}, best: {}, sound: false })));
+    await open(page, "cap=n5&bai=1");
+    await expect(page.locator("#ship-sfx")).not.toBeChecked();
+    await expect(page.locator("#ship-music")).toBeChecked();
+    await expect(page.locator("#ship-speak")).toBeChecked();
+  });
+
+  test("chọn phi thuyền: tàu khóa theo tổng sao; đủ sao → chọn được, lưu lại, chơi được", async ({ page }) => {
+    await loadDecks(page, ["n5-tu-01.json"]);
+    await open(page, "cap=n5&bai=1&che-do=nghia&tra-loi=chon&seed=1&3d=0");
+    await expect(page.locator("canvas[data-ship-preview]")).toHaveCount(4);
+    await expect(page.locator('input[name="ship-model"][value="tien-phong"]')).toBeChecked();
+    for (const id of ["chim-ung", "tuan-duong", "tinh-van"]) await expect(page.locator(`input[name="ship-model"][value="${id}"]`)).toBeDisabled();
+    await expect(page.locator('[data-ship-model="chim-ung"] [data-ship-req]')).toHaveText("🔒 10★");
+    await expectNoHorizontalScroll(page, "chọn tàu");
+
+    // 33★ (11 bài × 3) → mở Chim ưng + Tuần dương
+    await page.evaluate(() => {
+      const stars: Record<string, number> = {};
+      for (let i = 1; i <= 11; i++) stars[`n5-${i}-doc`] = 3;
+      localStorage.setItem("jp:game:ship", JSON.stringify({ v: 1, stars, best: {} }));
+    });
+    await page.reload();
+    await expect(page.locator('input[name="ship-model"][value="tuan-duong"]')).toBeEnabled();
+    await expect(page.locator('input[name="ship-model"][value="tinh-van"]')).toBeDisabled();
+    await expect(page.locator("[data-ship-total]")).toContainText("33★");
+    await page.locator('[data-ship-model="tuan-duong"]').click();
+    expect((await saved(page)).ship).toBe("tuan-duong");
+    await page.reload();
+    await expect(page.locator('input[name="ship-model"][value="tuan-duong"]')).toBeChecked();
+    await start(page);
+    await pickRight(page);
+    await expect(page.locator('[data-hud="progress"]')).toHaveText(/^Sóng 1 · 1\/\d+$/);
+  });
+
+  test("tàu đã lưu nhưng chưa đủ sao (dữ liệu lạ) → về Tiên phong", async ({ page }) => {
+    await page.addInitScript(() => localStorage.setItem("jp:game:ship", JSON.stringify({ v: 1, stars: {}, best: {}, ship: "tinh-van" })));
+    await open(page, "cap=n5&bai=1");
+    await expect(page.locator('input[name="ship-model"][value="tien-phong"]')).toBeChecked();
+  });
+
+  test("3D: mọi mẫu tàu dựng được + bắn (không lỗi)", async ({ page }) => {
+    await loadDecks(page, ["n5-doc-01.json"]);
+    await page.addInitScript(() => localStorage.setItem("jp:game:ship", JSON.stringify({ v: 1, stars: {}, best: {}, unlockAll: true })));
+    await open(page, "cap=n5&bai=1&che-do=doc&tra-loi=go&seed=4");
+    for (const id of ["chim-ung", "tuan-duong", "tinh-van"]) {
+      await page.locator(`[data-ship-model="${id}"]`).click();
+      await start(page);
+      const rid = await shootFirst(page);
+      await expect(page.locator(`.ship-rock[data-uid][data-q="${rid}"]`)).toHaveCount(0);
+      await page.locator('.ship-hud [data-act="pause"]').click();
+      await page.locator('[data-paused] [data-act="setup"]').click();
+      await expect(page.locator('[data-screen="setup"]')).toBeVisible();
+    }
+  });
 });

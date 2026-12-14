@@ -59,6 +59,14 @@ const description = clip(
       <a href={`${base}/${p.quizHref}`} class="rounded-md border border-primary px-3 py-1 text-sm font-semibold text-primary hover:bg-primary-soft" data-lesson-quiz>
         Luyện tập bài này →
       </a>
+      <!-- game Phi thuyền Kanji mở sẵn bài này (plan/phi-thuyen-kanji Q4) -->
+      <a
+        href={`${base}/kanji/phi-thuyen/?cap=${p.level}&xep=${p.view}&bai=${p.lesson}`}
+        class="rounded-md border border-line px-3 py-1 text-sm text-primary hover:border-primary hover:bg-primary-soft"
+        data-ship-link
+      >
+        🚀 Bắn chữ bài này
+      </a>
     </span>
   </div>
 

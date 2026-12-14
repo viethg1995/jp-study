@@ -5,6 +5,7 @@
 import { mulberry32 } from "../../quiz/random.ts";
 import { reducedMotion } from "../common/env.ts";
 import { BOSS_R, ROCK_R, SPACE, type SceneOptions, type SceneState, type ShipScene } from "./scene-types.ts";
+import { drawShip2D } from "./ships.ts";
 
 interface Star {
   x: number;
@@ -63,7 +64,7 @@ export function createShip2D(container: HTMLElement, opts: SceneOptions): ShipSc
   const ctx0 = canvas.getContext("2d");
   if (!ctx0) {
     opts.onFail();
-    return { reset() {}, shoot() {}, crash() {}, pause() {}, resume() {}, dispose: () => canvas.remove() };
+    return { reset() {}, shoot() {}, crash() {}, bossDown() {}, shipDown() {}, pause() {}, resume() {}, dispose: () => canvas.remove() };
   }
   const ctx = ctx0;
   const calm = reducedMotion();
@@ -121,6 +122,17 @@ export function createShip2D(container: HTMLElement, opts: SceneOptions): ShipSc
   let recoil = 0;
   let lastT = 0;
   let lastState: SceneState | null = null;
+  let model = opts.ship();
+  /** Vị trí + bán kính trùm ở khung gần nhất (đoạn kết: trùm đã biến khỏi state). */
+  let lastBoss: { x: number; y: number; r: number } | null = null;
+  let shipGone = false;
+  let whiteFlash = 0;
+  let disposed = false;
+  const later = (ms: number, fn: () => void): void => {
+    window.setTimeout(() => {
+      if (!disposed) fn();
+    }, ms);
+  };
 
   const px = (fx: number): number => fx * W;
   const py = (fy: number): number => fy * H;
@@ -145,7 +157,7 @@ export function createShip2D(container: HTMLElement, opts: SceneOptions): ShipSc
         });
       }
     }
-    rings.push({ x, y, r: (big ? BOSS_R : ROCK_R) * U, t0: performance.now(), color: crash ? SPACE.danger : SPACE.laser });
+    rings.push({ x, y, r: (big ? BOSS_R : ROCK_R) * U, t0: performance.now(), color: crash ? SPACE.danger : model.palette.laser });
   }
 
   function drawRock(x: number, y: number, r: number, shape: RockShape, t: number, palette: readonly string[], danger: boolean): void {
@@ -236,63 +248,7 @@ export function createShip2D(container: HTMLElement, opts: SceneOptions): ShipSc
     ctx.translate(x, y + recoil * s * 0.25);
     ctx.rotate(bank * 0.35);
     ctx.scale(1 - Math.abs(bank) * 0.28, 1);
-    // lửa động cơ (cộng sáng)
-    ctx.globalCompositeOperation = "lighter";
-    for (const ex of [-0.28, 0.28]) {
-      const len = s * (0.75 + 0.35 * Math.sin(t * 40 + ex * 9) + (calm ? 0 : 0.2 * Math.random()));
-      const fl = ctx.createLinearGradient(0, s * 0.55, 0, s * 0.55 + len);
-      fl.addColorStop(0, SPACE.flame[0]);
-      fl.addColorStop(0.35, SPACE.flame[1]);
-      fl.addColorStop(1, SPACE.flame[2]);
-      ctx.fillStyle = fl;
-      ctx.beginPath();
-      ctx.moveTo(ex * s - s * 0.12, s * 0.55);
-      ctx.quadraticCurveTo(ex * s, s * 0.55 + len * 1.15, ex * s + s * 0.12, s * 0.55);
-      ctx.fill();
-    }
-    ctx.globalCompositeOperation = "source-over";
-    // cánh
-    ctx.fillStyle = SPACE.wing;
-    ctx.strokeStyle = SPACE.wingEdge;
-    ctx.lineWidth = Math.max(1, s * 0.04);
-    ctx.beginPath();
-    ctx.moveTo(0, -s * 0.2);
-    ctx.lineTo(s * 0.95, s * 0.45);
-    ctx.lineTo(s * 0.85, s * 0.62);
-    ctx.lineTo(0, s * 0.4);
-    ctx.lineTo(-s * 0.85, s * 0.62);
-    ctx.lineTo(-s * 0.95, s * 0.45);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-    // động cơ
-    ctx.fillStyle = SPACE.hullShade;
-    for (const ex of [-0.28, 0.28]) {
-      ctx.beginPath();
-      ctx.roundRect(ex * s - s * 0.13, s * 0.15, s * 0.26, s * 0.45, s * 0.08);
-      ctx.fill();
-    }
-    // thân
-    const hull = ctx.createLinearGradient(-s * 0.3, 0, s * 0.3, 0);
-    hull.addColorStop(0, SPACE.hullShade);
-    hull.addColorStop(0.45, SPACE.hull);
-    hull.addColorStop(1, SPACE.hullShade);
-    ctx.fillStyle = hull;
-    ctx.beginPath();
-    ctx.moveTo(0, -s * 1.05);
-    ctx.bezierCurveTo(s * 0.32, -s * 0.6, s * 0.3, s * 0.3, s * 0.18, s * 0.6);
-    ctx.lineTo(-s * 0.18, s * 0.6);
-    ctx.bezierCurveTo(-s * 0.3, s * 0.3, -s * 0.32, -s * 0.6, 0, -s * 1.05);
-    ctx.fill();
-    // buồng lái
-    const glass = ctx.createRadialGradient(-s * 0.05, -s * 0.5, s * 0.02, 0, -s * 0.35, s * 0.3);
-    glass.addColorStop(0, SPACE.cockpit[0]);
-    glass.addColorStop(0.5, SPACE.cockpit[1]);
-    glass.addColorStop(1, SPACE.cockpit[2]);
-    ctx.fillStyle = glass;
-    ctx.beginPath();
-    ctx.ellipse(0, -s * 0.35, s * 0.13, s * 0.28, 0, 0, Math.PI * 2);
-    ctx.fill();
+    drawShip2D(ctx, model, s, t, calm);
     ctx.restore();
   }
 
@@ -317,6 +273,7 @@ export function createShip2D(container: HTMLElement, opts: SceneOptions): ShipSc
     const t = now / 1000;
     const st = opts.state();
     lastState = st;
+    model = opts.ship();
     const speed = calm ? 0.05 : 0.35 + st.speed * 0.9;
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -357,15 +314,18 @@ export function createShip2D(container: HTMLElement, opts: SceneOptions): ShipSc
         lastPos.delete(uid);
       }
     }
-    if (st.boss) drawBoss(px(st.boss.x), py(st.boss.y), st.boss.hp, t);
+    if (st.boss) {
+      drawBoss(px(st.boss.x), py(st.boss.y), st.boss.hp, t);
+      lastBoss = { x: px(st.boss.x), y: py(st.boss.y), r: BOSS_R * U * (0.75 + 0.25 * st.boss.hp) };
+    }
 
     // vệt khói động cơ
     const shipX = px(st.ship.x), shipY = py(st.ship.y);
-    if (!calm && Math.random() < 0.9) {
-      for (const ex of [-0.28, 0.28]) {
+    if (!calm && !shipGone && Math.random() < 0.9) {
+      for (const ex of model.engines) {
         particles.push({
           x: shipX + ex * U * 0.085 + (Math.random() - 0.5) * 3, y: shipY + U * 0.09, vx: (Math.random() - 0.5) * 12, vy: U * (0.25 + speed * 0.3),
-          life: 0, max: 0.35, size: 2 + Math.random() * 2, color: "rgba(255,190,120,0.55)",
+          life: 0, max: 0.35, size: 2 + Math.random() * 2, color: model.palette.smoke,
         });
       }
     }
@@ -378,8 +338,8 @@ export function createShip2D(container: HTMLElement, opts: SceneOptions): ShipSc
         lasers.splice(i, 1);
         continue;
       }
-      ctx.strokeStyle = SPACE.laser;
-      ctx.shadowColor = SPACE.laser;
+      ctx.strokeStyle = model.palette.laser;
+      ctx.shadowColor = model.palette.laser;
       ctx.shadowBlur = 14;
       ctx.lineCap = "round";
       ctx.globalAlpha = 1 - k;
@@ -452,7 +412,13 @@ export function createShip2D(container: HTMLElement, opts: SceneOptions): ShipSc
     ctx.globalCompositeOperation = "source-over";
 
     recoil = Math.max(0, recoil - dt * 6);
-    drawShip(shipX, shipY + Math.sin(t * 2.2) * U * 0.008, st.ship.bank, t);
+    if (!shipGone) drawShip(shipX, shipY + Math.sin(t * 2.2) * U * 0.008, st.ship.bank, t);
+    // chớp trắng khi trùm nổ
+    if (whiteFlash > 0) {
+      ctx.fillStyle = `rgba(255,248,230,${(0.6 * whiteFlash).toFixed(2)})`;
+      ctx.fillRect(-sx, -sy, W, H);
+      whiteFlash = Math.max(0, whiteFlash - dt * 2.2);
+    }
 
     // chớp đỏ viền khi trúng tàu
     if (flash > 0) {
@@ -474,13 +440,48 @@ export function createShip2D(container: HTMLElement, opts: SceneOptions): ShipSc
       particles.length = 0;
       rings.length = 0;
       lasers.length = 0;
+      lastBoss = null;
+      shipGone = false;
+      whiteFlash = 0;
+    },
+    bossDown() {
+      const b = lastBoss;
+      if (!b) return;
+      const n = calm ? 1 : 5;
+      for (let i = 0; i < n; i++)
+        later(i * 200, () => {
+          const a = Math.random() * Math.PI * 2, d = i ? b.r * 0.6 * Math.random() : 0;
+          spawnBurst(b.x + Math.cos(a) * d, b.y + Math.sin(a) * d, true, false);
+          shake = Math.max(shake, 0.6);
+        });
+      later(n * 200, () => {
+        rings.push({ x: b.x, y: b.y, r: b.r * 1.6, t0: performance.now(), color: SPACE.core });
+        rings.push({ x: b.x, y: b.y, r: b.r * 0.8, t0: performance.now(), color: model.palette.laser });
+        if (!calm) whiteFlash = 1;
+        shake = 1;
+      });
+    },
+    shipDown() {
+      const st = lastState ?? opts.state();
+      const x = px(st.ship.x), y = py(st.ship.y);
+      shipGone = true;
+      const n = calm ? 1 : 3;
+      for (let i = 0; i < n; i++)
+        later(i * 180, () => {
+          spawnBurst(x + (Math.random() - 0.5) * U * 0.06, y + (Math.random() - 0.5) * U * 0.06, i === n - 1, true);
+          shake = 1;
+          flash = 1;
+        });
     },
     shoot(uid) {
       const st = lastState ?? opts.state();
       const target = uid === -1 ? (st.boss ? { x: px(st.boss.x), y: py(st.boss.y) } : null) : (lastPos.get(uid) ?? null);
       if (!target) return;
-      const sx = px(st.ship.x), sy = py(st.ship.y) - U * 0.09;
-      lasers.push({ x1: sx, y1: sy, x2: target.x, y2: target.y, t0: performance.now() });
+      const sy = py(st.ship.y) - U * 0.09;
+      for (const g of model.guns) {
+        const sx = px(st.ship.x) + g * U * 0.085;
+        lasers.push({ x1: sx, y1: sy, x2: target.x, y2: target.y, t0: performance.now() });
+      }
       recoil = 1;
       spawnBurst(target.x, target.y, uid === -1, false);
       if (uid !== -1) {
@@ -505,6 +506,7 @@ export function createShip2D(container: HTMLElement, opts: SceneOptions): ShipSc
       schedule();
     },
     dispose() {
+      disposed = true;
       cancelAnimationFrame(raf);
       raf = 0;
       ro.disconnect();

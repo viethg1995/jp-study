@@ -1,20 +1,27 @@
 ---
-// Game Phi thuyền chữ (plan/phi-thuyen-chu): khung DOM của 3 màn hình (thiết lập → màn chơi → tổng kết), giao diện
-// "buồng lái" không gian (token --color-space-*, như nhau ở chế độ sáng / tối). Hình vẽ: Canvas 2D (render2d.ts) hoặc
-// three (scene3d.ts, tải động); chữ luôn là DOM. Logic ở lib/game/ship/controller.ts.
-import type { ShipPageData } from "../../lib/game/ship/controller";
-import { LEVEL_LESSONS, SHIP_MODES } from "../../lib/game/ship/levels";
+// Game phi thuyền (plan/phi-thuyen-chu; nguồn đề Từ vựng / Kanji: plan/phi-thuyen-kanji): khung DOM của 3 màn hình
+// (thiết lập → màn chơi → tổng kết), giao diện "buồng lái" không gian (token --color-space-*, như nhau ở chế độ sáng /
+// tối). Hình vẽ: Canvas 2D (render2d.ts) hoặc three (scene3d.ts, tải động); chữ luôn là DOM. Logic ở
+// lib/game/ship/controller.ts; mọi khác biệt giữa hai game nằm trong `source` (lib/game/ship/source.ts).
+import { DEFAULT_SPEED, SPEEDS } from "../../lib/game/ship/levels";
+import { DEFAULT_SHIP, SHIP_MODELS } from "../../lib/game/ship/ships";
+import { rangeOf, type ShipSourceData } from "../../lib/game/ship/source";
 
 interface Props {
-  data: ShipPageData;
+  source: ShipSourceData;
 }
-const { data } = Astro.props;
+const { source } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const MODE_ICON: Record<string, string> = { doc: "🈶", nghia: "💬", nghe: "🎧" };
-const LEVELS = (["n5", "n4", "n3"] as const).map((id) => ({ id, label: LEVEL_LESSONS[id].label, sub: `Bài ${LEVEL_LESSONS[id].from}–${LEVEL_LESSONS[id].to}` }));
+const Unit = source.unit.charAt(0).toUpperCase() + source.unit.slice(1);
+const firstView = source.views?.[0]?.id ?? null;
+const LEVELS = source.levels.map((l) => {
+  const r = rangeOf(source, l.id, firstView);
+  return { ...l, sub: source.views ? "" : `Bài ${r.from}–${r.to}` };
+});
+const typingKinds = new Set(source.modes.map((m) => m.typing));
 ---
 
-<div class="ship" data-ship>
+<div class="ship" data-ship data-source={source.id}>
   <!-- Thiết lập -->
   <section data-screen="setup" class="ship-panel" aria-label="Chọn bài và chế độ">
     <div class="ship-setup-grid">
@@ -25,21 +32,38 @@ const LEVELS = (["n5", "n4", "n3"] as const).map((id) => ({ id, label: LEVEL_LES
             LEVELS.map((l, i) => (
               <label class="ship-chip">
                 <input type="radio" name="ship-level" value={l.id} class="sr-only" checked={i === 0} />
-                <b>{l.label}</b> <span class="ship-dim">{l.sub}</span>
+                <b>{l.label}</b> {l.sub && <span class="ship-dim">{l.sub}</span>}
               </label>
             ))
           }
         </div>
+        {
+          source.views && (
+            <>
+              <p class="ship-legend mt-3" id="ship-view-label">
+                Cách xếp bài
+              </p>
+              <div class="flex flex-wrap gap-2" role="radiogroup" aria-labelledby="ship-view-label">
+                {source.views.map((v, i) => (
+                  <label class="ship-chip">
+                    <input type="radio" name="ship-view" value={v.id} class="sr-only" checked={i === 0} />
+                    {v.label}
+                  </label>
+                ))}
+              </div>
+            </>
+          )
+        }
       </fieldset>
 
       <fieldset class="min-w-0">
         <legend class="ship-legend">Chế độ</legend>
-        <div class="grid gap-2 sm:grid-cols-3">
+        <div class:list={["grid gap-2", source.modes.length === 4 ? "sm:grid-cols-2" : "sm:grid-cols-3"]}>
           {
-            SHIP_MODES.map((m, i) => (
+            source.modes.map((m, i) => (
               <label class="ship-mode">
                 <input type="radio" name="ship-mode" value={m.id} class="sr-only" checked={i === 0} />
-                <span class="ship-mode-icon" aria-hidden="true">{MODE_ICON[m.id]}</span>
+                <span class="ship-mode-icon" aria-hidden="true">{m.icon}</span>
                 <span class="font-semibold">{m.label}</span>
                 <span class="ship-dim text-sm">{m.desc}</span>
               </label>
@@ -55,31 +79,79 @@ const LEVELS = (["n5", "n4", "n3"] as const).map((id) => ({ id, label: LEVEL_LES
       <button type="button" class="ship-link mt-2 text-sm" data-act="unlock">Mở tất cả bài (đã học rồi)</button>
     </fieldset>
 
+    <fieldset class="mt-5 min-w-0">
+      <legend class="ship-legend">Phi thuyền</legend>
+      <div class="ship-hangar">
+        {
+          SHIP_MODELS.map((m) => (
+            <label class="ship-hull" data-ship-model={m.id} title={m.desc}>
+              <input type="radio" name="ship-model" value={m.id} class="sr-only" checked={m.id === DEFAULT_SHIP} />
+              <canvas class="ship-hull-img" width="96" height="96" data-ship-preview={m.id} aria-hidden="true" />
+              <span class="font-semibold">{m.label}</span>
+              <span class="ship-hull-req" data-ship-req>
+                {m.stars ? `🔒 ${m.stars}★` : "Có sẵn"}
+              </span>
+            </label>
+          ))
+        }
+      </div>
+      <p class="ship-dim mt-1 text-xs" data-ship-total>Tàu mới mở theo tổng sao đã đạt. Chỉ khác hình dáng, luật chơi như nhau.</p>
+    </fieldset>
+
     <div class="ship-setup-grid mt-5">
       <fieldset class="min-w-0">
         <legend class="ship-legend">Trả lời</legend>
         <div class="flex flex-wrap items-center gap-2">
-          <label class="ship-chip"><input type="radio" name="ship-answer" value="type" class="sr-only" /> ⌨️ Gõ cách đọc</label>
+          <label class="ship-chip"><input type="radio" name="ship-answer" value="type" class="sr-only" /> ⌨️ Gõ đáp án</label>
           <label class="ship-chip"><input type="radio" name="ship-answer" value="pick" class="sr-only" /> 👆 Chọn đáp án</label>
         </div>
         <p class="ship-dim mt-1 text-xs" data-answer-note></p>
-        <p class="ship-dim mt-1 text-xs">Gõ romaji (gakusei → がくせい) hoặc bàn phím tiếng Nhật — gõ đúng là bắn luôn.</p>
+        {
+          typingKinds.has("kana") && (
+            <p class="ship-dim mt-1 text-xs" data-type-hint="kana">
+              Gõ romaji (gakusei → がくせい) hoặc bàn phím tiếng Nhật — gõ đúng là bắn luôn.
+            </p>
+          )
+        }
+        {
+          typingKinds.has("hv") && (
+            <p class="ship-dim mt-1 text-xs" data-type-hint="hv" hidden>
+              Gõ âm Hán-Việt không dấu (学 → hoc) — gõ đúng là bắn luôn; nhiều chữ cùng âm thì bắn viên gần tàu nhất.
+            </p>
+          )
+        }
       </fieldset>
       <fieldset class="min-w-0">
         <legend class="ship-legend">Tùy chọn</legend>
         <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
           <label class="ship-check"><input type="checkbox" id="ship-furi" checked /> Furigana</label>
           <label class="ship-check"><input type="checkbox" id="ship-3d" checked /> Cảnh 3D</label>
-          <label class="ship-check"><input type="checkbox" id="ship-sound" checked /> Âm thanh</label>
-          <label class="ship-check"><input type="checkbox" id="ship-speak" checked /> Đọc từ khi bắn trúng</label>
         </div>
+        <p class="ship-legend mt-3" id="ship-audio-label">Âm thanh</p>
+        <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm" role="group" aria-labelledby="ship-audio-label">
+          <label class="ship-check"><input type="checkbox" id="ship-music" data-audio="music" checked /> 🎵 Nhạc nền</label>
+          <label class="ship-check"><input type="checkbox" id="ship-sfx" data-audio="sfx" checked /> 💥 Hiệu ứng</label>
+          <label class="ship-check"><input type="checkbox" id="ship-speak" data-audio="speak" checked /> 🗣️ Đọc từ khi bắn trúng</label>
+        </div>
+        <p class="ship-legend mt-3" id="ship-speed-label">Tốc độ thiên thạch</p>
+        <div class="flex flex-wrap gap-2" role="radiogroup" aria-labelledby="ship-speed-label">
+          {
+            SPEEDS.map((s) => (
+              <label class="ship-chip">
+                <input type="radio" name="ship-speed" value={s.id} class="sr-only" checked={s.id === DEFAULT_SPEED} />
+                {s.label}
+              </label>
+            ))
+          }
+        </div>
+        <p class="ship-dim mt-1 text-xs">Chậm hơn Vừa: tối đa 2★.</p>
       </fieldset>
     </div>
     <p class="ship-note mt-3 text-sm" data-note aria-live="polite"></p>
 
     <div class="mt-5 flex flex-wrap items-center gap-3">
       <button type="button" class="ship-launch" data-act="start">🚀 Cất cánh</button>
-      <button type="button" class="ship-btn" data-act="wrong" disabled>Từ hay sai (0)</button>
+      <button type="button" class="ship-btn" data-act="wrong" disabled>{Unit} hay sai (0)</button>
     </div>
   </section>
 
@@ -102,6 +174,9 @@ const LEVELS = (["n5", "n4", "n3"] as const).map((id) => ({ id, label: LEVEL_LES
         <span class="ship-score"><span class="ship-hud-cap" aria-hidden="true">Điểm</span><b data-hud="score">0</b></span>
       </div>
       <div class="ship-hud-btns">
+        <button type="button" class="ship-hud-btn" data-act="sound" aria-label="Âm thanh" title="Âm thanh (tạm dừng)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path data-wave d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none"></path></svg>
+        </button>
         <button type="button" class="ship-hud-btn" data-act="pause" aria-label="Tạm dừng" title="Tạm dừng (Esc)">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path></svg>
         </button>
@@ -120,6 +195,11 @@ const LEVELS = (["n5", "n4", "n3"] as const).map((id) => ({ id, label: LEVEL_LES
       <div class="ship-banner" data-banner aria-hidden="true"></div>
       <div class="ship-paused" data-paused hidden>
         <p class="text-lg font-semibold">⏸️ Tạm dừng</p>
+        <div class="ship-sound-panel" data-sound-panel role="group" aria-label="Âm thanh">
+          <label class="ship-check"><input type="checkbox" data-audio="music" checked /> 🎵 Nhạc nền</label>
+          <label class="ship-check"><input type="checkbox" data-audio="sfx" checked /> 💥 Hiệu ứng</label>
+          <label class="ship-check"><input type="checkbox" data-audio="speak" checked /> 🗣️ Đọc từ</label>
+        </div>
         <button type="button" class="ship-launch" data-act="pause">▶️ Tiếp tục</button>
         <button type="button" class="ship-btn" data-act="setup">Thoát · đổi bài</button>
       </div>
@@ -147,7 +227,16 @@ const LEVELS = (["n5", "n4", "n3"] as const).map((id) => ({ id, label: LEVEL_LES
         <div class="ship-log min-w-0 flex-1" data-log aria-live="polite"></div>
         <button type="button" class="ship-hud-btn" data-act="speak" aria-label="Nghe lại (R)" title="Nghe lại (R)" hidden>🔊</button>
       </div>
-      <p class="ship-keys"><kbd>Esc</kbd> tạm dừng <kbd>1–4</kbd> chọn đáp án <kbd>R</kbd> nghe lại</p>
+      <p class="ship-keys">
+        <kbd>Esc</kbd> tạm dừng <kbd>1–4</kbd> chọn đáp án
+        {
+          source.modes.some((m) => m.listen) && (
+            <>
+              <kbd>R</kbd> nghe lại
+            </>
+          )
+        }
+      </p>
     </div>
   </section>
 
@@ -157,11 +246,11 @@ const LEVELS = (["n5", "n4", "n3"] as const).map((id) => ({ id, label: LEVEL_LES
     <h2 data-sum-title class="text-2xl font-bold"></h2>
     <p data-sum-text class="ship-dim mt-1"></p>
     <div data-sum-wrong-box class="ship-wrong mt-4 text-left" hidden>
-      <p class="font-semibold">Từ cần ôn:</p>
+      <p class="font-semibold">{Unit} cần ôn:</p>
       <ul data-sum-wrong class="mt-1 list-disc pl-5 text-sm"></ul>
     </div>
     <p class="ship-dim mt-3 text-sm">
-      Kết quả đã lưu vào <a data-sum-quiz class="ship-link" href={`${base}/vocabulary/quiz/?on=sai`}>Câu hay sai của quiz từ vựng</a>.
+      Kết quả đã lưu vào <a data-sum-quiz class="ship-link" href={`${base}/${source.quizPath}?on=sai`}>Câu hay sai của {source.quizName}</a>.
     </p>
     <div class="mt-5 flex flex-wrap justify-center gap-3">
       <button type="button" class="ship-launch" data-act="again">🔁 Chơi lại</button>
@@ -171,14 +260,15 @@ const LEVELS = (["n5", "n4", "n3"] as const).map((id) => ({ id, label: LEVEL_LES
   </section>
 </div>
 
-<script type="application/json" id="ship-data" set:html={JSON.stringify(data)} />
+<script type="application/json" id="ship-data" set:html={JSON.stringify(source)} />
 
 <script>
-  import { type ShipPageData, mountShip } from "../../lib/game/ship/controller";
+  import { mountShip } from "../../lib/game/ship/controller";
+  import type { ShipSourceData } from "../../lib/game/ship/source";
 
   const root = document.querySelector<HTMLElement>("[data-ship]");
   const raw = document.getElementById("ship-data")?.textContent;
-  if (root && raw) mountShip(root, JSON.parse(raw) as ShipPageData, import.meta.env.BASE_URL.replace(/\/$/, ""));
+  if (root && raw) mountShip(root, JSON.parse(raw) as ShipSourceData, import.meta.env.BASE_URL.replace(/\/$/, ""));
 </script>
 
 <style is:global>
@@ -303,6 +393,81 @@ const LEVELS = (["n5", "n4", "n3"] as const).map((id) => ({ id, label: LEVEL_LES
   .ship-stars {
     font-size: 0.62rem;
     color: var(--color-space-gold);
+  }
+  /* chọn phi thuyền: 4 thẻ có hình xem trước (canvas, ships.ts) */
+  .ship-hangar {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  @media (max-width: 30rem) {
+    .ship-hangar {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  .ship-hull {
+    display: flex;
+    min-width: 0;
+    cursor: pointer;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+    border: 1px solid var(--color-space-line);
+    border-radius: 0.75rem;
+    background: var(--color-space-panel);
+    padding: 0.4rem 0.3rem 0.5rem;
+    text-align: center;
+    font-size: 0.85rem;
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s,
+      transform 0.15s;
+  }
+  .ship-hull:hover {
+    border-color: var(--color-space-glow);
+    transform: translateY(-1px);
+  }
+  .ship-hull:has(input:checked) {
+    border-color: var(--color-space-glow);
+    background: var(--color-space-raised);
+    box-shadow:
+      0 0 0 1px var(--color-space-glow),
+      0 0 14px color-mix(in srgb, var(--color-space-glow) 45%, transparent);
+  }
+  .ship-hull:has(input:focus-visible) {
+    outline: 2px solid var(--color-space-gold);
+    outline-offset: 2px;
+  }
+  .ship-hull:has(input:disabled) {
+    cursor: not-allowed;
+    transform: none;
+  }
+  .ship-hull:has(input:disabled) .ship-hull-img {
+    filter: grayscale(1) brightness(0.55);
+  }
+  .ship-hull-img {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+  .ship-hull-req {
+    font-size: 0.7rem;
+    color: var(--color-space-gold);
+  }
+  .ship-sound-panel {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 1rem;
+    clip-path: var(--ship-chamfer);
+    background: color-mix(in srgb, var(--color-space-panel) 90%, transparent);
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
+  }
+  .ship-sound-panel .ship-check {
+    min-height: 2.75rem;
+  }
+  .ship-hud-btn[data-act="sound"].is-muted [data-wave] {
+    display: none;
   }
   .ship-check {
     display: inline-flex;
@@ -720,6 +885,25 @@ const LEVELS = (["n5", "n4", "n3"] as const).map((id) => ({ id, label: LEVEL_LES
     font-size: 0.9rem;
     line-height: 1.4;
     padding: 0.15rem 0.55rem;
+  }
+  /* Kanji (plan/phi-thuyen-kanji Q3): chữ đơn trên thiên thạch / trùm và lựa chọn chế độ Chữ cỡ lớn — phân biệt chữ
+     giống hình; đề Cách đọc tô sáng chữ đang học ([[大]]学) */
+  .ship[data-source="kanji"]:is([data-mode="hv"], [data-mode="nghia"]) :is(.ship-rock-label, .ship-tag) {
+    font-size: 1.9rem;
+    line-height: 1.35;
+    padding: 0.05rem 0.5rem;
+  }
+  .ship[data-source="kanji"][data-mode="chu"] .ship-option {
+    font-size: 1.7rem;
+  }
+  .ship[data-source="kanji"] .ship-rock-label[lang="vi"],
+  .ship[data-source="kanji"] .ship-tag[lang="vi"] {
+    max-width: min(14rem, 60vw);
+    white-space: normal;
+  }
+  .ship-hl {
+    color: var(--color-space-gold);
+    font-weight: 700;
   }
   .ship-rock-hint {
     margin-top: 0.1rem;

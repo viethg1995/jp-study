@@ -10,8 +10,16 @@ import type { QuizItem } from "../../quiz/types.ts";
 import { type VocabKindSlug, buildVocabDeck } from "../../quiz/vocab.ts";
 import { emptyStore, recordAnswer } from "../../quiz/wrong.ts";
 import { pickRound, pickWrong, type ShipQuestion, toQuestion, typingKeys } from "./deck.ts";
-import { LEVEL_LESSONS, MIN_WORDS, ROUND_WORDS, SHIP_MODES, START_LIVES, VOCAB_LEVELS, WAVES, lessonsOf } from "./levels.ts";
-import { emptyProgress, isUnlocked, parseProgress, recordRound } from "./progress.ts";
+import { SPEEDS, START_LIVES, WAVES, speedFactor } from "./levels.ts";
+import { emptyProgress, isUnlocked, parseProgress, recordRound, slotKey, totalStars } from "./progress.ts";
+import { DEFAULT_SHIP, SHIP_MODELS, shipModel, shipUnlocked } from "./ships.ts";
+import { LEVEL_LESSONS, VOCAB_LEVELS } from "../../quiz/vocab.ts";
+import { VOCAB_MIN_WORDS as MIN_WORDS, VOCAB_MODES as SHIP_MODES, VOCAB_ROUND_WORDS as ROUND_WORDS } from "./sources/vocab.ts";
+
+const lessonsOf = (level: (typeof VOCAB_LEVELS)[number]): number[] => {
+  const r = LEVEL_LESSONS[level];
+  return Array.from({ length: r.to - r.from + 1 }, (_, i) => r.from + i);
+};
 import { ShipSession, type ShipEvent, summarize } from "./session.ts";
 
 const all = loadVocab();
@@ -30,10 +38,10 @@ describe("đề từ deck quiz", () => {
   for (const level of VOCAB_LEVELS) {
     for (const mode of SHIP_MODES) {
       test(`${level} ${mode.label}: mọi bài có đủ từ cho một màn`, () => {
-        const items = deck(level, mode.deck);
+        const items = deck(level, mode.deck as VocabKindSlug);
         assert.ok(items.length > 0);
         for (const lesson of lessonsOf(level)) {
-          const typing = mode.typable;
+          const typing = mode.typing !== null;
           const round = pickRound(items, lesson, typing, mulberry32(lesson));
           assert.ok(round.length >= Math.min(MIN_WORDS, 1), `${level} bài ${lesson}: không có từ`);
           assert.ok(round.length <= ROUND_WORDS);
@@ -255,5 +263,101 @@ describe("tiến độ jp:game:ship", () => {
     assert.ok(isUnlocked(q, "n5", 2));
     assert.ok(!isUnlocked(q, "n5", 3));
     assert.ok(isUnlocked({ ...p, unlockAll: true }, "n4", LEVEL_LESSONS.n4.to));
+  });
+
+  test("slot Từ vựng giữ dạng cũ (tiến độ đã lưu không mất); slot có cách xếp tách riêng", () => {
+    assert.equal(slotKey("n5", 3, "doc"), "n5-3-doc");
+    assert.equal(slotKey("n5", 3, "hv", "gt"), "gt-n5-3-hv");
+    const old = parseProgress(JSON.stringify({ v: 1, stars: { "n5-3-doc": 2, "n3-14-nghe": 1 }, best: {} }));
+    assert.deepEqual(old.stars, { "n5-3-doc": 2, "n3-14-nghe": 1 });
+    const k = recordRound(emptyProgress(), "n5", 1, "hv", 2, 10, "gt");
+    assert.deepEqual(parseProgress(JSON.stringify(k)).stars, { "gt-n5-1-hv": 2 });
+    const r = { from: 1, to: 26 };
+    assert.ok(isUnlocked(k, "n5", 2, r, "gt"));
+    assert.ok(!isUnlocked(k, "n5", 2, r, "tv"), "sao cách xếp gt không mở bài cách xếp tv");
+  });
+});
+
+describe("tốc độ (user 2026-12-15)", () => {
+  test("4 mức, Vừa = bảng gốc; hệ số nhân thời gian bay của thiên thạch", () => {
+    assert.deepEqual(
+      SPEEDS.map((x) => [x.id, x.factor]),
+      [["rat-cham", 2], ["cham", 1.5], ["vua", 1], ["nhanh", 0.75]],
+    );
+    const first = (speed: number): number => {
+      const s = new ShipSession({ answer: "type", rng: mulberry32(1), questions: round(true), speed });
+      s.tick(100);
+      return s.rocks[0]!.travelMs;
+    };
+    assert.equal(first(1), WAVES.type[0]!.travelMs);
+    assert.equal(first(speedFactor("rat-cham")), WAVES.type[0]!.travelMs * 2);
+    assert.equal(first(speedFactor("nhanh")), WAVES.type[0]!.travelMs * 0.75);
+  });
+
+  test("chậm hơn Vừa → tối đa 2★; Vừa / Nhanh vẫn 3★", () => {
+    const stars = (speed: number): number => {
+      const s = new ShipSession({ answer: "type", rng: mulberry32(1), questions: round(true, 3), speed });
+      for (let t = 0; t < 120000 && !s.isOver; t += 100) {
+        s.tick(100);
+        const q = s.phase === "boss" ? s.boss?.queue[0] : s.rocks[0]?.q;
+        if (q) s.type(typeOf(q));
+      }
+      return summarize(s).stars;
+    };
+    assert.equal(stars(1), 3);
+    assert.equal(stars(0.75), 3);
+    assert.equal(stars(1.5), 2);
+    assert.equal(stars(2), 2);
+  });
+
+  test("tiến độ: thiếu / lạ → Vừa; giữ mức đã chọn", () => {
+    assert.equal(parseProgress(JSON.stringify({ v: 1, stars: {}, best: {} })).speed, "vua");
+    assert.equal(parseProgress(JSON.stringify({ v: 1, speed: "x" })).speed, "vua");
+    assert.equal(parseProgress(JSON.stringify({ v: 1, speed: "rat-cham" })).speed, "rat-cham");
+  });
+});
+
+describe("âm thanh + phi thuyền (user 2026-12-15)", () => {
+  test("tiến độ: 3 công tắc riêng; dữ liệu cũ `sound` → Hiệu ứng; thiếu → bật", () => {
+    const d = parseProgress(JSON.stringify({ v: 1 }));
+    assert.equal(d.music, true);
+    assert.equal(d.sfx, true);
+    assert.equal(d.speakHit, true);
+    assert.equal(parseProgress(JSON.stringify({ v: 1, sound: false })).sfx, false, "trường cũ sound");
+    const p = parseProgress(JSON.stringify({ v: 1, sound: true, sfx: false, music: false, speakHit: false }));
+    assert.deepEqual([p.music, p.sfx, p.speakHit], [false, false, false]);
+  });
+
+  test("tiến độ: tàu thiếu / lạ → Tiên phong; giữ tàu đã chọn", () => {
+    assert.equal(parseProgress(JSON.stringify({ v: 1 })).ship, DEFAULT_SHIP);
+    assert.equal(parseProgress(JSON.stringify({ v: 1, ship: "x" })).ship, DEFAULT_SHIP);
+    assert.equal(parseProgress(JSON.stringify({ v: 1, ship: "tinh-van" })).ship, "tinh-van");
+  });
+
+  test("mở tàu theo tổng sao: 0 / 10 / 30 / 60", () => {
+    assert.deepEqual(SHIP_MODELS.map((m) => m.stars), [0, 10, 30, 60]);
+    assert.equal(new Set(SHIP_MODELS.map((m) => m.id)).size, 4);
+    const open = (n: number): string[] => SHIP_MODELS.filter((m) => shipUnlocked(m, n)).map((m) => m.id);
+    assert.deepEqual(open(0), ["tien-phong"]);
+    assert.deepEqual(open(9), ["tien-phong"]);
+    assert.deepEqual(open(10), ["tien-phong", "chim-ung"]);
+    assert.deepEqual(open(59), ["tien-phong", "chim-ung", "tuan-duong"]);
+    assert.equal(open(60).length, 4);
+    assert.equal(shipModel("khong-co").id, DEFAULT_SHIP);
+  });
+
+  test("tổng sao cộng mọi màn (mọi chế độ, mọi cách xếp)", () => {
+    let p = recordRound(emptyProgress(), "n5", 1, "doc", 3, 10);
+    p = recordRound(p, "n5", 1, "nghia", 2, 10);
+    p = recordRound(p, "n5", 2, "hv", 1, 10, "gt");
+    assert.equal(totalStars(p), 6);
+    assert.equal(totalStars(emptyProgress()), 0);
+  });
+
+  test("mỗi tàu có động cơ + nòng súng, màu hợp lệ", () => {
+    for (const m of SHIP_MODELS) {
+      assert.ok(m.engines.length >= 1 && m.guns.length >= 1, m.id);
+      for (const c of [m.palette.hull, m.palette.wing, m.palette.laser]) assert.match(c, /^#[0-9a-f]{6}$/, m.id);
+    }
   });
 });

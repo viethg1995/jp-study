@@ -8,6 +8,7 @@ export const KEYS = {
   fontScale: "jp:font-scale", // cỡ chữ toàn site: "s" | "m" | "l" (lib/font-scale.ts, plan/co-chu)
   gameShop: "jp:game:shop", // tiến độ game Cửa hàng 数え: JSON lib/game/shop/progress.ts (plan/cua-hang-dem Q6)
   gameShip: "jp:game:ship", // tiến độ game Phi thuyền chữ: JSON lib/game/ship/progress.ts (plan/phi-thuyen-chu Q6)
+  gameShipKanji: "jp:game:ship-kanji", // tiến độ game Phi thuyền Kanji: cùng dạng jp:game:ship (plan/phi-thuyen-kanji Q4)
   audioAuto: "jp:audio:auto", // tự đọc từ khi sang thẻ (flashcard Từng thẻ): "1" | "0" (lib/audio-auto.ts, plan/audio-tu-vung Q4)
   theme: "jp:theme", // giao diện: "system" | "light" | "dark" (lib/theme.ts, plan/che-do-toi)
 } as const;

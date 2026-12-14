@@ -1,0 +1,32 @@
+---
+// Game Phi thuyền Kanji (plan/phi-thuyen-kanji): engine của Phi thuyền chữ + nguồn đề Kanji — bắn thiên thạch mang
+// chữ Hán / từ / âm + nghĩa. Đề tải lười từ deck quiz Kanji (/kanji/quiz/<xếp>-<cấp>-<loại>-<bài đầu>.json);
+// trang chỉ nhúng khoảng bài theo cách xếp × cấp (tính lúc build). Credit KANJIDIC2 / KanjiVG ở chân trang Base.
+import ShipGame from "../../../components/game/ShipGame.astro";
+import Base from "../../../layouts/Base.astro";
+import { kanjiShipSource } from "../../../lib/game/ship/sources/kanji";
+import { kanjiLessonRanges } from "../../../lib/quiz/kanji";
+import { loadKanjiSource } from "../quiz/_source";
+
+const source = kanjiShipSource(kanjiLessonRanges(await loadKanjiSource()));
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
+---
+
+<Base
+  title="Phi thuyền Kanji — game luyện chữ Hán"
+  description="Game luyện Kanji: bắn thiên thạch mang chữ Hán — gõ âm Hán-Việt không dấu, gõ cách đọc, chọn nghĩa hoặc chọn đúng chữ trong các chữ giống hình. Theo giáo trình Kanji hoặc bài từ vựng, N5–N3, có cảnh 3D."
+>
+  <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
+    <a href={`${base}/kanji/`} class={navLink}>Kanji</a>
+    <a href={`${base}/kanji/quiz/`} class={navLink}>Luyện tập</a>
+  </nav>
+
+  <div class="ship-page mx-auto max-w-3xl">
+    <h1 class="ship-chrome text-2xl font-bold">🚀 Phi thuyền Kanji</h1>
+    <p class="ship-chrome mt-1 mb-4 text-sm text-ink-muted">
+      Thiên thạch mang chữ Hán đang lao tới! Gõ âm Hán-Việt (không dấu) hoặc cách đọc, hay chọn nghĩa / chữ đúng để bắn hạ. Cuối mỗi màn có trùm mang những chữ bạn vừa sai. Để thiên thạch chạm tàu 3 lần là thua.
+    </p>
+    <ShipGame source={source} />
+  </div>
+</Base>
