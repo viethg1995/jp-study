@@ -5,9 +5,9 @@ import { speechFromRuby } from "../../audio.ts";
 import { formatNumberJa } from "../../counters.ts";
 import { mulberry32, randomSeed } from "../../quiz/random.ts";
 import { parseStore, recordAnswer } from "../../quiz/wrong.ts";
-import { parseRuby } from "../../ruby.ts";
 import { KEYS, readString, writeString } from "../../storage.ts";
-import { hasJaVoice, onVoicesChanged, playSfx, setSoundEnabled, speakJa, stopVoice } from "../sfx.ts";
+import { el, reducedMotion, rubyNodes } from "../common/env.ts";
+import { hasJaVoice, onVoicesChanged, playSfx, setSoundEnabled, speakJa, stopVoice } from "../common/sfx.ts";
 import { type GameData, type GameItem, MODEL_EMOJI, itemRuby } from "./data.ts";
 import { LEVELS, MODES, type LevelDef, type ModeDef, levelById, levelItems, modeById, modeBySlug } from "./levels.ts";
 import { type Order, generateOrders } from "./orders.ts";
@@ -17,26 +17,6 @@ import { type OrderResult, ShopSession, summarize } from "./session.ts";
 
 const TICK_MS = 100;
 
-function el<T extends HTMLElement = HTMLElement>(root: ParentNode, sel: string): T {
-  const e = root.querySelector<T>(sel);
-  if (!e) throw new Error(`shop: thiếu phần tử ${sel}`);
-  return e;
-}
-
-/** Ruby {漢字|かな} → <ruby> (an toàn: chỉ dùng textContent). */
-function rubyNodes(ruby: string): Node[] {
-  return parseRuby(ruby).map((s) => {
-    if (!s.reading) return document.createTextNode(s.text);
-    const r = document.createElement("ruby");
-    r.append(s.text);
-    const rt = document.createElement("rt");
-    rt.textContent = s.reading;
-    r.append(rt);
-    return r;
-  });
-}
-
-const reducedMotion = (): boolean => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export function mountShop(root: HTMLElement, data: GameData, base: string): void {
   const itemById = new Map(data.items.map((i) => [i.id, i]));

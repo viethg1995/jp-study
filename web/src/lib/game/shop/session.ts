@@ -1,5 +1,6 @@
 // Máy trạng thái một ca làm (plan/cua-hang-dem Q2). Hàm thuần: thời gian truyền vào qua tick(ms),
 // không gọi Date.now() / setTimeout → test được. Giao diện DOM và cảnh 3D cùng gọi các hàm ở đây.
+import { starsOf } from "../common/env.ts";
 import type { Order } from "./orders.ts";
 
 export const START_LIVES = 3;
@@ -175,11 +176,6 @@ export function summarize(s: ShopSession): Summary {
   const timeouts = s.results.filter((r) => r.timeout).length;
   const failed = s.lives <= 0 || served < total;
   const correct = s.correct;
-  let stars: Summary["stars"] = 0;
-  if (!failed) {
-    stars = 1;
-    if (correct / total >= 0.8) stars = 2;
-    if (correct === total && timeouts === 0) stars = 3;
-  }
+  const stars = starsOf(failed, correct, total, timeouts === 0);
   return { served, total, correct, timeouts, coins: s.coins, bestCombo: s.bestCombo, failed, stars };
 }

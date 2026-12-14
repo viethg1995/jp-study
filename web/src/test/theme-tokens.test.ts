@@ -15,6 +15,7 @@ const SAME_IN_BOTH = [
   /^--color-(sun|moon)/, // hình mặt trời / mặt trăng của animation đổi giao diện (Q7): màu vật thể, không theo nền
   /^--color-curtain-/, // rèm của animation (Q7): màu nền của chế độ sắp chuyển sang, cố định
   /^--color-(sky|star|cloud|wave|fuji)(-|$)/, // khung cảnh trên rèm (Q7, phương án B): trời / sao / mây / sóng / núi Phú Sĩ, cố định
+  /^--color-space(-|$)/, // game Phi thuyền chữ (plan/phi-thuyen-chu): không gian luôn tối, chữ sáng
 ];
 
 function block(selector: RegExp): string {
@@ -71,6 +72,15 @@ const PAIRS: [string, string, number][] = [
   ["on-primary", "primary-strong", AA],
   ["on-ink", "ink", AA],
   ["brand", "surface", 3], // chấm logo — thành phần đồ họa
+  // game Phi thuyền chữ: chữ trên khung / bảng điều khiển không gian
+  ...["space", "space-panel", "space-raised"].flatMap((bg): [string, string, number][] => [
+    ["space-ink", bg, AA],
+    ["space-muted", bg, AA],
+    ["space-glow", bg, AA],
+    ["space-danger", bg, AA],
+    ["space-good", bg, AA],
+    ["space-gold", bg, AA],
+  ]),
 ];
 
 for (const mode of ["light", "dark"] as const) {

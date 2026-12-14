@@ -27,6 +27,8 @@ const listHref = `${base}/${route === "vocabulary" ? `vocabulary/${n <= 25 ? "n5
 // Quiz từ vựng lọc sẵn đúng bài này (D6)
 const quizLevel = route === "vocabulary" ? (n <= 25 ? "n5" : "n4") : "n3";
 const quizHref = `${base}/vocabulary/quiz/?cap=${quizLevel}&tu=${n}&den=${n}`;
+// Game Phi thuyền chữ mở sẵn bài này (plan/phi-thuyen-chu Q6)
+const shipHref = `${base}/vocabulary/phi-thuyen/?cap=${quizLevel}&bai=${n}`;
 
 // Chế độ "Từng thẻ": nút Trước/Sau là link #id (CSS :target), quay vòng trong bài (cuối → đầu, đầu → cuối).
 // Chuyển bài dùng nút ở header. Thứ tự ngẫu nhiên do script cuối file xử lý.
@@ -78,6 +80,9 @@ const description = clip(
     </h1>
     <a href={quizHref} class="rounded-md border border-primary px-3 py-1 text-sm font-semibold text-primary hover:bg-primary-soft" data-lesson-quiz data-part-quiz>
       Luyện tập bài này →
+    </a>
+    <a href={shipHref} class="rounded-md border border-line px-3 py-1 text-sm text-primary hover:border-primary hover:bg-primary-soft" data-ship-link>
+      🚀 Bắn từ bài này
     </a>
   </div>
 

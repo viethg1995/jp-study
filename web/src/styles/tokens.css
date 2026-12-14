@@ -83,6 +83,17 @@
   --p-fuji-night-snow: #c9d2ea;
   --p-fuji-day-top: #7f95bd;
   --p-fuji-day-base: #e8c4cc;
+  /* Game Phi thuyền chữ (plan/phi-thuyen-chu): khung không gian + bảng điều khiển — như nhau ở hai chế độ */
+  --p-space: #0a0f2c;
+  --p-space-panel: #141b42;
+  --p-space-raised: #1e2858;
+  --p-space-line: #34407a;
+  --p-space-ink: #eef2ff;
+  --p-space-muted: #aab5e6;
+  --p-space-glow: #5fe3ff;
+  --p-space-danger: #ff6b7a;
+  --p-space-good: #6dffb5;
+  --p-space-gold: #ffd36b;
 
   /* ---- Chế độ tối (plan/che-do-toi): "sumi" tối, không đen tuyệt đối. Tăng tương phản 1 bậc (user 2026-12-10):
      thẻ/trang ≥ 1.19, viền/thẻ ≥ 1.7, ink-muted ≥ 10:1 trên thẻ. Áp qua khối html[data-theme="dark"] cuối file. */
@@ -219,6 +230,17 @@
   --color-fuji-day-top: var(--p-fuji-day-top);
   --color-fuji-day-base: var(--p-fuji-day-base);
   --color-fuji-day-snow: var(--p-gray-0);
+  /* Game Phi thuyền chữ: không gian luôn tối, chữ sáng (cố định, không theo chế độ) */
+  --color-space: var(--p-space);
+  --color-space-panel: var(--p-space-panel);
+  --color-space-raised: var(--p-space-raised);
+  --color-space-line: var(--p-space-line);
+  --color-space-ink: var(--p-space-ink);
+  --color-space-muted: var(--p-space-muted);
+  --color-space-glow: var(--p-space-glow);
+  --color-space-danger: var(--p-space-danger);
+  --color-space-good: var(--p-space-good);
+  --color-space-gold: var(--p-space-gold);
 }
 
 /* ---------------------------------------------------------------- Chế độ tối (plan/che-do-toi)

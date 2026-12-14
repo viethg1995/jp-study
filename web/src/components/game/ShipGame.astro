@@ -1,0 +1,1029 @@
+---
+// Game Phi thuyền chữ (plan/phi-thuyen-chu): khung DOM của 3 màn hình (thiết lập → màn chơi → tổng kết), giao diện
+// "buồng lái" không gian (token --color-space-*, như nhau ở chế độ sáng / tối). Hình vẽ: Canvas 2D (render2d.ts) hoặc
+// three (scene3d.ts, tải động); chữ luôn là DOM. Logic ở lib/game/ship/controller.ts.
+import type { ShipPageData } from "../../lib/game/ship/controller";
+import { LEVEL_LESSONS, SHIP_MODES } from "../../lib/game/ship/levels";
+
+interface Props {
+  data: ShipPageData;
+}
+const { data } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const MODE_ICON: Record<string, string> = { doc: "🈶", nghia: "💬", nghe: "🎧" };
+const LEVELS = (["n5", "n4", "n3"] as const).map((id) => ({ id, label: LEVEL_LESSONS[id].label, sub: `Bài ${LEVEL_LESSONS[id].from}–${LEVEL_LESSONS[id].to}` }));
+---
+
+<div class="ship" data-ship>
+  <!-- Thiết lập -->
+  <section data-screen="setup" class="ship-panel" aria-label="Chọn bài và chế độ">
+    <div class="ship-setup-grid">
+      <fieldset class="min-w-0">
+        <legend class="ship-legend">Cấp độ</legend>
+        <div class="flex flex-wrap gap-2">
+          {
+            LEVELS.map((l, i) => (
+              <label class="ship-chip">
+                <input type="radio" name="ship-level" value={l.id} class="sr-only" checked={i === 0} />
+                <b>{l.label}</b> <span class="ship-dim">{l.sub}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <fieldset class="min-w-0">
+        <legend class="ship-legend">Chế độ</legend>
+        <div class="grid gap-2 sm:grid-cols-3">
+          {
+            SHIP_MODES.map((m, i) => (
+              <label class="ship-mode">
+                <input type="radio" name="ship-mode" value={m.id} class="sr-only" checked={i === 0} />
+                <span class="ship-mode-icon" aria-hidden="true">{MODE_ICON[m.id]}</span>
+                <span class="font-semibold">{m.label}</span>
+                <span class="ship-dim text-sm">{m.desc}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+    </div>
+
+    <fieldset class="mt-5 min-w-0">
+      <legend class="ship-legend">Chọn bài — mục tiêu</legend>
+      <div class="ship-lessons" data-lessons></div>
+      <button type="button" class="ship-link mt-2 text-sm" data-act="unlock">Mở tất cả bài (đã học rồi)</button>
+    </fieldset>
+
+    <div class="ship-setup-grid mt-5">
+      <fieldset class="min-w-0">
+        <legend class="ship-legend">Trả lời</legend>
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="ship-chip"><input type="radio" name="ship-answer" value="type" class="sr-only" /> ⌨️ Gõ cách đọc</label>
+          <label class="ship-chip"><input type="radio" name="ship-answer" value="pick" class="sr-only" /> 👆 Chọn đáp án</label>
+        </div>
+        <p class="ship-dim mt-1 text-xs" data-answer-note></p>
+        <p class="ship-dim mt-1 text-xs">Gõ romaji (gakusei → がくせい) hoặc bàn phím tiếng Nhật — gõ đúng là bắn luôn.</p>
+      </fieldset>
+      <fieldset class="min-w-0">
+        <legend class="ship-legend">Tùy chọn</legend>
+        <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
+          <label class="ship-check"><input type="checkbox" id="ship-furi" checked /> Furigana</label>
+          <label class="ship-check"><input type="checkbox" id="ship-3d" checked /> Cảnh 3D</label>
+          <label class="ship-check"><input type="checkbox" id="ship-sound" checked /> Âm thanh</label>
+          <label class="ship-check"><input type="checkbox" id="ship-speak" checked /> Đọc từ khi bắn trúng</label>
+        </div>
+      </fieldset>
+    </div>
+    <p class="ship-note mt-3 text-sm" data-note aria-live="polite"></p>
+
+    <div class="mt-5 flex flex-wrap items-center gap-3">
+      <button type="button" class="ship-launch" data-act="start">🚀 Cất cánh</button>
+      <button type="button" class="ship-btn" data-act="wrong" disabled>Từ hay sai (0)</button>
+    </div>
+  </section>
+
+  <!-- Màn chơi -->
+  <section data-screen="play" hidden class="ship-arena" aria-label="Màn chơi">
+    <!-- HUD: giáp (sống còn) → tiến độ sóng / trùm → combo + điểm → nút -->
+    <div class="ship-hud">
+      <div class="ship-hud-cluster ship-armor" data-hud="lives" role="img" aria-label="Còn 3 mạng">
+        <span class="ship-hud-cap" aria-hidden="true">Giáp</span>
+        <span class="ship-cells" aria-hidden="true"><i></i><i></i><i></i></span>
+      </div>
+      <div class="ship-hud-cluster ship-track">
+        <span class="ship-hud-cap" data-hud="progress">Sóng 1 · 0/20</span>
+        <span class="ship-segs" aria-hidden="true">
+          <span data-seg><b></b></span><span data-seg><b></b></span><span data-seg><b></b></span><span data-seg class="is-boss"><b></b></span>
+        </span>
+      </div>
+      <div class="ship-hud-cluster ship-scorebox">
+        <span class="ship-combo" data-hud="combo" aria-live="polite"></span>
+        <span class="ship-score"><span class="ship-hud-cap" aria-hidden="true">Điểm</span><b data-hud="score">0</b></span>
+      </div>
+      <div class="ship-hud-btns">
+        <button type="button" class="ship-hud-btn" data-act="pause" aria-label="Tạm dừng" title="Tạm dừng (Esc)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path></svg>
+        </button>
+        <button type="button" class="ship-hud-btn" data-act="quit" aria-label="Kết thúc" title="Kết thúc lượt">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+    </div>
+    <div class="ship-field" data-field>
+      <div class="ship-stage" data-stage aria-hidden="true"></div>
+      <div class="ship-boss" data-boss hidden>
+        <span class="ship-boss-bar" aria-hidden="true"><span data-boss-hp></span></span>
+        <span class="ship-tag ship-tag-boss" data-boss-label></span>
+      </div>
+      <div class="ship-rocks" data-rocks aria-live="polite"></div>
+      <div class="ship-banner" data-banner aria-hidden="true"></div>
+      <div class="ship-paused" data-paused hidden>
+        <p class="text-lg font-semibold">⏸️ Tạm dừng</p>
+        <button type="button" class="ship-launch" data-act="pause">▶️ Tiếp tục</button>
+        <button type="button" class="ship-btn" data-act="setup">Thoát · đổi bài</button>
+      </div>
+    </div>
+
+    <div class="ship-console">
+      <div class="ship-options" data-options hidden></div>
+      <form class="ship-type" data-type-form hidden autocomplete="off">
+        <span class="ship-type-icon" aria-hidden="true">⌨️</span>
+        <input
+          id="ship-input"
+          lang="ja"
+          class="ship-input"
+          aria-label="Gõ cách đọc"
+          placeholder="gõ cách đọc… (gakusei)"
+          autocomplete="off"
+          autocapitalize="off"
+          autocorrect="off"
+          spellcheck="false"
+          enterkeyhint="send"
+        />
+        <button type="submit" class="ship-fire">Bắn</button>
+      </form>
+      <div class="flex items-start gap-2">
+        <div class="ship-log min-w-0 flex-1" data-log aria-live="polite"></div>
+        <button type="button" class="ship-hud-btn" data-act="speak" aria-label="Nghe lại (R)" title="Nghe lại (R)" hidden>🔊</button>
+      </div>
+      <p class="ship-keys"><kbd>Esc</kbd> tạm dừng <kbd>1–4</kbd> chọn đáp án <kbd>R</kbd> nghe lại</p>
+    </div>
+  </section>
+
+  <!-- Tổng kết -->
+  <section data-screen="summary" hidden class="ship-panel text-center" aria-label="Kết quả màn chơi">
+    <p data-sum-stars class="ship-sum-stars"></p>
+    <h2 data-sum-title class="text-2xl font-bold"></h2>
+    <p data-sum-text class="ship-dim mt-1"></p>
+    <div data-sum-wrong-box class="ship-wrong mt-4 text-left" hidden>
+      <p class="font-semibold">Từ cần ôn:</p>
+      <ul data-sum-wrong class="mt-1 list-disc pl-5 text-sm"></ul>
+    </div>
+    <p class="ship-dim mt-3 text-sm">
+      Kết quả đã lưu vào <a data-sum-quiz class="ship-link" href={`${base}/vocabulary/quiz/?on=sai`}>Câu hay sai của quiz từ vựng</a>.
+    </p>
+    <div class="mt-5 flex flex-wrap justify-center gap-3">
+      <button type="button" class="ship-launch" data-act="again">🔁 Chơi lại</button>
+      <button type="button" class="ship-launch" data-act="next-level" hidden>Bài tiếp →</button>
+      <button type="button" class="ship-btn" data-act="setup">Đổi bài / chế độ</button>
+    </div>
+  </section>
+</div>
+
+<script type="application/json" id="ship-data" set:html={JSON.stringify(data)} />
+
+<script>
+  import { type ShipPageData, mountShip } from "../../lib/game/ship/controller";
+
+  const root = document.querySelector<HTMLElement>("[data-ship]");
+  const raw = document.getElementById("ship-data")?.textContent;
+  if (root && raw) mountShip(root, JSON.parse(raw) as ShipPageData, import.meta.env.BASE_URL.replace(/\/$/, ""));
+</script>
+
+<style is:global>
+  .ship {
+    --ship-radius: 1rem;
+    color: var(--color-space-ink);
+  }
+  .ship-dim {
+    color: var(--color-space-muted);
+  }
+  .ship-link {
+    color: var(--color-space-glow);
+  }
+  .ship-link:hover {
+    text-decoration: underline;
+  }
+  .ship-note:empty {
+    display: none;
+  }
+  .ship-note {
+    color: var(--color-space-gold);
+  }
+  /* khung tối có sao nhỏ (gradient thuần CSS, không ảnh) */
+  .ship-panel,
+  .ship-arena {
+    border: 1px solid var(--color-space-line);
+    border-radius: var(--ship-radius);
+    background:
+      radial-gradient(1px 1px at 12% 18%, var(--color-space-ink), transparent),
+      radial-gradient(1px 1px at 68% 32%, var(--color-space-muted), transparent),
+      radial-gradient(1.5px 1.5px at 84% 72%, var(--color-space-ink), transparent),
+      radial-gradient(1px 1px at 32% 82%, var(--color-space-muted), transparent),
+      radial-gradient(ellipse at 85% 0%, color-mix(in srgb, var(--color-space-glow) 14%, transparent), transparent 55%),
+      radial-gradient(ellipse at 0% 100%, color-mix(in srgb, var(--color-space-danger) 10%, transparent), transparent 60%),
+      var(--color-space);
+    box-shadow: var(--shadow-modal);
+  }
+  .ship-panel {
+    padding: 1.25rem;
+  }
+  .ship-setup-grid {
+    display: grid;
+    gap: 1.25rem;
+  }
+  @media (min-width: 48rem) {
+    .ship-setup-grid {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+  }
+  .ship-legend {
+    margin-bottom: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-space-glow);
+  }
+  .ship-chip,
+  .ship-mode,
+  .ship-lesson {
+    cursor: pointer;
+    border: 1px solid var(--color-space-line);
+    border-radius: 0.75rem;
+    background: var(--color-space-panel);
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s,
+      transform 0.15s;
+  }
+  .ship-chip {
+    padding: 0.4rem 0.85rem;
+    font-size: 0.9rem;
+  }
+  .ship-mode {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.7rem 0.85rem;
+  }
+  .ship-mode-icon {
+    font-size: 1.5rem;
+  }
+  .ship-lessons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(3.1rem, 1fr));
+    gap: 0.45rem;
+  }
+  .ship-lesson {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.3rem 0 0.2rem;
+    line-height: 1.25;
+  }
+  .ship-chip:hover,
+  .ship-mode:hover,
+  .ship-lesson:hover {
+    border-color: var(--color-space-glow);
+    transform: translateY(-1px);
+  }
+  .ship-chip:has(input:checked),
+  .ship-mode:has(input:checked),
+  .ship-lesson:has(input:checked) {
+    border-color: var(--color-space-glow);
+    background: var(--color-space-raised);
+    box-shadow:
+      0 0 0 1px var(--color-space-glow),
+      0 0 14px color-mix(in srgb, var(--color-space-glow) 45%, transparent);
+  }
+  .ship-chip:has(input:focus-visible),
+  .ship-mode:has(input:focus-visible),
+  .ship-lesson:has(input:focus-visible) {
+    outline: 2px solid var(--color-space-gold);
+    outline-offset: 2px;
+  }
+  .ship-chip:has(input:disabled),
+  .ship-lesson:has(input:disabled) {
+    cursor: not-allowed;
+    opacity: 0.45;
+    transform: none;
+  }
+  .ship-stars {
+    font-size: 0.62rem;
+    color: var(--color-space-gold);
+  }
+  .ship-check {
+    display: inline-flex;
+    cursor: pointer;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .ship-check input {
+    accent-color: var(--color-space-glow);
+  }
+  .ship-launch,
+  .ship-fire {
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--color-space-glow), var(--color-space-good));
+    padding: 0.6rem 1.4rem;
+    font-weight: 800;
+    color: var(--color-space);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--color-space-glow) 55%, transparent);
+    transition:
+      transform 0.15s,
+      box-shadow 0.15s;
+  }
+  .ship-launch:hover,
+  .ship-fire:hover {
+    transform: translateY(-1px) scale(1.03);
+    box-shadow: 0 0 26px color-mix(in srgb, var(--color-space-glow) 75%, transparent);
+  }
+  .ship-launch:disabled {
+    opacity: 0.5;
+    transform: none;
+  }
+  .ship-launch:focus-visible,
+  .ship-fire:focus-visible,
+  .ship-btn:focus-visible,
+  .ship-hud-btn:focus-visible {
+    outline: 2px solid var(--color-space-gold);
+    outline-offset: 2px;
+  }
+  .ship-btn {
+    border: 1px solid var(--color-space-line);
+    border-radius: 999px;
+    background: var(--color-space-panel);
+    padding: 0.55rem 1.1rem;
+    color: var(--color-space-ink);
+  }
+  .ship-btn:hover:not(:disabled) {
+    border-color: var(--color-space-glow);
+  }
+  .ship-btn:disabled {
+    opacity: 0.45;
+  }
+  .ship-pulse {
+    border-color: var(--color-space-gold);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--color-space-gold) 50%, transparent);
+  }
+
+  /* ---- màn chơi */
+  .ship-arena {
+    overflow: hidden;
+  }
+  .ship-field {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--color-space);
+    touch-action: manipulation;
+  }
+  @media (max-width: 40rem) {
+    .ship-field {
+      aspect-ratio: 4 / 4.6;
+    }
+  }
+  .ship-stage {
+    position: absolute;
+    inset: 0;
+  }
+  .ship-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  /* ---- HUD buồng lái: cụm vát góc, số cố định độ rộng, không xô lệch khi giá trị đổi */
+  .ship {
+    --ship-cut: 0.5rem;
+    --ship-chamfer: polygon(
+      var(--ship-cut) 0,
+      100% 0,
+      100% calc(100% - var(--ship-cut)),
+      calc(100% - var(--ship-cut)) 100%,
+      0 100%,
+      0 var(--ship-cut)
+    );
+  }
+  .ship-hud {
+    display: flex;
+    align-items: stretch;
+    gap: 0.4rem;
+    border-bottom: 1px solid var(--color-space-line);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--color-space-glow) 8%, transparent), transparent 70%),
+      color-mix(in srgb, var(--color-space-panel) 94%, transparent);
+    padding: 0.4rem 0.5rem;
+  }
+  .ship-hud-cluster {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.2rem;
+    min-height: 2.75rem;
+    clip-path: var(--ship-chamfer);
+    background: linear-gradient(180deg, var(--color-space-raised), var(--color-space-panel));
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-space-glow) 35%, transparent);
+    padding: 0.25rem 0.7rem;
+  }
+  .ship-hud-cap {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    line-height: 1;
+    text-transform: uppercase;
+    color: var(--color-space-muted);
+    white-space: nowrap;
+  }
+  /* giáp: 3 ô lục giác */
+  .ship-cells {
+    display: flex;
+    gap: 0.2rem;
+  }
+  .ship-cells > i {
+    display: block;
+    width: 1.05rem;
+    height: 1.15rem;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background: linear-gradient(180deg, var(--color-space-good), color-mix(in srgb, var(--color-space-good) 55%, var(--color-space)));
+    transition:
+      background 0.3s,
+      transform 0.3s;
+  }
+  .ship-cells > i.is-empty {
+    background: var(--color-space-line);
+    transform: scale(0.82);
+  }
+  .ship-armor.is-low .ship-cells > i:not(.is-empty) {
+    background: linear-gradient(180deg, var(--color-space-danger), color-mix(in srgb, var(--color-space-danger) 55%, var(--color-space)));
+    animation: ship-blink 0.9s ease-in-out infinite;
+  }
+  .ship-armor.is-low .ship-hud-cap {
+    color: var(--color-space-danger);
+  }
+  /* tiến độ: 3 sóng + trùm */
+  .ship-track {
+    flex: 1;
+    min-width: 0;
+  }
+  .ship-track .ship-hud-cap {
+    color: var(--color-space-ink);
+    font-variant-numeric: tabular-nums;
+  }
+  .ship-segs {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 0.7fr;
+    gap: 0.2rem;
+  }
+  .ship-segs > span {
+    display: block;
+    height: 0.4rem;
+    overflow: hidden;
+    background: var(--color-space-line);
+    transform: skewX(-20deg);
+  }
+  .ship-segs b {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-space-glow), var(--color-space-good));
+    transition: width 0.3s ease;
+  }
+  .ship-segs > .is-boss b {
+    background: linear-gradient(90deg, var(--color-space-danger), var(--color-space-gold));
+  }
+  .ship-track.is-boss .ship-hud-cap {
+    color: var(--color-space-danger);
+  }
+  .ship-track.is-boss .ship-segs > .is-boss {
+    box-shadow: 0 0 8px color-mix(in srgb, var(--color-space-danger) 70%, transparent);
+  }
+  /* combo + điểm */
+  .ship-scorebox {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .ship-combo {
+    min-width: 2.6rem;
+    text-align: center;
+    font-size: 1rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-space-glow);
+    visibility: hidden;
+  }
+  .ship-combo.is-on {
+    visibility: visible;
+  }
+  .ship-combo.is-hot {
+    color: var(--color-space-gold);
+    text-shadow: 0 0 10px color-mix(in srgb, var(--color-space-gold) 70%, transparent);
+  }
+  .ship-combo.is-bump {
+    animation: ship-bump 0.3s ease-out;
+  }
+  .ship-score {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.2rem;
+  }
+  .ship-score b {
+    min-width: 5ch;
+    text-align: right;
+    font-size: 1.1rem;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-space-gold);
+  }
+  /* nút icon: chạm 44px */
+  .ship-hud-btns {
+    display: flex;
+    gap: 0.3rem;
+  }
+  .ship-hud-btn {
+    display: inline-flex;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    clip-path: var(--ship-chamfer);
+    background: linear-gradient(180deg, var(--color-space-raised), var(--color-space-panel));
+    box-shadow: inset 0 1px 0 color-mix(in srgb, var(--color-space-glow) 35%, transparent);
+    color: var(--color-space-ink);
+    transition:
+      background 0.15s,
+      color 0.15s,
+      transform 0.1s;
+  }
+  .ship-hud-btn svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+  }
+  .ship-hud-btn:hover,
+  .ship-hud-btn.is-playing {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--color-space-glow) 30%, var(--color-space-raised)), var(--color-space-panel));
+    color: var(--color-space-glow);
+  }
+  .ship-hud-btn:active {
+    transform: scale(0.92);
+  }
+  .ship-hud-btn:focus-visible {
+    outline: none;
+    background: color-mix(in srgb, var(--color-space-gold) 30%, var(--color-space-raised));
+    color: var(--color-space-gold);
+  }
+  .ship-hud-btn[data-act="quit"]:hover {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--color-space-danger) 30%, var(--color-space-raised)), var(--color-space-panel));
+    color: var(--color-space-danger);
+  }
+  @media (max-width: 40rem) {
+    .ship-hud {
+      flex-wrap: wrap;
+    }
+    .ship-armor {
+      flex: 1;
+    }
+    .ship-track {
+      order: 5;
+      flex-basis: 100%;
+      min-height: 0;
+      padding-block: 0.35rem;
+    }
+  }
+  /* banner sự kiện: giữa phía trên khung bay, không che tàu */
+  .ship-banner {
+    position: absolute;
+    top: 22%;
+    left: 50%;
+    z-index: 3;
+    transform: translateX(-50%);
+    pointer-events: none;
+    white-space: nowrap;
+    clip-path: var(--ship-chamfer);
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-space-panel) 88%, transparent) 15% 85%, transparent);
+    padding: 0.4rem 2.5rem;
+    font-size: clamp(1rem, calc(3vw * var(--fs, 1)), 1.6rem);
+    font-weight: 800;
+    letter-spacing: 0.2em;
+    color: var(--color-space-glow);
+    text-shadow: 0 0 14px color-mix(in srgb, var(--color-space-glow) 70%, transparent);
+    opacity: 0;
+  }
+  .ship-banner[data-tone="danger"] {
+    color: var(--color-space-danger);
+    text-shadow: 0 0 14px color-mix(in srgb, var(--color-space-danger) 70%, transparent);
+  }
+  .ship-banner[data-tone="gold"] {
+    color: var(--color-space-gold);
+    text-shadow: 0 0 14px color-mix(in srgb, var(--color-space-gold) 70%, transparent);
+  }
+  .ship-banner.is-on {
+    animation: ship-banner 1.6s ease-out forwards;
+  }
+  /* sắp hết giáp: viền khung bay ửng đỏ */
+  .ship-field::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    box-shadow: inset 0 0 3rem color-mix(in srgb, var(--color-space-danger) 55%, transparent);
+    opacity: 0;
+    transition: opacity 0.4s;
+    will-change: opacity; /* lớp riêng: nhấp nháy không vẽ lại bóng mờ mỗi khung hình */
+  }
+  .ship-field.is-low::after {
+    opacity: 1;
+    animation: ship-blink 1.4s ease-in-out infinite;
+  }
+  @keyframes ship-blink {
+    50% {
+      opacity: 0.45;
+    }
+  }
+  @keyframes ship-bump {
+    40% {
+      transform: scale(1.35);
+    }
+  }
+  @keyframes ship-banner {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, -0.6rem) scale(1.15);
+    }
+    15%,
+    75% {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(-50%, 0) scale(1);
+    }
+  }
+  /* gợi ý phím dạng keycap — chỉ máy có bàn phím / chuột */
+  .ship-keys {
+    margin-top: 0.35rem;
+    font-size: 0.75rem;
+    color: var(--color-space-muted);
+  }
+  .ship-keys kbd {
+    display: inline-block;
+    margin: 0 0.2rem 0 0.6rem;
+    border: 1px solid var(--color-space-line);
+    border-bottom-width: 2px;
+    border-radius: 0.25rem;
+    background: var(--color-space-raised);
+    padding: 0 0.35rem;
+    font-family: inherit;
+    font-size: 0.7rem;
+    color: var(--color-space-ink);
+  }
+  .ship-keys kbd:first-child {
+    margin-left: 0;
+  }
+  @media (hover: none), (pointer: coarse) {
+    .ship-keys {
+      display: none;
+    }
+  }
+  .ship-rocks {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+  /* nhãn đề: nằm ngay dưới thiên thạch vẽ ở canvas */
+  .ship-rock,
+  .ship-boss {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform: translate(-50%, calc(var(--rock-r, 1.6rem) + 0.15rem));
+    max-width: 46%;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .ship-tag,
+  .ship-rock-label {
+    border: 1px solid color-mix(in srgb, var(--color-space-glow) 55%, transparent);
+    border-radius: 0.5rem;
+    background: color-mix(in srgb, var(--color-space) 78%, transparent);
+    padding: 0 0.55rem;
+    text-align: center;
+    font-size: 1.2rem;
+    line-height: 1.85;
+    color: var(--color-space-ink);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--color-space-glow) 25%, transparent);
+    backdrop-filter: blur(3px);
+  }
+  .ship-rock-label[lang="vi"],
+  .ship-tag[lang="vi"] {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    padding: 0.15rem 0.55rem;
+  }
+  .ship-rock-hint {
+    margin-top: 0.1rem;
+    border-radius: 0.35rem;
+    background: color-mix(in srgb, var(--color-space) 78%, transparent);
+    padding: 0 0.35rem;
+    font-size: 0.7rem;
+    color: var(--color-space-muted);
+  }
+  .ship-rock[data-danger="1"] .ship-rock-label {
+    border-color: var(--color-space-danger);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--color-space-danger) 55%, transparent);
+  }
+  .ship-rock.is-boom,
+  .ship-rock.is-crash {
+    opacity: 0;
+  }
+  .ship-boss {
+    transform: translate(-50%, calc(var(--boss-r, 4rem) * 0.9));
+    gap: 0.3rem;
+  }
+  .ship-tag-boss {
+    border-color: var(--color-space-danger);
+    font-size: 1.35rem;
+    box-shadow: 0 0 16px color-mix(in srgb, var(--color-space-danger) 45%, transparent);
+  }
+  .ship-boss-bar {
+    display: block;
+    width: 8rem;
+    height: 0.4rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--color-space-raised);
+  }
+  .ship-boss-bar > span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-space-danger), var(--color-space-gold));
+    transition: width 0.2s;
+  }
+  .ship-paused {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    background: color-mix(in srgb, var(--color-space) 70%, transparent);
+    backdrop-filter: blur(3px);
+  }
+  .ship-paused[hidden] {
+    display: none;
+  }
+  .ship-field.is-shake,
+  .ship-type.is-shake {
+    animation: ship-shake 0.35s;
+  }
+  @keyframes ship-shake {
+    25% {
+      transform: translateX(-0.35rem);
+    }
+    75% {
+      transform: translateX(0.35rem);
+    }
+  }
+
+  /* ---- bảng điều khiển dưới khung */
+  .ship-console {
+    border-top: 1px solid var(--color-space-line);
+    background: color-mix(in srgb, var(--color-space-panel) 92%, transparent);
+    padding: 0.75rem;
+  }
+  .ship-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+  }
+  .ship-option {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-height: 3rem;
+    border: 1px solid var(--color-space-line);
+    border-radius: 0.75rem;
+    background: var(--color-space-raised);
+    padding: 0.4rem 0.75rem;
+    text-align: left;
+    font-size: 1.05rem;
+    color: var(--color-space-ink);
+    transition:
+      border-color 0.12s,
+      box-shadow 0.12s,
+      transform 0.12s;
+  }
+  .ship-option:hover:not(:disabled) {
+    border-color: var(--color-space-glow);
+    box-shadow: 0 0 12px color-mix(in srgb, var(--color-space-glow) 40%, transparent);
+    transform: translateY(-1px);
+  }
+  .ship-option:focus-visible {
+    outline: 2px solid var(--color-space-gold);
+  }
+  .ship-option[data-state="bad"] {
+    border-color: var(--color-space-danger);
+    opacity: 0.6;
+  }
+  .ship-option rt {
+    color: var(--color-space-muted);
+  }
+  .ship-key {
+    display: inline-flex;
+    flex: none;
+    height: 1.4rem;
+    width: 1.4rem;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-space-line);
+    border-radius: 0.35rem;
+    font-size: 0.75rem;
+    color: var(--color-space-glow);
+  }
+  .ship-type {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    border: 1px solid var(--color-space-glow);
+    border-radius: 0;
+    clip-path: var(--ship-chamfer);
+    background: var(--color-space);
+    padding: 0.25rem 0.25rem 0.25rem 0.85rem;
+    box-shadow: inset 0 0 14px color-mix(in srgb, var(--color-space-glow) 22%, transparent);
+  }
+  .ship-type[hidden] {
+    display: none;
+  }
+  .ship-input {
+    min-width: 0;
+    flex: 1;
+    background: transparent;
+    padding: 0.35rem 0;
+    font-size: 1.3rem;
+    color: var(--color-space-ink);
+  }
+  .ship-input::placeholder {
+    color: var(--color-space-muted);
+  }
+  .ship-input:focus {
+    outline: none;
+  }
+  .ship-fire {
+    border-radius: 0;
+    clip-path: var(--ship-chamfer);
+    padding: 0.45rem 1.2rem;
+  }
+  .ship-paused .ship-launch,
+  .ship-paused .ship-btn {
+    min-width: 12rem;
+    border-radius: 0;
+    clip-path: var(--ship-chamfer);
+  }
+  .ship-log {
+    min-height: 1.4rem;
+    font-size: 0.9rem;
+  }
+  .ship-log [data-kind="ok"] > span:first-child {
+    color: var(--color-space-good);
+  }
+  .ship-log [data-kind="bad"] > span:first-child {
+    color: var(--color-space-danger);
+  }
+  .ship-log > p:not(:first-child) {
+    opacity: 0.55;
+    font-size: 0.8rem;
+  }
+  .ship-log .text-ink-muted {
+    color: var(--color-space-gold);
+  }
+  .ship rt {
+    color: var(--color-space-muted);
+  }
+  .ship:not(:has(#ship-furi:checked)) .ship-rock rt,
+  .ship:not(:has(#ship-furi:checked)) .ship-tag rt,
+  .ship:not(:has(#ship-furi:checked)) .ship-option rt {
+    visibility: hidden;
+  }
+
+  /* ---- tổng kết */
+  .ship-sum-stars {
+    font-size: 3rem;
+    letter-spacing: 0.15em;
+    color: var(--color-space-gold);
+    text-shadow: 0 0 18px color-mix(in srgb, var(--color-space-gold) 60%, transparent);
+  }
+  .ship-wrong {
+    border: 1px solid var(--color-space-line);
+    border-radius: 0.75rem;
+    background: var(--color-space-panel);
+    padding: 0.75rem 1rem;
+  }
+  .ship-wrong a:hover {
+    color: var(--color-space-glow);
+    text-decoration: underline;
+  }
+
+  /* ---- chế độ toàn trang (html.ship-full do controller gắn khi vào màn chơi, gỡ khi về thiết lập / Back)
+     header trượt lên, menu trái thu về 0, bỏ lề trang → khung game phủ cả màn hình, khung bay co giãn theo chiều cao */
+  body > header,
+  .app-shell > .sidebar,
+  .app-shell > main,
+  .app-shell > main > div,
+  .ship-page {
+    transition:
+      margin 0.4s ease,
+      padding 0.4s ease,
+      max-width 0.4s ease,
+      width 0.4s ease,
+      transform 0.4s ease;
+  }
+  html.ship-full body > header {
+    position: relative;
+    margin-top: calc(-1 * var(--header-h));
+    transform: translateY(-100%);
+  }
+  html.ship-full .app-shell > .sidebar {
+    width: 0;
+    border-right-width: 0;
+    overflow: hidden;
+    transform: translateX(-100%);
+  }
+  html.ship-full .app-shell > main {
+    padding: 0;
+  }
+  html.ship-full .app-shell > main > div,
+  html.ship-full .ship-page {
+    max-width: 100vw;
+  }
+  html.ship-full .ship-chrome,
+  html.ship-full .app-shell > main > div > footer,
+  html.ship-full .corner-dock {
+    display: none;
+  }
+  html.ship-full .ship {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    background: var(--color-space);
+  }
+  html.ship-full .ship-arena:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  html.ship-full .ship-hud {
+    padding-top: max(0.4rem, env(safe-area-inset-top));
+    padding-right: max(0.5rem, env(safe-area-inset-right));
+    padding-left: max(0.5rem, env(safe-area-inset-left));
+  }
+  html.ship-full .ship-console {
+    padding-right: max(0.75rem, env(safe-area-inset-right));
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+    padding-left: max(0.75rem, env(safe-area-inset-left));
+  }
+  html.ship-full .ship-arena .ship-field {
+    flex: 1 1 auto;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+  html.ship-full [data-screen="summary"]:not([hidden]) {
+    width: min(100% - 1.5rem, 44rem);
+    margin: auto;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    body > header,
+    .app-shell > .sidebar,
+    .app-shell > main,
+    .app-shell > main > div,
+    .ship-page {
+      transition: none;
+    }
+    .ship-field.is-shake,
+    .ship-type.is-shake,
+    .ship-combo.is-bump,
+    .ship-field.is-low::after,
+    .ship-armor.is-low .ship-cells > i {
+      animation: none;
+    }
+    .ship-banner.is-on {
+      animation: none;
+      opacity: 1;
+    }
+    .ship-chip,
+    .ship-mode,
+    .ship-lesson,
+    .ship-launch,
+    .ship-option {
+      transition: none;
+    }
+  }
+</style>
