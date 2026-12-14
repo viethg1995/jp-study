@@ -1,6 +1,7 @@
 // Hợp đồng giữa controller và lớp vẽ của Phi thuyền chữ (plan/phi-thuyen-chu Q4, làm lại giao diện 2026-12-14).
 // Hai lớp vẽ: render2d.ts (Canvas 2D — luôn có, máy yếu / giảm chuyển động) và scene3d.ts (three, tải động).
 // Không import three. Tọa độ là phân số 0..1 của khung chơi (layout.ts).
+import type { ShipModel } from "./ships.ts";
 
 export interface SceneRock {
   uid: number;
@@ -19,6 +20,8 @@ export interface SceneState {
 export interface SceneOptions {
   onFail: () => void;
   state: () => SceneState;
+  /** Mẫu tàu đang chọn (ships.ts) — đọc mỗi khung hình, đổi tàu không cần dựng lại cảnh. */
+  ship: () => ShipModel;
 }
 export interface ShipScene {
   reset(): void;
@@ -26,6 +29,10 @@ export interface ShipScene {
   shoot(uid: number): void;
   /** Thiên thạch / trùm chạm tàu. */
   crash(): void;
+  /** Đoạn kết khi thắng: trùm nổ tung (nhiều đợt nổ + sóng xung kích + chớp sáng), trùm biến mất. */
+  bossDown(): void;
+  /** Đoạn kết khi thua: phi thuyền nổ tung rồi biến mất (reset() hiện lại). */
+  shipDown(): void;
   pause(): void;
   resume(): void;
   dispose(): void;

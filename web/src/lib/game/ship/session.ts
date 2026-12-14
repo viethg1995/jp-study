@@ -2,11 +2,11 @@
 // không gọi Date.now() / setTimeout → test được. Giao diện DOM và cảnh 3D cùng đọc trạng thái + gọi type / choose.
 import { isCorrect, makeOptions } from "../../quiz/core.ts";
 import type { Rng } from "../../quiz/random.ts";
-import { typedKey } from "../../quiz/typing.ts";
 import type { Options } from "../../quiz/types.ts";
 import { starsOf } from "../common/env.ts";
-import type { ShipQuestion } from "./deck.ts";
-import { type AnswerMode, BOSS, BOSS_FALLBACK, START_LIVES, WAVES, type WaveDef } from "./levels.ts";
+import { inputKey, type ShipQuestion } from "./deck.ts";
+import { type AnswerMode, BOSS, BOSS_FALLBACK, SLOW_MAX_STARS, START_LIVES, WAVES, type WaveDef } from "./levels.ts";
+import type { TypingKind } from "./source.ts";
 
 export interface Rock {
   /** Số thứ tự xuất hiện (khóa DOM / mesh). */
@@ -52,12 +52,19 @@ const COMBO_MAX = 10;
 export interface SessionOptions {
   answer: AnswerMode;
   rng: Rng;
+  /** Hệ số tốc độ (levels.ts SPEEDS): nhân thời gian bay, khoảng cách sinh, tốc độ trùm; mặc định 1. */
+  speed?: number;
+  /** Cách gõ của chế độ (mặc định kana). */
+  typing?: TypingKind;
   /** Lần lượt đề được bung ra (mỗi sóng ~1/3). */
   questions: readonly ShipQuestion[];
 }
 
 export class ShipSession {
   readonly answer: AnswerMode;
+  readonly typing: TypingKind;
+  /** Hệ số tốc độ (> 1 = chậm hơn mặc định). */
+  readonly speed: number;
   readonly questions: readonly ShipQuestion[];
   phase: Phase = "waves";
   lives = START_LIVES;
@@ -81,6 +88,8 @@ export class ShipSession {
   constructor(o: SessionOptions) {
     if (o.questions.length === 0) throw new Error("ship: màn không có từ nào");
     this.answer = o.answer;
+    this.typing = o.typing ?? "kana";
+    this.speed = o.speed && o.speed > 0 ? o.speed : 1;
     this.questions = o.questions;
     this.rng = o.rng;
   }
@@ -103,7 +112,8 @@ export class ShipSession {
   }
   private waveDef(): WaveDef {
     const per = Math.ceil(this.total / 3);
-    return WAVES[this.answer][Math.min(2, Math.floor(this.next / per))]!;
+    const w = WAVES[this.answer][Math.min(2, Math.floor(this.next / per))]!;
+    return { ...w, travelMs: w.travelMs * this.speed, gapMs: w.gapMs * this.speed };
   }
   /** Câu đang hỏi ở chế độ chọn / trùm. */
   get target(): ShipQuestion | null {
@@ -171,7 +181,7 @@ export class ShipSession {
     const ev: ShipEvent[] = [];
     if (this.phase === "boss") {
       const b = this.boss!;
-      b.progress += dt / BOSS.travelMs[this.answer];
+      b.progress += dt / (BOSS.travelMs[this.answer] * this.speed);
       if (b.progress >= 1) {
         b.progress = BOSS.crashReset;
         ev.push({ type: "crash", rock: null }, ...this.loseLife());
@@ -200,7 +210,7 @@ export class ShipSession {
   /** Chế độ gõ: chuỗi gõ (romaji / kana). Trúng thiên thạch gần tàu nhất có cách đọc khớp; không khớp → mất combo. */
   type(input: string): ShipEvent[] {
     if (this.phase === "over") return [];
-    const key = typedKey(input);
+    const key = inputKey(input, this.typing);
     if (key === null) return [];
     if (this.phase === "boss") {
       const q = this.boss!.queue[0]!;
@@ -237,7 +247,7 @@ export class ShipSession {
     this.results.set(r.q.id, false);
     this.combo = 0;
     // chọn sai → thiên thạch lao nhanh hơn
-    r.travelMs = Math.max(2500, r.travelMs * 0.75);
+    r.travelMs = Math.max(2500 * this.speed, r.travelMs * 0.75);
     return [{ type: "miss", rock: r, choice }];
   }
 
@@ -283,7 +293,7 @@ export interface ShipSummary {
   missed: ShipQuestion[];
 }
 
-/** Sao: thua 0 · qua màn 1 · đúng ≥ 80% 2 · đúng hết + không lần nào chạm tàu 3. */
+/** Sao: thua 0 · qua màn 1 · đúng ≥ 80% 2 · đúng hết + không lần nào chạm tàu 3; tốc độ chậm hơn Vừa → tối đa 2. */
 export function summarize(s: ShipSession): ShipSummary {
   const correct = s.correct;
   return {
@@ -294,7 +304,7 @@ export function summarize(s: ShipSession): ShipSummary {
     score: s.score,
     bestCombo: s.bestCombo,
     won: s.won,
-    stars: starsOf(!s.won, correct, s.total, s.crashes === 0),
+    stars: Math.min(starsOf(!s.won, correct, s.total, s.crashes === 0), s.speed > 1 ? SLOW_MAX_STARS : 3) as ShipSummary["stars"],
     missed: s.questions.filter((q) => s.results.get(q.id) === false),
   };
 }

@@ -48,6 +48,7 @@ export const NAV: NavItem[] = [
       { label: "N3", href: "kanji/n3/" },
       { label: "Bộ thủ", href: "kanji/bo-thu/" },
       { label: "Luyện tập", href: "kanji/quiz/" },
+      { label: "Phi thuyền Kanji (game)", href: "kanji/phi-thuyen/" },
     ],
   },
   {

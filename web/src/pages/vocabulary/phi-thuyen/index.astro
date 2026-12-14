@@ -3,6 +3,7 @@
 // Đề tải lười từ deck quiz từ vựng (/vocabulary/quiz/<cấp>-<loại>-<bài đầu>.json); trang chỉ nhúng danh sách từ có audio.
 import ShipGame from "../../../components/game/ShipGame.astro";
 import Base from "../../../layouts/Base.astro";
+import { vocabSource } from "../../../lib/game/ship/sources/vocab";
 import { audioCredit, listenableIds } from "../../../lib/audio-index";
 
 // chỉ ID từ (bỏ câu ví dụ -eN): bắn trúng → phát file mp3 của từ; không có file → giọng Web Speech
@@ -22,9 +23,9 @@ const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
     <p class="ship-chrome mt-1 mb-4 text-sm text-ink-muted">
       Thiên thạch mang từ vựng đang lao tới! Gõ cách đọc hoặc chọn đáp án đúng để bắn hạ. Cuối mỗi màn có trùm mang những từ bạn vừa sai. Để thiên thạch chạm tàu 3 lần là thua.
     </p>
-    <ShipGame data={{ audioIds }} />
+    <ShipGame source={vocabSource(audioIds)} />
     <p class="ship-chrome mt-6 text-xs text-ink-faint">
-      Cảnh 3D dựng bằng <a href="https://threejs.org/" class="underline hover:text-primary" rel="noopener">three.js</a> (MIT). Giọng đọc: {audioCredit}; từ chưa có file dùng giọng tiếng Nhật có sẵn trên máy.
+      Âm thanh: giọng đọc tổng hợp {audioCredit}
     </p>
   </div>
 </Base>

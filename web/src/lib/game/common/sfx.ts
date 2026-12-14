@@ -21,7 +21,12 @@ const SOUNDS: Record<Sfx, Note[]> = {
 };
 
 let ctx: AudioContext | null = null;
+/** Đầu ra chung qua bộ nén: hiệu ứng to (user 2026-12-15: laptop 50% không nghe thấy) mà không vỡ tiếng. */
+let out: AudioNode | null = null;
 let enabled = true;
+const PEAK = 0.35;
+/** Hệ số âm lượng riêng (thiếu = 1). Bắn / nổ lặp liên tục khi trả lời đúng → nhỏ hơn để không át nhạc nền. */
+const GAIN: Partial<Record<Sfx, number>> = { shoot: 0.35, boom: 0.35 };
 
 export function soundEnabled(): boolean {
   return enabled;
@@ -35,7 +40,14 @@ export function setSoundEnabled(on: boolean): void {
 export function playSfx(kind: Sfx): void {
   if (!enabled || typeof AudioContext === "undefined") return;
   try {
-    ctx ??= new AudioContext();
+    if (!ctx) {
+      ctx = new AudioContext();
+      const comp = ctx.createDynamicsCompressor();
+      comp.threshold.value = -12;
+      comp.ratio.value = 4;
+      comp.connect(ctx.destination);
+      out = comp;
+    }
     if (ctx.state === "suspended") void ctx.resume();
     const t0 = ctx.currentTime;
     for (const [freq, start, dur, type] of SOUNDS[kind]) {
@@ -44,9 +56,9 @@ export function playSfx(kind: Sfx): void {
       osc.type = type;
       osc.frequency.value = freq;
       gain.gain.setValueAtTime(0.0001, t0 + start);
-      gain.gain.exponentialRampToValueAtTime(0.12, t0 + start + 0.01);
+      gain.gain.exponentialRampToValueAtTime(PEAK * (GAIN[kind] ?? 1), t0 + start + 0.01);
       gain.gain.exponentialRampToValueAtTime(0.0001, t0 + start + dur);
-      osc.connect(gain).connect(ctx.destination);
+      osc.connect(gain).connect(out ?? ctx.destination);
       osc.start(t0 + start);
       osc.stop(t0 + start + dur + 0.02);
     }
