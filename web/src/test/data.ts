@@ -61,3 +61,9 @@ export function loadTranslation(): TranslationFile {
 export function loadConnectives(): ConnectiveFile {
   return connectiveFile.parse(readJson("connectives.json"));
 }
+
+/** Nét viết KanjiVG (data/kanji/strokes.json) — như collection `strokes`. */
+export function loadStrokes(): ReturnType<typeof strokeFile.parse>["kanji"] {
+  return strokeFile.parse(readJson("kanji/strokes.json")).kanji;
+}
+
