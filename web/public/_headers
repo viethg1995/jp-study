@@ -4,3 +4,7 @@
 # (CSS chặn render → chậm thêm 1 vòng mạng). HTML và JSON quiz (tên cố định) giữ mặc định.
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+# Audio TTS từ vựng (plan/audio-tu-vung): tên file cố định theo id, nội dung có thể sinh lại → cache 1 ngày.
+/audio/*
+  Cache-Control: public, max-age=86400

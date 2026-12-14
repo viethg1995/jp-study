@@ -1,0 +1,125 @@
+---
+// Modal luyện viết một chữ trên trang /kanji/字/ (plan/luyen-viet Q7): <dialog> chứa thẻ 2 mặt WritingFlipCard.
+// Mở bằng nút [data-wm-open] (đặt trong thanh nút khối "Cách viết"); đóng bằng ✕, Esc hoặc bấm ra ngoài.
+// Đóng rồi mở lại vẫn giữ tiến độ đang viết. Modal che phủ trang → khi viết không thấy chữ ở trang.
+// Điện thoại (< 40rem): toàn màn hình.
+import type { KanjiStroke } from "../../content.config";
+import WritingFlipCard from "./WritingFlipCard.astro";
+
+interface Props {
+  char: string;
+  strokes: KanjiStroke[];
+  hanViet: string[];
+  meaning: string | null;
+}
+const { char, strokes, hanViet, meaning } = Astro.props;
+const item = { c: char, d: strokes.map((s) => s.d), n: strokes.map((s) => s.num), hv: hanViet.join(" / "), m: meaning ?? "" };
+---
+
+<dialog class="wm" aria-labelledby="wm-title" data-wm data-item={JSON.stringify(item)}>
+  <div class="wm-panel">
+    <div class="flex items-center justify-between gap-3">
+      <h2 id="wm-title" class="text-lg font-bold">✍ Luyện viết</h2>
+      <button type="button" class="wm-close" aria-label="Đóng" data-wm-close>✕</button>
+    </div>
+    <div class="mt-3">
+      <WritingFlipCard label="Luyện viết" />
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .wm {
+    width: min(34rem, calc(100vw - 2rem));
+    max-width: none;
+    max-height: calc(100dvh - 2rem);
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--color-line);
+    border-radius: 0.75rem;
+    background: var(--color-surface);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-modal);
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .wm::backdrop {
+    /* Không dùng backdrop-filter: blur — làm mờ cả trang mỗi khung hình khi vẽ → lag (13–17 fps, Q7) */
+    background: color-mix(in srgb, var(--color-canvas) 92%, transparent);
+  }
+  .wm-panel {
+    padding: 1rem 1.25rem 1.25rem;
+  }
+  /* Khung viết vuông: cạnh không vượt chiều cao màn hình trừ phần đầu modal, đề, nút, dòng báo (~19rem)
+     → cả modal vừa một màn hình, không có thanh cuộn (Q8) */
+  .wm :global(.wp-wrap) {
+    max-width: max(12rem, calc(100dvh - 19rem));
+    margin-inline: auto;
+  }
+  .wm-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 9999px;
+    color: var(--color-ink-muted);
+    cursor: pointer;
+  }
+  .wm-close:hover {
+    background: var(--color-surface-sunken);
+    color: var(--color-ink);
+  }
+  .wm-close:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  @media (max-width: 40rem) {
+    .wm {
+      width: 100vw;
+      height: 100dvh;
+      max-height: none;
+      border: 0;
+      border-radius: 0;
+    }
+  }
+  :global(html:has(dialog.wm[open])) {
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  import { WritingCard, type WritingItem } from "../../lib/writing-card";
+
+  const dialog = document.querySelector<HTMLDialogElement>("[data-wm]");
+  const cardEl = dialog?.querySelector<HTMLElement>("[data-wf]");
+  if (dialog && cardEl) {
+    const item = JSON.parse(dialog.dataset.item ?? "null") as WritingItem;
+    const card = new WritingCard(cardEl, {
+      complete: (m) => {
+        const st = cardEl.querySelector("[data-wp-status]");
+        if (st && m > 0) st.textContent += ' Bấm "Viết lại" để luyện tiếp.';
+      },
+    });
+    card.load(item);
+    document.querySelectorAll("[data-wm-open]").forEach((b) =>
+      b.addEventListener("click", () => {
+        dialog.showModal();
+        cardEl.querySelector<HTMLElement>("[data-wp-hint]")?.focus({ preventScroll: true });
+      }),
+    );
+    dialog.querySelector("[data-wm-close]")?.addEventListener("click", () => dialog.close());
+    // Bấm ra ngoài (vùng backdrop = chính phần tử dialog, ngoài khung) → đóng
+    let downOutside = false; // chỉ đóng khi cả nhấn lẫn nhả đều ở ngoài (kéo nét ra ngoài khung không đóng)
+    dialog.addEventListener("pointerdown", (e) => {
+      downOutside = e.target === dialog;
+    });
+    dialog.addEventListener("click", (e) => {
+      if (e.target !== dialog || !downOutside) return;
+      const r = dialog.getBoundingClientRect();
+      const inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (!inside) dialog.close();
+    });
+  }
+</script>

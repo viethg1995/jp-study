@@ -14,6 +14,7 @@ import { mulberry32, randomSeed } from "./random";
 import { type AnswerResult, type Question, type Session, createSession } from "./session";
 import type { Deck, Filter, QuizItem } from "./types";
 import { KEYS, readString, storageAvailable, writeString } from "../storage";
+import { play as playAudio, stop as stopAudio } from "../audio-player";
 import { toKana } from "./romaji";
 import { isTypable } from "./typing";
 import { REMEMBER_STREAK, type WrongStore, clearWrong, countWrong, parseStore, recordAnswer, reviewItems } from "./wrong";
@@ -78,6 +79,7 @@ export function mountQuiz(root: HTMLElement): QuizController {
   };
   const card = q("card"), summary = q("summary"), empty = q("empty"), loading = q("loading");
   const prompt = q("prompt"), hint = q("hint"), optionsBox = q("options");
+  const listen = q<HTMLButtonElement>("listen");
   const feedback = q("feedback"), verdict = q("verdict"), accepted = q("accepted"), explain = q("explain");
   const link = q<HTMLAnchorElement>("link"), next = q<HTMLButtonElement>("next"), question = q("question");
   const defaultQuestion = question.textContent ?? "";
@@ -329,6 +331,12 @@ export function mountQuiz(root: HTMLElement): QuizController {
     q("total").textContent = String(s.total);
 
     renderRuby(prompt, cur.item.prompt);
+    // câu nghe: ẩn đề (chính là đáp án nghe được), hiện nút 🔊 và tự phát (người dùng đã bấm Bắt đầu / Câu tiếp)
+    const audio = cur.item.audio;
+    listen.hidden = !audio;
+    prompt.hidden = Boolean(audio);
+    if (audio) playListen();
+    else stopAudio();
     const long = cur.item.prompt.length > 12;
     // đề: 46px (tiếng Nhật ngắn) / 22px — nhỏ hơn 48/24 cũ 2px để câu hỏi bên dưới nổi hơn (user 2026-11-13).
     // Đề ngắn không xuống dòng giữa từ (コピーしまし / ょう) → nowrap + thu nhỏ cho vừa bề ngang (fitPrompt).
@@ -402,6 +410,10 @@ export function mountQuiz(root: HTMLElement): QuizController {
   /** Phần chung sau khi chấm: lưu câu sai (Q10), phản hồi, tiến độ. `typed`: chữ đã gõ (câu gõ kana, sai). */
   function showResult(res: AnswerResult, typed: string | null = null): void {
     const s = session!;
+    if (res.item.audio) {
+      prompt.hidden = false;
+      fitPrompt();
+    }
     if (canStore) {
       const r = recordAnswer(loadStore(), res.item.id, res.ok, Math.floor(Date.now() / 1000));
       writeString(KEYS.quizWrong, JSON.stringify(r.store));
@@ -599,6 +611,12 @@ export function mountQuiz(root: HTMLElement): QuizController {
     if (infoWrap.hasAttribute("data-open") && !infoWrap.contains(e.target as Node)) setInfo(false);
   });
 
+  function playListen(): void {
+    const audio = session?.current?.item.audio;
+    if (audio) playAudio(`${base}${audio.src}`, audio.say, listen);
+  }
+  listen.addEventListener("click", playListen);
+
   document.addEventListener("keydown", (e) => {
     const t = e.target as HTMLElement | null;
     if (e.key === "Escape") {
@@ -608,7 +626,9 @@ export function mountQuiz(root: HTMLElement): QuizController {
     // đang gõ (ô số câu, ô tìm, select bài) → phím số không phải chọn đáp án
     if (t?.closest("input:not([type=radio]):not([type=checkbox]), textarea, select, [data-combo][data-open]")) return;
     if (!session?.current || card.classList.contains("hidden")) return;
-    if (/^[1-9]$/.test(e.key) && !session.answered) {
+    if ((e.key === "p" || e.key === "P") && !e.ctrlKey && !e.metaKey && !e.altKey && session.current.item.audio) {
+      playListen();
+    } else if (/^[1-9]$/.test(e.key) && !session.answered) {
       choose(Number(e.key) - 1);
     } else if (e.key === "Enter" && session.answered && t !== next && t !== infoBtn && !finishConfirm.contains(t)) {
       e.preventDefault();

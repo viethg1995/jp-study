@@ -213,7 +213,17 @@ const btn = "rounded-md px-4 py-2 text-sm font-semibold";
       <button type="button" data-q="finish-ok" class="rounded-md bg-primary px-3 py-1 font-semibold text-on-primary hover:bg-primary-strong">Kết thúc</button>
     </div>
 
-    <p class="mt-4 text-center"><span data-q="prompt" class="font-bold text-ink"></span></p>
+    <p class="mt-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 text-center">
+      <!-- câu nghe (v-listen, plan/audio-tu-vung Q4): nút phát thay cho đề; đề (từ) hiện sau khi trả lời -->
+      <button type="button" data-q="listen" class="speak-btn speak-listen" aria-label="Nghe lại (phím P)" title="Nghe lại (P)" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" stroke="none"></path>
+          <path class="speak-wave" d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+          <path class="speak-wave speak-wave-2" d="M18.5 5.5a9 9 0 0 1 0 13"></path>
+        </svg>
+      </button>
+      <span data-q="prompt" class="font-bold text-ink"></span>
+    </p>
     <p data-q="hint" class="mt-2 text-center text-sm text-ink-muted"></p>
     <p data-q="question" class="mt-2 text-center text-lg font-semibold text-ink">{question}</p>
 

@@ -46,6 +46,8 @@ ENRICH_TRANSLATION_EXERCISES = ENRICH_TRANSLATION / "exercises"  # câu đơn: l
 ENRICH_TRANSLATION_PASSAGES = ENRICH_TRANSLATION / "passages"  # đoạn văn: n5.json, n4.json, n3.json
 # connectives.json (từ nối: nghĩa, cách nối, chức năng, thay thế được), examples/*.txt (câu ví dụ) → data/connectives.json
 ENRICH_CONNECTIVES = ROOT / "pipeline" / "enrichment" / "connectives"
+# Game Cửa hàng 数え (plan/cua-hang-dem): món hàng (ID từ vựng + trợ số từ + mẫu 3D) + mẫu câu
+ENRICH_SHOP = ROOT / "pipeline" / "enrichment" / "game" / "shop-items.json"
 ENRICH_VOCAB_AUTO = ENRICH_VOCAB / "_auto"
 ENRICH_VOCAB_DECISIONS = ENRICH_VOCAB / "_decisions"  # áp theo thứ tự tên file: 01-, 02-…
 
@@ -67,4 +69,13 @@ OUT_COUNTERS = DATA / "counters.json"
 OUT_CONJUGATION = DATA / "conjugation.json"
 OUT_TRANSLATION = DATA / "translation.json"
 OUT_CONNECTIVES = DATA / "connectives.json"
+OUT_SHOP = DATA / "game" / "shop.json"
+# Audio TTS từ vựng (plan/audio-tu-vung): vocab/<id>.mp3 + manifest.json — commit (ngoại lệ *.mp3 trong .gitignore)
+OUT_AUDIO = DATA / "audio"
+OUT_AUDIO_VOCAB = OUT_AUDIO / "vocab"
+OUT_AUDIO_MANIFEST = OUT_AUDIO / "manifest.json"
+# Ép văn bản/ngữ điệu cho mục engine đọc sai: 'id|văn bản|ghi chú' (văn bản 'aq:...' = ký hiệu AquesTalk)
+ENRICH_AUDIO_OVERRIDES = ROOT / "pipeline" / "enrichment" / "audio" / "overrides.txt"
+# Đã nghe duyệt, đọc đúng: 'id hash' (hash của file đã nghe) → manifest review = "user"
+ENRICH_AUDIO_REVIEWED = ROOT / "pipeline" / "enrichment" / "audio" / "reviewed.txt"
 DATA_SCHEMA = DATA / "_schema"  # JSON Schema xuất từ schemas.py — web dùng để kiểm tra đồng bộ

@@ -1,11 +1,13 @@
 ---
 // Trang một chữ Hán: chữ lớn, Hán-Việt, nghĩa, On/Kun, số nét, bộ thủ, bài học, cách viết (KanjiVG),
-// ví dụ chia Âm On / Âm Kun (từ giáo trình + JMdict), chữ trước/sau.
+// luyện viết + in giấy luyện (plan/luyen-viet), ví dụ chia Âm On / Âm Kun (từ giáo trình + JMdict), chữ trước/sau.
 import type { GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
 import KanjiExamples, { type ExampleRow } from "../../components/kanji/KanjiExamples.astro";
 import KanjiMnemonic from "../../components/kanji/KanjiMnemonic.astro";
+import PrintSheet from "../../components/kanji/PrintSheet.astro";
 import StrokeOrder from "../../components/kanji/StrokeOrder.astro";
+import WritingModal from "../../components/kanji/WritingModal.astro";
 import type { KanjiComponent, KanjiEntry, KanjiStroke, Radical, VocabEntry } from "../../content.config";
 import Base from "../../layouts/Base.astro";
 import { clip } from "../../lib/seo";
@@ -89,7 +91,7 @@ const description = clip(
     k.on.length ? `Âm On ${k.on.join("、")}.` : "",
     k.kun.length ? `Âm Kun ${kunReadings(k.kun).join("、")}.` : "",
     k.strokes !== null ? `${k.strokes} nét.` : "",
-    "Từ vựng ví dụ, thứ tự nét viết.",
+    "Từ vựng ví dụ, thứ tự nét viết, luyện viết.",
   ].join(" "),
 );
 ---
@@ -180,7 +182,12 @@ const description = clip(
     )}
     </div>
 
-    {strokes.length > 0 && <StrokeOrder char={k.char} strokes={strokes} />}
+    {strokes.length > 0 && (
+      <StrokeOrder char={k.char} strokes={strokes}>
+        <button type="button" slot="actions" class="wp-btn" data-wm-open>✍ Luyện viết</button>
+        <PrintSheet slot="actions" layout="page" items={[{ char: k.char, strokes, hanViet: k.han_viet, meaning: k.meaning_vi }]} />
+      </StrokeOrder>
+    )}
     </div>
 
     {exampleRows.length > 0 && (
@@ -189,6 +196,7 @@ const description = clip(
       </div>
     )}
   </article>
+  {strokes.length > 0 && <WritingModal char={k.char} strokes={strokes} hanViet={k.han_viet} meaning={k.meaning_vi} />}
 </Base>
 
 <script>

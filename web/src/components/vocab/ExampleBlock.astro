@@ -2,14 +2,19 @@
 // Câu ví dụ của một từ — nội dung bổ trợ, nằm dưới đường kẻ của thẻ.
 import type { VocabExample } from "../../content.config";
 import Furigana from "../jp/Furigana.astro";
+import SpeakButton from "../ui/SpeakButton.astro";
+import { speechFromRuby } from "../../lib/audio";
 
 interface Props {
   example: VocabExample;
+  src?: string | null; // mp3 câu ví dụ (plan/audio-tu-vung); null → Web Speech
 }
-const { example } = Astro.props;
+const { example, src = null } = Astro.props;
 ---
 
 <div class="example mt-3 border-t border-line pt-3">
-  <p class="example-jp text-[1.0625rem] text-ink"><Furigana ruby={example.ruby} /></p>
+  <p class="example-jp text-[1.0625rem] text-ink">
+    <Furigana ruby={example.ruby} /><SpeakButton say={speechFromRuby(example.ruby)} src={src} label="Nghe câu ví dụ" class="ml-1" />
+  </p>
   <p class="example-vi mt-0.5 text-sm text-ink-muted">{example.vi}</p>
 </div>

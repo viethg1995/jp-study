@@ -1,0 +1,34 @@
+---
+// Game Cửa hàng 数え (plan/cua-hang-dem): luyện trợ số từ + biến âm bằng 4 chế độ, cảnh 3D tùy chọn.
+// Dữ liệu: data/game/shop.json (món hàng, mẫu câu) + data/counters.json (cách đọc, nhiễu) → nhúng JSON gọn.
+import { getCollection } from "astro:content";
+import ShopGame from "../../../components/game/ShopGame.astro";
+import Base from "../../../layouts/Base.astro";
+import { SHOP_SCHEMA_VERSION } from "../../../lib/schemas";
+import { buildGameData } from "../../../lib/game/shop/data";
+
+const counters = (await getCollection("counterItems")).map((c) => c.data);
+const items = (await getCollection("shopItems")).map((e) => e.data).sort((a, b) => a.order - b.order).map(({ order: _o, ...i }) => i);
+const templates = (await getCollection("shopTemplates")).map((e) => e.data).sort((a, b) => a.order - b.order).map(({ order: _o, ...t }) => t);
+const data = buildGameData({ schema_version: SHOP_SCHEMA_VERSION, items, templates }, counters);
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
+---
+
+<Base title="Cửa hàng 数え — game đếm đồ vật" description="Game luyện trợ số từ tiếng Nhật: bán hàng theo đơn của khách, kiểm kho, chọn trợ số từ, thu ngân — có cảnh 3D, biến âm いっぽん・さんぼん・ろっぴき.">
+  <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
+    <a href={`${base}/dem-so/`} class={navLink}>Đếm số</a>
+    <a href={`${base}/dem-so/quiz/`} class={navLink}>Luyện tập</a>
+  </nav>
+
+  <div class="mx-auto max-w-3xl">
+    <h1 class="text-2xl font-bold">🏪 Cửa hàng 数え</h1>
+    <p class="mt-1 mb-4 text-sm text-ink-muted">
+      Bạn là nhân viên cửa hàng tạp hóa. Nghe khách gọi món, đếm hàng trên kệ, chọn đúng trợ số từ (<span lang="ja">本・枚・台・匹…</span>) và đọc đúng biến âm. Sai 3 lần là đóng cửa!
+    </p>
+    <ShopGame data={data} />
+    <p class="mt-6 text-xs text-ink-faint">
+      Cảnh 3D dựng bằng <a href="https://threejs.org/" class="underline hover:text-primary" rel="noopener">three.js</a> (MIT). Giọng khách: giọng đọc tiếng Nhật có sẵn trên máy (nếu có). Giá tiền ở quầy thu ngân là giá giả lập của game.
+    </p>
+  </div>
+</Base>

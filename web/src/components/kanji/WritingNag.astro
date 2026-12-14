@@ -1,0 +1,93 @@
+---
+// Ảnh nhắc toàn màn hình (plan/luyen-viet Q6, Q10): nền tối phủ màn hình + ảnh Shiba ở giữa + lời nhắn.
+// popover="manual" → nằm ở top layer: đè lên cả modal <dialog>, không bị khung thẻ lật 3D (perspective) giới hạn
+// như position: fixed. WritingPadController.nag() mở (showPopover + class is-on), hết animation 5,5 giây tự đóng;
+// chạm / bấm bất kỳ đâu hoặc Esc → tắt sớm (Esc chỉ tắt ảnh, không đóng modal).
+// Chỉ đổi opacity (card đồ hoạ tự xử lý) — KHÔNG dùng backdrop-filter (đã gây lag, Q7).
+import { Image } from "astro:assets";
+import nagImg from "../../assets/doge-nhac.webp";
+---
+
+<div popover="manual" class="wn" role="alert" aria-label="Nhắc nhở" data-wp-nag>
+  <Image
+    src={nagImg}
+    alt="Chú chó Shiba chỉ tay nhắc nhở"
+    class="wn-img"
+    widths={[400, 800]}
+    sizes="min(70vh, 90vw, 800px)"
+    loading="lazy"
+  />
+  <p class="wn-msg">Nhớ người yêu cũ thì giỏi lắm! Chữ thì không nhớ</p>
+  <p class="wn-tip">Chạm để tắt</p>
+</div>
+
+<style is:global>
+  .wn {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    border: 0;
+    padding: 1.5rem;
+    background: color-mix(in srgb, black 86%, transparent); /* đủ tối để lời nhắn trắng không lẫn chữ phía sau */
+    color: white;
+    cursor: pointer;
+    opacity: 0;
+  }
+  .wn:popover-open {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+  }
+  .wn.is-on {
+    animation: wn-show 5.5s linear forwards;
+  }
+  .wn-img {
+    width: min(70vh, 90vw, 800px);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 1rem;
+  }
+  .wn-msg {
+    max-width: 40rem;
+    text-shadow: 0 1px 3px black;
+    text-align: center;
+    font-size: clamp(1.125rem, calc(3.2vw * var(--fs, 1)), 1.75rem);
+    font-weight: 700;
+    line-height: 1.35;
+  }
+  .wn-tip {
+    font-size: 0.8125rem;
+    opacity: 0.7;
+  }
+  /* Hiện ngay, giữ 4 giây, mờ dần 1,5 giây (tổng 5,5 giây; 4 / 5,5 ≈ 73%) */
+  @keyframes wn-show {
+    0%,
+    73% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes wn-show-static {
+    0%,
+    99% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wn.is-on {
+      animation: wn-show-static 5.5s step-end forwards;
+    }
+  }
+</style>

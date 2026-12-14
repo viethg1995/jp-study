@@ -1,0 +1,231 @@
+{
+  "$defs": {
+    "ShopItem": {
+      "additionalProperties": false,
+      "properties": {
+        "also": {
+          "description": "Trợ số từ khác cũng đúng (りんご: c-ko) — chấm chế độ Chọn trợ số từ",
+          "items": {
+            "type": "string"
+          },
+          "title": "Also",
+          "type": "array"
+        },
+        "counter": {
+          "description": "Trợ số từ chính (c-…) — đơn hàng dùng trợ số từ này",
+          "title": "Counter",
+          "type": "string"
+        },
+        "display": {
+          "enum": [
+            "kanji",
+            "kana"
+          ],
+          "title": "Display",
+          "type": "string"
+        },
+        "id": {
+          "description": "si-{slug} — khóa lưu tiến độ, KHÔNG được đổi",
+          "title": "Id",
+          "type": "string"
+        },
+        "kana": {
+          "title": "Kana",
+          "type": "string"
+        },
+        "kanji": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Kanji"
+        },
+        "meaning_vi": {
+          "description": "Nghĩa đầu tiên của từ (senses[0].text)",
+          "title": "Meaning Vi",
+          "type": "string"
+        },
+        "model": {
+          "enum": [
+            "apple",
+            "mandarin",
+            "egg",
+            "cake",
+            "eraser",
+            "box",
+            "ball",
+            "pencil",
+            "pen",
+            "umbrella",
+            "bottle",
+            "necktie",
+            "trousers",
+            "stamp",
+            "ticket",
+            "photo",
+            "postcard",
+            "shirt",
+            "handkerchief",
+            "car",
+            "bicycle",
+            "tv",
+            "laptop",
+            "fridge",
+            "coffee",
+            "tea",
+            "juice",
+            "book",
+            "dictionary",
+            "magazine",
+            "notebook",
+            "dog",
+            "cat",
+            "fish",
+            "jacket",
+            "sweater",
+            "suit",
+            "shoes",
+            "socks"
+          ],
+          "title": "Model",
+          "type": "string"
+        },
+        "review": {
+          "enum": [
+            "auto",
+            "ai",
+            "user"
+          ],
+          "title": "Review",
+          "type": "string"
+        },
+        "source": {
+          "description": "Ai chọn trợ số từ cho món",
+          "enum": [
+            "ai-draft",
+            "user"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "vocab": {
+          "description": "ID từ vựng Minna (mn-LL-NNN) — chữ, kana, nghĩa lấy từ đây",
+          "title": "Vocab",
+          "type": "string"
+        },
+        "vocab_lesson": {
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Vocab Lesson",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "vocab",
+        "kana",
+        "kanji",
+        "display",
+        "meaning_vi",
+        "vocab_lesson",
+        "counter",
+        "also",
+        "model",
+        "source",
+        "review"
+      ],
+      "title": "ShopItem",
+      "type": "object"
+    },
+    "ShopTemplate": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "description": "tp-{slug}",
+          "title": "Id",
+          "type": "string"
+        },
+        "ja": {
+          "description": "Câu mẫu, ruby {漢字|かな}; chỗ trống {item} {count} (sell) / {item} {question} (stock)",
+          "title": "Ja",
+          "type": "string"
+        },
+        "mode": {
+          "enum": [
+            "sell",
+            "stock",
+            "pay"
+          ],
+          "title": "Mode",
+          "type": "string"
+        },
+        "review": {
+          "enum": [
+            "auto",
+            "ai",
+            "user"
+          ],
+          "title": "Review",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "ai-draft",
+            "user"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "vi": {
+          "description": "Bản dịch; chỗ trống {item} (nghĩa món), {n} (số, chỉ sell)",
+          "title": "Vi",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "mode",
+        "ja",
+        "vi",
+        "source",
+        "review"
+      ],
+      "title": "ShopTemplate",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "description": "Sắp theo id, không trùng",
+      "items": {
+        "$ref": "#/$defs/ShopItem"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    },
+    "templates": {
+      "description": "Sắp theo id, không trùng",
+      "items": {
+        "$ref": "#/$defs/ShopTemplate"
+      },
+      "title": "Templates",
+      "type": "array"
+    }
+  },
+  "required": [
+    "items",
+    "templates"
+  ],
+  "title": "ShopFile",
+  "type": "object"
+}

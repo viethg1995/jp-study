@@ -76,6 +76,7 @@ Các file dưới tự nạp khi đụng file khớp `paths:`. Nếu task chạm
 |---|---|---|
 | Hook `guard-sources.mjs` + `deny` trong `.claude/settings.json` | Đọc trực tiếp `sources/` trái luật | tự động; kiểm thử: `node .claude/hooks/test-guard.mjs` |
 | Hook `approval-gate.mjs` (UserPromptSubmit + PreToolUse + PostToolUse AskUserQuestion) | Sửa file khi user chưa chat `APPLY` / `đồng ý` | tự động; kiểm thử: `node .claude/hooks/test-approval-gate.mjs` |
+| Git hook `.githooks/` (pre-commit + pre-push) + workflow `guard-copyright.yml` (mọi nhánh) | Commit/push file trong `sources/` ngoài dữ liệu lõi, `*.pdf`/`*.mp4`/`*.zip`…, mp3 ngoài `data/audio/`, file > 10MB, `.gitignore` mất khối chặn bản quyền | kích hoạt: `git config core.hooksPath .githooks` (tự chạy khi `npm install` trong `web/`); kiểm thử: `node --test .githooks/test-check-copyright.mjs` |
 | Validate Pydantic trong `build` | Dữ liệu sai schema → không ghi `data/`, exit 1 | `python -m jp_pipeline build` |
 | `check-examples` | Lỗi **E** câu ví dụ (phải về 0) | `python -m jp_pipeline check-examples --lesson N` |
 | `pytest` | Hồi quy pipeline | `cd pipeline && pytest` |

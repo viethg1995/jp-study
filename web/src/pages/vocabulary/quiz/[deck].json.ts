@@ -7,6 +7,7 @@ import { getCollection } from "astro:content";
 import { chunkFile, chunkStarts, splitByChunk } from "../../../lib/quiz/chunks";
 import { CONJ_GROUPS, buildConjTable } from "../../../lib/quiz/conjugation";
 import type { Deck, QuizItem } from "../../../lib/quiz/types";
+import { listenableIds } from "../../../lib/audio-index";
 import { LEVEL_LESSONS, VOCAB_KINDS, VOCAB_LEVELS, type VocabKindSlug, type VocabLevel, buildVocabDeck } from "../../../lib/quiz/vocab";
 
 export const getStaticPaths = (() =>
@@ -29,7 +30,8 @@ async function chunksOf(level: VocabLevel, slug: VocabKindSlug): Promise<Map<num
     const entries = (await getCollection("conjEntries")).map((e) => e.data).sort((a, b) => a.order - b.order);
     conj = CONJ_GROUPS.map((g) => buildConjTable(g, entries, forms));
   }
-  return splitByChunk(buildVocabDeck(all, level, slug, conj).items, level, LEVEL_LESSONS[level]);
+  const audio = slug === "nghe" ? listenableIds() : new Set<string>();
+  return splitByChunk(buildVocabDeck(all, level, slug, conj, audio).items, level, LEVEL_LESSONS[level]);
 }
 
 export const GET: APIRoute = async ({ props }) => {

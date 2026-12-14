@@ -150,6 +150,7 @@ def cmd_build(_: argparse.Namespace) -> int:
     rc = _build_kanji(entries + n3_entries, kanjidic, n3_kanji, n3_places)
     rc = rc or _build_conjugation(entries + n3_entries)
     rc = rc or _build_counters(entries)
+    rc = rc or _build_shop(entries)
     rc = rc or _build_connectives(entries + n3_entries)
     return rc or _build_translation()
 
@@ -282,6 +283,36 @@ def cmd_build_counters(_: argparse.Namespace) -> int:
     vocab = [e for f in sorted(paths.OUT_VOCABULARY.glob("lesson-*.json"))
              for e in VocabLesson.model_validate(_read_json(f)).entries]
     return _build_counters(vocab)
+
+
+def _build_shop(vocab: list) -> int:  # type: ignore[type-arg]
+    """enrichment/game/shop-items.json + từ vựng Minna + data/counters.json → data/game/shop.json (plan/cua-hang-dem)."""
+    from jp_pipeline.schemas import CounterFile, ShopFile
+    from jp_pipeline.transform.shop import build_shop
+
+    counters = CounterFile.model_validate(_read_json(paths.OUT_COUNTERS)).counters
+    try:
+        doc = build_shop(_read_json(paths.ENRICH_SHOP), vocab, counters)  # type: ignore[arg-type]
+    except ValueError as ex:
+        print(f"CỬA HÀNG FAIL — {ex} (không ghi {paths.OUT_SHOP.relative_to(paths.ROOT)})")
+        return 1
+    _write_json(paths.OUT_SHOP, doc.model_dump(mode="json"))
+    _write_json(paths.DATA_SCHEMA / "shop.schema.json", ShopFile.model_json_schema())
+    by_counter: dict[str, int] = {}
+    for i in doc.items:
+        by_counter[i.counter] = by_counter.get(i.counter, 0) + 1
+    drafts = sum(1 for i in doc.items if i.review == "auto") + sum(1 for t in doc.templates if t.review == "auto")
+    print(f"  cửa hàng  : {len(doc.items)} món {by_counter}, {len(doc.templates)} mẫu câu | chờ duyệt {drafts}")
+    return 0
+
+
+def cmd_build_shop(_: argparse.Namespace) -> int:
+    """Chỉ dựng data/game/shop.json từ data/vocabulary/ + data/counters.json đã có (không cần từ điển)."""
+    from jp_pipeline.schemas import VocabLesson
+
+    vocab = [e for f in sorted(paths.OUT_VOCABULARY.glob("lesson-*.json"))
+             for e in VocabLesson.model_validate(_read_json(f)).entries]
+    return _build_shop(vocab)
 
 
 def _build_n3(minna: list) -> tuple[list, dict[str, tuple[int, str | None]], dict[str, list[tuple[int, int]]]]:  # type: ignore[type-arg]
@@ -1593,6 +1624,191 @@ def cmd_check_passages(args: argparse.Namespace) -> int:
 # ---------------------------------------------------------------- main
 
 
+# ---------------------------------------------------------------- audio TTS (plan/audio-tu-vung)
+
+
+def cmd_build_audio(args: argparse.Namespace) -> int:
+    """data/vocabulary → data/audio/vocab/<id>.mp3 + manifest.json (VOICEVOX local, chỉ sinh mục đổi hash)."""
+    from jp_pipeline.enrich.tts import TtsError, Voicevox, wav_to_mp3
+    from jp_pipeline.schemas import AudioItem, AudioManifest, VocabLesson
+    from jp_pipeline.transform.audio_text import (
+        TtsText,
+        example_text,
+        parse_overrides,
+        parse_reviewed,
+        same_reading,
+        source_hash,
+        word_text,
+    )
+
+    dirs = {"minna": [paths.OUT_VOCABULARY], "n3": [paths.OUT_VOCAB_N3],
+            "all": [paths.OUT_VOCABULARY, paths.OUT_VOCAB_N3]}
+    entries_by_dir = {d: [e for f in sorted(d.glob("lesson-*.json"))
+                          for e in VocabLesson.model_validate(_read_json(f)).entries]
+                      for d in dirs["all"]}
+    valid_ids = {x for es in entries_by_dir.values() for e in es
+                 for x in [e.id, *(ex.id for ex in e.examples)]}
+
+    overrides = (parse_overrides(paths.ENRICH_AUDIO_OVERRIDES.read_text(encoding="utf-8"))
+                 if paths.ENRICH_AUDIO_OVERRIDES.exists() else {})
+    unknown = sorted(set(overrides) - valid_ids)
+    if unknown:
+        print(f"LỖI: overrides có id không tồn tại: {unknown}")
+        return 1
+    reviewed = (parse_reviewed(paths.ENRICH_AUDIO_REVIEWED.read_text(encoding="utf-8"))
+                if paths.ENRICH_AUDIO_REVIEWED.exists() else {})
+
+    targets: list[TtsText] = []
+    for d in dirs[args.book]:
+        for e in entries_by_dir[d]:
+            if args.lesson and e.lesson != args.lesson:
+                continue
+            targets.append(word_text(e, overrides))
+            if not args.no_examples:
+                targets.extend(example_text(x, overrides) for x in e.examples)
+
+    old: AudioManifest | None = None
+    if paths.OUT_AUDIO_MANIFEST.exists():
+        old = AudioManifest.model_validate(_read_json(paths.OUT_AUDIO_MANIFEST))
+    items: dict[str, AudioItem] = {i.id: i for i in old.items} if old else {}
+
+    tts = Voicevox(args.url, args.speaker, args.speed)
+    offline: TtsError | None = None
+    try:
+        engine = f"VOICEVOX {tts.version()}"
+        voice = tts.voice_name()
+    except TtsError as e:
+        # không có engine: vẫn chạy được --dry-run / cập nhật trạng thái duyệt (hash tính theo engine trong manifest)
+        offline = e
+        engine, voice = (old.engine, old.voice) if old else ("?", "?")
+        print(f"(không có engine: tính hash theo {engine})")
+
+    header_changed = old is not None and (old.engine, old.speaker, old.speed, old.kbps) != (
+        engine, args.speaker, args.speed, args.kbps)
+    partial = args.book != "all" or args.lesson is not None
+    if header_changed and partial and items:
+        print("LỖI: đổi engine/giọng/tốc độ/bitrate thì phải sinh lại toàn bộ: chạy với --book all, không --lesson "
+              f"(manifest: {old.engine if old else ''} speaker {old.speaker if old else ''})")
+        return 1
+
+    def path_of(item_id: str) -> Path:
+        return paths.OUT_AUDIO / "vocab" / f"{item_id}.mp3"
+
+    def save() -> None:
+        for k, it in items.items():  # review theo reviewed.txt: chỉ "user" khi hash file đã nghe còn khớp
+            want = "user" if reviewed.get(k) == it.hash else "auto"
+            if it.review != want:
+                items[k] = it.model_copy(update={"review": want})
+        m = AudioManifest(engine=engine, voice=voice, speaker=args.speaker, speed=args.speed,
+                          kbps=args.kbps, items=[items[k] for k in sorted(items)])
+        _write_json(paths.OUT_AUDIO_MANIFEST, m.model_dump(mode="json"))
+
+    todo = [(t, source_hash(t, engine, args.speaker, args.speed, args.kbps)) for t in targets]
+    todo = [(t, h) for t, h in todo
+            if not (t.id in items and items[t.id].hash == h and path_of(t.id).exists())]
+    orphans = sorted(set(items) - valid_ids)
+    print(f"Phạm vi: {len(targets)} mục · cần sinh {len(todo)} · giữ {len(targets) - len(todo)} · "
+          f"mồ côi {len(orphans)} · override {len(overrides)}")
+    if args.dry_run:
+        return 0
+    if offline and todo:
+        print(f"LỖI: {offline}")
+        return 1
+    if not todo and not orphans:
+        save()  # chỉ cập nhật review theo reviewed.txt
+        print("Không có mục cần sinh — đã cập nhật trạng thái duyệt.")
+        return 0
+
+    paths.OUT_AUDIO_VOCAB.mkdir(parents=True, exist_ok=True)
+    fallbacks: list[str] = []
+    t0 = time.time()
+    for n, (t, h) in enumerate(todo, 1):
+        q = tts.query(t.text)
+        mode, sent = t.mode, t.text
+        if mode == "text":
+            qk = tts.query(t.kana)
+            if not same_reading(q.moras, qk.moras):
+                fallbacks.append(f"  {t.id}  {t.text}: engine đọc {q.kana} ≠ {t.kana} → đọc theo kana")
+                q, mode, sent = qk, "kana-fallback", t.kana
+        mp3 = wav_to_mp3(tts.synth(q), args.kbps)
+        path_of(t.id).write_bytes(mp3)
+        items[t.id] = AudioItem(id=t.id, file=f"vocab/{t.id}.mp3", text=sent, kana=t.kana,
+                                mode=mode, hash=h, review="auto")
+        if n % 100 == 0:
+            save()
+            print(f"  {n}/{len(todo)} ({time.time() - t0:.0f}s)", flush=True)
+
+    for k in orphans:
+        items.pop(k)
+        path_of(k).unlink(missing_ok=True)
+    keep = {f"{k}.mp3" for k in items}
+    stray = [p for p in paths.OUT_AUDIO_VOCAB.glob("*.mp3") if p.name not in keep]
+    for p in stray:
+        p.unlink()
+    save()
+    _write_json(paths.DATA_SCHEMA / "audio.schema.json", AudioManifest.model_json_schema())
+
+    # Kiểm: mọi mục trong phạm vi có file + manifest hợp lệ
+    missing = [t.id for t in targets if t.id not in items or not path_of(t.id).exists()]
+    if missing:
+        print(f"LỖI: thiếu audio {len(missing)} mục: {missing[:10]}")
+        return 1
+    modes: dict[str, int] = {}
+    for t in targets:
+        modes[items[t.id].mode] = modes.get(items[t.id].mode, 0) + 1
+    size = sum(path_of(t.id).stat().st_size for t in targets)
+    print(f"Xong: sinh {len(todo)} · xoá {len(orphans) + len(stray)} · {size / 1e6:.1f} MB "
+          f"({time.time() - t0:.0f}s) · mode {modes}")
+    if fallbacks:
+        print(f"Engine đọc chữ sai → đọc theo kana ({len(fallbacks)}), nghe lại ở Q5:")
+        print("\n".join(fallbacks))
+    return 0
+
+
+def cmd_audio_review(args: argparse.Namespace) -> int:
+    """Danh sách + trang HTML nghe duyệt audio (Q5): mode đáng ngờ chưa duyệt + mẫu ngẫu nhiên mỗi bài."""
+    from jp_pipeline.schemas import AudioManifest, VocabLesson
+    from jp_pipeline.transform.audio_text import ReviewRow, parse_reviewed, pick_review, review_html
+
+    if not paths.OUT_AUDIO_MANIFEST.exists():
+        print("LỖI: chưa có data/audio/manifest.json — chạy build-audio trước")
+        return 1
+    manifest = AudioManifest.model_validate(_read_json(paths.OUT_AUDIO_MANIFEST))
+    reviewed = (parse_reviewed(paths.ENRICH_AUDIO_REVIEWED.read_text(encoding="utf-8"))
+                if paths.ENRICH_AUDIO_REVIEWED.exists() else {})
+    dirs = {"minna": [paths.OUT_VOCABULARY], "n3": [paths.OUT_VOCAB_N3],
+            "all": [paths.OUT_VOCABULARY, paths.OUT_VOCAB_N3]}[args.book]
+    info: dict[str, tuple[str, int, str]] = {}  # id → (bài, số bài, nghĩa)
+    for d in dirs:
+        for f in sorted(d.glob("lesson-*.json")):
+            for e in VocabLesson.model_validate(_read_json(f)).entries:
+                if args.lesson and e.lesson != args.lesson:
+                    continue
+                label = f"{'N3' if e.book == 'n3' else 'Minna'} {e.lesson}"
+                info[e.id] = (label, e.lesson, e.meaning_vi)
+                for x in e.examples:
+                    info[x.id] = (label, e.lesson, x.vi)
+    rows = [ReviewRow(i.id, info[i.id][0], i.mode, i.text, i.kana, info[i.id][2], i.file, i.hash)
+            for i in manifest.items if i.id in info]
+    rows.sort(key=lambda r: (r.lesson.split()[0], info[r.id][1], r.id))
+    done = {k for k, h in reviewed.items() if any(i.id == k and i.hash == h for i in manifest.items)}
+    picked = pick_review(rows, done, args.sample)
+    by_mode: dict[str, int] = {}
+    for r in picked:
+        by_mode[r.mode] = by_mode.get(r.mode, 0) + 1
+    print(f"Phạm vi {len(rows)} mục · đã duyệt {len(done & set(info))} · cần nghe {len(picked)} {by_mode}")
+    for r in picked[: args.limit]:
+        print(f"  {r.id:16} {r.mode:15} {r.text}  [{r.kana}]  data/audio/{r.file}")
+    if len(picked) > args.limit:
+        print(f"  … còn {len(picked) - args.limit} mục (xem trang HTML)")
+    if args.html:
+        out = Path(args.html)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(review_html(picked, paths.OUT_AUDIO.resolve().as_uri()), encoding="utf-8")
+        print(f"Trang nghe duyệt: {out}")
+    return 0
+
+
 def main() -> int:
     # Console Windows mặc định cp1252 → in tiếng Việt/Nhật bị lỗi.
     if hasattr(sys.stdout, "reconfigure"):
@@ -1606,6 +1822,8 @@ def main() -> int:
     sub.add_parser("status", help="Bảng tóm tắt route các PDF").set_defaults(func=cmd_status)
     sub.add_parser("build-counters", help="Chỉ dựng data/counters.json (số đếm, trợ số từ)").set_defaults(
         func=cmd_build_counters)
+    sub.add_parser("build-shop", help="Chỉ dựng data/game/shop.json (game Cửa hàng 数え)").set_defaults(
+        func=cmd_build_shop)
     sub.add_parser("build-translation", help="Chỉ dựng data/translation.json (đề luyện dịch)").set_defaults(
         func=cmd_build_translation)
     sub.add_parser("build-connectives", help="Chỉ dựng data/connectives.json (từ nối)").set_defaults(
@@ -1719,6 +1937,25 @@ def main() -> int:
     p.add_argument("file")
     p.add_argument("--by", default="ai", help="ai | user")
     p.set_defaults(func=cmd_apply_meaning_review)
+
+    p = sub.add_parser("build-audio", help="Audio TTS từ vựng + câu ví dụ → data/audio/ (cần VOICEVOX local)")
+    p.add_argument("--book", choices=["minna", "n3", "all"], default="minna")
+    p.add_argument("--lesson", type=int)
+    p.add_argument("--no-examples", action="store_true", help="Chỉ sinh audio từ, bỏ câu ví dụ")
+    p.add_argument("--dry-run", action="store_true", help="Chỉ đếm mục cần sinh/giữ/xoá, không gọi engine")
+    p.add_argument("--url", default="http://127.0.0.1:50021")
+    p.add_argument("--speaker", type=int, default=30, help="30 = No.7（アナウンス）(Q1 chốt)")
+    p.add_argument("--speed", type=float, default=0.95)
+    p.add_argument("--kbps", type=int, default=48)
+    p.set_defaults(func=cmd_build_audio)
+
+    p = sub.add_parser("audio-review", help="Danh sách + trang HTML nghe duyệt audio TTS (mục đáng ngờ + mẫu)")
+    p.add_argument("--book", choices=["minna", "n3", "all"], default="all")
+    p.add_argument("--lesson", type=int)
+    p.add_argument("--sample", type=float, default=0.05, help="Tỉ lệ mẫu ngẫu nhiên mỗi bài (mặc định 5%%)")
+    p.add_argument("--limit", type=int, default=30, help="Số dòng in ra màn hình")
+    p.add_argument("--html", help="Ghi trang nghe duyệt ra file này (ngoài repo, vd thư mục tạm)")
+    p.set_defaults(func=cmd_audio_review)
 
     p = sub.add_parser("check-examples", help="Kiểm tra câu ví dụ (cú pháp, furigana, phạm vi bài)")
     p.add_argument("--lesson", type=int)

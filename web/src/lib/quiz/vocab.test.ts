@@ -1,6 +1,7 @@
 // Quiz từ vựng (Q4) trên dữ liệu thật data/vocabulary — bất biến + trường hợp đã biết.
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
+import { loadListenableIds } from "../../test/audio-data.ts";
 import { loadConjugation, loadVocab } from "../../test/data.ts";
 import { parseRuby } from "../ruby.ts";
 import { buildConjTable, CONJ_GROUPS, type ConjRow } from "./conjugation.ts";
@@ -14,16 +15,17 @@ import { VOCAB_KINDS, VOCAB_LEVELS, type VocabKindSlug, type VocabLevel, buildVo
 const all = loadVocab();
 const conjData = loadConjugation();
 const conj = CONJ_GROUPS.map((g) => buildConjTable(g, conjData.entries, conjData.forms));
+const audioIds = loadListenableIds();
 const decks = new Map<string, ReturnType<typeof buildVocabDeck>>();
 const deck = (level: VocabLevel, slug: VocabKindSlug): QuizItem[] => {
   const k = `${level}-${slug}`;
-  if (!decks.has(k)) decks.set(k, buildVocabDeck(all, level, slug, conj));
+  if (!decks.has(k)) decks.set(k, buildVocabDeck(all, level, slug, conj, audioIds));
   return decks.get(k)!.items;
 };
 const SLUGS = Object.keys(VOCAB_KINDS) as VocabKindSlug[];
 const JA = /[\u3040-\u30ff\u3400-\u9fff]/u;
 
-describe("15 deck (cấp × loại câu)", () => {
+describe("18 deck (cấp × loại câu)", () => {
   for (const level of VOCAB_LEVELS) {
     for (const slug of SLUGS) {
       test(`${level}-${slug}: checkDeck 0 lỗi, bỏ < 2% câu, kích thước trong giới hạn`, () => {
@@ -306,4 +308,32 @@ describe("học theo phần: tag part = \"<bài>-<phần>\" khớp trang bài (l
       });
     }
   }
+});
+
+describe("v-listen (nghe → nghĩa, plan/audio-tu-vung Q4)", () => {
+  const byId = new Map(all.map((e) => [e.id, e]));
+  test("mọi câu có audio của đúng từ; đề (prompt) là từ đó", () => {
+    for (const level of VOCAB_LEVELS) {
+      for (const q of deck(level, "nghe")) {
+        const id = q.id.slice("v-listen:".length);
+        assert.ok(audioIds.has(id), q.id);
+        assert.equal(q.audio?.src, `audio/vocab/${id}.mp3`);
+        assert.ok(q.audio?.say && !/[～〜]/.test(q.audio.say), q.id);
+        assert.equal(q.question, "Nghe và chọn nghĩa đúng");
+        assert.ok(byId.has(id), q.id);
+      }
+    }
+  });
+
+  test("từ đồng âm (cùng kana): nghĩa của nhau vào Cũng đúng, không thành nhiễu", () => {
+    const hashi = deck("n5", "nghe").filter((q) => q.audio?.say === "はし");
+    assert.ok(hashi.length >= 2, "はし 箸 / 橋");
+    for (const q of hashi) {
+      const others = hashi.filter((x) => x !== q).map((x) => x.answer);
+      for (const m of others) {
+        assert.ok(q.accepted.includes(m), `${q.id}: thiếu ${m} trong Cũng đúng`);
+        assert.ok(!q.pool.includes(m), `${q.id}: ${m} lọt vào nhiễu`);
+      }
+    }
+  });
 });

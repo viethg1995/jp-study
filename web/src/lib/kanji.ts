@@ -198,6 +198,11 @@ export function kanjiDeckHref(level: string, slug: string): string {
   return `kanji/${level}/${slug}/`;
 }
 
+/** Trang luyện viết cả bài (plan/luyen-viet Q4), tương đối với BASE_URL, vd "kanji/n5/gt-3/luyen-viet/". */
+export function kanjiWritingHref(level: string, slug: string): string {
+  return `${kanjiDeckHref(level, slug)}luyen-viet/`;
+}
+
 /** Mọi trang flashcard Kanji — chữ mỗi bài lấy đúng từ levelGroups (khớp trang /kanji/<cấp>/). */
 export function kanjiDeckPages(all: KanjiEntry[], n3VocabLesson: Map<string, number>): KanjiDeckPage[] {
   const out: KanjiDeckPage[] = [];

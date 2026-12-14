@@ -1,0 +1,5 @@
+# Ép văn bản gửi VOICEVOX cho mục engine đọc sai (plan/audio-tu-vung Q2, Q5).
+# Định dạng: id|văn bản|ghi chú
+#   - văn bản thường: engine tự chọn ngữ điệu, vd  mn-05-035|ついたち|１日 bị đọc いちにち
+#   - 'aq:' + ký hiệu AquesTalk (katakana, ' sau mora hạ giọng, / ngắt cụm): vd  mn-07-011|aq:ハ'シ|箸
+# Sửa xong chạy lại: python -m jp_pipeline build-audio (chỉ mục đổi được sinh lại).

@@ -1,0 +1,79 @@
+// Hiệu ứng âm thanh game (plan/cua-hang-dem Q5): sinh bằng WebAudio (oscillator), không file asset.
+// AudioContext chỉ tạo khi gọi lần đầu — gọi từ thao tác của người dùng (trình duyệt chặn tự phát).
+import { pickJaVoice } from "../audio.ts";
+
+export type Sfx = "ok" | "bad" | "bell" | "coin" | "pick" | "drop" | "win";
+
+// [tần số Hz, thời điểm bắt đầu s, độ dài s, dạng sóng]
+type Note = [number, number, number, OscillatorType];
+const SOUNDS: Record<Sfx, Note[]> = {
+  ok: [[660, 0, 0.12, "triangle"], [880, 0.1, 0.18, "triangle"]],
+  bad: [[220, 0, 0.18, "square"], [180, 0.15, 0.25, "square"]],
+  bell: [[1320, 0, 0.5, "sine"], [990, 0.12, 0.6, "sine"]],
+  coin: [[988, 0, 0.08, "square"], [1319, 0.07, 0.2, "square"]],
+  pick: [[520, 0, 0.06, "triangle"]],
+  drop: [[360, 0, 0.07, "triangle"]],
+  win: [[523, 0, 0.15, "triangle"], [659, 0.13, 0.15, "triangle"], [784, 0.26, 0.15, "triangle"], [1047, 0.39, 0.35, "triangle"]],
+};
+
+let ctx: AudioContext | null = null;
+let enabled = true;
+
+export function setSoundEnabled(on: boolean): void {
+  enabled = on;
+  if (!on) stopVoice();
+}
+
+export function playSfx(kind: Sfx): void {
+  if (!enabled || typeof AudioContext === "undefined") return;
+  try {
+    ctx ??= new AudioContext();
+    if (ctx.state === "suspended") void ctx.resume();
+    const t0 = ctx.currentTime;
+    for (const [freq, start, dur, type] of SOUNDS[kind]) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, t0 + start);
+      gain.gain.exponentialRampToValueAtTime(0.12, t0 + start + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + start + dur);
+      osc.connect(gain).connect(ctx.destination);
+      osc.start(t0 + start);
+      osc.stop(t0 + start + dur + 0.02);
+    }
+  } catch {
+    /* không có âm thanh → bỏ qua */
+  }
+}
+
+const synth = (): SpeechSynthesis | null => (typeof window !== "undefined" && "speechSynthesis" in window ? window.speechSynthesis : null);
+
+/** Máy có giọng tiếng Nhật (Web Speech) không. Danh sách giọng có thể tải chậm → gọi lại khi `voiceschanged`. */
+export function hasJaVoice(): boolean {
+  const s = synth();
+  return !!s && !!pickJaVoice(s.getVoices());
+}
+
+/** Gọi `cb` khi danh sách giọng thay đổi (Chrome tải giọng bất đồng bộ). */
+export function onVoicesChanged(cb: () => void): void {
+  synth()?.addEventListener?.("voiceschanged", cb);
+}
+
+/** Đọc câu (kana) bằng giọng ja của máy; không có giọng / tắt âm thanh → không làm gì. */
+export function speakJa(text: string, rate = 0.9): void {
+  const s = synth();
+  if (!enabled || !s || !text) return;
+  const voice = pickJaVoice(s.getVoices());
+  if (!voice) return;
+  s.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.voice = voice;
+  u.lang = voice.lang;
+  u.rate = rate;
+  s.speak(u);
+}
+
+export function stopVoice(): void {
+  synth()?.cancel();
+}

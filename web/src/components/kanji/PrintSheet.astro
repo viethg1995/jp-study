@@ -1,0 +1,278 @@
+---
+// Giấy luyện viết in được (plan/luyen-viet Q2, Q5): nút in + <template> trang A4.
+// Bấm nút → chép template vào cuối <body>, gắn <html class="ws-printing"> (CSS in chỉ in trang luyện),
+// gọi window.print(), in xong (afterprint) gỡ ra. Template không vẽ trên màn hình → không tốn layout.
+// Nét chữ khai báo một lần trong <defs>, các ô dùng <use> → HTML nhẹ dù có nhiều ô.
+// layout "page" (trang chữ): lưới 10 × 10 — hàng 1–3 chữ mẫu + 9 chữ mờ; hàng 4–6 chữ mẫu + 3 chữ mờ + ô trống;
+//   hàng 7–10 chữ mẫu + ô trống.
+// layout "lesson" (trang luyện viết theo bài): mỗi chữ 2 hàng — chữ mẫu + 9 chữ mờ; chữ mẫu + 9 ô trống (~5 chữ / A4).
+import type { KanjiStroke } from "../../content.config";
+
+export interface PrintItem {
+  char: string;
+  strokes: KanjiStroke[];
+  hanViet: string[];
+  meaning: string | null;
+}
+interface Props {
+  items: PrintItem[];
+  layout: "page" | "lesson";
+  title?: string; // tiêu đề trang in (layout lesson)
+  label?: string;
+}
+const { items, layout, title, label = "🖨 In giấy luyện" } = Astro.props;
+const COLS = 10;
+type Cell = "model" | "faint" | "blank";
+const row = (faint: number): Cell[] =>
+  Array.from({ length: COLS }, (_, c) => (c === 0 ? "model" : c <= faint ? "faint" : "blank"));
+const pageRows: Cell[][] = Array.from({ length: 10 }, (_, r) => row(r < 3 ? COLS - 1 : r < 6 ? 3 : 0));
+const lessonRows: Cell[][] = [row(COLS - 1), row(0)];
+const site = Astro.site ? new URL(import.meta.env.BASE_URL, Astro.site).host + import.meta.env.BASE_URL.replace(/\/$/, "") : "";
+const sid = (ci: number, i: number): string => `ws-${ci}-s${i}`;
+const info = (it: PrintItem): string =>
+  [it.hanViet.join(" / ") || "—", it.meaning, `${it.strokes.length} nét`].filter(Boolean).join(" · ");
+---
+
+<button type="button" class="wp-btn" data-ws-print>{label}</button>
+<template data-ws-tpl>
+  <div class="ws-sheet" lang="vi" data-ws-layout={layout}>
+    <svg width="0" height="0" class="ws-defs" aria-hidden="true">
+      <defs>
+        {
+          items.map((it, ci) => (
+            <>
+              {it.strokes.map((s, i) => <path id={sid(ci, i)} d={s.d} />)}
+              <g id={`ws-g${ci}`}>{it.strokes.map((_, i) => <use href={`#${sid(ci, i)}`} />)}</g>
+            </>
+          ))
+        }
+      </defs>
+    </svg>
+    {
+      layout === "page" ? (
+        items.map((it, ci) => (
+          <>
+            <header class="ws-head">
+              <span class="ws-char" lang="ja">{it.char}</span>
+              <span class="ws-info">{info(it)}</span>
+              <span class="ws-name">Họ tên: ……………………… Ngày: …………</span>
+            </header>
+            <ol class="ws-steps">
+              {it.strokes.map((_, i) => (
+                <li>
+                  <svg viewBox="0 0 109 109" class="ws-step">
+                    <g class="ws-step-done">{it.strokes.slice(0, i).map((__, j) => <use href={`#${sid(ci, j)}`} />)}</g>
+                    <use href={`#${sid(ci, i)}`} class="ws-step-cur" />
+                  </svg>
+                </li>
+              ))}
+            </ol>
+            <div class="ws-grid">
+              {pageRows.flat().map((kind) => (
+                <svg viewBox="0 0 109 109" class={`ws-cell ws-${kind}`}>
+                  <path d="M54.5 0V109M0 54.5H109" class="ws-guide" />
+                  {kind !== "blank" && <use href={`#ws-g${ci}`} />}
+                </svg>
+              ))}
+            </div>
+          </>
+        ))
+      ) : (
+        <>
+          <header class="ws-head">
+            <span class="ws-title">{title}</span>
+            <span class="ws-name">Họ tên: ……………………… Ngày: …………</span>
+          </header>
+          {items.map((it, ci) => (
+            <section class="ws-block">
+              <div class="ws-bhead">
+                <span class="ws-bchar" lang="ja">{it.char}</span>
+                <span class="ws-info">{info(it)}</span>
+                <span class="ws-steps-inline">
+                  {it.strokes.map((_, i) => (
+                    <svg viewBox="0 0 109 109" class="ws-step ws-step-sm">
+                      <g class="ws-step-done">{it.strokes.slice(0, i).map((__, j) => <use href={`#${sid(ci, j)}`} />)}</g>
+                      <use href={`#${sid(ci, i)}`} class="ws-step-cur" />
+                    </svg>
+                  ))}
+                </span>
+              </div>
+              <div class="ws-grid">
+                {lessonRows.flat().map((kind) => (
+                  <svg viewBox="0 0 109 109" class={`ws-cell ws-${kind}`}>
+                    <path d="M54.5 0V109M0 54.5H109" class="ws-guide" />
+                    {kind !== "blank" && <use href={`#ws-g${ci}`} />}
+                  </svg>
+                ))}
+              </div>
+            </section>
+          ))}
+        </>
+      )
+    }
+    <p class="ws-foot">Nét chữ: KanjiVG © Ulrich Apel, CC BY-SA 3.0 · {site}</p>
+  </div>
+</template>
+
+<style is:global>
+  /* Trang in: chỉ hiện khi đang in qua nút (html.ws-printing); màn hình không bao giờ thấy */
+  .ws-sheet {
+    display: none;
+  }
+  @media print {
+    @page {
+      size: A4 portrait;
+      margin: 10mm;
+    }
+    html.ws-printing {
+      font-size: 12pt;
+      background: white;
+    }
+    html.ws-printing body {
+      background: white;
+      color: black;
+    }
+    html.ws-printing body > :not(.ws-sheet) {
+      display: none !important;
+    }
+    html.ws-printing .ws-sheet {
+      display: block;
+      font-family: var(--font-sans);
+      color: black;
+    }
+  }
+  .ws-defs {
+    position: absolute;
+  }
+  .ws-sheet svg {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .ws-head {
+    display: flex;
+    align-items: center;
+    gap: 4mm;
+  }
+  .ws-char {
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 28pt;
+    line-height: 1;
+  }
+  .ws-info {
+    flex: 1;
+    font-size: 11pt;
+  }
+  .ws-name {
+    font-size: 10pt;
+  }
+  .ws-steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5mm;
+    margin: 3mm 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ws-step {
+    display: block;
+    width: 11mm;
+    height: 11mm;
+    border: 0.3mm solid black;
+  }
+  .ws-step-done {
+    stroke: black;
+    stroke-opacity: 0.35;
+    stroke-width: 5;
+  }
+  .ws-step-cur {
+    stroke: black;
+    stroke-width: 6;
+  }
+  .ws-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    border-top: 0.3mm solid black;
+    border-left: 0.3mm solid black;
+  }
+  .ws-cell {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border-right: 0.3mm solid black;
+    border-bottom: 0.3mm solid black;
+  }
+  .ws-guide {
+    stroke: black;
+    stroke-opacity: 0.3;
+    stroke-width: 0.6;
+    stroke-dasharray: 2 2;
+  }
+  .ws-model use {
+    stroke: black;
+    stroke-width: 4;
+  }
+  .ws-faint use {
+    stroke: black;
+    stroke-opacity: 0.18;
+    stroke-width: 4;
+  }
+  .ws-title {
+    flex: 1;
+    font-size: 14pt;
+    font-weight: bold;
+  }
+  .ws-block {
+    margin-top: 4mm;
+    break-inside: avoid;
+  }
+  .ws-bhead {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1mm 3mm;
+    margin-bottom: 1.5mm;
+  }
+  .ws-bchar {
+    font-family: "Noto Sans JP", sans-serif;
+    font-size: 18pt;
+    line-height: 1;
+  }
+  .ws-bhead .ws-info {
+    flex: 0 1 auto;
+    font-size: 10pt;
+  }
+  .ws-steps-inline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8mm;
+  }
+  .ws-step-sm {
+    width: 6.5mm;
+    height: 6.5mm;
+    border-width: 0.2mm;
+  }
+  .ws-foot {
+    margin-top: 2mm;
+    font-size: 8pt;
+    opacity: 0.7;
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>("[data-ws-print]");
+  const tpl = document.querySelector<HTMLTemplateElement>("[data-ws-tpl]");
+  if (btn && tpl) {
+    const cleanup = (): void => {
+      document.documentElement.classList.remove("ws-printing");
+      document.querySelectorAll("body > .ws-sheet").forEach((el) => el.remove());
+    };
+    btn.addEventListener("click", () => {
+      cleanup();
+      document.body.append(tpl.content.cloneNode(true));
+      document.documentElement.classList.add("ws-printing");
+      window.addEventListener("afterprint", cleanup, { once: true });
+      window.print();
+    });
+  }
+</script>

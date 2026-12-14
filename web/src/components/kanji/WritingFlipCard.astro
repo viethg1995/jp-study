@@ -1,0 +1,126 @@
+---
+// Thẻ luyện viết 2 mặt (plan/luyen-viet Q7), điều khiển bằng lib/writing-card.ts (WritingCard).
+// Mặt viết (mở trước): đề Hán-Việt · nghĩa · số nét — KHÔNG hiện chữ, không có chữ mờ; Gợi ý nét, Viết lại, ⇄ Xem cách viết.
+// Mặt cách viết: hình động + từng nét một màu (JS vẽ theo chữ đang luyện), ↻ Xem lại, ⇄ Quay lại viết.
+// Lật 3D (rotateY); prefers-reduced-motion → đổi mặt tức thì. Hai mặt chồng cùng ô grid → thẻ cao bằng mặt cao hơn.
+// Slot "nav": nút phụ dưới khung viết (Chữ trước / Chữ sau ở trang theo bài).
+import WritingCanvas from "./WritingCanvas.astro";
+
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+---
+
+<div class="wp wf" data-wf data-wf-face="write" data-wp-state="writing" data-wp-index="0" data-wp-mistakes="0">
+  <div class="wf-inner">
+    <div class="wf-face wf-front" aria-label={`${label} — mặt viết`} role="group">
+      <p class="font-semibold tracking-wide text-ink" data-wf-prompt></p>
+      <div class="mt-3 flex flex-wrap gap-2 text-sm">
+        <button type="button" class="wp-btn" data-wp-hint>Gợi ý nét</button>
+        <button type="button" class="wp-btn" data-wp-reset>↻ Viết lại</button>
+        <button type="button" class="wp-btn" data-wf-flip>⇄ Xem cách viết</button>
+      </div>
+      <div class="mt-3">
+        <WritingCanvas label={label} />
+      </div>
+      <p class="mt-2 min-h-[3em] text-sm text-ink-muted" aria-live="polite" data-wp-status></p>
+      <slot name="nav" />
+    </div>
+    <div class="wf-face wf-back" aria-label={`${label} — cách viết`} role="group" aria-hidden="true">
+      <div class="flex flex-wrap gap-2 text-sm">
+        <button type="button" class="wp-btn" data-wf-unflip>⇄ Quay lại viết</button>
+        <button type="button" class="wp-btn" data-wf-replay>↻ Xem lại hình động</button>
+      </div>
+      <div class="mt-3 grid grid-cols-2 gap-3">
+        <figure>
+          <svg viewBox="0 0 109 109" class="wf-box wf-anim" role="img" aria-label="Hình động thứ tự nét" data-wf-anim></svg>
+          <figcaption class="mt-1 text-center text-xs text-ink-faint">Hình động</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="0 0 109 109" class="wf-box" role="img" aria-label="Từng nét một màu" data-wf-color></svg>
+          <figcaption class="mt-1 text-center text-xs text-ink-faint">Từng nét một màu</figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style is:global>
+  .wf {
+    perspective: 1600px;
+  }
+  .wf-inner {
+    display: grid;
+    transform-style: preserve-3d;
+    transition: transform 0.5s ease;
+  }
+  .wf[data-wf-face="ref"] .wf-inner {
+    transform: rotateY(180deg);
+  }
+  .wf-face {
+    grid-area: 1 / 1;
+    min-width: 0;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .wf-back {
+    transform: rotateY(180deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wf-inner {
+      transition: none;
+    }
+  }
+
+  .wf-box {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
+    border: 1px solid var(--color-line);
+    border-radius: 0.375rem;
+    background: var(--color-surface);
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .wf-guide {
+    stroke: var(--color-line);
+    stroke-width: 0.6;
+    stroke-dasharray: 2 2;
+  }
+  .wf-anim-ghost path {
+    stroke: var(--color-surface-sunken);
+    stroke-width: 3.5;
+  }
+  .wf-anim-ink path {
+    stroke: var(--color-ink);
+    stroke-width: 3.5;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+  .wf-anim.wf-play .wf-anim-ink path {
+    animation: wf-draw 0.5s ease-in-out both;
+    animation-delay: calc(var(--i) * 0.7s);
+  }
+  .wf-color-ink path {
+    stroke-width: 3.5;
+  }
+  .wf-color-num text {
+    font-size: 8px;
+    font-family: var(--font-sans);
+    stroke: none;
+  }
+  @keyframes wf-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wf-anim-ink path,
+    .wf-anim.wf-play .wf-anim-ink path {
+      animation: none;
+      stroke-dashoffset: 0;
+    }
+  }
+</style>

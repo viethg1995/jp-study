@@ -1,0 +1,274 @@
+---
+// Luyện viết cả bài Kanji (plan/luyen-viet Q4, Q7): /kanji/<cấp>/<gt|tv>-<bài>/luyen-viet/.
+// Thẻ 2 mặt dùng chung (WritingFlipCard + lib/writing-card.ts), lần lượt từng chữ của bài. Không lộ chữ khi đang viết:
+// dãy ở trên là số thứ tự 1…N (chữ chỉ hiện sau khi viết xong, kèm ✓ / số lần sai), đề chỉ có Hán-Việt · nghĩa · số nét,
+// không có chữ mờ; mặt sau thẻ = cách viết. Viết xong một chữ → tự sang chữ chưa viết kế tiếp; hết bài → tổng kết
+// số lần sai từng chữ + "Viết lại chữ sai" / "Viết lại cả bài". Không lưu gì (không localStorage).
+// Nút "In cả bài" (PrintSheet layout lesson): mỗi chữ 2 hàng.
+import type { KanjiStroke } from "../../content.config";
+import type { KanjiDeckPage } from "../../lib/kanji";
+import Base from "../../layouts/Base.astro";
+import { clip } from "../../lib/seo";
+import { kanjiDeckHref, kanjiWritingHref } from "../../lib/kanji";
+import PrintSheet, { type PrintItem } from "./PrintSheet.astro";
+import WritingFlipCard from "./WritingFlipCard.astro";
+
+interface Props {
+  page: KanjiDeckPage;
+  strokes: Record<string, KanjiStroke[]>;
+}
+const { page: p, strokes } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+// Chữ không có dữ liệu nét (không xảy ra với dữ liệu hiện tại: 1.085/1.085) → bỏ qua
+const items: PrintItem[] = p.items
+  .filter((k) => (strokes[k.char]?.length ?? 0) > 0)
+  .map((k) => ({ char: k.char, strokes: strokes[k.char]!, hanViet: k.han_viet, meaning: k.meaning_vi }));
+const data = items.map((it) => ({
+  c: it.char,
+  d: it.strokes.map((s) => s.d),
+  n: it.strokes.map((s) => s.num),
+  hv: it.hanViet.join(" / "),
+  m: it.meaning ?? "",
+}));
+const navLink = "rounded px-2 py-1 whitespace-nowrap text-primary hover:bg-primary-soft";
+const description = clip(
+  `Luyện viết ${p.title} (${p.viewLabel}): ${items.length} chữ Hán — ${items
+    .slice(0, 10)
+    .map((k) => `${k.char}${k.hanViet[0] ? ` ${k.hanViet[0]}` : ""}`)
+    .join(", ")}. Viết từng nét theo trí nhớ, chấm ngay thứ tự và hướng nét; in giấy luyện cả bài.`,
+);
+---
+
+<Base title={`Luyện viết ${p.title}`} description={description}>
+  <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
+    {p.prev && <a href={`${base}/${kanjiWritingHref(p.level, p.prev)}`} class={navLink}>← Bài {p.prev.split("-")[1]}</a>}
+    <a href={`${base}/${p.listHref}`} class={navLink} title="Về danh sách Kanji">Danh sách</a>
+    {p.next && <a href={`${base}/${kanjiWritingHref(p.level, p.next)}`} class={navLink}>Bài {p.next.split("-")[1]} →</a>}
+  </nav>
+
+  <div class="flex flex-wrap items-baseline justify-between gap-2">
+    <h1 class="text-2xl font-bold">
+      Luyện viết {p.title} <span class="text-base font-normal text-ink-faint">· {p.viewLabel} · {items.length} chữ</span>
+    </h1>
+    <a
+      href={`${base}/${kanjiDeckHref(p.level, p.slug)}`}
+      class="rounded-md border border-primary px-3 py-1 text-sm font-semibold text-primary hover:bg-primary-soft"
+      data-lesson-flashcard
+    >
+      Flashcard bài này →
+    </a>
+  </div>
+
+  {
+    items.length > 0 && (
+      <section
+        class="mt-4 rounded-lg border border-line bg-surface p-4 sm:p-6"
+        aria-label={`Luyện viết ${p.title}`}
+        data-wl
+        data-items={JSON.stringify(data)}
+        data-wl-current="0"
+      >
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <ol class="flex flex-wrap gap-1.5" aria-label="Chữ trong bài">
+            {items.map((_, i) => (
+              <li>
+                <button type="button" class="wl-chip" data-wl-chip={i} aria-current={i === 0 ? "true" : undefined} aria-label={`Chữ ${i + 1}`}>
+                  <span class="wl-num">{i + 1}</span>
+                  <span class="wl-char jp" lang="ja" />
+                  <span class="wl-mark" aria-hidden="true" />
+                </button>
+              </li>
+            ))}
+          </ol>
+          <span class="text-sm">
+            <PrintSheet layout="lesson" items={items} title={`${p.title} · ${p.viewLabel}`} label="🖨 In cả bài" />
+          </span>
+        </div>
+
+        <div class="mt-4 max-w-[26rem]">
+          <WritingFlipCard label="Luyện viết">
+            <div slot="nav" class="flex flex-wrap items-center gap-2 text-sm">
+              <button type="button" class="wp-btn" data-wl-prev>← Chữ trước</button>
+              <button type="button" class="wp-btn" data-wl-next>Chữ sau →</button>
+              <span class="text-xs text-ink-faint">
+                Chữ <span data-wl-pos>1</span>/{items.length}
+              </span>
+            </div>
+          </WritingFlipCard>
+        </div>
+
+        <div class="mt-6 rounded-lg border border-success p-4" data-wl-summary hidden>
+          <h2 class="text-lg font-bold">Tổng kết bài</h2>
+          <p class="mt-1 text-sm text-ink-muted" data-wl-summary-text></p>
+          <ul class="mt-3 grid grid-cols-[repeat(auto-fill,minmax(5rem,1fr))] gap-2" data-wl-summary-list></ul>
+          <div class="mt-4 flex flex-wrap gap-2 text-sm">
+            <button type="button" class="wp-btn" data-wl-retry-wrong>Viết lại chữ sai</button>
+            <button type="button" class="wp-btn" data-wl-retry-all>Viết lại cả bài</button>
+          </div>
+        </div>
+      </section>
+    )
+  }
+</Base>
+
+<style>
+  .wl-chip {
+    position: relative;
+    min-width: 2.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.375rem;
+    padding: 0.25rem 0.5rem;
+    font-size: 1.25rem;
+    line-height: 1.4;
+    color: var(--color-ink);
+    background: var(--color-surface);
+    cursor: pointer;
+  }
+  .wl-chip:hover {
+    background: var(--color-primary-soft);
+  }
+  .wl-chip:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  .wl-chip[aria-current="true"] {
+    border-color: var(--color-primary);
+    box-shadow: inset 0 0 0 1px var(--color-primary);
+  }
+  .wl-chip.is-done {
+    color: var(--color-success);
+  }
+  /* Chưa viết xong → hiện số thứ tự, không lộ chữ (Q7) */
+  .wl-num {
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    color: var(--color-ink-muted);
+  }
+  .wl-chip.is-done .wl-num,
+  .wl-chip.has-miss .wl-num {
+    display: none;
+  }
+  .wl-chip:not(.is-done):not(.has-miss) .wl-char {
+    display: none;
+  }
+  .wl-mark {
+    position: absolute;
+    top: -0.4rem;
+    right: -0.4rem;
+    font-family: var(--font-sans);
+    font-size: 0.6875rem;
+    line-height: 1;
+  }
+  .wl-chip.is-done .wl-mark::after {
+    content: "✓";
+    color: var(--color-success);
+  }
+  .wl-chip.has-miss .wl-mark::after {
+    content: attr(data-miss);
+    color: var(--color-on-primary);
+    background: var(--color-danger);
+    border-radius: 9999px;
+    padding: 0.1rem 0.3rem;
+  }
+</style>
+
+<script>
+  import { WritingCard, type WritingItem } from "../../lib/writing-card";
+  import { nextPending } from "../../lib/writing";
+
+  const root = document.querySelector<HTMLElement>("[data-wl]");
+  const cardEl = root?.querySelector<HTMLElement>("[data-wf]");
+  if (root && cardEl) {
+    const items = JSON.parse(root.dataset.items ?? "[]") as WritingItem[];
+    const chips = [...root.querySelectorAll<HTMLButtonElement>("[data-wl-chip]")];
+    const $ = <T extends HTMLElement>(sel: string): T => root.querySelector<T>(sel)!;
+    const summary = $<HTMLElement>("[data-wl-summary]");
+    const status = cardEl.querySelector<HTMLElement>("[data-wp-status]")!;
+    const done = items.map(() => false);
+    const misses = items.map(() => 0);
+    let current = 0;
+    let advanceTimer = 0;
+
+    const paintChip = (i: number): void => {
+      const chip = chips[i]!;
+      chip.classList.toggle("is-done", done[i]! && misses[i] === 0);
+      chip.classList.toggle("has-miss", done[i]! && misses[i]! > 0);
+      chip.querySelector(".wl-char")!.textContent = done[i] ? items[i]!.c : "";
+      chip.querySelector(".wl-mark")?.setAttribute("data-miss", String(misses[i]));
+      chip.setAttribute(
+        "aria-label",
+        done[i] ? `${items[i]!.c}${misses[i] ? `, sai ${misses[i]} lần` : ", đã viết đúng"}` : `Chữ ${i + 1}`,
+      );
+    };
+
+    const showSummary = (): void => {
+      const wrong = items.filter((_, i) => misses[i]! > 0).length;
+      $("[data-wl-summary-text]").textContent =
+        wrong === 0
+          ? `Viết đúng cả ${items.length} chữ, không sai nét nào!`
+          : `${items.length - wrong}/${items.length} chữ không sai nét nào · ${wrong} chữ còn sai.`;
+      $("[data-wl-summary-list]").replaceChildren(
+        ...items.map((it, i) => {
+          const li = document.createElement("li");
+          li.className = "flex items-center gap-2 rounded border border-line px-2 py-1";
+          const ch = document.createElement("span");
+          ch.className = "jp text-xl";
+          ch.lang = "ja";
+          ch.textContent = it.c;
+          const res = document.createElement("span");
+          res.className = misses[i] ? "text-xs text-danger" : "text-xs text-success";
+          res.textContent = misses[i] ? `sai ${misses[i]}` : "✓";
+          li.append(ch, res);
+          return li;
+        }),
+      );
+      $<HTMLButtonElement>("[data-wl-retry-wrong]").disabled = wrong === 0;
+      summary.hidden = false;
+      summary.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    };
+
+    const card = new WritingCard(cardEl, {
+      complete: (mistakes) => {
+        done[current] = true;
+        misses[current] = mistakes;
+        paintChip(current);
+        const next = nextPending(done, current);
+        if (next === -1) {
+          showSummary();
+          return;
+        }
+        status.textContent += " Sang chữ kế…";
+        window.clearTimeout(advanceTimer);
+        advanceTimer = window.setTimeout(() => go(next), 900);
+      },
+    });
+
+    const go = (i: number): void => {
+      window.clearTimeout(advanceTimer);
+      current = (i + items.length) % items.length;
+      root.dataset.wlCurrent = String(current);
+      chips.forEach((c, k) => (k === current ? c.setAttribute("aria-current", "true") : c.removeAttribute("aria-current")));
+      $("[data-wl-pos]").textContent = String(current + 1);
+      card.load(items[current]!);
+    };
+
+    const restart = (which: (i: number) => boolean): void => {
+      items.forEach((_, i) => {
+        if (!which(i)) return;
+        done[i] = false;
+        misses[i] = 0;
+        paintChip(i);
+      });
+      summary.hidden = true;
+      go(Math.max(0, nextPending(done, -1)));
+    };
+
+    chips.forEach((c, i) => c.addEventListener("click", () => go(i)));
+    $("[data-wl-prev]").addEventListener("click", () => go(current - 1));
+    $("[data-wl-next]").addEventListener("click", () => go(current + 1));
+    cardEl.querySelector("[data-wp-reset]")?.addEventListener("click", () => window.clearTimeout(advanceTimer));
+    $("[data-wl-retry-wrong]").addEventListener("click", () => restart((i) => misses[i]! > 0));
+    $("[data-wl-retry-all]").addEventListener("click", () => restart(() => true));
+    go(0);
+  }
+</script>

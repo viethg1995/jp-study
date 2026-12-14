@@ -17,6 +17,9 @@ import {
   kanjiStrokes,
   numberSystem,
   radical,
+  SHOP_SCHEMA_VERSION,
+  shopItem,
+  shopTemplate,
   soundRule,
   TRANSLATION_SCHEMA_VERSION,
   translationExercise,
@@ -158,7 +161,26 @@ const connectives = defineCollection({
   schema: connective.extend({ order: z.number().int() }),
 });
 
+// Game Cửa hàng 数え (plan/cua-hang-dem) — data/game/shop.json: món hàng (khóa id, giữ thứ tự) + mẫu câu
+function shopPart(key: "items" | "templates") {
+  return (text: string): Record<string, Record<string, unknown>> => {
+    const doc = JSON.parse(text) as { schema_version: number } & Record<typeof key, Record<string, unknown>[]>;
+    if (doc.schema_version !== SHOP_SCHEMA_VERSION) {
+      throw new Error(`shop: schema_version ${doc.schema_version} ≠ ${SHOP_SCHEMA_VERSION}`);
+    }
+    return Object.fromEntries(doc[key].map((x, i) => [String(x.id), { ...x, order: i }]));
+  };
+}
+const shopItems = defineCollection({
+  loader: file("../data/game/shop.json", { parser: shopPart("items") }),
+  schema: shopItem.extend({ order: z.number().int() }),
+});
+const shopTemplates = defineCollection({
+  loader: file("../data/game/shop.json", { parser: shopPart("templates") }),
+  schema: shopTemplate.extend({ order: z.number().int() }),
+});
+
 export const collections = {
   vocabulary, vocabularyN3, kanji, radicals, strokes, conjGroups, conjForms, conjEntries, numbers, soundRules, counterItems,
-  translation, translationPassages, connectiveFunctions, connectives,
+  translation, translationPassages, connectiveFunctions, connectives, shopItems, shopTemplates,
 };

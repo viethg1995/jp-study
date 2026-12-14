@@ -4,6 +4,7 @@
 //      giống hệt nhau → trình duyệt chạy lại animation. Bật/tắt số thứ tự nét bằng :has() → --so-nums.
 //   2. Tô màu từng nét: mỗi nét một màu (8 màu xoay vòng) + số thứ tự cùng màu.
 //   3. Bảng từng nét: ô n vẽ nét 1…n, nét mới tô xanh, chấm tròn ở điểm đặt bút.
+// Slot "actions": nút thêm ở thanh nút (trang chữ: ✍ Luyện viết mở modal, 🖨 In giấy luyện — plan/luyen-viet Q7).
 import type { KanjiStroke } from "../../content.config";
 import StrokeAnim from "./StrokeAnim.astro";
 
@@ -26,7 +27,7 @@ const color = (i: number): string => `var(--color-stroke-${(i % 8) + 1})`;
     <h2 class="text-lg font-bold">
       Cách viết <span class="text-sm font-normal text-ink-faint">· {n} nét</span>
     </h2>
-    <div class="flex items-center gap-2 text-sm">
+    <div class="flex flex-wrap items-center gap-2 text-sm">
       <label class="so-btn">
         <input type="checkbox" class="so-replay sr-only" />
         ↻ Viết lại
@@ -35,6 +36,7 @@ const color = (i: number): string => `var(--color-stroke-${(i % 8) + 1})`;
         <input type="checkbox" class="so-nums sr-only" />
         Số thứ tự nét
       </label>
+      <slot name="actions" />
     </div>
   </div>
 
