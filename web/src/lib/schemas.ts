@@ -455,3 +455,51 @@ export const audioManifest = z.object({
 });
 export type AudioItem = z.infer<typeof audioItem>;
 export type AudioManifest = z.infer<typeof audioManifest>;
+
+// ---------------------------------------------------------------- game Cửa hàng 数え (plan/cua-hang-dem)
+// Khớp ShopFile trong pipeline/jp_pipeline/schemas.py (gate check:schema).
+export const SHOP_SCHEMA_VERSION = 1;
+export const SHOP_MODELS = [
+  "apple", "mandarin", "egg", "cake", "eraser", "box", "ball",
+  "pencil", "pen", "umbrella", "bottle", "necktie", "trousers",
+  "stamp", "ticket", "photo", "postcard", "shirt", "handkerchief",
+  "car", "bicycle", "tv", "laptop", "fridge",
+  "coffee", "tea", "juice",
+  "book", "dictionary", "magazine", "notebook",
+  "dog", "cat", "fish",
+  "jacket", "sweater", "suit",
+  "shoes", "socks",
+] as const;
+export const shopModel = z.enum(SHOP_MODELS);
+export const shopMode = z.enum(["sell", "stock", "pay"]);
+export const shopItem = z.object({
+  id: z.string().regex(/^si-[a-z0-9]+(-[a-z0-9]+)*$/),
+  vocab: z.string(),
+  kana: z.string(),
+  kanji: z.string().nullable(),
+  display: z.enum(["kanji", "kana"]),
+  meaning_vi: z.string(),
+  vocab_lesson: z.number().int().min(1).max(50),
+  counter: z.string(),
+  also: z.array(z.string()),
+  model: shopModel,
+  source: z.enum(["ai-draft", "user"]),
+  review: reviewStatus,
+});
+export const shopTemplate = z.object({
+  id: z.string(),
+  mode: shopMode,
+  ja: z.string(),
+  vi: z.string(),
+  source: z.enum(["ai-draft", "user"]),
+  review: reviewStatus,
+});
+export const shopFile = z.object({
+  schema_version: z.literal(SHOP_SCHEMA_VERSION),
+  items: z.array(shopItem),
+  templates: z.array(shopTemplate),
+});
+export type ShopModel = z.infer<typeof shopModel>;
+export type ShopItem = z.infer<typeof shopItem>;
+export type ShopTemplate = z.infer<typeof shopTemplate>;
+export type ShopFile = z.infer<typeof shopFile>;

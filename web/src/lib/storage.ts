@@ -6,6 +6,7 @@ export const KEYS = {
   quizWrong: "jp:quiz:wrong", // câu quiz hay sai (Q10): JSON lib/quiz/wrong.ts
   known: "jp:known", // sessionStorage — từ đã thuộc của bài từ vựng đang mở: JSON lib/known.ts
   fontScale: "jp:font-scale", // cỡ chữ toàn site: "s" | "m" | "l" (lib/font-scale.ts, plan/co-chu)
+  gameShop: "jp:game:shop", // tiến độ game Cửa hàng 数え: JSON lib/game/shop/progress.ts (plan/cua-hang-dem Q6)
   audioAuto: "jp:audio:auto", // tự đọc từ khi sang thẻ (flashcard Từng thẻ): "1" | "0" (lib/audio-auto.ts, plan/audio-tu-vung Q4)
   theme: "jp:theme", // giao diện: "system" | "light" | "dark" (lib/theme.ts, plan/che-do-toi)
 } as const;

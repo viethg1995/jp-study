@@ -5,7 +5,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { z } from "astro/zod";
-import { audioManifest, conjugationFile, connectiveFile, counterFile, kanjiFile, radicalFile, strokeFile, translationFile, vocabLesson } from "../src/lib/schemas.ts";
+import { audioManifest, conjugationFile, connectiveFile, counterFile, kanjiFile, radicalFile, shopFile, strokeFile, translationFile, vocabLesson } from "../src/lib/schemas.ts";
 
 type Json = Record<string, unknown>;
 type Shape =
@@ -104,6 +104,7 @@ const pairs: [string, z.ZodType][] = [
   ["translation.schema.json", translationFile],
   ["connectives.schema.json", connectiveFile],
   ["audio.schema.json", audioManifest],
+  ["shop.schema.json", shopFile],
 ];
 
 let failed = 0;

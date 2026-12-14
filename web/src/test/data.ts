@@ -5,6 +5,8 @@ import { fileURLToPath } from "node:url";
 import { type KanjiSource, kanjiSource } from "../lib/quiz/kanji.ts";
 import { type ConjugationFile, conjugationFile, type ConnectiveFile, connectiveFile, type Counter, counterFile, type NumberSystem, kanjiFile, radicalFile, strokeFile, type TranslationFile, translationFile, type VocabEntry, vocabLesson } from "../lib/schemas.ts";
 
+import { type ShopFile, shopFile } from "../lib/schemas.ts";
+
 const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
 
 function readJson(rel: string): unknown {
@@ -67,3 +69,7 @@ export function loadStrokes(): ReturnType<typeof strokeFile.parse>["kanji"] {
   return strokeFile.parse(readJson("kanji/strokes.json")).kanji;
 }
 
+/** Game Cửa hàng 数え (data/game/shop.json) — trang /dem-so/cua-hang/. */
+export function loadShop(): ShopFile {
+  return shopFile.parse(readJson("game/shop.json"));
+}

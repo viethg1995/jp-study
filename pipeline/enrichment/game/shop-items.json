@@ -1,0 +1,415 @@
+{
+  "schema_version": 1,
+  "note": "Game Cửa hàng 数え (plan/cua-hang-dem/q01-du-lieu.md). Mỗi món: id cố định si-slug, vocab = ID từ vựng Minna (chữ/kana/nghĩa lấy từ data/vocabulary), counter = trợ số từ đơn hàng dùng, also = trợ số từ khác cũng đúng, model = mẫu 3D. Duyệt xong món nào → source/review = user. Chạy: python -m jp_pipeline build-shop",
+  "items": [
+    {
+      "id": "si-ringo",
+      "vocab": "mn-11-022",
+      "counter": "c-tsu",
+      "also": [
+        "c-ko"
+      ],
+      "model": "apple",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-mikan",
+      "vocab": "mn-11-023",
+      "counter": "c-tsu",
+      "also": [
+        "c-ko"
+      ],
+      "model": "mandarin",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-tamago",
+      "vocab": "mn-06-017",
+      "counter": "c-tsu",
+      "also": [
+        "c-ko"
+      ],
+      "model": "egg",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-keeki",
+      "vocab": "mn-22-013",
+      "counter": "c-tsu",
+      "also": [
+        "c-ko"
+      ],
+      "model": "cake",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-keshigomu",
+      "vocab": "mn-07-023",
+      "counter": "c-ko",
+      "also": [
+        "c-tsu"
+      ],
+      "model": "eraser",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-hako",
+      "vocab": "mn-10-015",
+      "counter": "c-ko",
+      "also": [
+        "c-tsu"
+      ],
+      "model": "box",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-booru",
+      "vocab": "mn-33-019",
+      "counter": "c-ko",
+      "also": [
+        "c-tsu"
+      ],
+      "model": "ball",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-enpitsu",
+      "vocab": "mn-02-015",
+      "counter": "c-hon",
+      "also": [],
+      "model": "pencil",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-boorupen",
+      "vocab": "mn-02-016",
+      "counter": "c-hon",
+      "also": [],
+      "model": "pen",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-kasa",
+      "vocab": "mn-02-020",
+      "counter": "c-hon",
+      "also": [],
+      "model": "umbrella",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-biiru",
+      "vocab": "mn-06-027",
+      "counter": "c-hon",
+      "also": [
+        "c-hai"
+      ],
+      "model": "bottle",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-nekutai",
+      "vocab": "mn-03-026",
+      "counter": "c-hon",
+      "also": [],
+      "model": "necktie",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-zubon",
+      "vocab": "mn-40-024",
+      "counter": "c-hon",
+      "also": [
+        "c-chaku"
+      ],
+      "model": "trousers",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-kitte",
+      "vocab": "mn-11-027",
+      "counter": "c-mai",
+      "also": [],
+      "model": "stamp",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-kippu",
+      "vocab": "mn-07-030",
+      "counter": "c-mai",
+      "also": [],
+      "model": "ticket",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-shashin",
+      "vocab": "mn-06-032",
+      "counter": "c-mai",
+      "also": [],
+      "model": "photo",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-hagaki",
+      "vocab": "mn-11-028",
+      "counter": "c-mai",
+      "also": [],
+      "model": "postcard",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-shatsu",
+      "vocab": "mn-07-026",
+      "counter": "c-mai",
+      "also": [
+        "c-chaku"
+      ],
+      "model": "shirt",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-hankachi",
+      "vocab": "mn-41-022",
+      "counter": "c-mai",
+      "also": [],
+      "model": "handkerchief",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-kuruma",
+      "vocab": "mn-02-027",
+      "counter": "c-dai",
+      "also": [],
+      "model": "car",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-jitensha",
+      "vocab": "mn-05-014",
+      "counter": "c-dai",
+      "also": [],
+      "model": "bicycle",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-terebi",
+      "vocab": "mn-02-023",
+      "counter": "c-dai",
+      "also": [],
+      "model": "tv",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-pasokon",
+      "vocab": "mn-07-016",
+      "counter": "c-dai",
+      "also": [],
+      "model": "laptop",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-reizouko",
+      "vocab": "mn-10-017",
+      "counter": "c-dai",
+      "also": [],
+      "model": "fridge",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-koohii",
+      "vocab": "mn-02-031",
+      "counter": "c-hai",
+      "also": [],
+      "model": "coffee",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-ocha",
+      "vocab": "mn-06-023",
+      "counter": "c-hai",
+      "also": [],
+      "model": "tea",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-juusu",
+      "vocab": "mn-06-026",
+      "counter": "c-hai",
+      "also": [
+        "c-hon"
+      ],
+      "model": "juice",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-hon",
+      "vocab": "mn-02-007",
+      "counter": "c-satsu",
+      "also": [],
+      "model": "book",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-jisho",
+      "vocab": "mn-02-008",
+      "counter": "c-satsu",
+      "also": [],
+      "model": "dictionary",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-zasshi",
+      "vocab": "mn-02-009",
+      "counter": "c-satsu",
+      "also": [],
+      "model": "magazine",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-nooto",
+      "vocab": "mn-02-011",
+      "counter": "c-satsu",
+      "also": [],
+      "model": "notebook",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-inu",
+      "vocab": "mn-10-008",
+      "counter": "c-hiki",
+      "also": [],
+      "model": "dog",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-neko",
+      "vocab": "mn-10-009",
+      "counter": "c-hiki",
+      "also": [],
+      "model": "cat",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-sakana",
+      "vocab": "mn-06-019",
+      "counter": "c-hiki",
+      "also": [],
+      "model": "fish",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-uwagi",
+      "vocab": "mn-17-024",
+      "counter": "c-chaku",
+      "also": [],
+      "model": "jacket",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-seetaa",
+      "vocab": "mn-22-009",
+      "counter": "c-chaku",
+      "also": [
+        "c-mai"
+      ],
+      "model": "sweater",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-suutsu",
+      "vocab": "mn-22-010",
+      "counter": "c-chaku",
+      "also": [],
+      "model": "suit",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-kutsu",
+      "vocab": "mn-03-025",
+      "counter": "c-soku",
+      "also": [],
+      "model": "shoes",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "si-kutsushita",
+      "vocab": "mn-41-023",
+      "counter": "c-soku",
+      "also": [],
+      "model": "socks",
+      "source": "ai-draft",
+      "review": "auto"
+    }
+  ],
+  "templates": [
+    {
+      "id": "tp-kudasai",
+      "mode": "sell",
+      "ja": "{item}を{count}ください。",
+      "vi": "Cho tôi {n} {item}.",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "tp-onegai",
+      "mode": "sell",
+      "ja": "{item}を{count}お{願|ねが}いします。",
+      "vi": "Làm ơn cho tôi {n} {item}.",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "tp-arimasuka",
+      "mode": "stock",
+      "ja": "{item}は{question}ありますか。",
+      "vi": "Có bao nhiêu {item}?",
+      "source": "ai-draft",
+      "review": "auto"
+    },
+    {
+      "id": "tp-zenbu",
+      "mode": "pay",
+      "ja": "{全部|ぜんぶ}でいくらですか。",
+      "vi": "Tất cả hết bao nhiêu tiền?",
+      "source": "ai-draft",
+      "review": "auto"
+    }
+  ]
+}

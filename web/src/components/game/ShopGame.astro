@@ -1,0 +1,528 @@
+---
+// Game Cửa hàng 数え (plan/cua-hang-dem): khung DOM của 3 màn hình (thiết lập → ca làm → tổng kết).
+// Logic ở lib/game/shop/controller.ts; cảnh 3D (three) chỉ tải động khi bật 3D. Dữ liệu nhận từ trang (pages/ gọi getCollection).
+import type { GameData } from "../../lib/game/shop/data";
+import { LEVELS, MODES } from "../../lib/game/shop/levels";
+
+interface Props {
+  data: GameData;
+}
+const { data } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const MODE_ICON: Record<string, string> = { sell: "🛒", stock: "📦", counter: "🏷️", pay: "💴" };
+const btn = "rounded-md bg-primary px-4 py-2 font-semibold text-on-primary hover:bg-primary-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50";
+const btn2 = "rounded-md border border-line bg-surface px-3 py-2 text-ink hover:border-primary-line hover:bg-primary-soft disabled:opacity-50";
+const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:cursor-not-allowed has-disabled:opacity-50";
+---
+
+<div class="shop" data-shop>
+  <!-- Thiết lập -->
+  <section data-screen="setup" class="shop-card" aria-label="Chọn chế độ và màn">
+    <fieldset class="min-w-0">
+      <legend class="seg-label mb-2 font-semibold">Chế độ</legend>
+      <div class="grid gap-2 sm:grid-cols-2">
+        {
+          MODES.map((m, i) => (
+            <label class="shop-pick">
+              <input type="radio" name="shop-mode" value={m.id} class="sr-only" checked={i === 0} />
+              <span class="text-lg font-semibold">
+                {MODE_ICON[m.id]} {m.label}
+              </span>
+              <span class="text-sm text-ink-muted">{m.hint}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <fieldset class="mt-4 min-w-0">
+      <legend class="seg-label mb-2 font-semibold">Màn</legend>
+      <div class="grid gap-2 sm:grid-cols-2">
+        {
+          LEVELS.map((l, i) => (
+            <label class="shop-pick">
+              <input type="radio" name="shop-level" value={l.id} class="sr-only" checked={i === 0} />
+              <span class="flex items-baseline justify-between gap-2">
+                <span class="font-semibold">{l.label}</span>
+                <span data-stars class="shop-stars" />
+              </span>
+              <span class="text-sm text-ink-muted" lang="ja">
+                {l.note} · {l.customers} khách
+              </span>
+            </label>
+          ))
+        }
+      </div>
+      <button type="button" class="mt-2 text-sm text-primary hover:underline" data-act="unlock">Mở tất cả màn (đã học hết bài)</button>
+    </fieldset>
+
+    <fieldset class="mt-4 min-w-0">
+      <legend class="seg-label mb-2 font-semibold">Tùy chọn</legend>
+      <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+        <label class={check}><input type="checkbox" id="shop-furi" checked /> Furigana</label>
+        <label class={check}><input type="checkbox" id="shop-timer" checked /> Giới hạn thời gian</label>
+        <label class={check}><input type="checkbox" id="shop-3d" checked /> Cảnh 3D</label>
+        <label class={check}><input type="checkbox" id="shop-sound" checked /> Âm thanh</label>
+        <label class={check} data-listen-row><input type="checkbox" id="shop-listen" /> Chỉ nghe (Bán hàng: ẩn chữ, nghe khách nói)</label>
+      </div>
+      <p class="mt-1 text-xs text-ink-faint" data-note-3d aria-live="polite"></p>
+    </fieldset>
+
+    <div class="mt-5 flex flex-wrap items-center gap-3">
+      <button type="button" class={btn} data-act="start">🏪 Mở cửa hàng</button>
+      <span class="text-sm text-ink-muted">Tổng xu: <b data-total-coins>0</b> 🪙</span>
+    </div>
+  </section>
+
+  <!-- Ca làm -->
+  <section data-screen="play" hidden aria-label="Ca làm">
+    <div class="shop-hud">
+      <span data-hud="lives" class="shop-lives" aria-live="polite"></span>
+      <span data-hud="progress"></span>
+      <span data-hud="combo" class="font-semibold text-primary"></span>
+      <span class="relative ml-auto">🪙 <b data-hud="coins">0</b></span>
+      <button type="button" class="rounded-md border border-line bg-surface px-3 py-1 text-sm text-ink hover:border-primary-line hover:bg-primary-soft" data-act="quit">Dừng</button>
+    </div>
+    <div class="shop-patience" data-patience><div data-hud="patience"></div></div>
+
+    <div class="shop-stage" data-stage hidden></div>
+
+    <div class="shop-bubble">
+      <span class="shop-avatar" aria-hidden="true">🧑</span>
+      <div class="min-w-0 flex-1">
+        <p data-say lang="ja" class="shop-say" aria-live="polite"></p>
+        <p data-say-vi class="text-sm text-ink-muted" hidden></p>
+      </div>
+      <button type="button" class="shop-speak" data-act="speak" aria-label="Nghe lại" title="Nghe lại" hidden>🔊</button>
+    </div>
+
+    <div data-panel="sell" hidden>
+      <div class="shop-shelf" data-shelf></div>
+      <div class="shop-basket">
+        <span class="font-semibold">🧺 Giỏ:</span>
+        <span data-basket class="flex flex-wrap gap-1.5"></span>
+        <span class="ml-auto flex gap-2">
+          <button type="button" class={btn2} data-act="clear">Bỏ hết</button>
+          <button type="button" class={btn} data-act="submit">Giao hàng</button>
+        </span>
+      </div>
+    </div>
+    <div data-panel="stock" hidden>
+      <p class="shop-count" data-count></p>
+    </div>
+    <div data-panel="counter" hidden>
+      <p class="shop-big" data-big></p>
+    </div>
+    <div data-panel="pay" hidden>
+      <table class="shop-receipt" data-receipt></table>
+    </div>
+    <div class="shop-options" data-options hidden></div>
+
+    <div class="shop-feedback" data-feedback hidden aria-live="polite">
+      <p data-fb-title class="font-semibold"></p>
+      <p data-fb-detail lang="ja"></p>
+      <p class="mt-2 flex flex-wrap items-center gap-3">
+        <a data-fb-link class="text-sm text-primary hover:underline" href={`${base}/dem-so/`}>Xem bảng cách đọc →</a>
+        <button type="button" class={`${btn} ml-auto`} data-act="next">Khách tiếp →</button>
+      </p>
+    </div>
+  </section>
+
+  <!-- Tổng kết -->
+  <section data-screen="summary" hidden class="shop-card text-center" aria-label="Kết quả ca làm">
+    <p data-sum-stars class="shop-sum-stars"></p>
+    <h2 data-sum-title class="text-xl font-bold"></h2>
+    <p data-sum-text class="mt-1 text-ink-muted"></p>
+    <div data-sum-wrong-box class="mt-4 text-left" hidden>
+      <p class="font-semibold">Cần ôn lại:</p>
+      <ul data-sum-wrong class="mt-1 list-disc pl-5 text-sm"></ul>
+      <p class="mt-2 text-sm">
+        Các ô đếm sai đã lưu vào <a class="text-primary hover:underline" href={`${base}/dem-so/quiz/?on=sai`}>Câu hay sai của quiz đếm số</a>.
+      </p>
+    </div>
+    <div class="mt-5 flex flex-wrap justify-center gap-3">
+      <button type="button" class={btn} data-act="again">Chơi lại</button>
+      <button type="button" class={btn} data-act="next-level" hidden>Màn tiếp →</button>
+      <button type="button" class={btn2} data-act="setup">Đổi chế độ / màn</button>
+    </div>
+  </section>
+</div>
+
+<script type="application/json" id="shop-data" set:html={JSON.stringify(data)} />
+
+<script>
+  import { mountShop } from "../../lib/game/shop/controller";
+  import type { GameData } from "../../lib/game/shop/data";
+
+  const root = document.querySelector<HTMLElement>("[data-shop]");
+  const raw = document.getElementById("shop-data")?.textContent;
+  if (root && raw) mountShop(root, JSON.parse(raw) as GameData, import.meta.env.BASE_URL.replace(/\/$/, ""));
+</script>
+
+<style is:global>
+  .shop {
+    --shop-radius: 0.75rem;
+  }
+  .shop-card {
+    border: 1px solid var(--color-line);
+    border-radius: var(--shop-radius);
+    background: var(--color-surface);
+    padding: 1rem;
+  }
+  .shop-pick {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    cursor: pointer;
+    border: 1px solid var(--color-line);
+    border-radius: var(--shop-radius);
+    background: var(--color-surface);
+    padding: 0.6rem 0.8rem;
+  }
+  .shop-pick:hover {
+    border-color: var(--color-primary-line);
+  }
+  .shop-pick:has(input:checked) {
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
+    box-shadow: inset 0 0 0 1px var(--color-primary);
+  }
+  .shop-pick:has(input:focus-visible) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  .shop-pick:has(input:disabled) {
+    cursor: not-allowed;
+    opacity: 0.55;
+  }
+  .shop-stars {
+    color: var(--color-notice);
+    letter-spacing: 0.1em;
+  }
+  .shop-hud {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    font-size: 0.95rem;
+  }
+  .shop-lives {
+    color: var(--color-danger);
+    letter-spacing: 0.1em;
+  }
+  .shop-patience {
+    margin-top: 0.4rem;
+    height: 0.4rem;
+    overflow: hidden;
+    border-radius: 999px;
+    background: var(--color-surface-sunken);
+  }
+  .shop-patience > div {
+    height: 100%;
+    width: 100%;
+    background: var(--color-success);
+    transition: width 0.1s linear;
+  }
+  .shop-patience > div[data-low="1"] {
+    background: var(--color-danger);
+  }
+  .shop-stage {
+    position: relative;
+    margin-top: 0.75rem;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: var(--shop-radius);
+    background: var(--color-surface-sunken);
+    touch-action: manipulation;
+  }
+  @media (max-width: 40rem) {
+    .shop-stage {
+      aspect-ratio: 4 / 3.4;
+    }
+  }
+  .shop-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: pointer;
+  }
+  .shop-labels {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+  }
+  .shop-label {
+    position: absolute;
+    transform: translate(-50%, 0.2rem);
+    white-space: nowrap;
+    border-radius: 0.35rem;
+    background: var(--color-surface);
+    padding: 0 0.35rem;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--color-ink);
+    box-shadow: var(--shadow-popover);
+  }
+  .shop-bubble {
+    position: relative;
+    margin-top: 0.75rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--shop-radius);
+    background: var(--color-surface);
+    padding: 0.75rem;
+  }
+  .shop-avatar {
+    font-size: 2rem;
+    line-height: 1;
+  }
+  .shop-say {
+    font-size: 1.35rem;
+    line-height: 2.1;
+  }
+  .shop-say.is-hidden {
+    filter: blur(0.45rem);
+    user-select: none;
+  }
+  .shop:not(:has(#shop-furi:checked)) .shop-say rt,
+  .shop:not(:has(#shop-furi:checked)) .shop-item-name rt,
+  .shop:not(:has(#shop-furi:checked)) .shop-label rt {
+    visibility: hidden;
+  }
+  .shop-speak {
+    font-size: 1.3rem;
+    border-radius: 0.5rem;
+    padding: 0.2rem 0.4rem;
+  }
+  .shop-speak:hover {
+    background: var(--color-primary-soft);
+  }
+  .shop-shelf {
+    margin-top: 0.75rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .shop-shelf-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--shop-radius);
+    background: var(--color-surface);
+    padding: 0.5rem 0.25rem;
+  }
+  .shop-shelf-item:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
+  }
+  .shop-shelf-item:active:not(:disabled) {
+    transform: scale(0.96);
+  }
+  .shop-emoji {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+  .shop-item-name {
+    font-size: 1.05rem;
+  }
+  .shop-item-vi {
+    font-size: 0.75rem;
+    color: var(--color-ink-faint);
+  }
+  .shop-item-n {
+    position: absolute;
+    top: 0.25rem;
+    right: 0.4rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+  /* 3D: kệ vẽ trong cảnh → nút DOM thu gọn thành hàng chip (vẫn bấm được, đọc được) */
+  .shop.is-3d .shop-shelf {
+    grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  }
+  .shop.is-3d .shop-shelf-item {
+    flex-direction: row;
+    justify-content: center;
+    padding: 0.3rem;
+  }
+  .shop.is-3d .shop-shelf-item .shop-emoji {
+    font-size: 1.1rem;
+  }
+  .shop.is-3d .shop-shelf-item .shop-item-vi,
+  .shop.is-3d .shop-count .shop-emoji,
+  .shop.is-3d .shop-big .shop-emoji {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .shop.is-3d .shop-shelf-item .shop-item-n {
+    position: static;
+  }
+  .shop-basket {
+    margin-top: 0.6rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .shop-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: 999px;
+    background: var(--color-surface);
+    padding: 0.1rem 0.6rem;
+  }
+  .shop-chip .shop-emoji {
+    font-size: 1rem;
+  }
+  .shop-chip:hover:not(:disabled) {
+    border-color: var(--color-danger);
+  }
+  .shop-count {
+    margin-top: 0.75rem;
+    text-align: center;
+  }
+  .shop-count .shop-emoji {
+    display: inline-block;
+    max-width: 16rem;
+    word-break: break-all;
+    font-size: 2.2rem;
+    letter-spacing: 0.3rem;
+  }
+  .shop-big {
+    margin-top: 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .shop-big .shop-emoji {
+    font-size: 4rem;
+  }
+  .shop-big .shop-item-name {
+    font-size: 1.5rem;
+  }
+  .shop-receipt {
+    margin: 0.75rem auto 0;
+    min-width: min(100%, 22rem);
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  .shop-receipt td {
+    border-bottom: 1px dashed var(--color-line);
+    padding: 0.3rem 0.5rem;
+  }
+  .shop-receipt td:last-child {
+    text-align: right;
+  }
+  .shop-receipt .shop-emoji {
+    font-size: 1.1rem;
+  }
+  .shop-total td {
+    border-bottom: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  .shop-options {
+    margin-top: 0.75rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .shop-option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 3rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--shop-radius);
+    background: var(--color-surface);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+    font-size: 1.15rem;
+  }
+  .shop-option:hover:not(:disabled) {
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
+  }
+  .shop-option small {
+    font-size: 0.8rem;
+    color: var(--color-ink-muted);
+  }
+  .shop-key {
+    flex: none;
+    font-size: 0.75rem;
+    color: var(--color-ink-faint);
+  }
+  .shop-option[data-state="ok"] {
+    border-color: var(--color-success);
+    box-shadow: inset 0 0 0 1px var(--color-success);
+  }
+  .shop-option[data-state="bad"] {
+    border-color: var(--color-danger);
+    box-shadow: inset 0 0 0 1px var(--color-danger);
+  }
+  .shop-feedback {
+    margin-top: 0.75rem;
+    border: 1px solid var(--color-danger);
+    border-radius: var(--shop-radius);
+    background: var(--color-danger-soft);
+    padding: 0.75rem;
+  }
+  .shop-feedback[data-ok="1"] {
+    border-color: var(--color-success);
+    background: var(--color-surface);
+  }
+  .shop-feedback[data-ok="1"] [data-fb-title] {
+    color: var(--color-success);
+  }
+  .shop-sum-stars {
+    font-size: 2.5rem;
+    color: var(--color-notice);
+    letter-spacing: 0.15em;
+  }
+  .shop-pop {
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    top: -0.2rem;
+    font-weight: 700;
+    color: var(--color-success);
+    animation: shop-pop 0.9s ease-out forwards;
+  }
+  @keyframes shop-pop {
+    to {
+      transform: translateY(-1.6rem);
+      opacity: 0;
+    }
+  }
+  .shop.shake .shop-bubble {
+    animation: shop-shake 0.4s;
+  }
+  @keyframes shop-shake {
+    25% {
+      transform: translateX(-0.4rem);
+    }
+    75% {
+      transform: translateX(0.4rem);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .shop-pop,
+    .shop.shake .shop-bubble {
+      animation: none;
+    }
+    .shop-patience > div {
+      transition: none;
+    }
+  }
+</style>

@@ -9,6 +9,7 @@ import type { Counter, SoundRule } from "../../content.config";
 import Base from "../../layouts/Base.astro";
 import { clip } from "../../lib/seo";
 import { CATEGORY_LABEL, counterPath, counterSlug } from "../../lib/counters";
+import { firstLevelOf } from "../../lib/game/shop/levels";
 
 export const getStaticPaths = (async () => {
   const all = (await getCollection("counterItems")).map((c) => c.data).sort((a, b) => a.order - b.order);
@@ -36,6 +37,9 @@ interface Props {
 const { c, rule, kanji, prev, next } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
+// Trợ số từ có trong game Cửa hàng 数え → link vào màn đầu tiên có nó (～円: quầy thu ngân)
+const shopLevel = firstLevelOf(c.id);
+const shopHref = shopLevel ? `${base}/dem-so/cua-hang/?che-do=ban-hang&man=${shopLevel.id}` : c.id === "c-en" ? `${base}/dem-so/cua-hang/?che-do=thu-ngan&man=1` : null;
 const vocabHref = (id: string): string => `${base}/vocabulary/${Number(id.slice(3, 5))}/#${id}`;
 ---
 
@@ -71,6 +75,7 @@ const vocabHref = (id: string): string => `${base}/vocabulary/${Number(id.slice(
           </p>
         )
       }
+      {shopHref && <p class="mt-2 text-sm"><a href={shopHref} class="text-primary hover:underline" data-shop-link>🏪 Luyện trong Cửa hàng <span class="jp" lang="ja">数え</span> →</a></p>}
     </header>
 
     <section class="mt-8" aria-labelledby="bien-am">

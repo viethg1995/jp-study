@@ -792,3 +792,109 @@ class AudioManifest(_Strict):
         if ids != sorted(set(ids)):
             raise ValueError("items phải sắp theo id và không trùng")
         return self
+
+
+# ---------------------------------------------------------------- game Cửa hàng 数え (plan/cua-hang-dem)
+
+SHOP_SCHEMA_VERSION = 1
+SHOP_ITEM_ID = re.compile(r"^si-[a-z0-9]+(-[a-z0-9]+)*$")  # si-ringo — khóa tiến độ, KHÔNG được đổi
+SHOP_TEMPLATE_ID = re.compile(r"^tp-[a-z0-9]+(-[a-z0-9]+)*$")
+# Khóa mẫu 3D low-poly (web dựng bằng code, plan/cua-hang-dem/q04-canh-3d.md) — thêm mẫu: thêm ở đây + zod
+ShopModel = Literal[
+    "apple", "mandarin", "egg", "cake", "eraser", "box", "ball",
+    "pencil", "pen", "umbrella", "bottle", "necktie", "trousers",
+    "stamp", "ticket", "photo", "postcard", "shirt", "handkerchief",
+    "car", "bicycle", "tv", "laptop", "fridge",
+    "coffee", "tea", "juice",
+    "book", "dictionary", "magazine", "notebook",
+    "dog", "cat", "fish",
+    "jacket", "sweater", "suit",
+    "shoes", "socks",
+]
+# sell = khách gọi món ({item}, {count}) · stock = hỏi số lượng trên kệ ({item}, {question})
+# pay = khách hỏi tổng tiền ở quầy thu ngân (Q7, không có chỗ trống — tổng tiền hiện bằng số)
+ShopMode = Literal["sell", "stock", "pay"]
+SHOP_SLOTS: dict[str, tuple[set[str], set[str]]] = {  # mode → (chỗ trống câu Nhật, chỗ trống câu Việt)
+    "sell": ({"item", "count"}, {"item", "n"}),
+    "stock": ({"item", "question"}, {"item"}),
+    "pay": (set(), set()),
+}
+SLOT = re.compile(r"\{([a-z]+)\}")  # chỗ trống {item}; khác ruby {漢字|かな} vì không có '|'
+
+
+class ShopItem(_Strict):
+    id: str = Field(description="si-{slug} — khóa lưu tiến độ, KHÔNG được đổi")
+    vocab: str = Field(description="ID từ vựng Minna (mn-LL-NNN) — chữ, kana, nghĩa lấy từ đây")
+    kana: str
+    kanji: str | None
+    display: Literal["kanji", "kana"]
+    meaning_vi: str = Field(description="Nghĩa đầu tiên của từ (senses[0].text)")
+    vocab_lesson: int = Field(ge=1, le=50)
+    counter: str = Field(description="Trợ số từ chính (c-…) — đơn hàng dùng trợ số từ này")
+    also: list[str] = Field(description="Trợ số từ khác cũng đúng (りんご: c-ko) — chấm chế độ Chọn trợ số từ")
+    model: ShopModel
+    source: Literal["ai-draft", "user"] = Field(description="Ai chọn trợ số từ cho món")
+    review: ReviewStatus
+
+    @field_validator("id")
+    @classmethod
+    def _sid(cls, v: str) -> str:
+        if not SHOP_ITEM_ID.match(v):
+            raise ValueError(f"id món không đúng dạng si-slug: {v!r}")
+        return v
+
+    @field_validator("vocab")
+    @classmethod
+    def _vocab(cls, v: str) -> str:
+        if not re.match(r"^mn-\d{2}-\d{3}$", v):
+            raise ValueError(f"vocab phải là ID từ vựng Minna mn-LL-NNN: {v!r}")
+        return v
+
+    @model_validator(mode="after")
+    def _counters(self) -> ShopItem:
+        for c in (self.counter, *self.also):
+            if not COUNTER_ID.match(c):
+                raise ValueError(f"trợ số từ không đúng dạng c-…: {c!r}")
+        if self.counter in self.also or len(set(self.also)) != len(self.also):
+            raise ValueError(f"{self.id}: also trùng trợ số từ chính hoặc trùng nhau")
+        return self
+
+
+class ShopTemplate(_Strict):
+    id: str = Field(description="tp-{slug}")
+    mode: ShopMode
+    ja: str = Field(description="Câu mẫu, ruby {漢字|かな}; chỗ trống {item} {count} (sell) / {item} {question} (stock)")
+    vi: str = Field(description="Bản dịch; chỗ trống {item} (nghĩa món), {n} (số, chỉ sell)")
+    source: Literal["ai-draft", "user"]
+    review: ReviewStatus
+
+    @field_validator("id")
+    @classmethod
+    def _tid(cls, v: str) -> str:
+        if not SHOP_TEMPLATE_ID.match(v):
+            raise ValueError(f"id mẫu câu không đúng dạng tp-slug: {v!r}")
+        return v
+
+    @model_validator(mode="after")
+    def _slots(self) -> ShopTemplate:
+        ja_want, vi_want = SHOP_SLOTS[self.mode]
+        ja = SLOT.findall(self.ja)
+        vi = SLOT.findall(self.vi)
+        if sorted(ja) != sorted(ja_want):
+            raise ValueError(f"{self.id}: câu Nhật cần đúng mỗi chỗ trống {sorted(ja_want)} một lần, có {ja}")
+        if sorted(vi) != sorted(vi_want):
+            raise ValueError(f"{self.id}: câu Việt cần đúng mỗi chỗ trống {sorted(vi_want)} một lần, có {vi}")
+        return self
+
+
+class ShopFile(_Strict):
+    schema_version: int = SHOP_SCHEMA_VERSION
+    items: list[ShopItem] = Field(description="Sắp theo id, không trùng")
+    templates: list[ShopTemplate] = Field(description="Sắp theo id, không trùng")
+
+    @model_validator(mode="after")
+    def _sorted_unique(self) -> ShopFile:
+        for name, ids in (("items", [i.id for i in self.items]), ("templates", [t.id for t in self.templates])):
+            if ids != sorted(set(ids)):
+                raise ValueError(f"{name} phải sắp theo id và không trùng")
+        return self

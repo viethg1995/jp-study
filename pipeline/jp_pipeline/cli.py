@@ -150,6 +150,7 @@ def cmd_build(_: argparse.Namespace) -> int:
     rc = _build_kanji(entries + n3_entries, kanjidic, n3_kanji, n3_places)
     rc = rc or _build_conjugation(entries + n3_entries)
     rc = rc or _build_counters(entries)
+    rc = rc or _build_shop(entries)
     rc = rc or _build_connectives(entries + n3_entries)
     return rc or _build_translation()
 
@@ -282,6 +283,36 @@ def cmd_build_counters(_: argparse.Namespace) -> int:
     vocab = [e for f in sorted(paths.OUT_VOCABULARY.glob("lesson-*.json"))
              for e in VocabLesson.model_validate(_read_json(f)).entries]
     return _build_counters(vocab)
+
+
+def _build_shop(vocab: list) -> int:  # type: ignore[type-arg]
+    """enrichment/game/shop-items.json + từ vựng Minna + data/counters.json → data/game/shop.json (plan/cua-hang-dem)."""
+    from jp_pipeline.schemas import CounterFile, ShopFile
+    from jp_pipeline.transform.shop import build_shop
+
+    counters = CounterFile.model_validate(_read_json(paths.OUT_COUNTERS)).counters
+    try:
+        doc = build_shop(_read_json(paths.ENRICH_SHOP), vocab, counters)  # type: ignore[arg-type]
+    except ValueError as ex:
+        print(f"CỬA HÀNG FAIL — {ex} (không ghi {paths.OUT_SHOP.relative_to(paths.ROOT)})")
+        return 1
+    _write_json(paths.OUT_SHOP, doc.model_dump(mode="json"))
+    _write_json(paths.DATA_SCHEMA / "shop.schema.json", ShopFile.model_json_schema())
+    by_counter: dict[str, int] = {}
+    for i in doc.items:
+        by_counter[i.counter] = by_counter.get(i.counter, 0) + 1
+    drafts = sum(1 for i in doc.items if i.review == "auto") + sum(1 for t in doc.templates if t.review == "auto")
+    print(f"  cửa hàng  : {len(doc.items)} món {by_counter}, {len(doc.templates)} mẫu câu | chờ duyệt {drafts}")
+    return 0
+
+
+def cmd_build_shop(_: argparse.Namespace) -> int:
+    """Chỉ dựng data/game/shop.json từ data/vocabulary/ + data/counters.json đã có (không cần từ điển)."""
+    from jp_pipeline.schemas import VocabLesson
+
+    vocab = [e for f in sorted(paths.OUT_VOCABULARY.glob("lesson-*.json"))
+             for e in VocabLesson.model_validate(_read_json(f)).entries]
+    return _build_shop(vocab)
 
 
 def _build_n3(minna: list) -> tuple[list, dict[str, tuple[int, str | None]], dict[str, list[tuple[int, int]]]]:  # type: ignore[type-arg]
@@ -1791,6 +1822,8 @@ def main() -> int:
     sub.add_parser("status", help="Bảng tóm tắt route các PDF").set_defaults(func=cmd_status)
     sub.add_parser("build-counters", help="Chỉ dựng data/counters.json (số đếm, trợ số từ)").set_defaults(
         func=cmd_build_counters)
+    sub.add_parser("build-shop", help="Chỉ dựng data/game/shop.json (game Cửa hàng 数え)").set_defaults(
+        func=cmd_build_shop)
     sub.add_parser("build-translation", help="Chỉ dựng data/translation.json (đề luyện dịch)").set_defaults(
         func=cmd_build_translation)
     sub.add_parser("build-connectives", help="Chỉ dựng data/connectives.json (từ nối)").set_defaults(

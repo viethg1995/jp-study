@@ -4,6 +4,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "prepare": "git config core.hooksPath .githooks || true",
     "dev": "astro dev",
     "build": "npm run check:gates && npm run test && astro check && astro build",
     "preview": "astro preview",
@@ -20,12 +21,14 @@
     "@fontsource/noto-sans-jp": "5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "7.3.8",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "three": "0.187.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@playwright/test": "1.64.1",
     "@types/node": "^22.20.5",
+    "@types/three": "0.187.0",
     "typescript": "^6.0.3"
   },
   "engines": {
