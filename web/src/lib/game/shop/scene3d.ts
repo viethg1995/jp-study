@@ -5,6 +5,7 @@ import * as THREE from "three";
 import type { ShopModel } from "../../schemas.ts";
 import { mulberry32 } from "../../quiz/random.ts";
 import { parseRuby } from "../../ruby.ts";
+import { createHost } from "../common/three-host.ts";
 import { BASKET, ITEM_SIZE, SHELF, STOCK_CELL, type Spot, basketSpots, sellSpots, stockSpots } from "./layout.ts";
 import { buildModel, disposeMaterials } from "./models.ts";
 
@@ -36,15 +37,7 @@ export interface ShopScene {
   dispose(): void;
 }
 
-/** Trình duyệt có WebGL không (không tạo renderer three). */
-export function webglAvailable(): boolean {
-  try {
-    const c = document.createElement("canvas");
-    return !!(c.getContext("webgl2") ?? c.getContext("webgl"));
-  } catch {
-    return false;
-  }
-}
+export { webglAvailable } from "../common/env.ts";
 
 // Màu khung cảnh (vật liệu 3D, không phải màu giao diện)
 const SCENE = { floor: 0xd9c7a8, wall: 0xf3ead8, wood: 0xb8834f, woodDark: 0x8a5a33, counter: 0x7a9e7e, counterTop: 0xe9dcc0, basket: 0xc98d4f, skin: 0xf1c7a1, hair: 0x3b2a20 };
@@ -59,47 +52,37 @@ interface Tween {
   arc: number;
 }
 
-function cssColor(name: string, fallback: number): THREE.Color {
-  try {
-    const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-    if (v) return new THREE.Color(v);
-  } catch {
-    /* màu CSS không đọc được → dùng mặc định */
-  }
-  return new THREE.Color(fallback);
-}
-
 export function createShopScene(container: HTMLElement, opts: SceneOptions): ShopScene {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false, powerPreference: "low-power" });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  const canvas = renderer.domElement;
-  canvas.className = "shop-canvas";
-  canvas.setAttribute("aria-hidden", "true");
-  container.append(canvas);
+  const camera = new THREE.PerspectiveCamera(38, 16 / 10, 0.1, 50);
+  const target = new THREE.Vector3(0, 1.4, 0);
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x8a7a66, 1.6);
+  const sun = new THREE.DirectionalLight(0xffffff, 1.6);
+  sun.position.set(3, 6, 5);
+  let ready = false;
+  const host = createHost(container, camera, {
+    onFail: opts.onFail,
+    canvasClass: "shop-canvas",
+    onTheme: (dark) => {
+      hemi.intensity = dark ? 1.1 : 1.6;
+      sun.intensity = dark ? 1.1 : 1.6;
+    },
+    onResize: (w, h) => {
+      camera.aspect = w / h;
+      // màn hẹp: lùi camera để thấy đủ bề ngang kệ + quầy
+      const dist = 6.4 * Math.max(1, 1.55 / camera.aspect);
+      camera.position.set(0, 2.5 + (dist - 6.4) * 0.25, dist);
+      camera.lookAt(target);
+      camera.updateProjectionMatrix();
+      if (ready) positionLabels();
+    },
+    onFrame: (now) => frame(now),
+  });
+  const { scene, canvas } = host;
+  scene.add(hemi, sun);
   const labels = document.createElement("div");
   labels.className = "shop-labels";
   labels.setAttribute("aria-hidden", "true");
   container.append(labels);
-
-  const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(38, 16 / 10, 0.1, 50);
-  const target = new THREE.Vector3(0, 1.4, 0);
-
-  const hemi = new THREE.HemisphereLight(0xffffff, 0x8a7a66, 1.6);
-  const sun = new THREE.DirectionalLight(0xffffff, 1.6);
-  sun.position.set(3, 6, 5);
-  scene.add(hemi, sun);
-
-  const applyTheme = (): void => {
-    const dark = document.documentElement.dataset.theme === "dark";
-    scene.background = cssColor("--color-canvas", dark ? 0x1c1d21 : 0xf7f7f9);
-    hemi.intensity = dark ? 1.1 : 1.6;
-    sun.intensity = dark ? 1.1 : 1.6;
-  };
-  applyTheme();
-  const themeObs = new MutationObserver(applyTheme);
-  themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
 
   // --- khung cảnh tĩnh: sàn, tường, kệ, quầy, giỏ
   const std = (color: number): THREE.MeshStandardMaterial => new THREE.MeshStandardMaterial({ color, flatShading: true, roughness: 0.85 });
@@ -206,21 +189,8 @@ export function createShopScene(container: HTMLElement, opts: SceneOptions): Sho
     }
   };
 
-  // --- kích thước + camera
-  const resize = (): void => {
-    const w = Math.max(1, container.clientWidth), h = Math.max(1, container.clientHeight);
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    // màn hẹp: lùi camera để thấy đủ bề ngang kệ + quầy
-    const dist = 6.4 * Math.max(1, 1.55 / camera.aspect);
-    camera.position.set(0, 2.5 + (dist - 6.4) * 0.25, dist);
-    camera.lookAt(target);
-    camera.updateProjectionMatrix();
-    positionLabels();
-  };
-  const ro = new ResizeObserver(resize);
-  ro.observe(container);
-  resize();
+  ready = true;
+  positionLabels();
 
   // --- chạm / click chọn vật (bỏ qua khi kéo)
   const raycaster = new THREE.Raycaster();
@@ -244,28 +214,9 @@ export function createShopScene(container: HTMLElement, opts: SceneOptions): Sho
   };
   canvas.addEventListener("pointerdown", onDown);
   canvas.addEventListener("pointerup", onUp);
-  const onLost = (e: Event): void => {
-    e.preventDefault();
-    opts.onFail();
-  };
-  canvas.addEventListener("webglcontextlost", onLost);
-
-  // --- vòng vẽ: dừng khi ẩn tab hoặc khung ra khỏi màn hình
-  let raf = 0;
-  let visible = true;
-  const io = new IntersectionObserver((es) => {
-    visible = es.some((e) => e.isIntersecting);
-    schedule();
-  });
-  io.observe(container);
-  const onVis = (): void => schedule();
-  document.addEventListener("visibilitychange", onVis);
-  function schedule(): void {
-    if (!raf && visible && !document.hidden) raf = requestAnimationFrame(frame);
-  }
+  // --- vòng vẽ (host lo dừng khi ẩn tab / ra khỏi màn hình)
   const ease = (t: number): number => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
   function frame(now: number): void {
-    raf = 0;
     // khách đi vào + nhún nhẹ
     if (personTween) {
       const t = Math.min(1, (now - personTween.t0) / 700);
@@ -289,10 +240,8 @@ export function createShopScene(container: HTMLElement, opts: SceneOptions): Sho
       tw.obj.position.y += Math.sin(t * Math.PI) * tw.arc;
       if (t >= 1) tweens.splice(i, 1);
     }
-    renderer.render(scene, camera);
-    schedule();
   }
-  schedule();
+  host.start();
 
   const resetStage = (): void => {
     clear(stage);
@@ -358,27 +307,13 @@ export function createShopScene(container: HTMLElement, opts: SceneOptions): Sho
       reaction = { ok, t0: performance.now() };
     },
     dispose() {
-      cancelAnimationFrame(raf);
-      raf = 0;
-      ro.disconnect();
-      io.disconnect();
-      themeObs.disconnect();
-      document.removeEventListener("visibilitychange", onVis);
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointerup", onUp);
-      canvas.removeEventListener("webglcontextlost", onLost);
       clear(stage);
       clear(basketGroup);
-      scene.traverse((o) => {
-        if (o instanceof THREE.Mesh) {
-          o.geometry.dispose();
-          (o.material as THREE.Material).dispose();
-        }
-      });
       for (const m of staticMats) m.dispose();
       disposeMaterials();
-      renderer.dispose();
-      canvas.remove();
+      host.dispose();
       labels.remove();
     },
   };

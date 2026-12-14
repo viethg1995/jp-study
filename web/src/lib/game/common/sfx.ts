@@ -1,8 +1,8 @@
-// Hiệu ứng âm thanh game (plan/cua-hang-dem Q5): sinh bằng WebAudio (oscillator), không file asset.
+// Hiệu ứng âm thanh game dùng chung (plan/cua-hang-dem Q5, plan/phi-thuyen-chu Q1): sinh bằng WebAudio (oscillator), không file asset.
 // AudioContext chỉ tạo khi gọi lần đầu — gọi từ thao tác của người dùng (trình duyệt chặn tự phát).
-import { pickJaVoice } from "../audio.ts";
+import { pickJaVoice } from "../../audio.ts";
 
-export type Sfx = "ok" | "bad" | "bell" | "coin" | "pick" | "drop" | "win";
+export type Sfx = "ok" | "bad" | "bell" | "coin" | "pick" | "drop" | "win" | "shoot" | "boom" | "hit" | "lose";
 
 // [tần số Hz, thời điểm bắt đầu s, độ dài s, dạng sóng]
 type Note = [number, number, number, OscillatorType];
@@ -13,11 +13,19 @@ const SOUNDS: Record<Sfx, Note[]> = {
   coin: [[988, 0, 0.08, "square"], [1319, 0.07, 0.2, "square"]],
   pick: [[520, 0, 0.06, "triangle"]],
   drop: [[360, 0, 0.07, "triangle"]],
+  shoot: [[1200, 0, 0.05, "square"], [700, 0.03, 0.08, "square"]],
+  boom: [[140, 0, 0.18, "sawtooth"], [90, 0.06, 0.25, "sawtooth"]],
+  hit: [[300, 0, 0.12, "sawtooth"], [150, 0.1, 0.3, "square"]],
+  lose: [[440, 0, 0.2, "triangle"], [349, 0.18, 0.2, "triangle"], [262, 0.36, 0.4, "triangle"]],
   win: [[523, 0, 0.15, "triangle"], [659, 0.13, 0.15, "triangle"], [784, 0.26, 0.15, "triangle"], [1047, 0.39, 0.35, "triangle"]],
 };
 
 let ctx: AudioContext | null = null;
 let enabled = true;
+
+export function soundEnabled(): boolean {
+  return enabled;
+}
 
 export function setSoundEnabled(on: boolean): void {
   enabled = on;
