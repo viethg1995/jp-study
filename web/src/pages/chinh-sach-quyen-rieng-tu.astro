@@ -1,7 +1,9 @@
 ---
 // Chính sách quyền riêng tư — mô tả đúng những gì site đang làm (không backend, localStorage, Worker chấm bài).
+// Mục 7 (#giay-phep): nguồn dữ liệu + thông báo bản quyền BSD của UniDic — chân trang mọi trang trỏ về đây, không được bỏ.
 // Thêm dịch vụ bên thứ ba (quảng cáo, analytics…) → cập nhật trang này + PRIVACY_UPDATED ở lib/contact.ts.
 import Base from "../layouts/Base.astro";
+import { audioCredit } from "../lib/audio-index";
 import { PRIVACY_UPDATED } from "../lib/contact";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -58,6 +60,44 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
     <p>
       Có câu hỏi về quyền riêng tư? Liên hệ qua trang <a href={`${base}/lien-he/`} class="text-primary underline">Liên hệ</a>.
     </p>
+
+    <h2 id="giay-phep" class="scroll-mt-20">7. Nguồn dữ liệu và giấy phép</h2>
+    <p>Trang dùng các nguồn dữ liệu mở sau. Dữ liệu đã được chọn lọc và ghép với danh sách từ, chữ Hán của trang.</p>
+    <ul>
+      <li>
+        Từ điển và chữ Hán: <a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project" class="text-primary underline" rel="noopener">JMdict</a>,{" "}
+        <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project" class="text-primary underline" rel="noopener">KANJIDIC2</a>, © EDRDG,{" "}
+        <a href="https://www.edrdg.org/edrdg/licence.html" class="text-primary underline" rel="noopener">CC BY-SA 4.0</a>.
+      </li>
+      <li>
+        Nét viết: <a href="https://kanjivg.tagaini.net/" class="text-primary underline" rel="noopener">KanjiVG</a>, © Ulrich Apel,{" "}
+        <a href="https://creativecommons.org/licenses/by-sa/3.0/" class="text-primary underline" rel="noopener">CC BY-SA 3.0</a>.
+      </li>
+      <li>
+        Dữ liệu chữ Hán Unicode: <a href="https://www.unicode.org/charts/unihan.html" class="text-primary underline" rel="noopener">Unihan</a>, © Unicode, Inc.,{" "}
+        <a href="https://www.unicode.org/license.txt" class="text-primary underline" rel="noopener">Unicode License</a>.
+      </li>
+      <li>
+        Trọng âm: <a href="https://clrd.ninjal.ac.jp/unidic/" class="text-primary underline" rel="noopener">UniDic</a>, © The UniDic Consortium, giấy phép BSD (toàn văn bên dưới). Đối chiếu và bổ sung bằng{" "}
+        <a href="https://github.com/mifunetoshiro/kanjium" class="text-primary underline" rel="noopener">Kanjium</a>, © Uros O., <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="text-primary underline" rel="noopener">CC BY-SA 4.0</a>.
+      </li>
+      <li>Âm thanh: giọng đọc tổng hợp {audioCredit}, không phải người thật đọc.</li>
+    </ul>
+    <details class="mt-3">
+      <summary class="cursor-pointer text-primary">Thông báo bản quyền UniDic (tiếng Anh)</summary>
+      <div lang="en" class="mt-2 space-y-2 text-xs">
+        <p>Copyright (c) 2011-2017, The UniDic Consortium<br />All rights reserved.</p>
+        <p>Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:</p>
+        <ul class="list-disc space-y-1 pl-5">
+          <li>Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.</li>
+          <li>Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.</li>
+          <li>Neither the name of the UniDic Consortium nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.</li>
+        </ul>
+        <p>
+          THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+        </p>
+      </div>
+    </details>
 
     <p class="mt-8 text-sm text-ink-muted">Cập nhật lần cuối: {PRIVACY_UPDATED}</p>
   </article>

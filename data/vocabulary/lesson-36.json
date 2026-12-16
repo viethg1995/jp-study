@@ -24,8 +24,31 @@
       ],
       "legacy_id": "lesson36_1",
       "lesson": 36,
-      "meaning_vi": "gặp [tai nạn～]",
+      "meaning_vi": "Gặp [tai nạn～]",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            1
+          ],
+          "also": [],
+          "kana": "あう",
+          "source": "unidic",
+          "word": "あう"
+        },
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "あいます",
+            "source": "rule",
+            "word": "遭います"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V1",
         "label": "Động từ nhóm 1"
@@ -42,7 +65,7 @@
       "senses": [
         {
           "context": "tai nạn～",
-          "text": "gặp"
+          "text": "Gặp"
         }
       ],
       "transitivity": null,
@@ -72,8 +95,31 @@
       ],
       "legacy_id": "lesson36_2",
       "lesson": 36,
-      "meaning_vi": "tiết kiệm tiền, để dành tiền",
+      "meaning_vi": "Tiết kiệm tiền, để dành tiền",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            0
+          ],
+          "also": [],
+          "kana": "ちょきんする",
+          "source": "unidic+kanjium",
+          "word": "貯金する"
+        },
+        "items": [
+          {
+            "accents": [
+              5
+            ],
+            "also": [],
+            "kana": "ちょきんします",
+            "source": "rule",
+            "word": "貯金します"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V3",
         "label": "Động từ nhóm 3"
@@ -90,7 +136,7 @@
       "senses": [
         {
           "context": null,
-          "text": "tiết kiệm tiền, để dành tiền"
+          "text": "Tiết kiệm tiền, để dành tiền"
         }
       ],
       "transitivity": null,
@@ -119,8 +165,31 @@
       ],
       "legacy_id": "lesson36_3",
       "lesson": 36,
-      "meaning_vi": "quá, qua [7 giờ]",
+      "meaning_vi": "Quá, qua [7 giờ]",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            2
+          ],
+          "also": [],
+          "kana": "すぎる",
+          "source": "unidic+kanjium",
+          "word": "過ぎる"
+        },
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "すぎます",
+            "source": "rule",
+            "word": "過ぎます"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V2",
         "label": "Động từ nhóm 2"
@@ -137,7 +206,7 @@
       "senses": [
         {
           "context": "7 giờ",
-          "text": "quá, qua"
+          "text": "Quá, qua"
         }
       ],
       "transitivity": null,
@@ -166,8 +235,31 @@
       ],
       "legacy_id": "lesson36_4",
       "lesson": 36,
-      "meaning_vi": "làm quen với [tập quán]",
+      "meaning_vi": "Làm quen với [tập quán]",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            2
+          ],
+          "also": [],
+          "kana": "なれる",
+          "source": "unidic+kanjium",
+          "word": "慣れる"
+        },
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "なれます",
+            "source": "rule",
+            "word": "慣れます"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V2",
         "label": "Động từ nhóm 2"
@@ -184,7 +276,7 @@
       "senses": [
         {
           "context": "tập quán",
-          "text": "làm quen với"
+          "text": "Làm quen với"
         }
       ],
       "transitivity": null,
@@ -213,8 +305,31 @@
       ],
       "legacy_id": "lesson36_5",
       "lesson": 36,
-      "meaning_vi": "bị hỏng, bị thiu [thức ăn～]",
+      "meaning_vi": "Bị hỏng, bị thiu [thức ăn～]",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            2
+          ],
+          "also": [],
+          "kana": "くさる",
+          "source": "unidic+kanjium",
+          "word": "腐る"
+        },
+        "items": [
+          {
+            "accents": [
+              4
+            ],
+            "also": [],
+            "kana": "くさります",
+            "source": "rule",
+            "word": "腐ります"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V1",
         "label": "Động từ nhóm 1"
@@ -231,7 +346,7 @@
       "senses": [
         {
           "context": "thức ăn～",
-          "text": "bị hỏng, bị thiu"
+          "text": "Bị hỏng, bị thiu"
         }
       ],
       "transitivity": null,
@@ -261,8 +376,23 @@
       ],
       "legacy_id": "lesson36_6",
       "lesson": 36,
-      "meaning_vi": "kiếm đạo",
+      "meaning_vi": "Kiếm đạo",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "けんどう",
+            "source": "unidic+kanjium",
+            "word": "剣道"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -279,7 +409,7 @@
       "senses": [
         {
           "context": null,
-          "text": "kiếm đạo"
+          "text": "Kiếm đạo"
         }
       ],
       "transitivity": null,
@@ -311,6 +441,21 @@
       "lesson": 36,
       "meaning_vi": "Judo (nhu đạo)",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "じゅうどう",
+            "source": "unidic+kanjium",
+            "word": "柔道"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -354,8 +499,23 @@
       "kanji_refs": [],
       "legacy_id": "lesson36_8",
       "lesson": 36,
-      "meaning_vi": "giờ cao điểm / tắt đường",
+      "meaning_vi": "Giờ cao điểm / Tắt đường",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "ラッシュ",
+            "source": "unidic+kanjium",
+            "word": "ラッシュ"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -374,11 +534,11 @@
       "senses": [
         {
           "context": null,
-          "text": "giờ cao điểm"
+          "text": "Giờ cao điểm"
         },
         {
           "context": null,
-          "text": "tắt đường"
+          "text": "Tắt đường"
         }
       ],
       "transitivity": null,
@@ -408,8 +568,23 @@
       ],
       "legacy_id": "lesson36_9",
       "lesson": 36,
-      "meaning_vi": "vũ trụ",
+      "meaning_vi": "Vũ trụ",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "うちゅう",
+            "source": "unidic+kanjium",
+            "word": "宇宙"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -426,7 +601,7 @@
       "senses": [
         {
           "context": null,
-          "text": "vũ trụ"
+          "text": "Vũ trụ"
         }
       ],
       "transitivity": null,
@@ -455,8 +630,26 @@
       ],
       "legacy_id": "lesson36_10",
       "lesson": 36,
-      "meaning_vi": "bài hát, bản nhạc",
+      "meaning_vi": "Bài hát, bản nhạc",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0,
+              1
+            ],
+            "also": [
+              2
+            ],
+            "kana": "きょく",
+            "source": "unidic+kanjium",
+            "word": "曲"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -473,7 +666,7 @@
       "senses": [
         {
           "context": null,
-          "text": "bài hát, bản nhạc"
+          "text": "Bài hát, bản nhạc"
         }
       ],
       "transitivity": null,
@@ -503,8 +696,23 @@
       ],
       "legacy_id": "lesson36_11",
       "lesson": 36,
-      "meaning_vi": "hàng tuần",
+      "meaning_vi": "Hàng tuần",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "まいしゅう",
+            "source": "unidic+kanjium",
+            "word": "毎週"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -521,7 +729,7 @@
       "senses": [
         {
           "context": null,
-          "text": "hàng tuần"
+          "text": "Hàng tuần"
         }
       ],
       "transitivity": null,
@@ -551,8 +759,23 @@
       ],
       "legacy_id": "lesson36_12",
       "lesson": 36,
-      "meaning_vi": "hàng tháng",
+      "meaning_vi": "Hàng tháng",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "まいつき",
+            "source": "unidic+kanjium",
+            "word": "毎月"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -569,7 +792,7 @@
       "senses": [
         {
           "context": null,
-          "text": "hàng tháng"
+          "text": "Hàng tháng"
         }
       ],
       "transitivity": null,
@@ -599,8 +822,23 @@
       ],
       "legacy_id": "lesson36_13",
       "lesson": 36,
-      "meaning_vi": "hàng năm",
+      "meaning_vi": "Hàng năm",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "まいとし",
+            "source": "unidic+kanjium",
+            "word": "毎年"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -617,7 +855,7 @@
       "senses": [
         {
           "context": null,
-          "text": "hàng năm"
+          "text": "Hàng năm"
         }
       ],
       "transitivity": null,
@@ -646,8 +884,23 @@
       ],
       "legacy_id": "lesson36_14",
       "lesson": 36,
-      "meaning_vi": "gần đây, dạo này",
+      "meaning_vi": "Gần đây, dạo này",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "このごろ",
+            "source": "unidic+kanjium",
+            "word": "この頃"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -664,7 +917,7 @@
       "senses": [
         {
           "context": null,
-          "text": "gần đây, dạo này"
+          "text": "Gần đây, dạo này"
         }
       ],
       "transitivity": null,
@@ -691,8 +944,25 @@
       "kanji_refs": [],
       "legacy_id": "lesson36_15",
       "lesson": 36,
-      "meaning_vi": "cuối cùng thì",
+      "meaning_vi": "Cuối cùng thì",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [
+              3
+            ],
+            "kana": "やっと",
+            "source": "unidic+kanjium",
+            "word": "やっと"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "Adv",
         "label": "Trạng từ"
@@ -709,7 +979,7 @@
       "senses": [
         {
           "context": null,
-          "text": "cuối cùng thì"
+          "text": "Cuối cùng thì"
         }
       ],
       "transitivity": null,
@@ -736,8 +1006,23 @@
       "kanji_refs": [],
       "legacy_id": "lesson36_16",
       "lesson": 36,
-      "meaning_vi": "khá, tương đối",
+      "meaning_vi": "Khá, tương đối",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "かなり",
+            "source": "unidic",
+            "word": "かなり"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -756,7 +1041,7 @@
       "senses": [
         {
           "context": null,
-          "text": "khá, tương đối"
+          "text": "Khá, tương đối"
         }
       ],
       "transitivity": null,
@@ -785,8 +1070,23 @@
       ],
       "legacy_id": "lesson36_17",
       "lesson": 36,
-      "meaning_vi": "nhất định",
+      "meaning_vi": "Nhất định",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "かならず",
+            "source": "unidic+kanjium",
+            "word": "必ず"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "Adv",
         "label": "Trạng từ"
@@ -805,7 +1105,7 @@
       "senses": [
         {
           "context": null,
-          "text": "nhất định"
+          "text": "Nhất định"
         }
       ],
       "transitivity": null,
@@ -835,8 +1135,9 @@
       ],
       "legacy_id": "lesson36_18",
       "lesson": 36,
-      "meaning_vi": "nhất định, tuyệt đối",
+      "meaning_vi": "Nhất định, tuyệt đối",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "Adv",
         "label": "Trạng từ"
@@ -853,7 +1154,7 @@
       "senses": [
         {
           "context": null,
-          "text": "nhất định, tuyệt đối"
+          "text": "Nhất định, tuyệt đối"
         }
       ],
       "transitivity": null,
@@ -883,8 +1184,9 @@
       ],
       "legacy_id": "lesson36_19",
       "lesson": 36,
-      "meaning_vi": "giỏi, khéo",
+      "meaning_vi": "Giỏi, khéo",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -901,7 +1203,7 @@
       "senses": [
         {
           "context": null,
-          "text": "giỏi, khéo"
+          "text": "Giỏi, khéo"
         }
       ],
       "transitivity": null,
@@ -931,8 +1233,9 @@
       ],
       "legacy_id": "lesson36_20",
       "lesson": 36,
-      "meaning_vi": "cố gắng",
+      "meaning_vi": "Cố gắng",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -949,7 +1252,7 @@
       "senses": [
         {
           "context": null,
-          "text": "cố gắng"
+          "text": "Cố gắng"
         }
       ],
       "transitivity": null,
@@ -978,8 +1281,23 @@
       ],
       "legacy_id": "lesson36_21",
       "lesson": 36,
-      "meaning_vi": "hầu hết, hầu như",
+      "meaning_vi": "Hầu hết, hầu như",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              2
+            ],
+            "also": [],
+            "kana": "ほとんど",
+            "source": "unidic+kanjium",
+            "word": "殆ど"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -996,7 +1314,7 @@
       "senses": [
         {
           "context": null,
-          "text": "hầu hết, hầu như"
+          "text": "Hầu hết, hầu như"
         }
       ],
       "transitivity": null,
@@ -1025,6 +1343,21 @@
       "lesson": 36,
       "meaning_vi": "Chopin, nhà soạn nhạc người Ba Lan (1810-1849)",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "ショパン",
+            "source": "unidic",
+            "word": "ショパン"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "PN",
         "label": "Danh từ riêng"
@@ -1049,5 +1382,5 @@
     }
   ],
   "lesson": 36,
-  "schema_version": 4
+  "schema_version": 5
 }

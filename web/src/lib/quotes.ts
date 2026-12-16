@@ -2,13 +2,14 @@
 // jp dùng cú pháp ruby {漢字|かな} như câu ví dụ; chỉ dùng từ vựng / ngữ pháp N5–N4.
 
 export interface Quote {
-  vi: string; // khẩu hiệu tiếng Việt
+  vi?: string; // khẩu hiệu tiếng Việt (không có → chỉ hiện câu Nhật + nghĩa)
   jp: string; // câu tiếng Nhật (ruby)
   jpVi: string; // nghĩa câu tiếng Nhật
 }
 
 export const QUOTES: Quote[] = [
-  { vi: "Rảnh thì học, không rảnh thì cũng phải học", jp: "こんにちは！お{元気|げんき}ですか。", jpVi: "Xin chào! Bạn có khỏe không?" },
+  { jp: "{日本|にほん}へ{行|い}きたい。{将来|しょうらい}はお{金持|かねも}ちになりたい。", jpVi: "Tôi muốn đi Nhật. Sau này tôi muốn giàu có." },
+  { vi: "Rảnh thì học, không rảnh thì cũng phải học", jp: "{暇|ひま}でも{忙|いそが}しくても、{勉強|べんきょう}しなければなりません。", jpVi: "Dù rảnh hay bận cũng phải học." },
   { vi: "Mỗi ngày một chút, rồi sẽ thành thạo", jp: "{毎日|まいにち}{少|すこ}しずつ{頑張|がんば}りましょう。", jpVi: "Mỗi ngày cố gắng một chút nhé." },
   { vi: "Học hôm nay, nói được ngày mai", jp: "{一緒|いっしょ}に{日本語|にほんご}を{勉強|べんきょう}しましょう！", jpVi: "Cùng học tiếng Nhật nào!" },
   { vi: "Chậm mà chắc", jp: "{継続|けいぞく}は{力|ちから}なり。", jpVi: "Kiên trì là sức mạnh." },

@@ -12,7 +12,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-SCHEMA_VERSION = 4  # v4: thêm sách N3 (book, id n3-NNN, particle/transitivity/variants/antonyms/related)
+SCHEMA_VERSION = 5  # v5: pitch (trọng âm, plan/trong-am)
+# v4: thêm sách N3 (book, id n3-NNN, particle/transitivity/variants/antonyms/related)
 # v3: provenance "user" + provenance.meaning, senses[], kanji phải chứa chữ Hán
 # v2: pos.code theo bộ mã chuẩn + nhãn chuẩn, provenance.pos
 
@@ -113,6 +114,35 @@ class Sense(_Strict):
     context: str | None = Field(description="Ngữ cảnh dùng, từ [ … ] cuối nghĩa gốc, vd 'điện thoại' trong 'gọi [điện thoại]'")
 
 
+PitchSource = Literal["unidic+kanjium", "unidic", "kanjium", "rule", "user"]  # rule = thể ます
+
+
+def count_moras(kana: str) -> int:
+    return sum(c not in "ゃゅょぁぃぅぇぉゎャュョァィゥェォヮ" for c in kana)
+
+
+class PitchItem(_Strict):
+    word: str = Field(min_length=1, description="Chữ của phần mang trọng âm (động từ: thể từ điển, vd 食べる)")
+    kana: str = Field(min_length=1, description="Cách đọc của phần mang trọng âm (đã bỏ ～, dấu câu)")
+    accents: list[int] = Field(min_length=1, description="Kiểu nhấn [n]: mora cuối còn cao giọng, 0 = không hạ; phổ biến trước")
+    also: list[int] = Field(default=[], description="Kiểu chỉ một nguồn ghi — không hiện, nhưng quiz không được coi là sai")
+    source: PitchSource
+
+    @model_validator(mode="after")
+    def _range(self) -> PitchItem:
+        n = count_moras(self.kana)
+        every = [*self.accents, *self.also]
+        if any(not 0 <= a <= n for a in every) or len(set(every)) != len(every):
+            raise ValueError(f"trọng âm {self.kana}: {every} trùng hoặc ngoài 0…{n}")
+        return self
+
+
+class Pitch(_Strict):
+    items: list[PitchItem] = Field(min_length=1, description="Từ như thẻ hiện: thường 1; 'おっと/しゅじん' → 2")
+    dict_form: PitchItem | None = Field(default=None, description="Động từ thể ます: trọng âm thể từ điển")
+    review: ReviewStatus
+
+
 class VocabEntry(_Strict):
     id: str = Field(description="mn-LL-NNN (Minna) | n3-NNN (N3) — khóa localStorage, KHÔNG được đổi")
     legacy_id: str = Field(description="ID gốc trong nguồn (Minna: lessonL_N · N3: n3cb-NNN)")
@@ -135,6 +165,7 @@ class VocabEntry(_Strict):
     variants: list[str] = Field(default=[], description="Cách viết khác: 降りる/下りる — N3")
     antonyms: list[str] = Field(default=[], description="Từ trái nghĩa (対) — N3")
     related: list[str] = Field(default=[], description="Từ/cụm liên quan (高齢化社会…) — N3")
+    pitch: Pitch | None = Field(default=None, description="Trọng âm; null = chưa có nguồn chắc chắn")
     provenance: VocabProvenance
     review: ReviewStatus
 
@@ -177,7 +208,8 @@ class VocabLesson(_Strict):
 
 # ---------------------------------------------------------------- Kanji & bộ thủ
 
-KANJI_SCHEMA_VERSION = 9  # v9: radical_parts (mọi bộ thủ có trong chữ, theo cây KanjiVG)
+KANJI_SCHEMA_VERSION = 10  # v10: components[].name_source (tên thành phần AI nháp)
+# v9: radical_parts (mọi bộ thủ có trong chữ, theo cây KanjiVG)
 # v8: n3_lessons (mọi bài Kanji N3 có chữ + thứ tự trong bài, theo bảng tổng hợp đầu bài)
 # v7: story (mẹo nhớ), components (thành phần KanjiVG trong strokes.json)
 # v6: examples (từ ví dụ chia Âm On / Âm Kun, ≥5/chữ)
@@ -281,6 +313,8 @@ class KanjiComponent(_Strict):
     strokes: list[int] = Field(min_length=1, description="Số thứ tự nét (từ 1) thuộc thành phần")
     name_vi: str | None = Field(description="Tên Hán-Việt (bộ thủ hoặc âm Hán-Việt), vd 'Nhân'")
     meaning_vi: str | None = Field(description="Nghĩa ngắn, vd 'người'")
+    name_source: MeaningSource | None = Field(
+        default=None, description="Tên / nghĩa từ enrichment/kanji/components/names-*; null = từ bảng Kanji / 214 bộ thủ")
 
 
 class KanjiStrokes(_Strict):
@@ -288,6 +322,19 @@ class KanjiStrokes(_Strict):
     char: str = Field(min_length=1, max_length=1)
     strokes: list[KanjiStroke] = Field(min_length=1)
     components: list[KanjiComponent] = Field(default_factory=list, description="Thành phần cấp 1 (KanjiVG); chữ đơn → []")
+
+
+class KanjiPicture(_Strict):
+    char: str = Field(min_length=1, max_length=1, description="Chữ đơn / thành phần (dạng gốc, vd 人 cho 亻)")
+    label_vi: str = Field(min_length=1, description="Hình vẽ gì, vd 'mặt trời'")
+    body: str = Field(min_length=1, description="Nội dung SVG đã lọc (viewBox 0 0 109 109, trùng hệ tọa độ nét KanjiVG)")
+    scene: bool = Field(description="true = cảnh minh họa câu chuyện, không khớp nét chữ → web không chồng nét, không dùng làm hình thành phần")
+    source: MeaningSource
+
+
+class PictureFile(_Strict):
+    schema_version: int = 2  # v2: scene
+    pictures: list[KanjiPicture]
 
 
 class StrokeFile(_Strict):
@@ -752,10 +799,10 @@ class ConnectiveFile(_Strict):
 # ---------------------------------------------------------------- audio TTS (plan/audio-tu-vung)
 
 AUDIO_SCHEMA_VERSION = 1
-AUDIO_ID = re.compile(r"^(mn-\d{2}-\d{3}|n3-\d{3})(-e\d+)?$")  # id từ vựng hoặc id câu ví dụ
+AUDIO_ID = re.compile(r"^(mn-\d{2}-\d{3}|n3-\d{3})(-e\d+|-p)?$")  # id từ vựng, câu ví dụ, -p: cặp trọng âm (pitch-pairs)
 # text = gửi chữ như data (đã đối chiếu cách đọc với kana) · text-unchecked = không đối chiếu được
 # (kana có số/chữ Latin) · kana = từ không có kanji · kana-fallback = engine đọc chữ sai → đọc theo kana
-# override = văn bản ép trong enrichment/audio/overrides.txt
+# override = văn bản ép trong enrichment/audio/overrides.txt, accent-auto.txt hoặc mục cặp trọng âm (-p)
 AudioMode = Literal["text", "text-unchecked", "kana", "kana-fallback", "override"]
 
 
@@ -792,6 +839,31 @@ class AudioManifest(_Strict):
         if ids != sorted(set(ids)):
             raise ValueError("items phải sắp theo id và không trùng")
         return self
+
+
+# ---------------------------------------------------------------- cặp dễ nhầm trọng âm (plan/trong-am Q5)
+
+PITCH_PAIR_SCHEMA_VERSION = 1
+
+
+class PitchPairMember(_Strict):
+    vocab_id: str = Field(description="ID từ vựng")
+    word: str = Field(description="Chữ hiện (động từ: thể từ điển), vd 切る")
+    kana: str
+    accent: int = Field(ge=0)
+    meaning_vi: str
+    audio_id: str = Field(description="ID file audio (<vocab_id>-p): từ + が, hoặc thể từ điển")
+
+
+class PitchPair(_Strict):
+    kana: str = Field(description="Cách đọc chung (hiragana)")
+    particle: Literal["が"] | None = Field(description="Trợ từ đọc kèm (danh từ) để nghe ra 平板 / 尾高")
+    members: list[PitchPairMember] = Field(min_length=2)
+
+
+class PitchPairFile(_Strict):
+    schema_version: int = PITCH_PAIR_SCHEMA_VERSION
+    pairs: list[PitchPair]
 
 
 # ---------------------------------------------------------------- game Cửa hàng 数え (plan/cua-hang-dem)

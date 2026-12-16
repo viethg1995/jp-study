@@ -24,8 +24,31 @@
       ],
       "legacy_id": "lesson35_1",
       "lesson": 35,
-      "meaning_vi": "nở [hoa ～]",
+      "meaning_vi": "Nở [hoa ～]",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            0
+          ],
+          "also": [],
+          "kana": "さく",
+          "source": "unidic+kanjium",
+          "word": "咲く"
+        },
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "さきます",
+            "source": "rule",
+            "word": "咲きます"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V1",
         "label": "Động từ nhóm 1"
@@ -42,7 +65,7 @@
       "senses": [
         {
           "context": "hoa ～",
-          "text": "nở"
+          "text": "Nở"
         }
       ],
       "transitivity": null,
@@ -71,8 +94,31 @@
       ],
       "legacy_id": "lesson35_2",
       "lesson": 35,
-      "meaning_vi": "thay đổi, đổi [màu]",
+      "meaning_vi": "Thay đổi, đổi [màu]",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            0
+          ],
+          "also": [],
+          "kana": "かわる",
+          "source": "unidic+kanjium",
+          "word": "変わる"
+        },
+        "items": [
+          {
+            "accents": [
+              4
+            ],
+            "also": [],
+            "kana": "かわります",
+            "source": "rule",
+            "word": "変わります"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V1",
         "label": "Động từ nhóm 1"
@@ -89,7 +135,7 @@
       "senses": [
         {
           "context": "màu",
-          "text": "thay đổi, đổi"
+          "text": "Thay đổi, đổi"
         }
       ],
       "transitivity": null,
@@ -118,8 +164,31 @@
       ],
       "legacy_id": "lesson35_3",
       "lesson": 35,
-      "meaning_vi": "rắc rối, khó xử, có vấn đề",
+      "meaning_vi": "Rắc rối, khó xử, có vấn đề",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            2
+          ],
+          "also": [],
+          "kana": "こまる",
+          "source": "unidic+kanjium",
+          "word": "困る"
+        },
+        "items": [
+          {
+            "accents": [
+              4
+            ],
+            "also": [],
+            "kana": "こまります",
+            "source": "rule",
+            "word": "困ります"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V1",
         "label": "Động từ nhóm 1"
@@ -136,7 +205,7 @@
       "senses": [
         {
           "context": null,
-          "text": "rắc rối, khó xử, có vấn đề"
+          "text": "Rắc rối, khó xử, có vấn đề"
         }
       ],
       "transitivity": null,
@@ -165,8 +234,31 @@
       ],
       "legacy_id": "lesson35_4",
       "lesson": 35,
-      "meaning_vi": "vẽ, đánh dấu [tròn]",
+      "meaning_vi": "Vẽ, đánh dấu [tròn]",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            2
+          ],
+          "also": [],
+          "kana": "つける",
+          "source": "unidic+kanjium",
+          "word": "付ける"
+        },
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "つけます",
+            "source": "rule",
+            "word": "付けます"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V2",
         "label": "Động từ nhóm 2"
@@ -185,7 +277,7 @@
       "senses": [
         {
           "context": "tròn",
-          "text": "vẽ, đánh dấu"
+          "text": "Vẽ, đánh dấu"
         }
       ],
       "transitivity": null,
@@ -215,8 +307,31 @@
       ],
       "legacy_id": "lesson35_5",
       "lesson": 35,
-      "meaning_vi": "khỏi [bệnh] / được sửa xong [hỏng hóc ～]",
+      "meaning_vi": "Khỏi [bệnh] / Được sửa xong [hỏng hóc ～]",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            2
+          ],
+          "also": [],
+          "kana": "なおる",
+          "source": "unidic+kanjium",
+          "word": "治る"
+        },
+        "items": [
+          {
+            "accents": [
+              4
+            ],
+            "also": [],
+            "kana": "なおります",
+            "source": "rule",
+            "word": "治ります"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V1",
         "label": "Động từ nhóm 1"
@@ -233,11 +348,11 @@
       "senses": [
         {
           "context": "bệnh",
-          "text": "khỏi"
+          "text": "Khỏi"
         },
         {
           "context": "hỏng hóc ～",
-          "text": "được sửa xong"
+          "text": "Được sửa xong"
         }
       ],
       "transitivity": null,
@@ -264,8 +379,31 @@
       "kanji_refs": [],
       "legacy_id": "lesson35_6",
       "lesson": 35,
-      "meaning_vi": "click chuột",
+      "meaning_vi": "Click chuột",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            2
+          ],
+          "also": [],
+          "kana": "クリックする",
+          "source": "unidic+kanjium",
+          "word": "クリックする"
+        },
+        "items": [
+          {
+            "accents": [
+              6
+            ],
+            "also": [],
+            "kana": "クリックします",
+            "source": "rule",
+            "word": "クリックします"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V3",
         "label": "Động từ nhóm 3"
@@ -282,7 +420,7 @@
       "senses": [
         {
           "context": null,
-          "text": "click chuột"
+          "text": "Click chuột"
         }
       ],
       "transitivity": null,
@@ -312,8 +450,32 @@
       ],
       "legacy_id": "lesson35_7",
       "lesson": 35,
-      "meaning_vi": "nhập vào",
+      "meaning_vi": "Nhập vào",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            0,
+            1
+          ],
+          "also": [],
+          "kana": "にゅうりょくする",
+          "source": "unidic+kanjium",
+          "word": "入力する"
+        },
+        "items": [
+          {
+            "accents": [
+              6
+            ],
+            "also": [],
+            "kana": "にゅうりょくします",
+            "source": "rule",
+            "word": "入力します"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V3",
         "label": "Động từ nhóm 3"
@@ -330,7 +492,7 @@
       "senses": [
         {
           "context": null,
-          "text": "nhập vào"
+          "text": "Nhập vào"
         }
       ],
       "transitivity": null,
@@ -359,8 +521,23 @@
       ],
       "legacy_id": "lesson35_8",
       "lesson": 35,
-      "meaning_vi": "đúng, chính xác",
+      "meaning_vi": "Đúng, chính xác",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "ただしい",
+            "source": "unidic+kanjium",
+            "word": "正しい"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "Ai",
         "label": "Tính từ い"
@@ -377,7 +554,7 @@
       "senses": [
         {
           "context": null,
-          "text": "đúng, chính xác"
+          "text": "Đúng, chính xác"
         }
       ],
       "transitivity": null,
@@ -406,8 +583,24 @@
       ],
       "legacy_id": "lesson35_9",
       "lesson": 35,
-      "meaning_vi": "bên kia, bên đấy, phía đằng kia",
+      "meaning_vi": "Bên kia, bên đấy, phía đằng kia",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              2,
+              0
+            ],
+            "also": [],
+            "kana": "むこう",
+            "source": "unidic+kanjium",
+            "word": "向こう"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -424,7 +617,7 @@
       "senses": [
         {
           "context": null,
-          "text": "bên kia, bên đấy, phía đằng kia"
+          "text": "Bên kia, bên đấy, phía đằng kia"
         }
       ],
       "transitivity": null,
@@ -453,8 +646,23 @@
       ],
       "legacy_id": "lesson35_10",
       "lesson": 35,
-      "meaning_vi": "đảo, hòn đảo",
+      "meaning_vi": "Đảo, hòn đảo",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              2
+            ],
+            "also": [],
+            "kana": "しま",
+            "source": "unidic+kanjium",
+            "word": "島"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -471,7 +679,7 @@
       "senses": [
         {
           "context": null,
-          "text": "đảo, hòn đảo"
+          "text": "Đảo, hòn đảo"
         }
       ],
       "transitivity": null,
@@ -500,8 +708,23 @@
       ],
       "legacy_id": "lesson35_11",
       "lesson": 35,
-      "meaning_vi": "cảng, bến cảng",
+      "meaning_vi": "Cảng, bến cảng",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "みなと",
+            "source": "unidic+kanjium",
+            "word": "港"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -518,7 +741,7 @@
       "senses": [
         {
           "context": null,
-          "text": "cảng, bến cảng"
+          "text": "Cảng, bến cảng"
         }
       ],
       "transitivity": null,
@@ -548,8 +771,23 @@
       ],
       "legacy_id": "lesson35_12",
       "lesson": 35,
-      "meaning_vi": "hàng xóm, khu vực lân cận",
+      "meaning_vi": "Hàng xóm, khu vực lân cận",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "きんじょ",
+            "source": "unidic+kanjium",
+            "word": "近所"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -568,7 +806,7 @@
       "senses": [
         {
           "context": null,
-          "text": "hàng xóm, khu vực lân cận"
+          "text": "Hàng xóm, khu vực lân cận"
         }
       ],
       "transitivity": null,
@@ -598,8 +836,23 @@
       ],
       "legacy_id": "lesson35_13",
       "lesson": 35,
-      "meaning_vi": "mái nhà, nóc nhà",
+      "meaning_vi": "Mái nhà, nóc nhà",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "おくじょう",
+            "source": "unidic+kanjium",
+            "word": "屋上"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -616,7 +869,7 @@
       "senses": [
         {
           "context": null,
-          "text": "mái nhà, nóc nhà"
+          "text": "Mái nhà, nóc nhà"
         }
       ],
       "transitivity": null,
@@ -646,8 +899,23 @@
       ],
       "legacy_id": "lesson35_14",
       "lesson": 35,
-      "meaning_vi": "nước ngoài hải ngoại",
+      "meaning_vi": "Nước ngoài hải ngoại",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "かいがい",
+            "source": "unidic+kanjium",
+            "word": "海外"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -664,7 +932,7 @@
       "senses": [
         {
           "context": null,
-          "text": "nước ngoài hải ngoại"
+          "text": "Nước ngoài hải ngoại"
         }
       ],
       "transitivity": null,
@@ -694,8 +962,23 @@
       ],
       "legacy_id": "lesson35_15",
       "lesson": 35,
-      "meaning_vi": "leo núi",
+      "meaning_vi": "Leo núi",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "やまのぼり",
+            "source": "unidic+kanjium",
+            "word": "山登り"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -712,7 +995,7 @@
       "senses": [
         {
           "context": null,
-          "text": "leo núi"
+          "text": "Leo núi"
         }
       ],
       "transitivity": null,
@@ -742,8 +1025,23 @@
       ],
       "legacy_id": "lesson35_16",
       "lesson": 35,
-      "meaning_vi": "lịch sử",
+      "meaning_vi": "Lịch sử",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "れきし",
+            "source": "unidic+kanjium",
+            "word": "歴史"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -760,7 +1058,7 @@
       "senses": [
         {
           "context": null,
-          "text": "lịch sử"
+          "text": "Lịch sử"
         }
       ],
       "transitivity": null,
@@ -790,8 +1088,24 @@
       ],
       "legacy_id": "lesson35_17",
       "lesson": 35,
-      "meaning_vi": "cơ hội",
+      "meaning_vi": "Cơ hội",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              2,
+              0
+            ],
+            "also": [],
+            "kana": "きかい",
+            "source": "unidic+kanjium",
+            "word": "機会"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -810,7 +1124,7 @@
       "senses": [
         {
           "context": null,
-          "text": "cơ hội"
+          "text": "Cơ hội"
         }
       ],
       "transitivity": null,
@@ -840,8 +1154,23 @@
       ],
       "legacy_id": "lesson35_18",
       "lesson": 35,
-      "meaning_vi": "phép, giấy phép",
+      "meaning_vi": "Phép, giấy phép",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "きょか",
+            "source": "unidic+kanjium",
+            "word": "許可"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -858,7 +1187,7 @@
       "senses": [
         {
           "context": null,
-          "text": "phép, giấy phép"
+          "text": "Phép, giấy phép"
         }
       ],
       "transitivity": null,
@@ -887,8 +1216,23 @@
       ],
       "legacy_id": "lesson35_19",
       "lesson": 35,
-      "meaning_vi": "tròn, vòng tròn",
+      "meaning_vi": "Tròn, vòng tròn",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "まる",
+            "source": "unidic+kanjium",
+            "word": "丸"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -905,7 +1249,7 @@
       "senses": [
         {
           "context": null,
-          "text": "tròn, vòng tròn"
+          "text": "Tròn, vòng tròn"
         }
       ],
       "transitivity": null,
@@ -938,6 +1282,22 @@
       "lesson": 35,
       "meaning_vi": "Furigana (chữ Kana biểu thị cách đọccủa Hán tự)",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0,
+              3
+            ],
+            "also": [],
+            "kana": "ふりがな",
+            "source": "unidic+kanjium",
+            "word": "振り仮名"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -984,8 +1344,23 @@
       ],
       "legacy_id": "lesson35_21",
       "lesson": 35,
-      "meaning_vi": "thiết bị",
+      "meaning_vi": "Thiết bị",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "せつび",
+            "source": "unidic+kanjium",
+            "word": "設備"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1002,7 +1377,7 @@
       "senses": [
         {
           "context": null,
-          "text": "thiết bị"
+          "text": "Thiết bị"
         }
       ],
       "transitivity": null,
@@ -1029,8 +1404,23 @@
       "kanji_refs": [],
       "legacy_id": "lesson35_22",
       "lesson": 35,
-      "meaning_vi": "cần, cần gạt",
+      "meaning_vi": "Cần, cần gạt",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "レバー",
+            "source": "unidic+kanjium",
+            "word": "レバー"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1047,7 +1437,7 @@
       "senses": [
         {
           "context": null,
-          "text": "cần, cần gạt"
+          "text": "Cần, cần gạt"
         }
       ],
       "transitivity": null,
@@ -1074,8 +1464,23 @@
       "kanji_refs": [],
       "legacy_id": "lesson35_23",
       "lesson": 35,
-      "meaning_vi": "phím",
+      "meaning_vi": "Phím",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "キー",
+            "source": "unidic+kanjium",
+            "word": "キー"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1092,7 +1497,7 @@
       "senses": [
         {
           "context": null,
-          "text": "phím"
+          "text": "Phím"
         }
       ],
       "transitivity": null,
@@ -1119,8 +1524,23 @@
       "kanji_refs": [],
       "legacy_id": "lesson35_24",
       "lesson": 35,
-      "meaning_vi": "cái rèm",
+      "meaning_vi": "Cái rèm",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "カーテン",
+            "source": "unidic+kanjium",
+            "word": "カーテン"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1137,7 +1557,7 @@
       "senses": [
         {
           "context": null,
-          "text": "cái rèm"
+          "text": "Cái rèm"
         }
       ],
       "transitivity": null,
@@ -1166,8 +1586,23 @@
       ],
       "legacy_id": "lesson35_25",
       "lesson": 35,
-      "meaning_vi": "sợi dây",
+      "meaning_vi": "Sợi dây",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "ひも",
+            "source": "unidic+kanjium",
+            "word": "紐"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1184,7 +1619,7 @@
       "senses": [
         {
           "context": null,
-          "text": "sợi dây"
+          "text": "Sợi dây"
         }
       ],
       "transitivity": null,
@@ -1215,8 +1650,23 @@
       ],
       "legacy_id": "lesson35_26",
       "lesson": 35,
-      "meaning_vi": "nồi cơm điện",
+      "meaning_vi": "Nồi cơm điện",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "すいはんき",
+            "source": "kanjium",
+            "word": "炊飯器"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1233,7 +1683,7 @@
       "senses": [
         {
           "context": null,
-          "text": "nồi cơm điện"
+          "text": "Nồi cơm điện"
         }
       ],
       "transitivity": null,
@@ -1262,8 +1712,23 @@
       ],
       "legacy_id": "lesson35_27",
       "lesson": 35,
-      "meaning_vi": "cái lá",
+      "meaning_vi": "Cái lá",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "は",
+            "source": "unidic+kanjium",
+            "word": "葉"
+          }
+        ],
+        "review": "ai"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1280,7 +1745,7 @@
       "senses": [
         {
           "context": null,
-          "text": "cái lá"
+          "text": "Cái lá"
         }
       ],
       "transitivity": null,
@@ -1309,8 +1774,23 @@
       ],
       "legacy_id": "lesson35_28",
       "lesson": 35,
-      "meaning_vi": "ngày xưa",
+      "meaning_vi": "Ngày xưa",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "むかし",
+            "source": "unidic+kanjium",
+            "word": "昔"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1327,7 +1807,7 @@
       "senses": [
         {
           "context": null,
-          "text": "ngày xưa"
+          "text": "Ngày xưa"
         }
       ],
       "transitivity": null,
@@ -1354,8 +1834,23 @@
       "kanji_refs": [],
       "legacy_id": "lesson35_29",
       "lesson": 35,
-      "meaning_vi": "hơn, nữa",
+      "meaning_vi": "Hơn, nữa",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "もっと",
+            "source": "unidic+kanjium",
+            "word": "もっと"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "Adv",
         "label": "Trạng từ"
@@ -1374,7 +1869,7 @@
       "senses": [
         {
           "context": null,
-          "text": "hơn, nữa"
+          "text": "Hơn, nữa"
         }
       ],
       "transitivity": null,
@@ -1396,6 +1891,7 @@
       "lesson": 35,
       "meaning_vi": "Chúng ta dừng lại ở đây nhé.",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "Conv",
         "label": "Cụm từ hội thoại"
@@ -1442,8 +1938,23 @@
       ],
       "legacy_id": "lesson35_31",
       "lesson": 35,
-      "meaning_vi": "một địa điểm nghỉ ngơi ở tỉnh Kanagawa",
+      "meaning_vi": "Một địa điểm nghỉ ngơi ở tỉnh Kanagawa",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "はこね",
+            "source": "unidic",
+            "word": "箱根"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1460,7 +1971,7 @@
       "senses": [
         {
           "context": null,
-          "text": "một địa điểm nghỉ ngơi ở tỉnh Kanagawa"
+          "text": "Một địa điểm nghỉ ngơi ở tỉnh Kanagawa"
         }
       ],
       "transitivity": null,
@@ -1490,8 +2001,23 @@
       ],
       "legacy_id": "lesson35_32",
       "lesson": 35,
-      "meaning_vi": "một địa điểm du lịch ở Tochigi",
+      "meaning_vi": "Một địa điểm du lịch ở Tochigi",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "にっこう",
+            "source": "unidic+kanjium",
+            "word": "日光"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1508,7 +2034,7 @@
       "senses": [
         {
           "context": null,
-          "text": "một địa điểm du lịch ở Tochigi"
+          "text": "Một địa điểm du lịch ở Tochigi"
         }
       ],
       "transitivity": null,
@@ -1535,8 +2061,23 @@
       "kanji_refs": [],
       "legacy_id": "lesson35_33",
       "lesson": 35,
-      "meaning_vi": "châu Phi (Africa)",
+      "meaning_vi": "Châu Phi (Africa)",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "アフリカ",
+            "source": "unidic",
+            "word": "アフリカ"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "PN",
         "label": "Danh từ riêng"
@@ -1553,7 +2094,7 @@
       "senses": [
         {
           "context": null,
-          "text": "châu Phi (Africa)"
+          "text": "Châu Phi (Africa)"
         }
       ],
       "transitivity": null,
@@ -1582,6 +2123,7 @@
       "lesson": 35,
       "meaning_vi": "Bảo tàng truyện tranh quốc tế Kyoto",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "PN",
         "label": "Danh từ riêng"
@@ -1628,8 +2170,9 @@
       ],
       "legacy_id": "lesson35_35",
       "lesson": 35,
-      "meaning_vi": "tên trường tiếng Nhật giả định",
+      "meaning_vi": "Tên trường tiếng Nhật giả định",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1646,7 +2189,7 @@
       "senses": [
         {
           "context": null,
-          "text": "tên trường tiếng Nhật giả định"
+          "text": "Tên trường tiếng Nhật giả định"
         }
       ],
       "transitivity": null,
@@ -1676,8 +2219,9 @@
       ],
       "legacy_id": "lesson35_36",
       "lesson": 35,
-      "meaning_vi": "tên quán Sushi giả định",
+      "meaning_vi": "Tên quán Sushi giả định",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1694,7 +2238,7 @@
       "senses": [
         {
           "context": null,
-          "text": "tên quán Sushi giả định"
+          "text": "Tên quán Sushi giả định"
         }
       ],
       "transitivity": null,
@@ -1724,8 +2268,9 @@
       ],
       "legacy_id": "lesson35_37",
       "lesson": 35,
-      "meaning_vi": "tên trường đạo tạo chuyên môn máytính giả định",
+      "meaning_vi": "Tên trường đạo tạo chuyên môn máytính giả định",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1742,7 +2287,7 @@
       "senses": [
         {
           "context": null,
-          "text": "tên trường đạo tạo chuyên môn máytính giả định"
+          "text": "Tên trường đạo tạo chuyên môn máytính giả định"
         }
       ],
       "transitivity": null,
@@ -1772,8 +2317,9 @@
       ],
       "legacy_id": "lesson35_38",
       "lesson": 35,
-      "meaning_vi": "tiêu đề cuốn sách giả định",
+      "meaning_vi": "Tiêu đề cuốn sách giả định",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1790,7 +2336,7 @@
       "senses": [
         {
           "context": null,
-          "text": "tiêu đề cuốn sách giả định"
+          "text": "Tiêu đề cuốn sách giả định"
         }
       ],
       "transitivity": null,
@@ -1817,8 +2363,23 @@
       "kanji_refs": [],
       "legacy_id": "lesson35_39",
       "lesson": 35,
-      "meaning_vi": "hiệu làm đẹp giả định",
+      "meaning_vi": "Hiệu làm đẹp giả định",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "はる",
+            "source": "unidic",
+            "word": "はる"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1835,7 +2396,7 @@
       "senses": [
         {
           "context": null,
-          "text": "hiệu làm đẹp giả định"
+          "text": "Hiệu làm đẹp giả định"
         }
       ],
       "transitivity": null,
@@ -1867,8 +2428,9 @@
       ],
       "legacy_id": "lesson35_40",
       "lesson": 35,
-      "meaning_vi": "phòng nha khoa giả định",
+      "meaning_vi": "Phòng nha khoa giả định",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1885,7 +2447,7 @@
       "senses": [
         {
           "context": null,
-          "text": "phòng nha khoa giả định"
+          "text": "Phòng nha khoa giả định"
         }
       ],
       "transitivity": null,
@@ -1915,8 +2477,9 @@
       ],
       "legacy_id": "lesson35_41",
       "lesson": 35,
-      "meaning_vi": "trường dạy nấu ăn giả định",
+      "meaning_vi": "Trường dạy nấu ăn giả định",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1933,7 +2496,7 @@
       "senses": [
         {
           "context": null,
-          "text": "trường dạy nấu ăn giả định"
+          "text": "Trường dạy nấu ăn giả định"
         }
       ],
       "transitivity": null,
@@ -1941,5 +2504,5 @@
     }
   ],
   "lesson": 35,
-  "schema_version": 4
+  "schema_version": 5
 }

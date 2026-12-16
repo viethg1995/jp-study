@@ -110,6 +110,83 @@ body:has(#focus-kana:checked) .headword .hw-kanji {
   color: var(--color-ink-faint);
 }
 
+/* ---------------------------------------------------------------- Trọng âm (plan/trong-am Q3, HTML: lib/pitch.ts)
+   Đường trên mora cao (.hi), gãy xuống ở chỗ hạ giọng (.drop). が mờ và số [n] là ::after → không vào textContent.
+   Đường vẽ bằng ::before tuyệt đối → bật / tắt không xê dịch chữ. */
+.pitch {
+  --pitch-line: var(--color-primary); /* từ dài xuống dòng giữa hai mora (mỗi mora là inline-block) */
+}
+.pitch .pm,
+.pitch .pg {
+  position: relative;
+  display: inline-block;
+}
+.pitch .hi::before {
+  content: "";
+  position: absolute;
+  inset: -0.14em 0 auto 0;
+  height: 0.5em;
+  border-top: max(2px, 0.055em) solid var(--pitch-line);
+  pointer-events: none;
+}
+.pitch .drop::before {
+  border-right: max(2px, 0.055em) solid var(--pitch-line);
+}
+.pitch .pg::after {
+  content: attr(data-g);
+  font-weight: 400;
+  opacity: 0.65;
+}
+.pitch .pn::after {
+  content: attr(data-n);
+  margin-left: 0.35em;
+  font-size: max(0.8125rem, 0.45em);
+  font-weight: 400;
+  color: var(--color-ink-muted);
+  vertical-align: middle;
+}
+.pitch-dict {
+  margin-top: 0.375rem;
+  font-size: 1.125rem;
+  color: var(--color-ink);
+}
+/* Kana trên thẻ từ mang đường trọng âm → to và đậm màu hơn furigana thường; chừa chỗ phía trên cho đường kẻ.
+   Áp cho mọi thẻ (kể cả từ chưa có trọng âm) để các thẻ đều nhau. */
+.word-card .headword .hw-kana {
+  font-size: 1.25rem;
+  color: var(--color-ink);
+}
+.word-card .headword :is(.hw-kana, .hw-solo) {
+  padding-top: 0.15em;
+  line-height: 1.5;
+}
+/* Nhấn mạnh Hiragana: chữ Hán nhỏ nằm ngay trên kana → tách ra để đường kẻ không giống gạch chân của nó. */
+body:has(#focus-kana:checked) .word-card .headword .hw-kana {
+  padding-top: 0.35em;
+}
+body:has(#view-single:checked) .word-card .headword .hw-kana {
+  font-size: clamp(1.375rem, calc(6vw * var(--fs)), 1.625rem);
+}
+.pitch-dict-label {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--color-ink-faint);
+}
+body:has(#view-single:checked) .pitch-dict {
+  font-size: 1.25rem;
+}
+/* Tắt công tắc: chỉ ẩn nét, giữ chỗ. Dòng thể từ điển chứa cách đọc → ẩn cùng furigana. */
+body:has(#toggle-pitch:not(:checked)) .word-card :is(.pg, .pn) {
+  visibility: hidden;
+}
+body:has(#toggle-pitch:not(:checked)) .word-card .pitch .hi::before {
+  visibility: hidden;
+}
+body:has(#toggle-pitch:not(:checked)) .word-card .pitch-dict,
+body:has(#toggle-furigana:checked):not(:has(#toggle-vocab-reading:checked)) .word-card .pitch-dict {
+  visibility: hidden;
+}
+
 /* ---------------------------------------------------------------- Tooltip thuần CSS */
 .tip {
   position: relative;
@@ -784,7 +861,7 @@ body:has(#nav-open:focus-visible) .nav-burger {
   content: "";
   position: absolute;
   inset: 0 0 auto 0;
-  height: 44rem;
+  height: 32rem;
   pointer-events: none;
   mask-image: linear-gradient(to bottom, black 55%, transparent);
 }
@@ -800,12 +877,6 @@ body:has(#nav-open:focus-visible) .nav-burger {
     radial-gradient(circle at 0 50%, var(--g) 5%, var(--w) 5%, var(--w) 15%, var(--g) 15%, var(--g) 20%, var(--w) 20%, var(--w) 29%, var(--g) 29%, var(--g) 34%, var(--w) 34%, var(--w) 44%, var(--g) 44%, var(--g) 49%, transparent 49%);
   background-size: 80px 40px;
 }
-/* Quầng sáng sau tiêu đề → chữ đọc rõ trên nền sóng */
-.hero-glow {
-  padding: 1rem clamp(0.25rem, 3cqi, 2rem);
-  background: radial-gradient(closest-side, var(--color-surface) 60%, transparent);
-}
-
 /* ---------------------------------------------------------------- Trang Kanji: 2 cách xem (không JS) */
 body:has(#kview-book:checked) .kview-vocab,
 body:has(#kview-vocab:checked) .kview-book {

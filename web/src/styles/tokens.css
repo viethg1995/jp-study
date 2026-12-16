@@ -116,13 +116,28 @@
   --p-dark-green: #4cc38a;
   --p-dark-yellow: #f0b54a;
   --p-dark-yellow-soft: #3a2c0c;
-  --p-dark-wave: #171f3a;
+  --p-dark-wave: #12172a;
   --p-dark-scrim: rgb(0 0 0 / 0.55);
   --p-dark-overlay: rgb(0 0 0 / 0.65);
   --p-dark-shadow-modal: 0 24px 64px rgb(0 0 0 / 0.6);
   --p-dark-shadow-popover: 0 8px 24px rgb(0 0 0 / 0.45);
   --p-dark-shadow-drag: 0 8px 24px rgb(0 0 0 / 0.5);
   /* Màu nét Kanji trên nền tối — tương phản ≥ 4.5:1 trên surface/sunken tối (test theme-tokens.test.ts) */
+  /* Hình gợi nhớ Kanji: tranh trên nền giấy sáng, giống nhau ở hai chế độ */
+  --p-pic-sun: #f6b73c;
+  --p-pic-leaf: #6cb86a;
+  --p-pic-leaf-dark: #3f8f5c;
+  --p-pic-wood: #8a5a3a;
+  --p-pic-wood-light: #d6a777;
+  --p-pic-water: #4a9fe0;
+  --p-pic-cloud: #9fb3c8;
+  --p-pic-red: #e0555f;
+  --p-pic-skin: #f0b48c;
+  --p-pic-navy: #3c5488;
+  --p-pic-ground: #c9b48a;
+  --p-pic-ink: #2b2d38;
+  --p-pic-paper: #ffffff;
+  --p-pic-frame: #fbf6ea;
   --p-cat-dark-1: #7f9cff;
   --p-cat-dark-2: #4fd1dc;
   --p-cat-dark-3: #4cc38a;
@@ -206,6 +221,21 @@
   --color-stroke-6: var(--p-cat-6);
   --color-stroke-7: var(--p-cat-7);
   --color-stroke-8: var(--p-cat-8);
+  /* Hình gợi nhớ Kanji (components/kanji/KanjiPicture.astro) — cố định, không theo chế độ */
+  --color-pic-sun: var(--p-pic-sun);
+  --color-pic-leaf: var(--p-pic-leaf);
+  --color-pic-leaf-dark: var(--p-pic-leaf-dark);
+  --color-pic-wood: var(--p-pic-wood);
+  --color-pic-wood-light: var(--p-pic-wood-light);
+  --color-pic-water: var(--p-pic-water);
+  --color-pic-cloud: var(--p-pic-cloud);
+  --color-pic-red: var(--p-pic-red);
+  --color-pic-skin: var(--p-pic-skin);
+  --color-pic-navy: var(--p-pic-navy);
+  --color-pic-ground: var(--p-pic-ground);
+  --color-pic-ink: var(--p-pic-ink);
+  --color-pic-paper: var(--p-pic-paper);
+  --color-pic-frame: var(--p-pic-frame);
   /* Modal: nền che phía sau + bóng */
   --color-overlay: var(--p-overlay);
   --shadow-modal: var(--p-shadow-modal);

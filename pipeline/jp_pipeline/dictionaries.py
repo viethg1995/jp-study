@@ -6,20 +6,31 @@ Nguồn (tải về sources/dictionaries/, gitignored):
   Unihan.zip         — Unicode, Unicode License  (trường kVietnamese = âm Hán-Việt)
   jlpt/n1.csv…n5.csv — danh sách JLPT của Jonathan Waller (tanos.co.uk, CC BY), bản gắn jmdict_seq:
                        https://github.com/stephenmk/yomitan-jlpt-vocab/tree/main/original_data
+  unidic/unidic-lite-1.0.8.tar.gz — UniDic 2.1.2, © The UniDic Consortium, BSD (trọng âm, nguồn chính)
+                       https://pypi.org/project/unidic-lite/1.0.8/ (sdist, ghim UNIDIC_SHA256)
+  kanjium/accents.txt — Kanjium, Uros O., CC BY-SA 4.0 (trọng âm, đối chiếu), commit 685d4d7
+                       https://github.com/mifunetoshiro/kanjium/blob/master/data/source_files/raw/accents.txt
 
 Index cache ở sources/dictionaries/_index/, tự build lại khi file nguồn mới hơn.
 """
 
 from __future__ import annotations
 
+import csv
 import gzip
+import hashlib
+import io
 import json
+import struct
+import tarfile
 import unicodedata
 import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
 from pydantic import BaseModel
+
+from jp_pipeline.transform.accent import AccentIndex, AccentSense, parse_kanjium, parse_unidic
 
 COMMON_PRI = {"news1", "ichi1", "spec1", "spec2", "gai1"}
 UK_MISC = "word usually written using kana alone"
@@ -166,11 +177,46 @@ def build_unihan_vi_index(zip_path: Path) -> dict[str, list[str]]:
     return out
 
 
+# ---------------------------------------------------------------- trọng âm
+
+UNIDIC_SHA256 = "db9d4572d9fdd4d00a97949d4b0741ec480ee05a7e7e2e32f547500dae27b245"
+UNIDIC_MEMBER = "unidic-lite-1.0.8/unidic_lite/dicdir/sys.dic"
+
+
+def unidic_features(dic: bytes) -> list[str]:
+    """Phần chuỗi đặc trưng của sys.dic (MeCab v102, utf8). Cấu trúc khác → ValueError."""
+    head = 72  # 10 số uint32 + tên charset 32 byte
+    if len(dic) < head:
+        raise ValueError("sys.dic quá ngắn")
+    _, version, _, _, _, _, dsize, tsize, fsize, _ = struct.unpack("<10I", dic[:40])
+    charset = dic[40:head].rstrip(b"\0")
+    if version != 102 or charset != b"utf8" or head + dsize + tsize + fsize != len(dic):
+        raise ValueError(f"sys.dic lạ: version={version}, charset={charset!r}")
+    return dic[head + dsize + tsize :].decode("utf-8").split("\0")
+
+
+def build_unidic_accent_index(tar_path: Path) -> AccentIndex:
+    raw = tar_path.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != UNIDIC_SHA256:
+        raise ValueError(f"{tar_path.name}: sai SHA-256, cần đúng unidic-lite 1.0.8")
+    with tarfile.open(fileobj=io.BytesIO(raw), mode="r:gz") as t:
+        member = t.extractfile(UNIDIC_MEMBER)
+        if member is None:
+            raise ValueError(f"không có {UNIDIC_MEMBER}")
+        features = unidic_features(member.read())
+    return parse_unidic(features, lambda s: next(csv.reader([s]), []))
+
+
+def build_kanjium_index(path: Path) -> AccentIndex:
+    return parse_kanjium(path.read_text(encoding="utf-8-sig").splitlines())
+
+
 # ---------------------------------------------------------------- cache
 
 
 def _cached(src: Path, cache: Path, build, encode, decode):  # type: ignore[no-untyped-def]
-    if cache.exists() and cache.stat().st_mtime >= src.stat().st_mtime:
+    # máy chỉ có index (không có file nguồn) vẫn build được
+    if cache.exists() and (not src.exists() or cache.stat().st_mtime >= src.stat().st_mtime):
         return decode(json.loads(cache.read_text(encoding="utf-8")))
     data = build(src)
     cache.parent.mkdir(parents=True, exist_ok=True)
@@ -200,8 +246,6 @@ def load_kanjidic(src: Path, cache: Path) -> dict[str, KanjiInfo]:
 
 def load_jlpt(src_dir: Path) -> dict[tuple[int, str], int]:
     """{(jmdict_seq, kana): cấp JLPT 5..1} — theo cả cách đọc (石炭 せきたん, không phải いしずみ) — từ có ở nhiều cấp lấy cấp dễ nhất (số lớn nhất). Thiếu file → lỗi."""
-    import csv
-
     out: dict[tuple[int, str], int] = {}
     for level in range(1, 6):
         path = src_dir / f"n{level}.csv"
@@ -218,3 +262,21 @@ def load_jlpt(src_dir: Path) -> dict[tuple[int, str], int]:
 
 def load_unihan_vi(src: Path, cache: Path) -> dict[str, list[str]]:
     return _cached(src, cache, build_unihan_vi_index, lambda d: d, lambda d: d)
+
+
+def _load_accent(src: Path, cache: Path, build) -> AccentIndex:  # type: ignore[no-untyped-def]
+    return _cached(
+        src,
+        cache,
+        build,
+        lambda d: {k: [[s.lemma, s.pos, s.accents] for s in v] for k, v in d.items()},
+        lambda d: {k: [AccentSense(lemma=s[0], pos=s[1], accents=s[2]) for s in v] for k, v in d.items()},
+    )
+
+
+def load_unidic_accent(src: Path, cache: Path) -> AccentIndex:
+    return _load_accent(src, cache, build_unidic_accent_index)
+
+
+def load_kanjium(src: Path, cache: Path) -> AccentIndex:
+    return _load_accent(src, cache, build_kanjium_index)

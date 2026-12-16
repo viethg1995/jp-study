@@ -14,7 +14,9 @@ import {
   conjGroupDef,
   counter,
   kanjiEntry,
+  kanjiPicture,
   kanjiStrokes,
+  pictureFile,
   numberSystem,
   radical,
   SHOP_SCHEMA_VERSION,
@@ -32,7 +34,7 @@ export type { Counter, CounterExample, CounterReading, NumberSection, NumberSyst
 export type { ConjEntry, ConjFormDef, ConjGroup, ConjGroupDef, ConjKind, ConjValue } from "./lib/schemas.ts";
 export type { PassageSentence, TranslationExercise, TranslationPassage, TranslationSentence } from "./lib/schemas.ts";
 export type { Connective, ConnectiveExample, ConnectiveFunction, ConnectiveFunctionDef } from "./lib/schemas.ts";
-export type { VocabEntry, VocabExample, VocabSense, KanjiComponent, KanjiEntry, KanjiExample, KanjiStroke, KanjiStrokes, Radical } from "./lib/schemas.ts";
+export type { VocabEntry, VocabExample, VocabSense, KanjiComponent, KanjiEntry, KanjiExample, KanjiPicture, KanjiStroke, KanjiStrokes, Radical } from "./lib/schemas.ts";
 
 const vocabulary = defineCollection({
   loader: glob({ pattern: "lesson-*.json", base: "../data/vocabulary" }),
@@ -69,6 +71,17 @@ const radicals = defineCollection({
 const strokes = defineCollection({
   loader: file("../data/kanji/strokes.json", { parser: unwrap("strokes") }),
   schema: kanjiStrokes,
+});
+
+// Hình gợi nhớ của chữ đơn / thành phần (SVG) — khóa = chữ
+const pictures = defineCollection({
+  loader: file("../data/kanji/pictures.json", {
+    parser: (text) => {
+      const doc = pictureFile.parse(JSON.parse(text));
+      return Object.fromEntries(doc.pictures.map((p) => [p.char, p]));
+    },
+  }),
+  schema: kanjiPicture,
 });
 
 // Chia thể — 1 file, tách 3 collection: nhóm, định nghĩa thể (khóa nhóm:thể), từ (khóa vocab_id)
@@ -181,6 +194,6 @@ const shopTemplates = defineCollection({
 });
 
 export const collections = {
-  vocabulary, vocabularyN3, kanji, radicals, strokes, conjGroups, conjForms, conjEntries, numbers, soundRules, counterItems,
+  vocabulary, vocabularyN3, kanji, radicals, strokes, pictures, conjGroups, conjForms, conjEntries, numbers, soundRules, counterItems,
   translation, translationPassages, connectiveFunctions, connectives, shopItems, shopTemplates,
 };

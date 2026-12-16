@@ -19,7 +19,7 @@ sources/ ──▶ pipeline/ (Python) ──▶ data/ ──▶ web/ (Astro) ─
 | `sources/` | Dữ liệu thô: `vocabulary/`, `grammar/`, `counters/`, `kanji/`, `tracking/`; gitignored: `books/`, `audio/`, `dictionaries/`, `_archives/`, `_extracted/` (sinh bởi pipeline) |
 | `pipeline/jp_pipeline/` | `paths.py` (mọi hằng số đường dẫn), `schemas.py` (hợp đồng `data/`), `extract/`, `transform/`, `enrich/`, `validate.py`, `cli.py` |
 | `pipeline/enrichment/` | Lớp bổ sung/duyệt dữ liệu (commit) |
-| `data/` | Output chuẩn hóa: `_schema/`, `vocabulary/`, `kanji/`, `grammar/`, `counters.json`, `connectives.json` (từ nối) |
+| `data/` | Output chuẩn hóa: `_schema/`, `vocabulary/`, `kanji/`, `grammar/`, `counters.json`, `connectives.json` (từ nối), `pitch-pairs.json` (từ cùng kana khác trọng âm) |
 | `web/` | Astro + TypeScript + Preact island + Tailwind |
 | `worker/` | Cloudflare Worker chấm bài luyện dịch (giữ API key AI, server OpenAI-compatible là nhà chính, fallback Gemini → Workers AI → Claude); đọc `data/translation.json` — xem `worker/README.md` |
 | `plan/` | Kế hoạch, thiết kế, trạng thái |
@@ -64,7 +64,7 @@ Các file dưới tự nạp khi đụng file khớp `paths:`. Nếu task chạm
 | Khi làm việc với | Đọc |
 |---|---|
 | Trích PDF, route, ai_queue | `.claude/rules/pdf-extract.md` |
-| Kanji/Hán-Việt/từ loại từ vựng, file `_decisions/` | `.claude/rules/vocab-enrichment.md` |
+| Kanji/Hán-Việt/từ loại/trọng âm từ vựng, file `_decisions/` | `.claude/rules/vocab-enrichment.md` |
 | Câu ví dụ, cú pháp ruby `{漢字\|かな}` | `.claude/rules/vocab-examples.md` |
 | `data/kanji/`, bộ thủ | `.claude/rules/kanji.md` |
 | Dữ liệu N3 (zip, parser theo bố cục, `data/vocabulary/n3/`) | `.claude/rules/n3.md` |

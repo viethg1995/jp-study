@@ -134,6 +134,15 @@ def cmd_build(_: argparse.Namespace) -> int:
           f"| chữ Hán nhiều âm: {len(report.han_viet_conflicts)}")
     print(f"  chi tiết  : {(paths.ENRICH_VOCAB_AUTO / 'build-report.json').relative_to(paths.ROOT)}")
     n3_entries, n3_kanji, n3_places = _build_n3(entries)
+    try:
+        entries, n3_entries = _attach_pitch(entries, n3_entries)
+    except ValueError as ex:
+        print(f"TRỌNG ÂM FAIL — {ex}")
+        return 1
+    if not n3_entries:  # có N3 thì nhánh dưới ghi lại cả hai sách
+        for lesson in by_lesson:
+            doc = VocabLesson(lesson=lesson, entries=[e for e in entries if e.lesson == lesson])
+            _write_json(paths.OUT_VOCABULARY / f"lesson-{lesson:02d}.json", doc.model_dump(mode="json"))
     if n3_entries:
         from jp_pipeline.transform.vocab_build import cross_link_books
 
@@ -153,6 +162,39 @@ def cmd_build(_: argparse.Namespace) -> int:
     rc = rc or _build_shop(entries)
     rc = rc or _build_connectives(entries + n3_entries)
     return rc or _build_translation()
+
+
+def _load_accent_layers() -> tuple[dict, dict]:  # type: ignore[type-arg]
+    """(enrichment/accent/_auto/, overrides.txt) — sai định dạng → ValueError."""
+    from jp_pipeline.transform.accent import AutoAccent, parse_accent_overrides
+
+    autos = {
+        a.id: a
+        for f in sorted(paths.ENRICH_ACCENT_AUTO.glob("*lesson-*.json"))
+        for a in (AutoAccent.model_validate(r) for r in _read_json(f))  # type: ignore[union-attr]
+    }
+    text = paths.ENRICH_ACCENT_OVERRIDES.read_text(encoding="utf-8") if paths.ENRICH_ACCENT_OVERRIDES.exists() else ""
+    return autos, parse_accent_overrides(text)
+
+
+def _attach_pitch(minna: list, n3: list) -> tuple[list, list]:  # type: ignore[type-arg]
+    """Gắn trọng âm vào từ vựng hai sách + ghi data/pitch-pairs.json. Lỗi override → ValueError."""
+    from jp_pipeline.schemas import PitchPairFile
+    from jp_pipeline.transform.accent import attach_pitch, build_pairs
+
+    autos, overrides = _load_accent_layers()
+    if not n3:  # máy thiếu dữ liệu N3 đã phân tích: bỏ qua override của N3, không coi là id sai
+        overrides = {k: v for k, v in overrides.items() if not k.startswith("n3-")}
+    entries, errors, stale = attach_pitch([*minna, *n3], autos, overrides)
+    if errors:
+        raise ValueError("\n  - ".join(errors))
+    pairs = build_pairs(entries)
+    _write_json(paths.OUT_PITCH_PAIRS, PitchPairFile(pairs=pairs).model_dump(mode="json"))
+    _write_json(paths.DATA_SCHEMA / "pitch-pairs.schema.json", PitchPairFile.model_json_schema())
+    have = sum(1 for e in entries if e.pitch)
+    print(f"  trọng âm  : {have}/{len(entries)} từ | {len(pairs)} nhóm cùng kana khác trọng âm"
+          + (f" | {len(stale)} từ đổi kana / mới — chạy enrich-accent rồi build lại: {', '.join(stale[:8])}" if stale else ""))
+    return entries[: len(minna)], entries[len(minna):]
 
 
 def _build_conjugation(vocab: list) -> int:  # type: ignore[type-arg]
@@ -635,10 +677,36 @@ def _radical_parts(kanji: list, svgs: dict[str, str], radicals: list):  # type: 
     return kanji, report
 
 
+def _component_files():  # type: ignore[no-untyped-def]
+    """enrichment/kanji/components/: splits-*.txt (tách tay) + names-*.txt (tên bổ sung); file sau ghi đè."""
+    from jp_pipeline.transform.kanji_strokes import parse_component_names, parse_component_splits
+
+    d = paths.ENRICH_KANJI / "components"
+    splits: dict = {}
+    names: dict = {}
+    for f in sorted(d.glob("splits-*.txt")):
+        splits.update(parse_component_splits(f.read_text(encoding="utf-8"), f.name))
+    for f in sorted(d.glob("names-*.txt")):
+        names.update(parse_component_names(f.read_text(encoding="utf-8"), f.name))
+    return splits, names
+
+
+def _build_pictures() -> None:
+    """enrichment/kanji/pictures/<chữ>.svg → data/kanji/pictures.json."""
+    from jp_pipeline.schemas import PictureFile
+    from jp_pipeline.transform.kanji_pictures import parse_picture
+
+    pics = [parse_picture(f.stem, f.read_text(encoding="utf-8"))
+            for f in sorted((paths.ENRICH_KANJI / "pictures").glob("*.svg"))]
+    _write_json(paths.OUT_KANJI / "pictures.json", PictureFile(pictures=pics).model_dump(mode="json"))
+    _write_json(paths.DATA_SCHEMA / "pictures.schema.json", PictureFile.model_json_schema())
+    print(f"  hình gợi nhớ: {len(pics)} {''.join(p.char for p in pics)}")
+
+
 def _build_strokes(kanji: list, radicals: list, svgs: dict[str, str], version: str) -> int:  # type: ignore[type-arg]
     """KanjiVG (đã đọc) → data/kanji/strokes.json (chỉ các chữ trong kanji.json) + báo cáo lệch số nét."""
     from jp_pipeline.schemas import StrokeFile
-    from jp_pipeline.transform.kanji_strokes import build_strokes
+    from jp_pipeline.transform.kanji_strokes import build_strokes, missing_in_story
 
     # Tên thành phần: chữ trong bộ Kanji (âm HV + nghĩa đầu) trước, bảng 214 bộ thủ sau
     def short(m: str | None) -> str | None:
@@ -659,7 +727,8 @@ def _build_strokes(kanji: list, radicals: list, svgs: dict[str, str], version: s
     for k in kanji:
         if k.han_viet or k.meaning_vi:
             names[k.char] = (k.han_viet[0] if k.han_viet else names.get(k.char, (None, None))[0], short(k.meaning_vi))
-    strokes, rep = build_strokes(kanji, svgs, names)
+    splits, extra = _component_files()
+    strokes, rep = build_strokes(kanji, svgs, names, splits, extra)
     _write_json(paths.OUT_KANJI / "strokes.json", StrokeFile(
         source=f"KanjiVG {version} — Ulrich Apel, https://kanjivg.tagaini.net",
         license="CC BY-SA 3.0",
@@ -670,6 +739,15 @@ def _build_strokes(kanji: list, radicals: list, svgs: dict[str, str], version: s
     print(f"OK — nét viết KanjiVG {version}: {rep.total}/{len(kanji)} chữ | thiếu {len(rep.missing)} "
           f"{''.join(rep.missing)} | lệch số nét với KANJIDIC2: {len(rep.count_mismatch)} "
           f"{' '.join(f'{c}{a}/{b}' for c, (a, b) in rep.count_mismatch.items())}")
+    _build_pictures()
+    course = {k.char: k for k in kanji}
+    unnamed = sorted({c.char for s in strokes if s.char in course for c in s.components
+                      if not (c.name_vi or c.meaning_vi)})
+    lack = {s.char: m for s in strokes if s.char in course and course[s.char].story
+            and (m := missing_in_story(course[s.char].story, s.components))}
+    print(f"  thành phần: {sum(1 for s in strokes if s.char in course and s.components)}/{len(course)} chữ "
+          f"| chưa có tên: {len(unnamed)} {''.join(unnamed)} | mẹo nhớ bỏ sót thành phần: {len(lack)} "
+          f"{' '.join(f'{c}:{chr(44).join(m)}' for c, m in list(lack.items())[:40])}")
     return 0
 
 
@@ -978,6 +1056,94 @@ def cmd_enrich_vocab(_: argparse.Namespace) -> int:
     print(f"  cờ        : {dict(flags)}")
     print(f"  cần duyệt : {len(review)} mục → _auto/review.json")
     return 0
+
+
+def cmd_enrich_accent(_: argparse.Namespace) -> int:
+    """data/vocabulary + UniDic/Kanjium → pipeline/enrichment/accent/_auto/."""
+    from collections import Counter
+
+    from jp_pipeline.dictionaries import load_kanjium, load_unidic_accent
+    from jp_pipeline.schemas import ConjugationFile, VocabLesson
+    from jp_pipeline.transform.accent import NEEDS_REVIEW, accent_for, worst
+    from jp_pipeline.transform.examples import parse_ruby, surface
+
+    for p in (paths.DICT_UNIDIC, paths.DICT_KANJIUM):
+        if not p.exists():
+            print(f"Thiếu từ điển: {p.relative_to(paths.ROOT)} — xem docstring dictionaries.py")
+            return 1
+    print("Đọc từ điển trọng âm…", flush=True)
+    unidic = load_unidic_accent(paths.DICT_UNIDIC, paths.DICT_INDEX / "unidic-accent-v1.json")
+    kanjium = load_kanjium(paths.DICT_KANJIUM, paths.DICT_INDEX / "kanjium-v1.json")
+
+    conj = ConjugationFile.model_validate(_read_json(paths.OUT_CONJUGATION))
+    dict_forms = {
+        vid: (surface(parse_ruby(f.ruby, targets=0)), f.kana)
+        for c in conj.entries
+        for f in c.forms
+        if f.form == "dict"
+        for vid in (c.vocab_id, *c.aliases)
+    }
+
+    files = [
+        *((p, p.name) for p in sorted(paths.OUT_VOCABULARY.glob("lesson-*.json"))),
+        *((p, f"n3-{p.name}") for p in sorted(paths.OUT_VOCAB_N3.glob("lesson-*.json"))),
+    ]
+    stats: dict[str, Counter[str]] = {"minna": Counter(), "n3": Counter()}
+    review: list[dict[str, object]] = []
+    for path, out_name in files:
+        lesson = VocabLesson.model_validate(_read_json(path))
+        rows = []
+        for e in lesson.entries:
+            is_masu = e.kana.endswith("ます")
+            auto = accent_for(e, dict_forms.get(e.id) if is_masu else None, unidic, kanjium)
+            rows.append(auto.model_dump(exclude_defaults=True))
+            status = worst(auto)
+            stats[e.book][status] += 1
+            if status in NEEDS_REVIEW:
+                review.append({**rows[-1], "status": status, "meaning_vi": e.meaning_vi, "pos": e.pos.code})
+        _write_json(paths.ENRICH_ACCENT_AUTO / out_name, rows)
+    _write_json(paths.ENRICH_ACCENT_AUTO / "review.json", review)
+
+    print(f"\n{'':10}{'Minna':>8}{'N3':>8}{'Tổng':>8}")
+    for s in ("agree", "single", "conflict", "ambiguous", "affix", "missing", "skipped"):
+        a, b = stats["minna"][s], stats["n3"][s]
+        print(f"{s:10}{a:>8}{b:>8}{a + b:>8}")
+    print(f"cần duyệt: {len(review)} mục → {(paths.ENRICH_ACCENT_AUTO / 'review.json').relative_to(paths.ROOT)}")
+    return 0
+
+
+def cmd_check_accent(args: argparse.Namespace) -> int:
+    """Trọng âm từ thiếu / lệch nguồn (W) và lỗi override, _auto/ cũ (E). Chỉ đọc."""
+    from jp_pipeline.schemas import VocabLesson
+    from jp_pipeline.transform.accent import attach_pitch, worst
+
+    try:
+        autos, overrides = _load_accent_layers()
+    except ValueError as ex:
+        print(f"E {ex}")
+        return 1
+    files = [*sorted(paths.OUT_VOCABULARY.glob("lesson-*.json")), *sorted(paths.OUT_VOCAB_N3.glob("lesson-*.json"))]
+    entries = [e for f in files for e in VocabLesson.model_validate(_read_json(f)).entries]
+    fresh, errors, stale = attach_pitch(entries, autos, overrides)
+    errors += [f"{i}: kana khác _auto/ — chạy enrich-accent rồi build" for i in stale]
+    errors += [f"{a.id}: data/ chưa khớp enrichment/accent — chạy build" for a, b in zip(entries, fresh, strict=True)
+               if a.pitch != b.pitch and a.id not in stale]
+    counts: dict[str, int] = {}
+    rows: list[str] = []
+    for e in fresh:
+        if (args.book != "all" and e.book != args.book) or (args.lesson and e.lesson != args.lesson) or e.id in stale:
+            continue
+        status: str = worst(autos[e.id])
+        if e.id in overrides:
+            status = f"duyệt-{overrides[e.id].by}"
+        counts[status] = counts.get(status, 0) + 1
+        if status in ("conflict", "ambiguous", "missing") or (args.single and status == "single"):
+            main = autos[e.id].dict_form or autos[e.id].items[0]
+            rows.append(f"W {status:10} {e.id:10} {e.kanji or e.kana}（{e.kana}） {e.meaning_vi[:40]}"
+                        f" | UniDic {main.unidic} Kanjium {main.kanjium} {' '.join(main.candidates)}")
+    print("\n".join([*(f"E {x}" for x in errors), *rows]))
+    print(f"{counts} | lỗi {len(errors)} | chờ duyệt {len(rows)}")
+    return 1 if errors else 0
 
 
 def cmd_apply_vocab_review(args: argparse.Namespace) -> int:
@@ -1630,10 +1796,11 @@ def cmd_check_passages(args: argparse.Namespace) -> int:
 def cmd_build_audio(args: argparse.Namespace) -> int:
     """data/vocabulary → data/audio/vocab/<id>.mp3 + manifest.json (VOICEVOX local, chỉ sinh mục đổi hash)."""
     from jp_pipeline.enrich.tts import TtsError, Voicevox, wav_to_mp3
-    from jp_pipeline.schemas import AudioItem, AudioManifest, VocabLesson
+    from jp_pipeline.schemas import AudioItem, AudioManifest, PitchPairFile, VocabLesson
     from jp_pipeline.transform.audio_text import (
         TtsText,
         example_text,
+        pair_text,
         parse_overrides,
         parse_reviewed,
         same_reading,
@@ -1655,10 +1822,18 @@ def cmd_build_audio(args: argparse.Namespace) -> int:
     if unknown:
         print(f"LỖI: overrides có id không tồn tại: {unknown}")
         return 1
+    # Trọng âm sửa tự động theo từ điển (accent-audio-check --write); overrides.txt của người duyệt thắng
+    if paths.ENRICH_AUDIO_ACCENT.exists():
+        auto_acc = parse_overrides(paths.ENRICH_AUDIO_ACCENT.read_text(encoding="utf-8"))
+        overrides = {k: v for k, v in auto_acc.items() if k in valid_ids} | overrides
+    pairs = (PitchPairFile.model_validate(_read_json(paths.OUT_PITCH_PAIRS)).pairs
+             if paths.OUT_PITCH_PAIRS.exists() else [])
+    pair_targets = [pair_text(m, p.particle) for p in pairs for m in p.members]
+    valid_ids |= {t.id for t in pair_targets}
     reviewed = (parse_reviewed(paths.ENRICH_AUDIO_REVIEWED.read_text(encoding="utf-8"))
                 if paths.ENRICH_AUDIO_REVIEWED.exists() else {})
 
-    targets: list[TtsText] = []
+    targets: list[TtsText] = [] if args.lesson else list(pair_targets)
     for d in dirs[args.book]:
         for e in entries_by_dir[d]:
             if args.lesson and e.lesson != args.lesson:
@@ -1730,6 +1905,10 @@ def cmd_build_audio(args: argparse.Namespace) -> int:
             if not same_reading(q.moras, qk.moras):
                 fallbacks.append(f"  {t.id}  {t.text}: engine đọc {q.kana} ≠ {t.kana} → đọc theo kana")
                 q, mode, sent = qk, "kana-fallback", t.kana
+        elif t.text.startswith("acc:") and not same_reading(q.moras, tts.query(t.kana).moras):
+            # ép trọng âm nhưng engine đọc chữ khác kana → ép trên kana
+            sent = ":".join([*t.text.split(":")[:2], t.kana])
+            q = tts.query(sent)
         mp3 = wav_to_mp3(tts.synth(q), args.kbps)
         path_of(t.id).write_bytes(mp3)
         items[t.id] = AudioItem(id=t.id, file=f"vocab/{t.id}.mp3", text=sent, kana=t.kana,
@@ -1786,6 +1965,7 @@ def cmd_audio_review(args: argparse.Namespace) -> int:
                     continue
                 label = f"{'N3' if e.book == 'n3' else 'Minna'} {e.lesson}"
                 info[e.id] = (label, e.lesson, e.meaning_vi)
+                info[f"{e.id}-p"] = (label, e.lesson, f"{e.meaning_vi} (cặp trọng âm)")
                 for x in e.examples:
                     info[x.id] = (label, e.lesson, x.vi)
     rows = [ReviewRow(i.id, info[i.id][0], i.mode, i.text, i.kana, info[i.id][2], i.file, i.hash)
@@ -1806,6 +1986,72 @@ def cmd_audio_review(args: argparse.Namespace) -> int:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(review_html(picked, paths.OUT_AUDIO.resolve().as_uri()), encoding="utf-8")
         print(f"Trang nghe duyệt: {out}")
+    return 0
+
+
+def cmd_accent_audio_check(args: argparse.Namespace) -> int:
+    """So trọng âm VOICEVOX đang đọc với `pitch` trong data (Q4). --write: ghi bản sửa cho từ HAI từ điển khớp nhau vào
+    enrichment/audio/accent-auto.txt (build-audio đọc); từ một nguồn chỉ liệt kê để người nghe quyết."""
+    from jp_pipeline.enrich.tts import TtsError, Voicevox
+    from jp_pipeline.schemas import AudioManifest, VocabLesson
+    from jp_pipeline.transform.accent import split_moras
+    from jp_pipeline.transform.audio_text import ReviewRow, clean, parse_overrides, review_html, voice_accent_ok
+
+    manifest = {i.id: i for i in AudioManifest.model_validate(_read_json(paths.OUT_AUDIO_MANIFEST)).items}
+    old = (parse_overrides(paths.ENRICH_AUDIO_ACCENT.read_text(encoding="utf-8"))
+           if paths.ENRICH_AUDIO_ACCENT.exists() else {})
+    files = [*sorted(paths.OUT_VOCABULARY.glob("lesson-*.json")), *sorted(paths.OUT_VOCAB_N3.glob("lesson-*.json"))]
+    tts = Voicevox(args.url, args.speaker, 0.95)
+    ok = 0
+    fixes: dict[str, str] = dict(old)  # bản sửa cũ giữ nguyên: audio đã sinh theo nó nên so lại sẽ khớp
+    rows: list[ReviewRow] = []
+    split: list[str] = []
+    try:
+        for f in files:
+            for e in VocabLesson.model_validate(_read_json(f)).entries:
+                it = manifest.get(e.id)
+                if it is None or e.pitch is None or len(e.pitch.items) != 1 or it.text.startswith("aq:"):
+                    continue
+                p = e.pitch.items[0]
+                if p.kana != clean(e.kana).replace(" ", ""):
+                    continue
+                n = len(split_moras(p.kana))
+                phrases = tts.query(it.text).raw["accent_phrases"]
+                said = [int(x["accent"]) for x in phrases]  # type: ignore[attr-defined]
+                if len(said) == 1 and voice_accent_ok(said[0], n, [*p.accents, *p.also]):
+                    ok += 1
+                    continue
+                if len(said) > 1:
+                    split.append(e.id)
+                note = f"engine {said}, từ điển {p.accents} ({p.source})"
+                # 'rule' = thể ます, quy tắc chắc chắn; hai nguồn khớp → sửa tự động
+                if p.source in ("unidic+kanjium", "rule", "user") and e.id not in old:
+                    base = it.text if it.mode == "text" else it.kana
+                    fixes[e.id] = f"acc:{p.accents[0]}:{base}|{note}"
+                else:
+                    rows.append(ReviewRow(e.id, f"{e.book} {e.lesson}", it.mode, it.text, it.kana,
+                                          f"{e.meaning_vi} — {note}", it.file, it.hash))
+    except TtsError as ex:
+        print(f"LỖI: {ex}")
+        return 1
+    new = {k: v for k, v in fixes.items() if k not in old}
+    print(f"khớp {ok} | sửa tự động {len(new)} mới + {len(old)} cũ | cần người nghe {len(rows)} | engine tách cụm {len(split)}")
+    for k, v in list(new.items())[:60]:
+        print(f"  sửa {k} {v}")
+    for r in rows:
+        print(f"  nghe {r.id} {r.text}  {r.meaning}")
+    if args.write and new:
+        head = ("# SINH TỰ ĐỘNG bởi accent-audio-check --write (plan/trong-am Q4) — ép trọng âm theo từ điển.\n"
+                "# id|acc:<kiểu nhấn>:<văn bản>|lý do. Muốn khác: ghi id đó vào overrides.txt (file này bị lấn át).\n")
+        prev = [ln for ln in paths.ENRICH_AUDIO_ACCENT.read_text(encoding="utf-8").splitlines()
+                if ln and not ln.startswith("#")] if old else []
+        lines = sorted([*prev, *(f"{k}|{v}" for k, v in new.items())])
+        paths.ENRICH_AUDIO_ACCENT.write_text(head + "\n".join(lines) + "\n", encoding="utf-8")
+    if args.html:
+        out = Path(args.html)
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(review_html(rows, paths.OUT_AUDIO.resolve().as_uri()), encoding="utf-8")
+        print(f"Trang nghe: {out}")
     return 0
 
 
@@ -1864,6 +2110,15 @@ def main() -> int:
 
     p = sub.add_parser("enrich-vocab", help="Bổ sung kanji/Hán-Việt/ID cho từ vựng (0 token)")
     p.set_defaults(func=cmd_enrich_vocab)
+
+    p = sub.add_parser("enrich-accent", help="Ghép trọng âm UniDic + Kanjium cho từ vựng (0 token)")
+    p.set_defaults(func=cmd_enrich_accent)
+
+    p = sub.add_parser("check-accent", help="Trọng âm: từ thiếu / lệch nguồn, lỗi override (chỉ đọc)")
+    p.add_argument("--book", choices=["minna", "n3", "all"], default="all")
+    p.add_argument("--lesson", type=int)
+    p.add_argument("--single", action="store_true", help="In cả từ chỉ một nguồn có")
+    p.set_defaults(func=cmd_check_accent)
 
     p = sub.add_parser("apply-vocab-review", help="Áp file quyết định duyệt vào enrichment/vocabulary/")
     p.add_argument("file", help="File quyết định: LL-NNN|kanji|han_viet|ghi chú")
@@ -1956,6 +2211,13 @@ def main() -> int:
     p.add_argument("--limit", type=int, default=30, help="Số dòng in ra màn hình")
     p.add_argument("--html", help="Ghi trang nghe duyệt ra file này (ngoài repo, vd thư mục tạm)")
     p.set_defaults(func=cmd_audio_review)
+
+    p = sub.add_parser("accent-audio-check", help="So trọng âm VOICEVOX với từ điển; --write: sửa từ hai nguồn khớp")
+    p.add_argument("--write", action="store_true", help="Ghi bản sửa vào enrichment/audio/accent-auto.txt")
+    p.add_argument("--html", help="Ghi trang nghe các từ cần người quyết (ngoài repo)")
+    p.add_argument("--url", default="http://127.0.0.1:50021")
+    p.add_argument("--speaker", type=int, default=30)
+    p.set_defaults(func=cmd_accent_audio_check)
 
     p = sub.add_parser("check-examples", help="Kiểm tra câu ví dụ (cú pháp, furigana, phạm vi bài)")
     p.add_argument("--lesson", type=int)

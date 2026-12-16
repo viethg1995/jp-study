@@ -1,6 +1,7 @@
 // Hằng số + tiện ích SEO dùng chung (Base.astro và các trang tự soạn description).
 
-export const SITE_NAME = "日本語 · Học tiếng Nhật";
+/** Tên thương hiệu: logo chữ ở header, đuôi <title>, og:site_name, tên site trên Google (JSON-LD). */
+export const SITE_NAME = "Lu-JP";
 export const SITE_TAGLINE = "Học tiếng Nhật N5–N3 cho người Việt";
 export const DEFAULT_DESCRIPTION =
   "Học tiếng Nhật miễn phí cho người Việt theo giáo trình みんなの日本語 N5–N4 và N3: từ vựng có ví dụ, Kanji (âm Hán-Việt, On/Kun, thứ tự nét), chia thể động từ – tính từ, trợ số từ và cách đếm.";

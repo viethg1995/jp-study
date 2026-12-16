@@ -51,7 +51,8 @@ const partOptions = [
   { id: "part-unknown", label: `Chưa thuộc (${entries.length})` },
 ];
 
-const toggles = [
+const toggles: { id: string; label: string; on?: boolean }[] = [
+  { id: "toggle-pitch", label: "Trọng âm", on: true }, // lưu jp:pitch:show (lib/pitch-toggle.ts)
   { id: "toggle-furigana", label: "Ẩn furigana" },
   { id: "toggle-vocab-reading", label: "Hiện furigana từ vựng" }, // chỉ dùng được khi đang Ẩn furigana
   { id: "toggle-vi", label: "Che bản dịch (rê chuột để xem)" },
@@ -128,11 +129,12 @@ const description = clip(
     {
       toggles.map((t) => (
         <label class="flex cursor-pointer items-center gap-2 has-disabled:cursor-not-allowed has-disabled:opacity-50">
-          <input type="checkbox" id={t.id} class="accent-primary" />
+          <input type="checkbox" id={t.id} class="accent-primary" checked={t.on} />
           {t.label}
         </label>
       ))
     }
+    <a href={`${base}/vocabulary/trong-am/`} class="text-primary underline-offset-2 hover:underline" data-pitch-help>Cách đọc trọng âm</a>
   </fieldset>
 
   <div class="word-list mt-4 grid gap-3 md:grid-cols-2" data-lesson={`${route}/${n}`}>
@@ -155,4 +157,9 @@ const description = clip(
 <script>
   // Lưới / Từng thẻ, thứ tự, học theo phần, vuốt, "Đã thuộc": script dùng chung ở ui/card-deck.ts
   import "../ui/card-deck";
+  import { setLastLesson } from "../../lib/last-lesson";
+
+  // Ghi bài đang mở → nút "Học tiếp" ở trang chủ
+  const lesson = document.querySelector<HTMLElement>(".word-list[data-lesson]")?.dataset.lesson;
+  if (lesson) setLastLesson(lesson);
 </script>

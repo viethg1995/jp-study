@@ -1,0 +1,805 @@
+[
+  {
+    "id": "n3-151",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "ぶつける",
+        "status": "single",
+        "unidic": [
+          0
+        ],
+        "word": "ぶつける"
+      }
+    ]
+  },
+  {
+    "id": "n3-152",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "こぼれる",
+        "status": "single",
+        "unidic": [
+          3
+        ],
+        "word": "こぼれる"
+      }
+    ]
+  },
+  {
+    "id": "n3-153",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "こぼす",
+        "status": "single",
+        "unidic": [
+          2
+        ],
+        "word": "こぼす"
+      }
+    ]
+  },
+  {
+    "id": "n3-154",
+    "items": [
+      {
+        "accents": [],
+        "candidates": [
+          "吹く[1,2]",
+          "拭く[0]",
+          "葺く[0,1,2]"
+        ],
+        "kana": "ふく",
+        "status": "ambiguous",
+        "unidic": [
+          1,
+          2,
+          0
+        ],
+        "word": "ふく"
+      }
+    ]
+  },
+  {
+    "id": "n3-155",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "かたづく",
+        "kanjium": [
+          3
+        ],
+        "status": "agree",
+        "unidic": [
+          3
+        ],
+        "word": "片付く"
+      }
+    ]
+  },
+  {
+    "id": "n3-156",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "かたづける",
+        "kanjium": [
+          4
+        ],
+        "status": "agree",
+        "unidic": [
+          4
+        ],
+        "word": "片付ける"
+      }
+    ]
+  },
+  {
+    "id": "n3-157",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "つつむ",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "包む"
+      }
+    ]
+  },
+  {
+    "id": "n3-158",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "はる",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "張る"
+      }
+    ]
+  },
+  {
+    "id": "n3-159",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "たりる",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "足りる"
+      }
+    ]
+  },
+  {
+    "id": "n3-160",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "のこる",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "残る"
+      }
+    ]
+  },
+  {
+    "id": "n3-161",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "のこす",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "残す"
+      }
+    ]
+  },
+  {
+    "id": "n3-162",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "くさる",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "腐る"
+      }
+    ]
+  },
+  {
+    "id": "n3-163",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "むける",
+        "status": "single",
+        "unidic": [
+          0
+        ],
+        "word": "むける"
+      }
+    ]
+  },
+  {
+    "id": "n3-164",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "むく",
+        "status": "single",
+        "unidic": [
+          0
+        ],
+        "word": "むく"
+      }
+    ]
+  },
+  {
+    "id": "n3-165",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "すべる",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "滑る"
+      }
+    ]
+  },
+  {
+    "id": "n3-166",
+    "items": [
+      {
+        "accents": [
+          2,
+          0
+        ],
+        "kana": "つもる",
+        "kanjium": [
+          2,
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          2,
+          0
+        ],
+        "word": "積もる"
+      }
+    ]
+  },
+  {
+    "id": "n3-167",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "つむ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "積む"
+      }
+    ]
+  },
+  {
+    "id": "n3-168",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "あく",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "空く"
+      }
+    ]
+  },
+  {
+    "id": "n3-169",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "あける",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "空ける"
+      }
+    ]
+  },
+  {
+    "id": "n3-170",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "さがる",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "下がる"
+      }
+    ]
+  },
+  {
+    "id": "n3-171",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "さげる",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "下げる"
+      }
+    ]
+  },
+  {
+    "id": "n3-172",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "ひえる",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "冷える"
+      }
+    ]
+  },
+  {
+    "id": "n3-173",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "ひやす",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "冷やす"
+      }
+    ]
+  },
+  {
+    "id": "n3-174",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "さめる",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "冷める"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        2
+      ],
+      "kana": "さます",
+      "kanjium": [
+        2
+      ],
+      "status": "agree",
+      "unidic": [
+        2
+      ],
+      "word": "冷ます"
+    },
+    "id": "n3-175",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "さます",
+        "status": "rule",
+        "word": "冷ます"
+      }
+    ]
+  },
+  {
+    "id": "n3-176",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "もえる",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "燃える"
+      }
+    ]
+  },
+  {
+    "id": "n3-177",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "もやす",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "燃やす"
+      }
+    ]
+  },
+  {
+    "id": "n3-178",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "わく",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "沸く"
+      }
+    ]
+  },
+  {
+    "id": "n3-179",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "なる",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "鳴る"
+      }
+    ]
+  },
+  {
+    "id": "n3-180",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "かざり",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "飾り"
+      }
+    ]
+  },
+  {
+    "id": "n3-181",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "かんがえ",
+        "kanjium": [
+          3
+        ],
+        "status": "agree",
+        "unidic": [
+          3
+        ],
+        "word": "考え"
+      }
+    ]
+  },
+  {
+    "id": "n3-182",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "かたづけ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "片付け"
+      }
+    ]
+  },
+  {
+    "id": "n3-183",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "はたらき",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "働き"
+      }
+    ]
+  },
+  {
+    "id": "n3-184",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "きまり",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "決まり"
+      }
+    ]
+  },
+  {
+    "id": "n3-185",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "しらせ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "知らせ"
+      }
+    ]
+  },
+  {
+    "id": "n3-186",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "つかれ",
+        "kanjium": [
+          3
+        ],
+        "status": "agree",
+        "unidic": [
+          3
+        ],
+        "word": "疲れ"
+      }
+    ]
+  },
+  {
+    "id": "n3-187",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "つづき",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "続き"
+      }
+    ]
+  },
+  {
+    "id": "n3-188",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "くれ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "暮れ"
+      }
+    ]
+  },
+  {
+    "id": "n3-189",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "おくれ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "遅れ"
+      }
+    ]
+  },
+  {
+    "id": "n3-190",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "おわり",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "終わり"
+      }
+    ]
+  },
+  {
+    "id": "n3-191",
+    "items": [
+      {
+        "accents": [
+          3,
+          4
+        ],
+        "kana": "たのしみ",
+        "kanjium": [
+          3,
+          4
+        ],
+        "status": "agree",
+        "unidic": [
+          3,
+          4,
+          0
+        ],
+        "word": "楽しみ"
+      }
+    ]
+  },
+  {
+    "id": "n3-192",
+    "items": [
+      {
+        "accents": [
+          0,
+          4
+        ],
+        "kana": "おどろき",
+        "kanjium": [
+          0,
+          4
+        ],
+        "status": "agree",
+        "unidic": [
+          0,
+          4
+        ],
+        "word": "驚き"
+      }
+    ]
+  }
+]

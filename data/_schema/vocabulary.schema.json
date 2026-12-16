@@ -21,6 +21,101 @@
       "title": "PartOfSpeech",
       "type": "object"
     },
+    "Pitch": {
+      "additionalProperties": false,
+      "properties": {
+        "dict_form": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/PitchItem"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Động từ thể ます: trọng âm thể từ điển"
+        },
+        "items": {
+          "description": "Từ như thẻ hiện: thường 1; 'おっと/しゅじん' → 2",
+          "items": {
+            "$ref": "#/$defs/PitchItem"
+          },
+          "minItems": 1,
+          "title": "Items",
+          "type": "array"
+        },
+        "review": {
+          "enum": [
+            "auto",
+            "ai",
+            "user"
+          ],
+          "title": "Review",
+          "type": "string"
+        }
+      },
+      "required": [
+        "items",
+        "review"
+      ],
+      "title": "Pitch",
+      "type": "object"
+    },
+    "PitchItem": {
+      "additionalProperties": false,
+      "properties": {
+        "accents": {
+          "description": "Kiểu nhấn [n]: mora cuối còn cao giọng, 0 = không hạ; phổ biến trước",
+          "items": {
+            "type": "integer"
+          },
+          "minItems": 1,
+          "title": "Accents",
+          "type": "array"
+        },
+        "also": {
+          "default": [],
+          "description": "Kiểu chỉ một nguồn ghi — không hiện, nhưng quiz không được coi là sai",
+          "items": {
+            "type": "integer"
+          },
+          "title": "Also",
+          "type": "array"
+        },
+        "kana": {
+          "description": "Cách đọc của phần mang trọng âm (đã bỏ ～, dấu câu)",
+          "minLength": 1,
+          "title": "Kana",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "unidic+kanjium",
+            "unidic",
+            "kanjium",
+            "rule",
+            "user"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "word": {
+          "description": "Chữ của phần mang trọng âm (động từ: thể từ điển, vd 食べる)",
+          "minLength": 1,
+          "title": "Word",
+          "type": "string"
+        }
+      },
+      "required": [
+        "word",
+        "kana",
+        "accents",
+        "source"
+      ],
+      "title": "PitchItem",
+      "type": "object"
+    },
     "Sense": {
       "additionalProperties": false,
       "properties": {
@@ -157,6 +252,18 @@
           "default": null,
           "description": "Trợ từ đi kèm (が, を, が/を…) — N3",
           "title": "Particle"
+        },
+        "pitch": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Pitch"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Trọng âm; null = chưa có nguồn chắc chắn"
         },
         "pos": {
           "$ref": "#/$defs/PartOfSpeech"
@@ -397,7 +504,7 @@
       "type": "integer"
     },
     "schema_version": {
-      "default": 4,
+      "default": 5,
       "title": "Schema Version",
       "type": "integer"
     }

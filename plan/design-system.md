@@ -109,6 +109,10 @@ Công tắc **Nhấn mạnh từ vựng: Kanji | Hiragana** (CSS `:has()`, khôn
 - **Flashcard (bổ sung):** ở chế độ Lưới, click một thẻ → tự chuyển sang Từng thẻ và mở đúng thẻ đó (mặt trước). Nút Trước/Sau **quay vòng trong bài** (cuối → đầu, đầu → cuối); chuyển bài dùng nút ở header. Lựa chọn **Thứ tự: Tuần tự | Ngẫu nhiên** — ngẫu nhiên xáo trộn lại mỗi lần bật, số thứ tự `n / tổng` theo thứ tự đang dùng. Phần này dùng một script nhỏ trong `LessonView.astro`; tắt JS thì Trước/Sau vẫn chạy tuần tự + quay vòng (link `#id`).
 - **Chống co giật (chế độ Từng thẻ):** thẻ có chiều cao cố định `clamp(24rem, 62vh, 34rem)`; nội dung mặt sau dài thì cuộn bên trong thẻ. Khi có JS, thẻ đang xem đánh dấu bằng `.is-current` và URL đổi qua `history.pushState` (không cuộn trang); `:target` chỉ dùng khi tắt JS. Nút Back/Forward vẫn chuyển thẻ (sự kiện `popstate`).
 
+- **Trang chủ, bố cục 2026-12-16** (thay mô tả trang chủ ở trên): banner mèo (3/5) cạnh `<h1>` "Học tiếng Nhật N5–N3" + một câu giới thiệu + nút chính; nút phải nằm trong màn hình đầu (e2e `home.spec.ts`). Nút là "Bắt đầu từ Bài 1", đổi thành "Học tiếp Bài N" khi đã mở một bài (`jp:last-lesson`). Câu chào ngẫu nhiên (`lib/quotes.ts`, gồm cả 日本へ行きたい。…, là câu đầu khi tắt JS) ngay dưới banner, không khung. Phần học: thẻ lớn có link con cho mục `featured` ở `nav.ts`, các mục còn lại là thẻ nhỏ. Nền sóng chỉ phủ ~32rem, bỏ `.hero-glow`.
+
+- **Nút nổi góc phải dưới** (`layout/CornerDock.astro`): PC, máy tính bảng xếp dọc Aa · Liên hệ · Mời cà phê; điện thoại (< 40rem) gộp sau một nút "⋯" để không che nội dung, mở ra có nhãn chữ. "↑ Lên đầu" đứng riêng, điện thoại chỉ còn nút tròn "↑". e2e bấm các nút này → gọi `openDock` (`e2e/fixtures.ts`) trước.
+
 ## 8. Kanji
 
 - `/kanji/`: lưới ô chữ (chữ 3xl + Hán-Việt nhỏ), nhóm **N5 / N4** theo bài Minna đầu tiên có chữ, **N3** theo bài sách Kanji N3 (có thể trùng chữ N5–N4), **Khác** = chữ chỉ gặp trong từ vựng N3. Nút nhảy nhanh tới từng nhóm. Logic nhóm ở `lib/kanji.ts`.

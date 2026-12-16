@@ -1,0 +1,805 @@
+[
+  {
+    "dict_form": {
+      "accents": [
+        1
+      ],
+      "kana": "ある",
+      "status": "single",
+      "unidic": [
+        1
+      ],
+      "word": "ある"
+    },
+    "id": "mn-10-001",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "あります",
+        "status": "rule",
+        "word": "あります"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "入る[0]",
+        "射る[1]",
+        "居る[0]",
+        "炒る[1]",
+        "要る[0]",
+        "鋳る[1]"
+      ],
+      "kana": "いる",
+      "status": "ambiguous",
+      "unidic": [
+        0,
+        1
+      ],
+      "word": "いる"
+    },
+    "id": "mn-10-002",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "います",
+        "status": "rule",
+        "word": "居ます"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-003",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "いろいろ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "色々"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-004",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おとこのひと",
+        "status": "missing",
+        "word": "男の人"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-005",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おんなのひと",
+        "status": "missing",
+        "word": "女の人"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-006",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "おとこのこ",
+        "kanjium": [
+          3
+        ],
+        "status": "agree",
+        "unidic": [
+          3
+        ],
+        "word": "男の子"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-007",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "おんなのこ",
+        "kanjium": [
+          3
+        ],
+        "status": "agree",
+        "unidic": [
+          3
+        ],
+        "word": "女の子"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-008",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "いぬ",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "犬"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-009",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ねこ",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "猫"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-010",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "パンダ",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "パンダ"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-011",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ぞう",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "象"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-012",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "き",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "木"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-013",
+    "items": [
+      {
+        "accents": [
+          2,
+          0
+        ],
+        "kana": "もの",
+        "kanjium": [
+          2,
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          2,
+          0
+        ],
+        "word": "物"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-014",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "でんち",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "電池"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-015",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "はこ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "箱"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-016",
+    "items": [
+      {
+        "accents": [
+          1,
+          2
+        ],
+        "kana": "スイッチ",
+        "kanjium": [
+          2,
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1,
+          2
+        ],
+        "word": "スイッチ"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-017",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "れいぞうこ",
+        "kanjium": [
+          3
+        ],
+        "status": "single",
+        "word": "冷蔵庫"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-018",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "テーブル",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "テーブル"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-019",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ベッド",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "ベッド"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-020",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "たな",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "棚"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-021",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ドア",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "ドア"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-022",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "まど",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "窓"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-023",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ポスト",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "ポスト"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-024",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ビル",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "ビル"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-025",
+    "items": [
+      {
+        "accents": [],
+        "kana": "ATM",
+        "status": "skipped",
+        "word": "ATM"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-026",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "コンビニ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "コンビニ"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-027",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "こうえん",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "公園"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-028",
+    "items": [
+      {
+        "accents": [
+          3,
+          0
+        ],
+        "kana": "きっさてん",
+        "kanjium": [
+          3,
+          0
+        ],
+        "status": "single",
+        "word": "喫茶店"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-029",
+    "items": [
+      {
+        "accents": [],
+        "kana": "や",
+        "status": "affix",
+        "word": "～屋"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-030",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "のりば",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "乗り場"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-031",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "けん",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "県"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-032",
+    "items": [
+      {
+        "accents": [
+          0,
+          2
+        ],
+        "kana": "うえ",
+        "kanjium": [
+          0,
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          0,
+          2
+        ],
+        "word": "上"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-033",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "した",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "下"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-034",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "まえ",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "前"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-035",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "うしろ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "後ろ"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-036",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "みぎ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0,
+          1
+        ],
+        "word": "右"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-037",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "ひだり",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "左"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-038",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "なか",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "中"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-039",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "そと",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "外"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-040",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "となり",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "隣"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-041",
+    "items": [
+      {
+        "accents": [
+          1,
+          2
+        ],
+        "kana": "ちかく",
+        "kanjium": [
+          2,
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1,
+          2
+        ],
+        "word": "近く"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-042",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "あいだ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "間"
+      }
+    ]
+  },
+  {
+    "id": "mn-10-043",
+    "items": [
+      {
+        "accents": [],
+        "kana": "～や～ ～",
+        "status": "skipped",
+        "word": "～や～ ～"
+      }
+    ]
+  }
+]

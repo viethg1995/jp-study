@@ -14,6 +14,7 @@ export interface NavItem {
   description: string; // mô tả ngắn cho thẻ ở trang chủ
   href: string | null;
   children?: NavChild[];
+  featured?: boolean; // thẻ lớn ở trang chủ, hiện sẵn các link con
   home?: boolean; // chỉ hiện ở menu, không làm thẻ trang chủ
   extra?: boolean; // trang ngoài phần học (vd /sensei/): hiện ở menu, không làm thẻ trang chủ
 }
@@ -27,10 +28,12 @@ export const NAV: NavItem[] = [
     glyphMeaning: "語 — ngôn ngữ, từ",
     description: "Từ vựng theo bài: kanji, furigana, âm Hán-Việt, câu ví dụ, flashcard",
     href: "vocabulary/",
+    featured: true,
     children: [
       { label: "N5 · Bài 1–25", href: "vocabulary/n5/" },
       { label: "N4 · Bài 26–50", href: "vocabulary/n4/" },
       { label: "N3 · Bài 1–14", href: "vocabulary/n3/" },
+      { label: "Trọng âm", href: "vocabulary/trong-am/" },
       { label: "Luyện tập", href: "vocabulary/quiz/" },
       { label: "Phi thuyền chữ (game)", href: "vocabulary/phi-thuyen/" },
     ],
@@ -42,6 +45,7 @@ export const NAV: NavItem[] = [
     glyphMeaning: "字 — chữ",
     description: "Chữ Hán trong từ vựng: âm On/Kun, Hán-Việt, bộ thủ, số nét",
     href: "kanji/",
+    featured: true,
     children: [
       { label: "N5", href: "kanji/n5/" },
       { label: "N4", href: "kanji/n4/" },

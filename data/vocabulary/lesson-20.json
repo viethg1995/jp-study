@@ -24,8 +24,31 @@
       ],
       "legacy_id": "lesson20_1",
       "lesson": 20,
-      "meaning_vi": "cần [thị thực (visa)]",
+      "meaning_vi": "Cần [thị thực (visa)]",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            0
+          ],
+          "also": [],
+          "kana": "いる",
+          "source": "unidic+kanjium",
+          "word": "要る"
+        },
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "いります",
+            "source": "rule",
+            "word": "要ります"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V1",
         "label": "Động từ nhóm 1"
@@ -42,7 +65,7 @@
       "senses": [
         {
           "context": "thị thực (visa)",
-          "text": "cần"
+          "text": "Cần"
         }
       ],
       "transitivity": null,
@@ -71,8 +94,31 @@
       ],
       "legacy_id": "lesson20_2",
       "lesson": 20,
-      "meaning_vi": "tìm hiểu, điều tra, xem",
+      "meaning_vi": "Tìm hiểu, điều tra, xem",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            3
+          ],
+          "also": [],
+          "kana": "しらべる",
+          "source": "unidic+kanjium",
+          "word": "調べる"
+        },
+        "items": [
+          {
+            "accents": [
+              4
+            ],
+            "also": [],
+            "kana": "しらべます",
+            "source": "rule",
+            "word": "調べます"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V2",
         "label": "Động từ nhóm 2"
@@ -89,7 +135,7 @@
       "senses": [
         {
           "context": null,
-          "text": "tìm hiểu, điều tra, xem"
+          "text": "Tìm hiểu, điều tra, xem"
         }
       ],
       "transitivity": null,
@@ -119,8 +165,31 @@
       ],
       "legacy_id": "lesson20_3",
       "lesson": 20,
-      "meaning_vi": "sửa chữa, tu sửa",
+      "meaning_vi": "Sửa chữa, tu sửa",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            1
+          ],
+          "also": [],
+          "kana": "しゅうりする",
+          "source": "unidic+kanjium",
+          "word": "修理する"
+        },
+        "items": [
+          {
+            "accents": [
+              5
+            ],
+            "also": [],
+            "kana": "しゅうりします",
+            "source": "rule",
+            "word": "修理します"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V3",
         "label": "Động từ nhóm 3"
@@ -137,7 +206,7 @@
       "senses": [
         {
           "context": null,
-          "text": "sửa chữa, tu sửa"
+          "text": "Sửa chữa, tu sửa"
         }
       ],
       "transitivity": null,
@@ -166,8 +235,25 @@
       ],
       "legacy_id": "lesson20_4",
       "lesson": 20,
-      "meaning_vi": "tớ (cách xưng thân mật của わたし được dùng bởi nam giới)",
+      "meaning_vi": "Tớ (cách xưng thân mật của わたし được dùng bởi nam giới)",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [
+              0
+            ],
+            "kana": "ぼく",
+            "source": "unidic+kanjium",
+            "word": "僕"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -184,7 +270,7 @@
       "senses": [
         {
           "context": null,
-          "text": "tớ (cách xưng thân mật của わたし được dùng bởi nam giới)"
+          "text": "Tớ (cách xưng thân mật của わたし được dùng bởi nam giới)"
         }
       ],
       "transitivity": null,
@@ -213,8 +299,25 @@
       ],
       "legacy_id": "lesson20_5",
       "lesson": 20,
-      "meaning_vi": "cậu, bạn (cách gọi thân mật của あなた, dùng cho người ngang hàng hoặc ít tuổi hơn)",
+      "meaning_vi": "Cậu, bạn (cách gọi thân mật của あなた, dùng cho người ngang hàng hoặc ít tuổi hơn)",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [
+              0
+            ],
+            "kana": "きみ",
+            "source": "unidic",
+            "word": "君"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -231,7 +334,7 @@
       "senses": [
         {
           "context": null,
-          "text": "cậu, bạn (cách gọi thân mật của あなた, dùng cho người ngang hàng hoặc ít tuổi hơn)"
+          "text": "Cậu, bạn (cách gọi thân mật của あなた, dùng cho người ngang hàng hoặc ít tuổi hơn)"
         }
       ],
       "transitivity": null,
@@ -260,8 +363,9 @@
       ],
       "legacy_id": "lesson20_6",
       "lesson": 20,
-      "meaning_vi": "anh～, cậu～ (cách gọi thân mật dùng cho nam giới, cùng nghĩa với 「～さん」)",
+      "meaning_vi": "Anh～, cậu～ (cách gọi thân mật dùng cho nam giới, cùng nghĩa với 「～さん」)",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "Suf",
         "label": "Hậu tố"
@@ -278,7 +382,7 @@
       "senses": [
         {
           "context": null,
-          "text": "anh～, cậu～ (cách gọi thân mật dùng cho nam giới, cùng nghĩa với 「～さん」)"
+          "text": "Anh～, cậu～ (cách gọi thân mật dùng cho nam giới, cùng nghĩa với 「～さん」)"
         }
       ],
       "transitivity": null,
@@ -305,8 +409,23 @@
       "kanji_refs": [],
       "legacy_id": "lesson20_7",
       "lesson": 20,
-      "meaning_vi": "ừ (cách nói thân mật của 「はい」)",
+      "meaning_vi": "Ừ (cách nói thân mật của 「はい」)",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "うん",
+            "source": "unidic+kanjium",
+            "word": "うん"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -323,7 +442,7 @@
       "senses": [
         {
           "context": null,
-          "text": "ừ (cách nói thân mật của 「はい」)"
+          "text": "Ừ (cách nói thân mật của 「はい」)"
         }
       ],
       "transitivity": null,
@@ -350,8 +469,24 @@
       "kanji_refs": [],
       "legacy_id": "lesson20_8",
       "lesson": 20,
-      "meaning_vi": "không (cách nói thân mật của 「いいえ」)",
+      "meaning_vi": "Không (cách nói thân mật của 「いいえ」)",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0,
+              2
+            ],
+            "also": [],
+            "kana": "ううん",
+            "source": "unidic+kanjium",
+            "word": "ううん"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -368,7 +503,7 @@
       "senses": [
         {
           "context": null,
-          "text": "không (cách nói thân mật của 「いいえ」)"
+          "text": "Không (cách nói thân mật của 「いいえ」)"
         }
       ],
       "transitivity": null,
@@ -398,8 +533,23 @@
       ],
       "legacy_id": "lesson20_9",
       "lesson": 20,
-      "meaning_vi": "từ, tiếng",
+      "meaning_vi": "Từ, tiếng",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "ことば",
+            "source": "unidic+kanjium",
+            "word": "言葉"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -416,7 +566,7 @@
       "senses": [
         {
           "context": null,
-          "text": "từ, tiếng"
+          "text": "Từ, tiếng"
         }
       ],
       "transitivity": null,
@@ -448,6 +598,21 @@
       "lesson": 20,
       "meaning_vi": "Kimono (trang phục truyền thống của Nhật Bản)",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "きもの",
+            "source": "unidic+kanjium",
+            "word": "着物"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -491,8 +656,23 @@
       "kanji_refs": [],
       "legacy_id": "lesson20_11",
       "lesson": 20,
-      "meaning_vi": "thị thực, Visa",
+      "meaning_vi": "Thị thực, Visa",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "ビザ",
+            "source": "unidic+kanjium",
+            "word": "ビザ"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -509,7 +689,7 @@
       "senses": [
         {
           "context": null,
-          "text": "thị thực, Visa"
+          "text": "Thị thực, Visa"
         }
       ],
       "transitivity": null,
@@ -538,8 +718,23 @@
       ],
       "legacy_id": "lesson20_12",
       "lesson": 20,
-      "meaning_vi": "ban đầu, đầu tiên",
+      "meaning_vi": "Ban đầu, đầu tiên",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "はじめ",
+            "source": "unidic+kanjium",
+            "word": "始め"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -556,7 +751,7 @@
       "senses": [
         {
           "context": null,
-          "text": "ban đầu, đầu tiên"
+          "text": "Ban đầu, đầu tiên"
         }
       ],
       "transitivity": null,
@@ -585,8 +780,23 @@
       ],
       "legacy_id": "lesson20_13",
       "lesson": 20,
-      "meaning_vi": "kết thúc",
+      "meaning_vi": "Kết thúc",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "おわり",
+            "source": "unidic+kanjium",
+            "word": "終わり"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -605,7 +815,7 @@
       "senses": [
         {
           "context": null,
-          "text": "kết thúc"
+          "text": "Kết thúc"
         }
       ],
       "transitivity": null,
@@ -632,8 +842,23 @@
       "kanji_refs": [],
       "legacy_id": "lesson20_14",
       "lesson": 20,
-      "meaning_vi": "phía này, chỗ này (cách nói thân mật của 「こちら」)",
+      "meaning_vi": "Phía này, chỗ này (cách nói thân mật của 「こちら」)",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "こっち",
+            "source": "unidic",
+            "word": "こっち"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "Pro",
         "label": "Đại từ"
@@ -650,7 +875,7 @@
       "senses": [
         {
           "context": null,
-          "text": "phía này, chỗ này (cách nói thân mật của 「こちら」)"
+          "text": "Phía này, chỗ này (cách nói thân mật của 「こちら」)"
         }
       ],
       "transitivity": null,
@@ -677,8 +902,23 @@
       "kanji_refs": [],
       "legacy_id": "lesson20_15",
       "lesson": 20,
-      "meaning_vi": "phía đó, chỗ đó (cách nói thân mật của 「そちら」)",
+      "meaning_vi": "Phía đó, chỗ đó (cách nói thân mật của 「そちら」)",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "そっち",
+            "source": "unidic",
+            "word": "そっち"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "Pro",
         "label": "Đại từ"
@@ -695,7 +935,7 @@
       "senses": [
         {
           "context": null,
-          "text": "phía đó, chỗ đó (cách nói thân mật của 「そちら」)"
+          "text": "Phía đó, chỗ đó (cách nói thân mật của 「そちら」)"
         }
       ],
       "transitivity": null,
@@ -722,8 +962,23 @@
       "kanji_refs": [],
       "legacy_id": "lesson20_16",
       "lesson": 20,
-      "meaning_vi": "phía kia, chỗ kia (cách nói thân mật của 「あちら」)",
+      "meaning_vi": "Phía kia, chỗ kia (cách nói thân mật của 「あちら」)",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "あっち",
+            "source": "unidic",
+            "word": "あっち"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "Pro",
         "label": "Đại từ"
@@ -740,7 +995,7 @@
       "senses": [
         {
           "context": null,
-          "text": "phía kia, chỗ kia (cách nói thân mật của 「あちら」)"
+          "text": "Phía kia, chỗ kia (cách nói thân mật của 「あちら」)"
         }
       ],
       "transitivity": null,
@@ -767,8 +1022,23 @@
       "kanji_refs": [],
       "legacy_id": "lesson20_17",
       "lesson": 20,
-      "meaning_vi": "cái nào, phía nào, đâu (cách nói thân mật của 「どちら」)",
+      "meaning_vi": "Cái nào, phía nào, đâu (cách nói thân mật của 「どちら」)",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "どっち",
+            "source": "unidic",
+            "word": "どっち"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "Pro",
         "label": "Đại từ"
@@ -785,7 +1055,7 @@
       "senses": [
         {
           "context": null,
-          "text": "cái nào, phía nào, đâu (cách nói thân mật của 「どちら」)"
+          "text": "Cái nào, phía nào, đâu (cách nói thân mật của 「どちら」)"
         }
       ],
       "transitivity": null,
@@ -812,8 +1082,9 @@
       "kanji_refs": [],
       "legacy_id": "lesson20_18",
       "lesson": 20,
-      "meaning_vi": "mọi người cùng",
+      "meaning_vi": "Mọi người cùng",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "Adv",
         "label": "Trạng từ"
@@ -830,7 +1101,7 @@
       "senses": [
         {
           "context": null,
-          "text": "mọi người cùng"
+          "text": "Mọi người cùng"
         }
       ],
       "transitivity": null,
@@ -857,8 +1128,9 @@
       "kanji_refs": [],
       "legacy_id": "lesson20_19",
       "lesson": 20,
-      "meaning_vi": "nhưng (cách nói thân mật của 「が」)",
+      "meaning_vi": "Nhưng (cách nói thân mật của 「が」)",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "Suf",
         "label": "Hậu tố"
@@ -875,7 +1147,7 @@
       "senses": [
         {
           "context": null,
-          "text": "nhưng (cách nói thân mật của 「が」)"
+          "text": "Nhưng (cách nói thân mật của 「が」)"
         }
       ],
       "transitivity": null,
@@ -904,6 +1176,7 @@
       "lesson": 20,
       "meaning_vi": "(Tôi) no rồi",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -928,5 +1201,5 @@
     }
   ],
   "lesson": 20,
-  "schema_version": 4
+  "schema_version": 5
 }

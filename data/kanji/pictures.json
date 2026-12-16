@@ -1,0 +1,782 @@
+{
+  "pictures": [
+    {
+      "body": "<path class=\"s-sun w10\" d=\"M22 34L34 62M52 22L56 56M90 26C86 44 76 60 64 72\"></path><circle class=\"f-sun\" cx=\"54\" cy=\"88\" r=\"10\"></circle>",
+      "char": "⺍",
+      "label_vi": "ba tia sáng",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-wood w8\" d=\"M14 54L96 51\"></path>",
+      "char": "一",
+      "label_vi": "một que tính",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-ground w5\" d=\"M10 98H100\"></path><path class=\"s-navy w8\" d=\"M50 66L36 80L22 94M50 66L66 78L64 95\"></path><path class=\"s-red w10\" d=\"M50 64L70 44\"></path><path class=\"f-wood-light\" d=\"M54 18C70 26 66 50 50 58C32 66 10 56 12 36C14 18 36 8 54 18Z\"></path><path class=\"s-wood w3\" d=\"M54 18C70 26 66 50 50 58C32 66 10 56 12 36C14 18 36 8 54 18ZM24 32C30 26 38 24 44 26\"></path><circle class=\"f-sun\" cx=\"36\" cy=\"42\" r=\"9\"></circle><circle class=\"s-wood w3\" cx=\"36\" cy=\"42\" r=\"9\"></circle><path class=\"s-skin w5\" d=\"M70 48C78 54 74 34 60 26\"></path><circle class=\"f-skin\" cx=\"83\" cy=\"38\" r=\"10\"></circle><path class=\"f-ink\" d=\"M73 36C73 24 92 23 94 35C87 31 80 31 73 36Z\"></path>",
+      "char": "万",
+      "label_vi": "người khom lưng cõng bao tải",
+      "scene": true,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-wood w8\" d=\"M30 24L83 20M32 55L79 52M15 88L95 85\"></path>",
+      "char": "三",
+      "label_vi": "ba que tính",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-wood\" d=\"M8 10H101V22H8Z\"></path><path class=\"s-wood-light w3\" d=\"M30 11V21M56 11V21M82 11V21\"></path><path class=\"s-red w3\" d=\"M42 28L36 34M54 26V33M66 28L72 34\"></path><path class=\"f-water\" d=\"M48 60C36 42 20 42 8 54C20 56 24 66 42 72ZM60 60C72 42 88 42 101 54C88 56 84 66 66 72Z\"></path><path class=\"f-navy\" d=\"M54 40C64 48 66 66 60 80L68 98H40L48 80C42 66 44 48 54 40Z\"></path><circle class=\"f-navy\" cx=\"54\" cy=\"48\" r=\"10\"></circle><path class=\"f-sun\" d=\"M48 41L54 33L60 41Z\"></path><circle class=\"f-paper\" cx=\"50\" cy=\"48\" r=\"3\"></circle><circle class=\"f-paper\" cx=\"58\" cy=\"48\" r=\"3\"></circle><circle class=\"f-ink\" cx=\"50\" cy=\"48\" r=\"1.4\"></circle><circle class=\"f-ink\" cx=\"58\" cy=\"48\" r=\"1.4\"></circle>",
+      "char": "不",
+      "label_vi": "chim bay đụng trần nhà",
+      "scene": true,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-navy\" d=\"M4 66H24V96H4Z\"></path><path class=\"f-skin\" d=\"M22 70C34 64 44 68 54 72H84C92 72 92 82 84 82H60C54 92 36 94 22 91Z\"></path><path class=\"s-wood-light w3\" d=\"M50 80H70\"></path><path class=\"f-red\" d=\"M48 36H86V70H48Z\"></path><path class=\"f-sun\" d=\"M63 36H71V70H63ZM44 28H90V38H44Z\"></path><path class=\"s-sun w5\" d=\"M67 27C58 10 46 18 67 27C88 18 76 10 67 27\"></path><path class=\"s-leaf-dark w3\" d=\"M93 50H104M99 44L105 50L99 56\"></path>",
+      "char": "与",
+      "label_vi": "bàn tay đưa món quà",
+      "scene": true,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-ground w5\" d=\"M6 98H103\"></path><path class=\"s-navy w8\" d=\"M22 72V94M30 72V94M54 68V94M64 68V94\"></path><path class=\"s-wood w5\" d=\"M84 82V95M91 82V95\"></path><path class=\"f-leaf-dark\" d=\"M16 46H36L38 76H14Z\"></path><path class=\"f-water\" d=\"M48 38H70L72 72H46Z\"></path><path class=\"f-red\" d=\"M80 66H95L98 85H77Z\"></path><path class=\"s-skin w5\" d=\"M16 50L8 68M36 50L47 62M71 44L78 70\"></path><path class=\"s-wood w3\" d=\"M8 66V97\"></path><circle class=\"f-skin\" cx=\"26\" cy=\"35\" r=\"10\"></circle><path class=\"f-cloud\" d=\"M16 34C15 21 37 21 36 34C31 29 21 29 16 34ZM20 39H32C32 49 20 49 20 39Z\"></path><circle class=\"f-skin\" cx=\"59\" cy=\"25\" r=\"11\"></circle><path class=\"f-ink\" d=\"M48 24C47 9 71 9 70 24C64 18 54 18 48 24Z\"></path><circle class=\"f-skin\" cx=\"87\" cy=\"56\" r=\"9\"></circle><path class=\"f-ink\" d=\"M78 55C77 43 97 43 96 55C91 50 83 50 78 55Z\"></path>",
+      "char": "世",
+      "label_vi": "ba thế hệ: ông, cha, con",
+      "scene": true,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-red w10\" d=\"M22 22L88 88M86 20C70 50 46 74 20 90\"></path>",
+      "char": "乂",
+      "label_vi": "dấu chéo",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-wood w8\" d=\"M28 32L78 29M14 81L96 77\"></path>",
+      "char": "二",
+      "label_vi": "hai que tính",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-skin w10\" d=\"M42 56L34 20M52 54L51 12M63 56L70 18M72 62L88 32M38 72L16 54\"></path><path class=\"f-skin\" d=\"M34 52H74C80 66 76 80 68 88H46C38 82 32 68 34 52Z\"></path><path class=\"s-wood-light w3\" d=\"M44 66C52 72 62 72 70 66M46 76C52 80 60 80 66 76\"></path><path class=\"f-red\" d=\"M44 86H70V101H44Z\"></path>",
+      "char": "五",
+      "label_vi": "bàn tay xòe năm ngón",
+      "scene": true,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-ink\" d=\"M30 56C30 26 78 26 78 56Z\"></path><path class=\"f-red\" d=\"M30 48H78V58H30Z\"></path><path class=\"s-ink w8\" d=\"M10 62H98\"></path><circle class=\"f-red\" cx=\"54\" cy=\"28\" r=\"5\"></circle>",
+      "char": "亠",
+      "label_vi": "cái mũ",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-navy w8\" d=\"M51 52C44 68 33 80 20 88M51 52C62 66 74 78 89 88\"></path><path class=\"s-red w10\" d=\"M55 30L51 52\"></path><path class=\"s-skin w5\" d=\"M54 32C46 40 42 46 36 50M56 32C62 42 68 46 75 48\"></path><circle class=\"f-skin\" cx=\"56\" cy=\"16\" r=\"10\"></circle><path class=\"f-ink\" d=\"M46 15C46 3 66 2 67 14C60 11 53 10 46 15Z\"></path>",
+      "char": "人",
+      "label_vi": "người đang bước",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-navy w10\" d=\"M44 14C44 50 38 74 18 88M68 14V76C68 88 78 88 90 86\"></path><path class=\"s-ink w8\" d=\"M18 90H8M88 88H100\"></path>",
+      "char": "儿",
+      "label_vi": "đôi chân",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-red\" d=\"M22 102C14 90 26 84 26 72C36 78 38 86 42 80C46 74 50 76 54 68C58 76 64 74 68 80C72 86 74 78 84 72C82 84 96 90 88 102Z\"></path><path class=\"f-sun\" d=\"M36 102C32 94 40 92 42 86C48 92 52 88 54 82C58 88 62 92 68 86C70 92 76 94 74 102Z\"></path><ellipse class=\"f-leaf-dark\" cx=\"54\" cy=\"42\" rx=\"40\" ry=\"33\"></ellipse><ellipse class=\"f-wood-light\" cx=\"54\" cy=\"42\" rx=\"33\" ry=\"26\"></ellipse><path class=\"s-ink w3\" d=\"M48 18L46 32L49 44L42 64M61 18L63 32L60 44L67 64M46 34L34 28L27 30M48 46L35 50L29 58M63 34L75 28L82 30M61 46L74 50L80 58\"></path>",
+      "char": "兆",
+      "label_vi": "mai rùa nứt trên lửa",
+      "scene": true,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-leaf-dark\" d=\"M52 16L98 92H8Z\"></path><path class=\"f-ink\" d=\"M52 44L70 92H34Z\"></path><path class=\"s-skin w5\" d=\"M52 76L44 92M52 76L60 92\"></path><circle class=\"f-skin\" cx=\"52\" cy=\"66\" r=\"7\"></circle><path class=\"s-wood w3\" d=\"M52 16L34 10\"></path>",
+      "char": "入",
+      "label_vi": "người chui vào lều",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<ellipse class=\"f-skin\" cx=\"54\" cy=\"52\" rx=\"44\" ry=\"44\"></ellipse><circle class=\"f-ink\" cx=\"38\" cy=\"34\" r=\"4\"></circle><circle class=\"f-ink\" cx=\"70\" cy=\"34\" r=\"4\"></circle><path class=\"f-skin s-ground w3\" d=\"M54 38C48 50 48 54 54 54S60 54 56 50\"></path><path class=\"s-ink w10\" d=\"M44 58C34 60 26 70 18 78M64 56C74 62 82 70 91 77\"></path>",
+      "char": "八",
+      "label_vi": "hàng ria mép",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-wood w10\" d=\"M24 94V22H86V94\"></path><path class=\"s-ground w3\" d=\"M8 97H101\"></path>",
+      "char": "冂",
+      "label_vi": "khung cổng",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-wood-light s-wood w5\" d=\"M22 94V22L86 17V94\"></path><path class=\"s-wood w5\" d=\"M24 60H86\"></path><circle class=\"f-sun\" cx=\"54\" cy=\"40\" r=\"14\"></circle><path class=\"s-wood w3\" d=\"M54 33V47\"></path><ellipse class=\"f-sun\" cx=\"42\" cy=\"80\" rx=\"10\" ry=\"5\"></ellipse><ellipse class=\"f-sun\" cx=\"66\" cy=\"80\" rx=\"10\" ry=\"5\"></ellipse><ellipse class=\"f-sun\" cx=\"54\" cy=\"73\" rx=\"10\" ry=\"5\"></ellipse>",
+      "char": "円",
+      "label_vi": "đồng xu trong quầy",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-red\" d=\"M14 34C40 24 72 24 96 32L92 60C86 50 80 64 74 54C68 46 62 62 54 54C46 46 40 62 34 54C28 48 22 62 16 60Z\"></path><path class=\"s-sun w3\" d=\"M18 44C42 36 70 36 92 42\"></path>",
+      "char": "冖",
+      "label_vi": "tấm khăn phủ",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-cloud s-navy w3\" d=\"M18 24L84 14C88 44 80 66 66 80L54 70C62 54 64 44 62 32L20 36Z\"></path><path class=\"s-wood w10\" d=\"M60 76L44 94\"></path>",
+      "char": "刀",
+      "label_vi": "con dao",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-skin\" d=\"M16 90C16 60 30 44 46 46C58 30 80 34 88 52C94 70 88 92 70 94C50 96 34 92 16 90Z\"></path><path class=\"s-skin w10\" d=\"M34 60C34 44 36 32 44 22\"></path><circle class=\"f-skin\" cx=\"48\" cy=\"20\" r=\"12\"></circle><path class=\"s-wood w3\" d=\"M52 58C62 48 76 52 80 64M40 18H54\"></path>",
+      "char": "力",
+      "label_vi": "bắp tay gồng",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-skin w10\" d=\"M34 22C22 36 18 44 14 50M34 30H84C90 56 84 78 72 90L58 84\"></path><circle class=\"f-sun\" cx=\"46\" cy=\"60\" r=\"14\"></circle>",
+      "char": "勹",
+      "label_vi": "cánh tay ôm vòng",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<ellipse class=\"f-cloud\" cx=\"38\" cy=\"28\" rx=\"20\" ry=\"18\"></ellipse><ellipse class=\"f-paper\" cx=\"36\" cy=\"26\" rx=\"12\" ry=\"10\"></ellipse><path class=\"s-cloud w8\" d=\"M48 42C56 62 68 78 90 92\"></path>",
+      "char": "匕",
+      "label_vi": "cái thìa",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<rect class=\"f-leaf\" x=\"8\" y=\"8\" width=\"93\" height=\"93\" rx=\"4\"></rect><path class=\"f-cloud\" d=\"M44 8H64V101H44ZM8 38H101V60H8Z\"></path><path class=\"s-paper w3\" d=\"M54 12V22M54 28V36M54 64V74M54 82V94M12 49H24M30 49H40M68 49H78M84 49H96\"></path>",
+      "char": "十",
+      "label_vi": "ngã tư đường",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-navy w10\" d=\"M46 60L74 68L40 88\"></path><path class=\"f-red\" d=\"M38 34H62L56 66H36Z\"></path><path class=\"s-skin w5\" d=\"M54 42L74 54\"></path><circle class=\"f-skin\" cx=\"50\" cy=\"20\" r=\"12\"></circle><path class=\"f-ink\" d=\"M38 20C38 5 62 5 62 19C56.0 14.0 44.0 14.0 38 20Z\"></path><path class=\"s-ground w3\" d=\"M14 97H96\"></path>",
+      "char": "卩",
+      "label_vi": "người quỳ gối",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-cloud\" d=\"M16 12H98V28H42C40 56 34 78 18 98H8C14 70 16 42 16 12Z\"></path><path class=\"s-navy w3\" d=\"M26 24L32 40M22 54L30 60M56 16L64 24M78 16L84 22\"></path>",
+      "char": "厂",
+      "label_vi": "vách đá",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-wood-light s-wood w3\" d=\"M34 44H76L84 90H26Z\"></path><path class=\"s-wood w3\" d=\"M44 44C44 26 66 26 66 44\"></path><path class=\"s-skin w8\" d=\"M14 54C26 74 44 76 56 70M96 54C86 72 74 76 62 70\"></path>",
+      "char": "厶",
+      "label_vi": "ôm của riêng",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-skin w10\" d=\"M76 20C66 50 44 78 18 94\"></path><path class=\"s-skin w8\" d=\"M34 48C50 66 70 80 90 90M42 40L28 26M36 46L18 34\"></path><path class=\"s-red w10\" d=\"M84 12L80 24\"></path>",
+      "char": "又",
+      "label_vi": "bàn tay vắt chéo",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-red\" d=\"M16 52C28 30 45 28 54 37C63 28 81 29 94 51C84 88 28 90 16 52Z\"></path><path class=\"f-ink\" d=\"M28 52C44 45 66 45 82 51C75 76 36 77 28 52Z\"></path><path class=\"f-paper\" d=\"M34 50C48 46 64 46 77 49L73 57C62 54 48 54 37 58Z\"></path><path class=\"f-skin\" d=\"M42 69C48 61 62 61 68 68C60 73 50 74 42 69Z\"></path>",
+      "char": "口",
+      "label_vi": "cái miệng",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-wood w10\" d=\"M20 20H89V90H20Z\"></path><path class=\"s-wood-light w3\" d=\"M20 32V40M20 52V60M20 72V80M89 32V40M89 52V60M89 72V80M34 20H42M56 20H64M34 90H42M56 90H64\"></path>",
+      "char": "囗",
+      "label_vi": "tường bao bốn phía",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-wood\" d=\"M8 82H101V100H8Z\"></path><path class=\"f-leaf\" d=\"M8 78H101V86H8Z\"></path><path class=\"s-leaf-dark w5\" d=\"M54 20V80\"></path><path class=\"f-leaf\" d=\"M54 48C36 24 22 34 16 46C30 56 46 56 54 48ZM54 48C70 24 86 32 92 44C80 56 64 56 54 48Z\"></path>",
+      "char": "土",
+      "label_vi": "mầm cây trên đất",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-ground w5\" d=\"M20 91H90\"></path><path class=\"s-navy w10\" d=\"M54 50V86\"></path><path class=\"s-navy w8\" d=\"M16 54L94 51\"></path><path class=\"f-navy\" d=\"M40 48H68L72 88H36Z\"></path><circle class=\"f-skin\" cx=\"54\" cy=\"28\" r=\"12\"></circle><path class=\"f-ink\" d=\"M42 28C42 13 66 13 66 27C60.0 22.0 48.0 22.0 42 28Z\"></path><path class=\"f-ink\" d=\"M40 18H68L64 8H44Z\"></path>",
+      "char": "士",
+      "label_vi": "kẻ sĩ dang tay",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-navy w10\" d=\"M62 14L46 46L24 60M50 44L76 84\"></path><path class=\"s-ink w8\" d=\"M24 62L14 56M76 86H92\"></path><path class=\"s-cloud w3\" d=\"M8 84H36M16 94H48\"></path>",
+      "char": "夂",
+      "label_vi": "chân lê chậm",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-navy\" d=\"M8 76L30 60L50 78L76 56L101 78V100H8Z\"></path><path class=\"f-sun\" d=\"M56 12C32 22 24 48 38 72L64 74C48 56 44 32 56 12Z\"></path><circle class=\"f-cloud\" cx=\"80\" cy=\"26\" r=\"2.5\"></circle><circle class=\"f-cloud\" cx=\"90\" cy=\"44\" r=\"2\"></circle>",
+      "char": "夕",
+      "label_vi": "trăng mới lên lúc chiều",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-navy w8\" d=\"M52 56C44 72 32 84 18 92M54 56C64 72 78 84 92 92\"></path><path class=\"s-skin w5\" d=\"M14 42L94 38\"></path><path class=\"s-red w10\" d=\"M54 38V58\"></path><circle class=\"f-skin\" cx=\"54\" cy=\"20\" r=\"11\"></circle><path class=\"f-ink\" d=\"M43 20C43 6 65 6 65 19C59.5 14.5 48.5 14.5 43 20Z\"></path>",
+      "char": "大",
+      "label_vi": "người dang tay chân",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-skin w5\" d=\"M69 50C64 68 52 82 28 91M38 66C54 68 70 76 84 91\"></path><path class=\"s-skin w5\" d=\"M15 51C34 52 46 47 53 40C64 48 80 47 94 47\"></path><path class=\"f-red\" d=\"M45 28Q54 33 63 28L71 52C66 68 50 74 34 68C42 54 45 42 45 28Z\"></path><path class=\"f-ink\" d=\"M40 24C37 4 70 2 68 24C67 32 64 34 62 30V18H46V30C43 34 41 31 40 24Z\"></path><circle class=\"f-skin\" cx=\"54\" cy=\"19\" r=\"9\"></circle><path class=\"f-ink\" d=\"M44 17C46 7 62 7 64 17C57 15 51 15 44 17Z\"></path>",
+      "char": "女",
+      "label_vi": "người phụ nữ múa",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-skin w5\" d=\"M16 52C34 50 70 46 94 45\"></path><path class=\"f-cloud\" d=\"M42 42H66C68 62 64 82 56 94C46 84 40 62 42 42Z\"></path><path class=\"s-paper w3\" d=\"M44 60L64 54M46 74L62 68\"></path><circle class=\"f-skin\" cx=\"54\" cy=\"26\" r=\"16\"></circle><circle class=\"f-ink\" cx=\"48\" cy=\"26\" r=\"2\"></circle><circle class=\"f-ink\" cx=\"60\" cy=\"26\" r=\"2\"></circle><path class=\"s-ink w3\" d=\"M54 10C58 6 62 10 58 13M50 33Q54 36 58 33\"></path>",
+      "char": "子",
+      "label_vi": "em bé quấn tã",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-red\" d=\"M54 12L102 54H6Z\"></path><rect class=\"f-wood-light\" x=\"22\" y=\"54\" width=\"64\" height=\"42\" rx=\"0\"></rect><rect class=\"f-wood\" x=\"46\" y=\"68\" width=\"16\" height=\"28\" rx=\"0\"></rect><rect class=\"f-water\" x=\"28\" y=\"62\" width=\"12\" height=\"12\" rx=\"0\"></rect><rect class=\"f-water\" x=\"68\" y=\"62\" width=\"12\" height=\"12\" rx=\"0\"></rect>",
+      "char": "宀",
+      "label_vi": "mái nhà",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<rect class=\"f-sun s-wood w3\" x=\"10\" y=\"40\" width=\"90\" height=\"28\" rx=\"2\"></rect><path class=\"s-wood w3\" d=\"M20 40V54M30 40V50M40 40V54M50 40V50M60 40V54M70 40V50M80 40V54M90 40V50\"></path><path class=\"s-red w5\" d=\"M20 80H40M20 74V86M40 74V86\"></path>",
+      "char": "寸",
+      "label_vi": "thước đo một tấc",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-navy w10\" d=\"M55 40V86\"></path><circle class=\"f-skin\" cx=\"55\" cy=\"24\" r=\"12\"></circle><path class=\"f-ink\" d=\"M43 24C43 9 67 9 67 23C61.0 18.0 49.0 18.0 43 24Z\"></path><circle class=\"f-water\" cx=\"26\" cy=\"62\" r=\"8\"></circle><circle class=\"f-water\" cx=\"88\" cy=\"60\" r=\"8\"></circle>",
+      "char": "小",
+      "label_vi": "người thu mình giữa hai chấm",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-leaf-dark\" d=\"M8 88L22 50L40 76L70 70L90 45L102 86Z\"></path><path class=\"f-leaf\" d=\"M20 87L53 12L86 86Z\"></path><path class=\"f-paper\" d=\"M53 12L40 42L47 38L53 45L60 37L66 42Z\"></path><path class=\"s-wood w3\" d=\"M8 88L102 86\"></path>",
+      "char": "山",
+      "label_vi": "ba ngọn núi",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-leaf\" d=\"M8 14H101V96H8Z\"></path><path class=\"f-water\" d=\"M28 14H88L86 96H16C26 70 28 40 28 14Z\"></path><path class=\"s-paper w3\" d=\"M42 24V50M40 62L38 84M56 30V68M72 22V44M72 56V88\"></path>",
+      "char": "川",
+      "label_vi": "dòng sông",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<rect class=\"f-wood-light s-wood w3\" x=\"24\" y=\"20\" width=\"62\" height=\"16\" rx=\"2\"></rect><rect class=\"f-wood-light s-wood w3\" x=\"47\" y=\"36\" width=\"15\" height=\"42\" rx=\"2\"></rect><rect class=\"f-wood-light s-wood w3\" x=\"14\" y=\"76\" width=\"82\" height=\"16\" rx=\"2\"></rect><path class=\"s-wood w3\" d=\"M34 22V28M44 22V28M54 22V28M64 22V28M74 22V28\"></path>",
+      "char": "工",
+      "label_vi": "thước thợ chữ I",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-wood w5\" d=\"M10 18H99\"></path><path class=\"f-water\" d=\"M24 18H84V84H24Z\"></path><path class=\"s-paper w3\" d=\"M24 68H84M24 74H84\"></path><path class=\"s-water w3\" d=\"M28 84V94M40 84V94M54 84V94M68 84V94M80 84V94\"></path>",
+      "char": "巾",
+      "label_vi": "chiếc khăn treo",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-wood w5\" d=\"M22 22H86M12 50H97M54 22V98\"></path><path class=\"f-water\" d=\"M20 50H42V80H20Z\"></path><path class=\"f-red\" d=\"M66 50H90V76H66Z\"></path>",
+      "char": "干",
+      "label_vi": "giá phơi đồ",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-wood w5\" d=\"M54 8V20\"></path><path class=\"f-red\" d=\"M16 20H98V34H16Z\"></path><path class=\"s-wood w8\" d=\"M22 34C22 64 18 82 10 96\"></path><path class=\"s-ground w3\" d=\"M10 98H99\"></path>",
+      "char": "广",
+      "label_vi": "mái hiên một bên",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-skin w10\" d=\"M24 24H80V80M16 52H92M24 80H80\"></path><path class=\"s-wood w5\" d=\"M54 8V101\"></path>",
+      "char": "彑",
+      "label_vi": "bàn tay nắm",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<ellipse class=\"f-skin\" cx=\"34\" cy=\"34\" rx=\"11\" ry=\"17\"></ellipse><ellipse class=\"f-skin\" cx=\"34\" cy=\"57\" rx=\"8\" ry=\"8\"></ellipse><ellipse class=\"f-skin\" cx=\"72\" cy=\"66\" rx=\"11\" ry=\"17\"></ellipse><ellipse class=\"f-skin\" cx=\"72\" cy=\"89\" rx=\"8\" ry=\"8\"></ellipse><circle class=\"f-skin\" cx=\"24\" cy=\"16\" r=\"3\"></circle><circle class=\"f-skin\" cx=\"31\" cy=\"12\" r=\"3\"></circle><circle class=\"f-skin\" cx=\"38\" cy=\"12\" r=\"3\"></circle><circle class=\"f-skin\" cx=\"45\" cy=\"17\" r=\"3\"></circle><circle class=\"f-skin\" cx=\"62\" cy=\"48\" r=\"3\"></circle><circle class=\"f-skin\" cx=\"69\" cy=\"44\" r=\"3\"></circle><circle class=\"f-skin\" cx=\"76\" cy=\"44\" r=\"3\"></circle><circle class=\"f-skin\" cx=\"83\" cy=\"49\" r=\"3\"></circle>",
+      "char": "彳",
+      "label_vi": "bước chân",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-red\" d=\"M54 92C20 66 12 50 18 34C24 18 46 18 54 36C62 18 84 18 90 34C96 50 88 66 54 92Z\"></path><path class=\"s-paper w3\" d=\"M28 34C32 28 38 28 42 32\"></path>",
+      "char": "心",
+      "label_vi": "trái tim",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-wood w5\" d=\"M24 18L84 14\"></path><path class=\"f-wood-light s-wood w3\" d=\"M34 32L78 28V92H34Z\"></path><path class=\"s-wood w3\" d=\"M36 58L76 54\"></path><circle class=\"f-sun\" cx=\"70\" cy=\"64\" r=\"3\"></circle>",
+      "char": "戸",
+      "label_vi": "cánh cửa có bản lề",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-skin w10\" d=\"M54 56V92M54 50V16M44 52L34 24M64 52L74 22M38 60L16 46M68 62L92 52\"></path><path class=\"f-skin\" d=\"M36 48H72C76 64 70 78 64 82H44C38 76 34 62 36 48Z\"></path><path class=\"f-red\" d=\"M42 84H66V98H42Z\"></path>",
+      "char": "手",
+      "label_vi": "bàn tay xòe",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-ground w8\" d=\"M14 42L96 34\"></path><path class=\"s-leaf-dark w5\" d=\"M62 16V90M62 60C50 72 38 80 26 85\"></path><path class=\"f-leaf\" d=\"M62 22C50 4 34 10 30 20C42 28 54 28 62 22ZM62 22C70 6 86 8 90 16C82 26 70 28 62 22Z\"></path>",
+      "char": "才",
+      "label_vi": "mầm cây xiên qua đất",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-wood w5\" d=\"M44 62L92 10\"></path><path class=\"s-skin w10\" d=\"M16 94L40 66\"></path><circle class=\"f-skin\" cx=\"44\" cy=\"60\" r=\"11\"></circle><path class=\"s-red w3\" d=\"M92 10C102 24 88 34 98 46\"></path>",
+      "char": "攴",
+      "label_vi": "tay cầm roi",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-wood w8\" d=\"M30 96L66 26\"></path><path class=\"f-cloud s-navy w3\" d=\"M48 14L82 30C96 48 92 64 82 72C80 58 72 48 54 42L42 34Z\"></path>",
+      "char": "斤",
+      "label_vi": "cái rìu",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<g class=\"s-sun w3\"><path d=\"M56 12V21M56 89V98M14 55H24M88 55H98M27 26L33 32M79 78L85 84M85 26L79 32M33 78L27 84\"></path></g><circle class=\"f-sun\" cx=\"56\" cy=\"55\" r=\"27\"></circle><path class=\"s-paper w3\" d=\"M34 55C42 51 48 58 56 54S70 52 78 54\"></path>",
+      "char": "日",
+      "label_vi": "mặt trời",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-sun\" d=\"M72 12C40 10 26 34 27 58C28 78 38 90 54 96C70 96 80 88 84 78C64 80 50 68 49 48C48 32 58 18 72 12Z\"></path><path class=\"s-water w3\" d=\"M56 37C62 33 66 40 72 36S82 35 86 37M58 58C64 54 68 61 74 57S84 56 90 58\"></path>",
+      "char": "月",
+      "label_vi": "trăng khuyết",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-wood w5\" d=\"M53 40V98M52 46C42 62 30 74 17 80M55 46C66 60 78 72 91 79\"></path><circle class=\"f-leaf-dark\" cx=\"31\" cy=\"38\" r=\"15\"></circle><circle class=\"f-leaf-dark\" cx=\"76\" cy=\"37\" r=\"15\"></circle><circle class=\"f-leaf\" cx=\"53\" cy=\"27\" r=\"20\"></circle><circle class=\"f-leaf\" cx=\"46\" cy=\"42\" r=\"11\"></circle><circle class=\"f-leaf\" cx=\"62\" cy=\"42\" r=\"11\"></circle>",
+      "char": "木",
+      "label_vi": "cái cây",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-wood w5\" d=\"M55 14V99M53 52C42 70 28 82 16 88M57 52C68 68 80 78 92 85\"></path><path class=\"f-leaf\" d=\"M14 32C30 14 80 12 96 28C80 38 30 40 14 32Z\"></path><path class=\"f-leaf-dark\" d=\"M28 54C40 42 70 42 82 50C70 60 40 60 28 54Z\"></path>",
+      "char": "末",
+      "label_vi": "cái cây có ngọn dài",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<circle class=\"f-skin\" cx=\"54\" cy=\"54\" r=\"36\"></circle><path class=\"f-ink\" d=\"M18 50C18 8 90 8 90 50C76 30 34 30 18 50Z\"></path><path class=\"s-ink w3\" d=\"M34 52L46 50M62 50L74 52\"></path><ellipse class=\"f-ink\" cx=\"54\" cy=\"74\" rx=\"12\" ry=\"12\"></ellipse><ellipse class=\"f-red\" cx=\"54\" cy=\"80\" rx=\"7\" ry=\"5\"></ellipse>",
+      "char": "欠",
+      "label_vi": "người ngáp há miệng",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-skin\" d=\"M40 34C56 26 68 44 66 64C66 84 60 94 48 94C36 94 34 84 38 72C40 60 32 46 40 34Z\"></path><circle class=\"f-skin\" cx=\"36\" cy=\"24\" r=\"7\"></circle><circle class=\"f-skin\" cx=\"48\" cy=\"18\" r=\"5.5\"></circle><circle class=\"f-skin\" cx=\"58\" cy=\"20\" r=\"5\"></circle><circle class=\"f-skin\" cx=\"66\" cy=\"26\" r=\"4.5\"></circle><circle class=\"f-skin\" cx=\"72\" cy=\"34\" r=\"4\"></circle><path class=\"s-red w5\" d=\"M14 98H94\"></path>",
+      "char": "止",
+      "label_vi": "bàn chân dừng lại",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-red\" d=\"M40 30H76L70 94H30Z\"></path><circle class=\"f-skin\" cx=\"58\" cy=\"18\" r=\"11\"></circle><path class=\"f-ink\" d=\"M46 30C40 2 78 0 72 30C70 20 66 14 58 12C52 14 48 20 46 30Z\"></path><path class=\"f-paper\" d=\"M30 52C40 42 70 44 82 54C76 72 44 76 30 52Z\"></path><circle class=\"f-skin\" cx=\"38\" cy=\"52\" r=\"9\"></circle><circle class=\"f-ink\" cx=\"36\" cy=\"52\" r=\"1.5\"></circle><circle class=\"f-ink\" cx=\"42\" cy=\"52\" r=\"1.5\"></circle><path class=\"s-skin w5\" d=\"M12 52L24 58C40 74 60 74 76 62L97 48\"></path>",
+      "char": "母",
+      "label_vi": "mẹ bế con",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-navy w8\" d=\"M26 50V84H46M62 48V84H88\"></path><path class=\"s-red w10\" d=\"M27 46V60M63 44V60\"></path><path class=\"s-skin w5\" d=\"M28 48L48 50M64 46L84 46\"></path><circle class=\"f-skin\" cx=\"28\" cy=\"28\" r=\"10\"></circle><path class=\"f-ink\" d=\"M18 28C18 15 38 15 38 27C33.0 23.0 23.0 23.0 18 28Z\"></path><circle class=\"f-skin\" cx=\"64\" cy=\"24\" r=\"10\"></circle><path class=\"f-ink\" d=\"M54 24C54 11 74 11 74 23C69.0 19.0 59.0 19.0 54 24Z\"></path>",
+      "char": "比",
+      "label_vi": "hai người ngồi cùng hướng",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-cloud\" d=\"M64 12C30 20 22 46 40 70C62 64 78 40 64 12Z\"></path><path class=\"s-navy w3\" d=\"M62 16C46 36 40 60 48 82C56 94 74 98 92 88M50 40L36 38M46 54L32 54M54 34L66 32M50 50L64 48\"></path>",
+      "char": "毛",
+      "label_vi": "sợi lông vũ",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-ground w5\" d=\"M12 34H98\"></path><path class=\"s-leaf-dark w8\" d=\"M54 10V34\"></path><path class=\"s-wood w5\" d=\"M54 34C42 42 28 46 24 60V88M54 34C52 52 70 80 92 92M54 46C46 56 46 70 42 80M58 58C70 56 78 54 86 50\"></path>",
+      "char": "氏",
+      "label_vi": "rễ cây bám đất",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-water w10\" d=\"M54 16C50 34 58 60 54 80C53 90 48 90 44 86\"></path><path class=\"s-water w5\" d=\"M20 46H42C38 60 28 70 18 76M80 30C74 38 66 44 58 46C66 60 80 70 92 77\"></path><circle class=\"f-water\" cx=\"22\" cy=\"30\" r=\"4\"></circle><circle class=\"f-water\" cx=\"92\" cy=\"50\" r=\"4\"></circle><circle class=\"f-water\" cx=\"32\" cy=\"88\" r=\"4\"></circle>",
+      "char": "水",
+      "label_vi": "dòng suối bắn nước",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-red\" d=\"M54 10C62 32 84 42 80 68C78 88 66 98 54 98C40 98 28 86 28 68C28 54 40 48 42 34C48 40 52 30 54 10Z\"></path><path class=\"f-sun\" d=\"M55 46C60 60 70 64 68 78C66 90 60 94 54 94C46 94 40 86 41 76C42 66 52 62 55 46Z\"></path><path class=\"s-sun w5\" d=\"M24 34L32 50M84 28L74 46\"></path>",
+      "char": "火",
+      "label_vi": "ngọn lửa",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-wood-light s-wood w3\" d=\"M34 18H66V38H82V92H30C32 70 34 44 34 18Z\"></path><path class=\"s-wood w3\" d=\"M46 22V88M58 24V88M70 44V88\"></path>",
+      "char": "片",
+      "label_vi": "nửa khúc gỗ",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-wood-light w5\" d=\"M34 22C26 30 24 38 32 44M78 18C86 28 84 38 76 44\"></path><path class=\"f-wood\" d=\"M32 40H76L70 78C66 96 42 96 38 78Z\"></path><path class=\"f-wood\" d=\"M12 60L34 50V60ZM96 56L74 48V58Z\"></path><ellipse class=\"f-skin\" cx=\"54\" cy=\"82\" rx=\"14\" ry=\"10\"></ellipse><circle class=\"f-ink\" cx=\"44\" cy=\"58\" r=\"3.5\"></circle><circle class=\"f-ink\" cx=\"64\" cy=\"58\" r=\"3.5\"></circle><circle class=\"f-ink\" cx=\"49\" cy=\"82\" r=\"2\"></circle><circle class=\"f-ink\" cx=\"59\" cy=\"82\" r=\"2\"></circle>",
+      "char": "牛",
+      "label_vi": "con bò",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-wood w3\" d=\"M54 8V100\"></path><ellipse class=\"f-water s-navy w3\" cx=\"54\" cy=\"24\" rx=\"30\" ry=\"10\"></ellipse><ellipse class=\"f-water s-navy w3\" cx=\"54\" cy=\"53\" rx=\"26\" ry=\"10\"></ellipse><ellipse class=\"f-water s-navy w3\" cx=\"54\" cy=\"86\" rx=\"38\" ry=\"10\"></ellipse><circle class=\"f-sun\" cx=\"74\" cy=\"70\" r=\"6\"></circle><path class=\"s-paper w3\" d=\"M34 22C40 18 46 18 50 18M38 51C42 47 46 47 50 47M28 84C36 79 42 79 48 79\"></path>",
+      "char": "玉",
+      "label_vi": "chuỗi ngọc xâu dây",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-red\" d=\"M16 40C34 28 74 26 94 36C92 74 78 94 54 94C32 94 20 74 16 40Z\"></path><path class=\"f-ink\" d=\"M28 44C42 38 68 38 82 42C80 68 70 82 54 82C40 82 30 68 28 44Z\"></path><path class=\"f-skin\" d=\"M38 72C46 62 64 62 72 70C62 82 46 82 38 72Z\"></path><circle class=\"f-sun\" cx=\"54\" cy=\"60\" r=\"9\"></circle><path class=\"s-paper w3\" d=\"M49 57C52 54 57 55 58 59\"></path>",
+      "char": "甘",
+      "label_vi": "miệng ngậm kẹo",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-ink w3\" d=\"M28 20C34 2 80 2 86 18\"></path><path class=\"f-wood-light s-wood w3\" d=\"M26 20H88V92H22Z\"></path><path class=\"s-wood w3\" d=\"M54 20V92M40 20L38 92M71 20V92\"></path><path class=\"s-navy w5\" d=\"M26 42H88M24 63H88\"></path>",
+      "char": "用",
+      "label_vi": "thùng gỗ có đai",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-leaf s-wood w5\" d=\"M18 28L92 24V88L22 90Z\"></path><path class=\"s-wood w5\" d=\"M55 26V89M20 58L92 56\"></path><path class=\"s-leaf-dark w3\" d=\"M28 40H46M28 48H46M64 38H84M64 46H84M28 70H46M28 78H46M64 68H84M64 76H84\"></path>",
+      "char": "田",
+      "label_vi": "thửa ruộng",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<circle class=\"f-sun\" cx=\"66\" cy=\"14\" r=\"9\"></circle><path class=\"s-sun w5\" d=\"M58 18L46 32\"></path><path class=\"f-paper s-navy w3\" d=\"M28 34H82V94H28Z\"></path><path class=\"s-cloud w3\" d=\"M36 46H74M36 62H74M36 78H62\"></path>",
+      "char": "白",
+      "label_vi": "nắng rọi tờ giấy trắng",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-wood-light s-wood w3\" d=\"M22 32L78 28L70 46L88 92L60 82L40 96L14 92C22 72 24 52 22 32Z\"></path><path class=\"s-skin w8\" d=\"M54 8V34\"></path><circle class=\"f-skin\" cx=\"54\" cy=\"38\" r=\"9\"></circle><path class=\"s-wood w3\" d=\"M36 56L40 62M54 60L58 66M34 76L38 82\"></path>",
+      "char": "皮",
+      "label_vi": "tấm da đang lột",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-paper s-water w3\" d=\"M20 34L90 32L80 76H30Z\"></path><path class=\"s-water w3\" d=\"M44 36L47 74M65 35L62 74\"></path><path class=\"s-navy w5\" d=\"M10 80L98 78\"></path>",
+      "char": "皿",
+      "label_vi": "chiếc đĩa sâu lòng",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-paper s-ink w3\" d=\"M55 14C88 34 88 76 55 96C23 76 23 34 55 14Z\"></path><circle class=\"f-water\" cx=\"55\" cy=\"55\" r=\"16\"></circle><circle class=\"f-ink\" cx=\"55\" cy=\"55\" r=\"8\"></circle><circle class=\"f-paper\" cx=\"59\" cy=\"50\" r=\"3\"></circle><path class=\"s-ink w3\" d=\"M80 34L90 28M84 46L95 43M85 60L96 62M81 74L91 79\"></path>",
+      "char": "目",
+      "label_vi": "con mắt dựng đứng",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-wood w5\" d=\"M54 24V78\"></path><path class=\"f-cloud\" d=\"M54 6L70 32H38Z\"></path><path class=\"f-red\" d=\"M54 60L88 90L78 98L54 80L30 98L20 90Z\"></path><path class=\"s-wood w3\" d=\"M54 60V94\"></path>",
+      "char": "矢",
+      "label_vi": "mũi tên",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-cloud\" d=\"M16 22H94V32H48C40 54 30 68 12 80Z\"></path><path class=\"f-wood-light s-wood w3\" d=\"M36 58L62 50L84 56L82 84L42 90Z\"></path><path class=\"s-wood w3\" d=\"M50 64L60 62M64 74L74 72\"></path>",
+      "char": "石",
+      "label_vi": "hòn đá dưới vách",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-red\" d=\"M14 34H95V44H14Z\"></path><path class=\"s-wood w8\" d=\"M54 44V92M32 46L24 92M78 46L86 92\"></path><rect class=\"f-sun\" x=\"44\" y=\"14\" width=\"20\" height=\"18\" rx=\"3\"></rect><path class=\"s-cloud w3\" d=\"M54 12C50 8 58 6 54 2\"></path>",
+      "char": "示",
+      "label_vi": "bàn thờ",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-leaf-dark w5\" d=\"M54 98C54 70 50 46 60 22\"></path><ellipse class=\"f-sun\" cx=\"62\" cy=\"16\" rx=\"6\" ry=\"9\"></ellipse><ellipse class=\"f-sun\" cx=\"74\" cy=\"24\" rx=\"6\" ry=\"9\"></ellipse><ellipse class=\"f-sun\" cx=\"50\" cy=\"28\" rx=\"6\" ry=\"9\"></ellipse><ellipse class=\"f-sun\" cx=\"72\" cy=\"40\" rx=\"6\" ry=\"9\"></ellipse><ellipse class=\"f-sun\" cx=\"46\" cy=\"44\" rx=\"6\" ry=\"9\"></ellipse><ellipse class=\"f-sun\" cx=\"68\" cy=\"56\" rx=\"6\" ry=\"9\"></ellipse><ellipse class=\"f-sun\" cx=\"44\" cy=\"60\" rx=\"6\" ry=\"9\"></ellipse><path class=\"s-leaf w5\" d=\"M54 78C40 70 28 74 18 86M54 78C68 68 82 74 92 86\"></path>",
+      "char": "禾",
+      "label_vi": "bông lúa",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-ground w5\" d=\"M12 91H98\"></path><path class=\"s-navy w8\" d=\"M49 58L42 85M58 58L65 85\"></path><path class=\"s-skin w5\" d=\"M47 36C36 36 30 37 20 38M60 36C70 35 78 34 88 35\"></path><path class=\"f-red\" d=\"M43 31H64L62 60H45Z\"></path><circle class=\"f-skin\" cx=\"53\" cy=\"17\" r=\"10\"></circle><path class=\"f-ink\" d=\"M43 16C43 4 63 3 64 15C57 12 50 11 43 16Z\"></path>",
+      "char": "立",
+      "label_vi": "người đứng trên mặt đất",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-leaf-dark w8\" d=\"M34 98V12M74 98V8\"></path><path class=\"s-paper w3\" d=\"M28 36H40M28 64H40M68 30H80M68 58H80M68 82H80\"></path><path class=\"f-leaf\" d=\"M36 36C50 24 60 28 66 36C54 44 44 44 36 36ZM72 58C56 48 48 52 42 62C54 68 64 66 72 58ZM76 30C86 18 96 20 101 26C94 36 84 38 76 30ZM32 64C20 54 12 58 8 66C16 72 26 72 32 64Z\"></path>",
+      "char": "竹",
+      "label_vi": "bụi tre",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<ellipse class=\"f-paper s-ground w3\" cx=\"54\" cy=\"24\" rx=\"6\" ry=\"13\"></ellipse><ellipse class=\"f-paper s-ground w3\" cx=\"54\" cy=\"82\" rx=\"6\" ry=\"13\"></ellipse><ellipse class=\"f-paper s-ground w3\" cx=\"26\" cy=\"48\" rx=\"13\" ry=\"6\"></ellipse><ellipse class=\"f-paper s-ground w3\" cx=\"82\" cy=\"46\" rx=\"13\" ry=\"6\"></ellipse><ellipse class=\"f-paper s-ground w3\" cx=\"32\" cy=\"28\" rx=\"7\" ry=\"7\"></ellipse><ellipse class=\"f-paper s-ground w3\" cx=\"76\" cy=\"28\" rx=\"7\" ry=\"7\"></ellipse><ellipse class=\"f-paper s-ground w3\" cx=\"30\" cy=\"74\" rx=\"7\" ry=\"8\"></ellipse><ellipse class=\"f-paper s-ground w3\" cx=\"80\" cy=\"72\" rx=\"7\" ry=\"8\"></ellipse><circle class=\"f-sun\" cx=\"54\" cy=\"48\" r=\"7\"></circle>",
+      "char": "米",
+      "label_vi": "hạt gạo tỏa ra",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<rect class=\"f-wood\" x=\"32\" y=\"12\" width=\"44\" height=\"10\" rx=\"2\"></rect><rect class=\"f-red\" x=\"38\" y=\"22\" width=\"32\" height=\"42\" rx=\"2\"></rect><path class=\"s-paper w3\" d=\"M38 32L70 28M38 42L70 38M38 52L70 48\"></path><rect class=\"f-wood\" x=\"32\" y=\"62\" width=\"44\" height=\"10\" rx=\"2\"></rect><path class=\"s-red w3\" d=\"M54 72V98M50 72C44 82 36 88 26 92M58 72C66 80 76 86 86 90\"></path>",
+      "char": "糸",
+      "label_vi": "cuộn chỉ",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-wood w5\" d=\"M54 12V32M36 30H74\"></path><path class=\"f-wood\" d=\"M18 48H94L88 58H24Z\"></path><path class=\"f-wood-light s-wood w3\" d=\"M28 58H82C88 72 86 88 78 94H34C24 88 22 72 28 58Z\"></path><path class=\"s-wood w3\" d=\"M32 76H80\"></path>",
+      "char": "缶",
+      "label_vi": "cái hũ có nắp",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-wood-light w5\" d=\"M36 24C22 14 14 30 26 38M72 24C86 14 94 30 82 38\"></path><circle class=\"f-paper\" cx=\"38\" cy=\"36\" r=\"14\"></circle><circle class=\"f-paper\" cx=\"54\" cy=\"28\" r=\"14\"></circle><circle class=\"f-paper\" cx=\"70\" cy=\"36\" r=\"14\"></circle><circle class=\"f-paper\" cx=\"34\" cy=\"56\" r=\"13\"></circle><circle class=\"f-paper\" cx=\"74\" cy=\"56\" r=\"13\"></circle><path class=\"f-wood\" d=\"M38 42H70L64 82C60 94 48 94 44 82Z\"></path><circle class=\"f-paper\" cx=\"47\" cy=\"56\" r=\"4\"></circle><circle class=\"f-paper\" cx=\"61\" cy=\"56\" r=\"4\"></circle><circle class=\"f-ink\" cx=\"47\" cy=\"56\" r=\"2\"></circle><circle class=\"f-ink\" cx=\"61\" cy=\"56\" r=\"2\"></circle>",
+      "char": "羊",
+      "label_vi": "con cừu",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-skin s-wood w3\" d=\"M34 60C20 40 30 12 56 12C82 12 88 40 74 56C64 68 68 88 52 94C40 96 34 84 38 74\"></path><path class=\"s-wood w3\" d=\"M40 50C34 34 44 24 56 24C70 24 74 40 64 50C58 56 58 64 52 68M48 44C50 36 60 36 60 44\"></path>",
+      "char": "耳",
+      "label_vi": "cái tai",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-cloud w3\" d=\"M78 18C88 12 96 18 92 24M74 30C86 26 98 28 102 34\"></path><path class=\"f-ground\" d=\"M84 8L90 10L86 14ZM96 12L102 15L97 18ZM92 36L98 39L93 42Z\"></path><path class=\"f-wood-light\" d=\"M12 52H98C94 76 78 84 55 84C32 84 16 76 12 52Z\"></path><path class=\"s-wood w3\" d=\"M24 60L36 80M40 58L52 83M56 58L66 82M72 58L80 76M86 60L74 80M70 58L58 83M54 58L44 82M38 58L30 75\"></path><ellipse class=\"f-paper\" cx=\"55\" cy=\"52\" rx=\"43\" ry=\"12\"></ellipse><ellipse class=\"s-wood w5\" cx=\"55\" cy=\"52\" rx=\"43\" ry=\"12\"></ellipse><path class=\"f-sun\" d=\"M26 51C30 43 38 43 42 51C38 57 30 57 26 51ZM46 47C50 39 58 39 62 47C58 53 50 53 46 47ZM66 51C70 43 78 43 82 51C78 57 70 57 66 51ZM46 57C50 50 58 50 62 57C58 62 50 62 46 57Z\"></path><path class=\"s-ground w3\" d=\"M34 90V94M48 90V98M62 90V96M76 90V94\"></path>",
+      "char": "良",
+      "label_vi": "sàng thóc, hạt mẩy ở lại",
+      "scene": true,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-ground w5\" d=\"M10 94H99\"></path><path class=\"f-leaf\" d=\"M30 92C28 64 20 48 10 38C28 44 38 64 40 92ZM48 92C46 56 50 34 58 16C64 40 62 66 60 92ZM68 92C70 66 80 48 98 40C88 56 80 70 78 92Z\"></path><path class=\"f-leaf-dark\" d=\"M38 92C38 66 36 48 30 28C44 46 50 68 50 92ZM58 92C60 70 68 46 80 28C78 50 72 70 70 92Z\"></path>",
+      "char": "艸",
+      "label_vi": "đám cỏ",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-red\" d=\"M40 14H68L96 34L90 60L74 52V96H34V52L18 60L12 34Z\"></path><path class=\"s-paper w5\" d=\"M42 16L60 46M66 16L46 50V94\"></path><rect class=\"f-sun\" x=\"34\" y=\"56\" width=\"40\" height=\"10\" rx=\"0\"></rect>",
+      "char": "衣",
+      "label_vi": "chiếc kimono",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-water\" d=\"M38 44C36 26 48 14 62 20C72 26 74 40 76 50Z\"></path><path class=\"f-sun\" d=\"M38 30L24 34L38 38Z\"></path><circle class=\"f-ink\" cx=\"48\" cy=\"28\" r=\"3\"></circle><path class=\"f-wood-light s-wood w3\" d=\"M18 50H92C90 78 78 92 54 92S22 78 18 50Z\"></path><path class=\"s-wood w3\" d=\"M26 62L50 56M40 74L72 60M54 84L84 66\"></path>",
+      "char": "西",
+      "label_vi": "chim trong tổ",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-navy w5\" d=\"M42 62C38 80 28 92 15 97M60 62V86C60 95 70 95 92 93\"></path><path class=\"f-paper s-ink w3\" d=\"M16 37C32 8 72 8 90 36C72 66 32 66 16 37Z\"></path><circle class=\"f-water\" cx=\"53\" cy=\"37\" r=\"15\"></circle><circle class=\"f-ink\" cx=\"53\" cy=\"37\" r=\"7\"></circle><circle class=\"f-paper\" cx=\"57\" cy=\"32\" r=\"3\"></circle>",
+      "char": "見",
+      "label_vi": "con mắt có chân",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-water w5\" d=\"M54 12V20M18 32H92M30 46H80M32 58H78\"></path><path class=\"f-red\" d=\"M28 78C38 66 48 66 54 70C60 66 72 66 82 78C74 98 36 98 28 78Z\"></path><path class=\"f-ink\" d=\"M38 79C48 75 62 75 72 79C66 90 44 90 38 79Z\"></path>",
+      "char": "言",
+      "label_vi": "miệng phát ra tiếng",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-red\" d=\"M26 80H82L90 96H18Z\"></path><path class=\"f-skin s-red w3\" d=\"M54 88L14 58C6 46 14 36 22 36C22 24 34 18 40 22C46 10 62 10 68 22C74 18 86 24 86 36C94 36 102 46 94 58Z\"></path><path class=\"s-red w3\" d=\"M54 86V16M54 86L40 24M54 86L68 24M54 86L23 38M54 86L85 38\"></path>",
+      "char": "貝",
+      "label_vi": "vỏ sò",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-navy w8\" d=\"M60 78L64 96M50 76L26 90\"></path><path class=\"f-red\" d=\"M42 30H66C84 44 86 64 72 78H40C36 62 38 46 42 30Z\"></path><path class=\"s-skin w5\" d=\"M46 40L58 58L74 60\"></path><circle class=\"f-skin\" cx=\"53\" cy=\"18\" r=\"11\"></circle><path class=\"f-ink\" d=\"M42 18C42 4 64 4 64 17C58.5 12.5 47.5 12.5 42 18Z\"></path>",
+      "char": "身",
+      "label_vi": "người mang bầu nhìn nghiêng",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-ink w10\" d=\"M26 24H82M18 77H92\"></path><path class=\"s-wood w5\" d=\"M54 12V97\"></path><rect class=\"f-red\" x=\"30\" y=\"36\" width=\"50\" height=\"28\" rx=\"4\"></rect><path class=\"s-paper w3\" d=\"M34 50H76\"></path>",
+      "char": "車",
+      "label_vi": "xe kéo nhìn từ trên",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-leaf\" d=\"M8 10H101V98H8Z\"></path><path class=\"f-ground\" d=\"M46 10H64C62 30 82 40 70 56C56 70 60 78 96 82V98H14C20 78 30 70 46 56C58 44 44 30 46 10Z\"></path><path class=\"s-paper w3\" d=\"M55 16V24M60 32L64 40M60 52L50 60M42 70L40 78M50 88H62M72 90H86\"></path>",
+      "char": "辶",
+      "label_vi": "con đường uốn lượn",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-cloud w5\" d=\"M36 18H68M36 30H72M36 42H72\"></path><path class=\"s-wood w3\" d=\"M88 50V98\"></path><path class=\"f-navy\" d=\"M34 56H64L74 96H24Z\"></path><path class=\"s-skin w5\" d=\"M60 62L86 60\"></path><circle class=\"f-skin\" cx=\"36\" cy=\"30\" r=\"15\"></circle><path class=\"s-cloud w5\" d=\"M32 44V62M38 44V66\"></path><circle class=\"f-ink\" cx=\"30\" cy=\"28\" r=\"2\"></circle>",
+      "char": "長",
+      "label_vi": "cụ già tóc dài",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-ground w3\" d=\"M6 95H103\"></path><path class=\"f-wood\" d=\"M14 12H21V95H14ZM88 11H95V95H88Z\"></path><path class=\"f-wood-light s-wood w3\" d=\"M20 16H45V43H20ZM63 15H89V41H63Z\"></path><path class=\"s-wood w3\" d=\"M20 29H45M63 28H89\"></path><circle class=\"f-sun\" cx=\"41\" cy=\"36\" r=\"2\"></circle><circle class=\"f-sun\" cx=\"67\" cy=\"35\" r=\"2\"></circle><path class=\"f-ground\" d=\"M45 95L51 60H58L65 95Z\"></path>",
+      "char": "門",
+      "label_vi": "cổng hai cánh",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-wood w5\" d=\"M8 88H101\"></path><circle class=\"f-sun\" cx=\"50\" cy=\"52\" r=\"26\"></circle><circle class=\"f-sun\" cx=\"38\" cy=\"32\" r=\"15\"></circle><path class=\"f-red\" d=\"M24 30L10 36L26 40Z\"></path><circle class=\"f-ink\" cx=\"34\" cy=\"29\" r=\"3\"></circle><path class=\"f-wood-light\" d=\"M48 44C66 40 80 50 92 40C90 62 74 72 56 68Z\"></path><path class=\"s-red w3\" d=\"M44 76V88M56 76V88\"></path>",
+      "char": "隹",
+      "label_vi": "con chim nhỏ",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-cloud\" d=\"M28 46C12 46 10 28 25 26C27 10 50 8 56 20C68 10 84 18 83 29C98 31 95 46 82 46Z\"></path><g class=\"f-water\"><path d=\"M36 50C42 59 42 64 36 64S30 59 36 50Z\"></path><path d=\"M73 48C79 57 79 62 73 62S67 57 73 48Z\"></path><path d=\"M36 70C42 79 42 84 36 84S30 79 36 70Z\"></path><path d=\"M73 68C79 77 79 82 73 82S67 77 73 68Z\"></path></g>",
+      "char": "雨",
+      "label_vi": "mây và bốn giọt mưa",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-cloud\" d=\"M44 14C46 50 42 80 30 98C22 76 12 70 14 40C24 30 36 26 44 14ZM66 12C64 46 66 76 68 98C80 84 94 76 96 44C86 28 74 26 66 12Z\"></path><path class=\"s-navy w3\" d=\"M42 34L20 40M42 50L18 55M40 66L20 72M68 32L90 28M68 48L92 46M68 66L92 66\"></path>",
+      "char": "非",
+      "label_vi": "hai cánh chim quay lưng",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-skin s-ink w3\" d=\"M19 42L90 38V86H22Z\"></path><path class=\"f-ink\" d=\"M18 20L90 16L92 44C70 36 40 38 18 46Z\"></path><ellipse class=\"f-paper\" cx=\"34\" cy=\"60\" rx=\"9\" ry=\"6\"></ellipse><ellipse class=\"f-paper\" cx=\"74\" cy=\"58\" rx=\"9\" ry=\"6\"></ellipse><circle class=\"f-ink\" cx=\"34\" cy=\"60\" r=\"4\"></circle><circle class=\"f-ink\" cx=\"74\" cy=\"58\" r=\"4\"></circle><path class=\"s-wood w3\" d=\"M54 56V70H60\"></path><path class=\"s-red w5\" d=\"M44 79H66\"></path>",
+      "char": "面",
+      "label_vi": "khuôn mặt",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"f-skin\" d=\"M34 20H76V72H62V94H40V76L26 74L30 62L20 56L32 42Z\"></path><path class=\"f-ink\" d=\"M30 34C26 8 88 4 88 38C88 54 84 66 78 72C76 52 70 40 60 36C50 40 38 40 30 34Z\"></path><circle class=\"f-ink\" cx=\"40\" cy=\"48\" r=\"3\"></circle>",
+      "char": "頁",
+      "label_vi": "cái đầu nghiêng",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-red w8\" d=\"M54 14C42 34 28 46 12 54M54 14C66 32 80 44 97 52\"></path><path class=\"f-paper s-cloud w3\" d=\"M36 62C36 40 74 40 74 62Z\"></path><path class=\"f-wood\" d=\"M28 60H80C80 80 72 90 54 90S28 80 28 60Z\"></path><path class=\"f-wood\" d=\"M42 88H66V96H42Z\"></path><path class=\"s-ink w3\" d=\"M66 52L90 70M62 56L86 76\"></path>",
+      "char": "食",
+      "label_vi": "bát cơm dưới mái nhà",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-ink w5\" d=\"M34 14L46 32M76 12L64 30M14 36L96 30\"></path><path class=\"f-skin s-ink w3\" d=\"M34 46H76V94H34Z\"></path><ellipse class=\"f-paper\" cx=\"55\" cy=\"58\" rx=\"13\" ry=\"7\"></ellipse><circle class=\"f-ink\" cx=\"55\" cy=\"58\" r=\"5\"></circle><path class=\"s-red w5\" d=\"M44 82H66\"></path><path class=\"s-wood w3\" d=\"M55 66V74\"></path>",
+      "char": "首",
+      "label_vi": "cái đầu có chùm tóc",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-wood w5\" d=\"M33 70L23 92M44 72L41 92M66 72L63 92M78 68L80 92\"></path><path class=\"f-wood\" d=\"M27 14L34 8L38 14C46 20 48 32 54 42C64 46 78 44 86 54C92 64 84 76 72 75H42C32 74 29 64 31 52L32 36L22 42C15 43 12 38 15 33Z\"></path><path class=\"s-ink w3\" d=\"M39 13L56 11M44 22L64 19M48 32L68 29M53 41L72 38\"></path><path class=\"s-ink w5\" d=\"M86 56C97 60 98 76 92 88\"></path><circle class=\"f-ink\" cx=\"28\" cy=\"24\" r=\"2.5\"></circle><path class=\"s-ink w3\" d=\"M20 93H26M38 93H44M60 93H66M77 93H83\"></path>",
+      "char": "馬",
+      "label_vi": "con ngựa",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-ground w5\" d=\"M14 92H96\"></path><path class=\"f-water\" d=\"M34 22C44 10 64 14 66 30C68 44 90 50 92 72C80 82 52 84 40 70C32 58 36 40 34 22Z\"></path><path class=\"f-navy\" d=\"M50 48C66 48 80 58 84 74C66 76 52 66 50 48Z\"></path><path class=\"f-sun\" d=\"M36 22L18 28L36 34Z\"></path><circle class=\"f-ink\" cx=\"48\" cy=\"26\" r=\"3\"></circle><path class=\"s-sun w3\" d=\"M54 78V92M66 79V92\"></path>",
+      "char": "鳥",
+      "label_vi": "con chim đậu",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-ground w5\" d=\"M10 88H98\"></path><path class=\"s-leaf-dark w5\" d=\"M54 14V88M26 34C40 36 48 42 54 50M84 32C70 34 60 40 54 48M24 60C40 60 48 66 54 74M86 58C70 60 60 64 54 72\"></path><circle class=\"f-leaf\" cx=\"54\" cy=\"14\" r=\"8\"></circle><circle class=\"f-leaf\" cx=\"24\" cy=\"32\" r=\"8\"></circle><circle class=\"f-leaf\" cx=\"86\" cy=\"30\" r=\"8\"></circle><circle class=\"f-leaf\" cx=\"22\" cy=\"60\" r=\"8\"></circle><circle class=\"f-leaf\" cx=\"88\" cy=\"58\" r=\"8\"></circle>",
+      "char": "龶",
+      "label_vi": "cây mọc lên",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-red w10\" d=\"M18 94L36 66\"></path><path class=\"s-skin w10\" d=\"M40 60L62 34M46 62L88 46M44 54L50 22M52 64L86 66\"></path><circle class=\"f-skin\" cx=\"46\" cy=\"58\" r=\"13\"></circle>",
+      "char": "𠂇",
+      "label_vi": "bàn tay trái",
+      "scene": false,
+      "source": "ai-draft"
+    },
+    {
+      "body": "<path class=\"s-navy w8\" d=\"M72 56L70 92M74 56L84 92\"></path><path class=\"s-red w10\" d=\"M40 42L72 54\"></path><path class=\"s-skin w5\" d=\"M44 46L34 70\"></path><circle class=\"f-skin\" cx=\"28\" cy=\"34\" r=\"11\"></circle><path class=\"f-ink\" d=\"M17 34C17 20 39 20 39 33C33.5 28.5 22.5 28.5 17 34Z\"></path><path class=\"s-ground w3\" d=\"M10 96H99\"></path>",
+      "char": "𠂉",
+      "label_vi": "người cúi lưng",
+      "scene": false,
+      "source": "ai-draft"
+    }
+  ],
+  "schema_version": 2
+}

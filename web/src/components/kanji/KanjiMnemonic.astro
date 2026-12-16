@@ -2,14 +2,17 @@
 // Mẹo nhớ: câu chuyện gợi hình + thành phần cấu tạo (KanjiVG). Nét của mỗi thành phần tô một màu,
 // khớp màu với nhãn thành phần bên cạnh. Đây là mẹo ghi nhớ, không phải nguồn gốc chữ.
 import type { KanjiComponent, KanjiStroke } from "../../content.config";
+import type { PictureSet } from "../../lib/kanji-pictures";
+import KanjiPicture from "./KanjiPicture.astro";
 
 interface Props {
   char: string;
   story: string | null;
   strokes: KanjiStroke[];
   components: KanjiComponent[];
+  pictures: PictureSet;
 }
-const { char, story, strokes, components } = Astro.props;
+const { char, story, strokes, components, pictures } = Astro.props;
 const color = (i: number): string => `var(--color-stroke-${(i % 8) + 1})`;
 // số nét (1-based) → chỉ số thành phần
 const owner = new Map<number, number>();
@@ -20,6 +23,39 @@ components.forEach((c, i) => c.strokes.forEach((n) => owner.set(n, i)));
   <h2 class="flex flex-wrap items-baseline gap-x-2 text-lg font-bold">
     Mẹo nhớ <span class="text-xs font-normal text-ink-faint">gợi ý để ghi nhớ, không phải nguồn gốc chữ</span>
   </h2>
+
+  {
+    pictures.own && strokes.length > 0 && (
+      <figure class="mt-4" data-kanji-pictures="own">
+        <div class:list={["flex items-center gap-2", pictures.own.scene ? "max-w-72" : "max-w-md"]}>
+          {(pictures.own.scene ? (["picture", "glyph"] as const) : (["picture", "overlay", "glyph"] as const)).map((mode, i) => (
+            <>
+              {i > 0 && <span class="shrink-0 text-ink-faint" aria-hidden="true">→</span>}
+              <div class="min-w-0 flex-1"><KanjiPicture picture={pictures.own!} strokes={strokes} mode={mode} /></div>
+            </>
+          ))}
+        </div>
+        <figcaption class="mt-1.5 text-xs text-ink-faint">{pictures.own.scene ? "Minh họa câu chuyện" : "Hình gợi nhớ"}: {pictures.own.label_vi}</figcaption>
+      </figure>
+    )
+  }
+  {
+    pictures.parts.length > 0 && (
+      <figure class="mt-4" data-kanji-pictures="parts">
+        <div class="flex flex-wrap items-start gap-2">
+          {pictures.parts.map(({ picture, index }, i) => (
+            <>
+              {i > 0 && <span class="self-center text-ink-faint" aria-hidden="true">+</span>}
+              <div class="w-20 text-center text-xs text-ink-muted sm:w-24">
+                <KanjiPicture picture={picture} />
+                <span class="jp font-bold" lang="ja" style={`color:${color(index)}`}>{components[index]!.char}</span> {picture.label_vi}
+              </div>
+            </>
+          ))}
+        </div>
+      </figure>
+    )
+  }
 
   <div class="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center">
     {

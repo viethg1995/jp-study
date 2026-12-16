@@ -1,6 +1,6 @@
 // E2E cỡ chữ 小 Tiểu / 中 Trung / 大 Đại (plan/co-chu Q5): nút "Aa" trong CornerDock, lưu jp:font-scale,
 // script đầu trang gắn <html data-fs> trước khi vẽ, điện thoại giảm bậc, không trang nào cuộn ngang ở cỡ lớn.
-import { expect, expectNoHorizontalScroll, presetFontScale, test } from "./fixtures";
+import { expect, expectNoHorizontalScroll, openDock, presetFontScale, test } from "./fixtures";
 
 const rootSize = (page: import("@playwright/test").Page): Promise<string> =>
   page.evaluate(() => getComputedStyle(document.documentElement).fontSize);
@@ -12,6 +12,7 @@ test("nút Aa: chọn Đại → áp ngay, tải lại vẫn giữ; Esc đóng, 
   const toggle = page.locator("[data-fs-toggle]");
   const pop = page.locator("[data-fs-pop]");
   await expect(pop).toBeHidden();
+  await openDock(page);
   await toggle.click();
   await expect(pop).toBeVisible();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
@@ -28,6 +29,7 @@ test("nút Aa: chọn Đại → áp ngay, tải lại vẫn giữ; Esc đóng, 
 
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-fs", "l");
+  await openDock(page);
   await toggle.click();
   await expect(pop.locator('input[value="l"]')).toBeChecked();
 
@@ -67,6 +69,7 @@ test("giá trị lưu lạ → cỡ Tiểu", async ({ page }) => {
 test("popover chọn cỡ chữ nằm trọn trong màn hình ở cỡ Đại", async ({ page }) => {
   await presetFontScale(page, "l");
   await page.goto("");
+  await openDock(page);
   await page.locator("[data-fs-toggle]").click();
   const box = await page.locator("[data-fs-pop]").boundingBox();
   const vw = page.viewportSize()!.width;
@@ -77,6 +80,7 @@ test("popover chọn cỡ chữ nằm trọn trong màn hình ở cỡ Đại", 
 
 test("nút nổi góc phải dưới và popup chọn cỡ chữ không đổi kích thước theo cỡ chữ", async ({ page }) => {
   const measure = async (): Promise<number[]> => {
+    await openDock(page);
     await page.locator("[data-fs-toggle]").click();
     const boxes = await Promise.all(
       ["[data-fs-toggle]", "[data-fs-pop]", '[data-dock-link="contact"]'].map((s) => page.locator(s).boundingBox()),
@@ -95,6 +99,7 @@ test("đổi cỡ ở tab này → tab khác đổi theo", async ({ page, contex
   await page.goto("");
   const other = await context.newPage();
   await other.goto("kanji/");
+  await openDock(page);
   await page.locator("[data-fs-toggle]").click();
   await page.locator("[data-fs-pop]").getByText("Trung").click();
   await expect(other.locator("html")).toHaveAttribute("data-fs", "m");

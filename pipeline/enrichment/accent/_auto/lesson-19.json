@@ -1,0 +1,381 @@
+[
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "のぼる",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "登る"
+    },
+    "id": "mn-19-001",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "のぼります",
+        "status": "rule",
+        "word": "登ります"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "とまる",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "泊まる"
+    },
+    "id": "mn-19-002",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "とまります",
+        "status": "rule",
+        "word": "泊まります"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "そうじする",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "掃除する"
+    },
+    "id": "mn-19-003",
+    "items": [
+      {
+        "accents": [
+          5
+        ],
+        "kana": "そうじします",
+        "status": "rule",
+        "word": "掃除します"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "せんたくする",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "洗濯する"
+    },
+    "id": "mn-19-004",
+    "items": [
+      {
+        "accents": [
+          6
+        ],
+        "kana": "せんたくします",
+        "status": "rule",
+        "word": "洗濯します"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "成る[1]",
+        "生る[1]",
+        "鳴る[0]"
+      ],
+      "kana": "なる",
+      "status": "ambiguous",
+      "unidic": [
+        1,
+        0
+      ],
+      "word": "なる"
+    },
+    "id": "mn-19-005",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "なります",
+        "status": "rule",
+        "word": "成ります"
+      }
+    ]
+  },
+  {
+    "id": "mn-19-006",
+    "items": [
+      {
+        "accents": [
+          0,
+          2
+        ],
+        "kana": "ねむい",
+        "kanjium": [
+          0,
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          0,
+          2
+        ],
+        "word": "眠い"
+      }
+    ]
+  },
+  {
+    "id": "mn-19-007",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "つよい",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "強い"
+      }
+    ]
+  },
+  {
+    "id": "mn-19-008",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "よわい",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "弱い"
+      }
+    ]
+  },
+  {
+    "id": "mn-19-009",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ゴルフ",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "ゴルフ"
+      }
+    ]
+  },
+  {
+    "id": "mn-19-010",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "すもう",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "相撲"
+      }
+    ]
+  },
+  {
+    "id": "mn-19-011",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "おちゃ",
+        "kanjium": [
+          0
+        ],
+        "status": "single",
+        "word": "お茶"
+      }
+    ]
+  },
+  {
+    "id": "mn-19-012",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "ひ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0,
+          1
+        ],
+        "word": "日"
+      }
+    ]
+  },
+  {
+    "id": "mn-19-013",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "ちょうし",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "調子"
+      }
+    ]
+  },
+  {
+    "id": "mn-19-014",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "いちど",
+        "kanjium": [
+          3
+        ],
+        "status": "single",
+        "word": "一度"
+      }
+    ]
+  },
+  {
+    "id": "mn-19-015",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "いちども",
+        "kanjium": [
+          0
+        ],
+        "status": "single",
+        "word": "一度も"
+      }
+    ]
+  },
+  {
+    "id": "mn-19-016",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "だんだん",
+        "kanjium": [
+          0,
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "段々"
+      }
+    ]
+  },
+  {
+    "id": "mn-19-017",
+    "items": [
+      {
+        "accents": [],
+        "kana": "もうすぐ",
+        "status": "missing",
+        "word": "もう直ぐ"
+      }
+    ]
+  },
+  {
+    "id": "mn-19-018",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おかげさまで",
+        "status": "missing",
+        "word": "お陰様で"
+      }
+    ]
+  },
+  {
+    "id": "mn-19-019",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "でも",
+        "kanjium": [
+          1
+        ],
+        "status": "single",
+        "word": "でも"
+      }
+    ]
+  }
+]

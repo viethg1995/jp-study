@@ -25,8 +25,31 @@
       ],
       "legacy_id": "lesson48_1",
       "lesson": 48,
-      "meaning_vi": "cho xuống, hạ xuống",
+      "meaning_vi": "Cho xuống, hạ xuống",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            2
+          ],
+          "also": [],
+          "kana": "おろす",
+          "source": "unidic+kanjium",
+          "word": "降ろす"
+        },
+        "items": [
+          {
+            "accents": [
+              4
+            ],
+            "also": [],
+            "kana": "おろします",
+            "source": "rule",
+            "word": "降ろします"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V1",
         "label": "Động từ nhóm 1"
@@ -43,7 +66,7 @@
       "senses": [
         {
           "context": null,
-          "text": "cho xuống, hạ xuống"
+          "text": "Cho xuống, hạ xuống"
         }
       ],
       "transitivity": null,
@@ -72,8 +95,31 @@
       ],
       "legacy_id": "lesson48_2",
       "lesson": 48,
-      "meaning_vi": "gởi đến, chuyển đến",
+      "meaning_vi": "Gởi đến, chuyển đến",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            3
+          ],
+          "also": [],
+          "kana": "とどける",
+          "source": "unidic+kanjium",
+          "word": "届ける"
+        },
+        "items": [
+          {
+            "accents": [
+              4
+            ],
+            "also": [],
+            "kana": "とどけます",
+            "source": "rule",
+            "word": "届けます"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V2",
         "label": "Động từ nhóm 2"
@@ -90,7 +136,7 @@
       "senses": [
         {
           "context": null,
-          "text": "gởi đến, chuyển đến"
+          "text": "Gởi đến, chuyển đến"
         }
       ],
       "transitivity": null,
@@ -120,8 +166,9 @@
       ],
       "legacy_id": "lesson48_3",
       "lesson": 48,
-      "meaning_vi": "chăm sóc",
+      "meaning_vi": "Chăm sóc",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "V3",
         "label": "Động từ nhóm 3"
@@ -138,7 +185,7 @@
       "senses": [
         {
           "context": null,
-          "text": "chăm sóc"
+          "text": "Chăm sóc"
         }
       ],
       "transitivity": null,
@@ -168,8 +215,31 @@
       ],
       "legacy_id": "lesson48_4",
       "lesson": 48,
-      "meaning_vi": "ghi âm",
+      "meaning_vi": "Ghi âm",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            0
+          ],
+          "also": [],
+          "kana": "ろくおんする",
+          "source": "unidic+kanjium",
+          "word": "録音する"
+        },
+        "items": [
+          {
+            "accents": [
+              6
+            ],
+            "also": [],
+            "kana": "ろくおんします",
+            "source": "rule",
+            "word": "録音します"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V3",
         "label": "Động từ nhóm 3"
@@ -186,7 +256,7 @@
       "senses": [
         {
           "context": null,
-          "text": "ghi âm"
+          "text": "Ghi âm"
         }
       ],
       "transitivity": null,
@@ -215,8 +285,23 @@
       ],
       "legacy_id": "lesson48_5",
       "lesson": 48,
-      "meaning_vi": "ngán, không thích",
+      "meaning_vi": "Ngán, không thích",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              2
+            ],
+            "also": [],
+            "kana": "いや",
+            "source": "unidic+kanjium",
+            "word": "嫌"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "An",
         "label": "Tính từ な"
@@ -233,7 +318,7 @@
       "senses": [
         {
           "context": null,
-          "text": "ngán, không thích"
+          "text": "Ngán, không thích"
         }
       ],
       "transitivity": null,
@@ -262,8 +347,23 @@
       ],
       "legacy_id": "lesson48_6",
       "lesson": 48,
-      "meaning_vi": "cơ sở học thêm",
+      "meaning_vi": "Cơ sở học thêm",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "じゅく",
+            "source": "unidic+kanjium",
+            "word": "塾"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -280,7 +380,7 @@
       "senses": [
         {
           "context": null,
-          "text": "cơ sở học thêm"
+          "text": "Cơ sở học thêm"
         }
       ],
       "transitivity": null,
@@ -310,8 +410,23 @@
       ],
       "legacy_id": "lesson48_7",
       "lesson": 48,
-      "meaning_vi": "học sinh, học trò",
+      "meaning_vi": "Học sinh, học trò",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "せいと",
+            "source": "unidic+kanjium",
+            "word": "生徒"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -328,7 +443,7 @@
       "senses": [
         {
           "context": null,
-          "text": "học sinh, học trò"
+          "text": "Học sinh, học trò"
         }
       ],
       "transitivity": null,
@@ -355,8 +470,23 @@
       "kanji_refs": [],
       "legacy_id": "lesson48_8",
       "lesson": 48,
-      "meaning_vi": "kẹp tài liệu, file tài liệu",
+      "meaning_vi": "Kẹp tài liệu, file tài liệu",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "ファイル",
+            "source": "unidic+kanjium",
+            "word": "ファイル"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -373,7 +503,7 @@
       "senses": [
         {
           "context": null,
-          "text": "kẹp tài liệu, file tài liệu"
+          "text": "Kẹp tài liệu, file tài liệu"
         }
       ],
       "transitivity": null,
@@ -403,8 +533,9 @@
       ],
       "legacy_id": "lesson48_9",
       "lesson": 48,
-      "meaning_vi": "tự do",
+      "meaning_vi": "Tự do",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -421,7 +552,7 @@
       "senses": [
         {
           "context": null,
-          "text": "tự do"
+          "text": "Tự do"
         }
       ],
       "transitivity": null,
@@ -450,8 +581,9 @@
       ],
       "legacy_id": "lesson48_10",
       "lesson": 48,
-      "meaning_vi": "trong ～ (dùng để chỉ khoảng thời gian)",
+      "meaning_vi": "Trong ～ (dùng để chỉ khoảng thời gian)",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "Suf",
         "label": "Hậu tố"
@@ -468,7 +600,7 @@
       "senses": [
         {
           "context": null,
-          "text": "trong ～ (dùng để chỉ khoảng thời gian)"
+          "text": "Trong ～ (dùng để chỉ khoảng thời gian)"
         }
       ],
       "transitivity": null,
@@ -488,6 +620,7 @@
       "lesson": 48,
       "meaning_vi": "Hay nhỉ, được đấy nhỉ.",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "Conv",
         "label": "Cụm từ hội thoại"
@@ -512,5 +645,5 @@
     }
   ],
   "lesson": 48,
-  "schema_version": 4
+  "schema_version": 5
 }

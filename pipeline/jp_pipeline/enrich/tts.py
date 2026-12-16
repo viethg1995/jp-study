@@ -9,6 +9,7 @@ from __future__ import annotations
 import array
 import io
 import json
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -30,6 +31,14 @@ class Query:
     raw: dict[str, object]  # AudioQuery gửi lại /synthesis
     moras: list[Mora]
     kana: str  # ký hiệu AquesTalk (' = hạ giọng) — để ghi báo cáo
+
+
+def force_accent(phrases: list[dict[str, object]], accent: int) -> dict[str, object]:
+    """Gộp các cụm thành một, đặt trọng âm. VOICEVOX ghi 平板 bằng accent = số mora. Ngoài khoảng → TtsError."""
+    moras = [m for p in phrases for m in p["moras"]]  # type: ignore[attr-defined]
+    if not moras or not 0 <= accent <= len(moras):
+        raise TtsError(f"trọng âm [{accent}] ngoài 0…{len(moras)}")
+    return {"moras": moras, "accent": accent or len(moras), "pause_mora": None, "is_interrogative": False}
 
 
 class Voicevox:
@@ -69,7 +78,16 @@ class Voicevox:
         raise TtsError(f"không có speaker {self.speaker}")
 
     def query(self, text: str) -> Query:
-        """text thường, hoặc 'aq:<ký hiệu AquesTalk>' để ép cách đọc + ngữ điệu."""
+        """text thường, 'aq:<ký hiệu AquesTalk>' để ép cách đọc + ngữ điệu, hoặc 'acc:<n>:<văn bản>' để giữ cách
+        đọc của engine, gộp thành một cụm và ép trọng âm [n] (0 = không hạ giọng)."""
+        if m := re.fullmatch(r"acc:(\d+):(.+)", text):
+            raw = json.loads(self._call("/audio_query", None, text=m[2], speaker=self.speaker))
+            phrase = force_accent(raw["accent_phrases"], int(m[1]))
+            raw["accent_phrases"] = json.loads(self._call(
+                "/mora_data", json.dumps([phrase]).encode("utf-8"), speaker=self.speaker))
+            raw["speedScale"] = self.speed
+            moras = [(m["consonant"] or "", m["vowel"]) for m in phrase["moras"]]  # type: ignore[union-attr,index]
+            return Query(raw, moras, text)
         if text.startswith("aq:"):
             phrases = json.loads(self._call(
                 "/accent_phrases", None, text=text[3:], speaker=self.speaker, is_kana="true"))

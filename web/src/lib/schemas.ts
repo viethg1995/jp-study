@@ -4,7 +4,7 @@
 import { z } from "astro/zod";
 
 // ---------------------------------------------------------------- Từ vựng (VocabLesson)
-export const SCHEMA_VERSION = 4; // v4: sách N3 (book, id n3-NNN, particle/transitivity/variants/antonyms/related)
+export const SCHEMA_VERSION = 5; // v5: pitch (trọng âm); v4: sách N3 (book, id n3-NNN, particle/transitivity/variants/antonyms/related)
 
 // Phải khớp POS_LABELS trong schemas.py
 export const POS_CODES = [
@@ -34,6 +34,20 @@ export const vocabSense = z.object({
   context: z.string().nullable(),
 });
 
+// Trọng âm (plan/trong-am): [n] = mora cuối còn cao giọng, 0 = không hạ
+export const pitchItem = z.object({
+  word: z.string().min(1), // động từ: thể từ điển (食べる)
+  kana: z.string().min(1),
+  accents: z.array(z.number().int().min(0)).min(1), // phổ biến trước
+  also: z.array(z.number().int().min(0)).default([]), // kiểu chỉ một nguồn ghi: không hiện, không làm đáp án nhiễu
+  source: z.enum(["unidic+kanjium", "unidic", "kanjium", "rule", "user"]),
+});
+export const pitch = z.object({
+  items: z.array(pitchItem).min(1),
+  dict_form: pitchItem.nullable().default(null),
+  review: reviewStatus,
+});
+
 export const vocabEntry = z.object({
   id: z.string().regex(/^(mn-\d{2}-\d{3}|n3-\d{3})$/),
   legacy_id: z.string(),
@@ -54,6 +68,7 @@ export const vocabEntry = z.object({
   variants: z.array(z.string()).default([]),
   antonyms: z.array(z.string()).default([]),
   related: z.array(z.string()).default([]),
+  pitch: pitch.nullable().default(null), // null: chưa có nguồn chắc chắn → web không hiện trọng âm
   provenance: z.object({
     kanji: provenance,
     han_viet: provenance,
@@ -71,7 +86,7 @@ export const vocabLesson = z.object({
 });
 
 // ---------------------------------------------------------------- Kanji & bộ thủ (KanjiFile / RadicalFile)
-export const KANJI_SCHEMA_VERSION = 9; // v9: radical_parts; v8: n3_lessons; v7: story (mẹo nhớ), components (thành phần KanjiVG)
+export const KANJI_SCHEMA_VERSION = 10; // v10: components[].name_source; v9: radical_parts; v8: n3_lessons; v7: story (mẹo nhớ), components (thành phần KanjiVG)
 
 export const kanjiExample = z.object({
   word: z.string().min(1),
@@ -150,6 +165,7 @@ export const kanjiComponent = z.object({
   strokes: z.array(z.number().int()).min(1),
   name_vi: z.string().nullable(),
   meaning_vi: z.string().nullable(),
+  name_source: z.enum(["ai-draft", "user"]).nullable().default(null),
 });
 export const kanjiStrokes = z.object({
   id: z.string().regex(/^k-.$/u),
@@ -157,6 +173,15 @@ export const kanjiStrokes = z.object({
   strokes: z.array(kanjiStroke).min(1),
   components: z.array(kanjiComponent).default([]),
 });
+// Hình gợi nhớ (SVG tự vẽ, pipeline đã lọc thẻ) — data/kanji/pictures.json, cùng viewBox với nét KanjiVG
+export const kanjiPicture = z.object({
+  char: z.string().length(1),
+  label_vi: z.string().min(1),
+  body: z.string().min(1),
+  scene: z.boolean(), // cảnh minh họa câu chuyện, không khớp nét chữ
+  source: z.enum(["ai-draft", "user"]),
+});
+export const pictureFile = z.object({ schema_version: z.literal(2), pictures: z.array(kanjiPicture) });
 export const strokeFile = z.object({
   schema_version: z.literal(KANJI_SCHEMA_VERSION),
   source: z.string(),
@@ -229,6 +254,7 @@ export type VocabExample = z.infer<typeof vocabExample>;
 export type KanjiEntry = z.infer<typeof kanjiEntry>;
 export type Radical = z.infer<typeof radical>;
 export type KanjiStroke = z.infer<typeof kanjiStroke>;
+export type KanjiPicture = z.infer<typeof kanjiPicture>;
 export type KanjiStrokes = z.infer<typeof kanjiStrokes>;
 export type KanjiExample = z.infer<typeof kanjiExample>;
 export type KanjiComponent = z.infer<typeof kanjiComponent>;
@@ -430,6 +456,18 @@ export type ConnectiveExample = z.infer<typeof connectiveExample>;
 export type ConnectiveFunctionDef = z.infer<typeof connectiveFunctionDef>;
 export type Connective = z.infer<typeof connective>;
 export type ConnectiveFile = z.infer<typeof connectiveFile>;
+
+// ---------------------------------------------------------------- cặp dễ nhầm trọng âm (plan/trong-am Q5) — khớp PitchPairFile
+export const PITCH_PAIR_SCHEMA_VERSION = 1;
+export const pitchPair = z.object({
+  kana: z.string(),
+  particle: z.literal("が").nullable(), // danh từ nghe kèm が
+  members: z
+    .array(z.object({ vocab_id: z.string(), word: z.string(), kana: z.string(), accent: z.number().int(), meaning_vi: z.string(), audio_id: z.string() }))
+    .min(2),
+});
+export const pitchPairFile = z.object({ schema_version: z.literal(PITCH_PAIR_SCHEMA_VERSION), pairs: z.array(pitchPair) });
+export type PitchPair = z.infer<typeof pitchPair>;
 
 // ---------------------------------------------------------------- audio TTS (plan/audio-tu-vung) — khớp AudioManifest (schemas.py)
 export const AUDIO_SCHEMA_VERSION = 1;

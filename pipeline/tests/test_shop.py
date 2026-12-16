@@ -47,7 +47,7 @@ def test_item_from_vocab() -> None:
                      _vocab(), _counters())
     assert [i.id for i in doc.items] == ["si-enpitsu", "si-ringo"]
     ringo = doc.items[1]
-    assert (ringo.kana, ringo.kanji, ringo.meaning_vi, ringo.vocab_lesson) == ("りんご", "林檎", "táo", 11)
+    assert (ringo.kana, ringo.kanji, ringo.meaning_vi, ringo.vocab_lesson) == ("りんご", "林檎", "Táo", 11)
     assert [t.id for t in doc.templates] == ["tp-arimasuka", "tp-kudasai", "tp-zenbu"]
 
 

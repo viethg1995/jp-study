@@ -1,0 +1,557 @@
+[
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "みがく",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "磨く"
+    },
+    "id": "mn-34-001",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "みがきます",
+        "status": "rule",
+        "word": "磨きます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0,
+        4
+      ],
+      "kana": "くみたてる",
+      "kanjium": [
+        4,
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0,
+        4
+      ],
+      "word": "組み立てる"
+    },
+    "id": "mn-34-002",
+    "items": [
+      {
+        "accents": [
+          5
+        ],
+        "kana": "くみたてます",
+        "status": "rule",
+        "word": "組み立てます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        1
+      ],
+      "kana": "おる",
+      "kanjium": [
+        1
+      ],
+      "status": "agree",
+      "unidic": [
+        1
+      ],
+      "word": "折る"
+    },
+    "id": "mn-34-003",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "おります",
+        "status": "rule",
+        "word": "折ります"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "kana": "きがつく",
+      "status": "missing",
+      "word": "気がつく"
+    },
+    "id": "mn-34-004",
+    "items": [
+      {
+        "accents": [],
+        "kana": "きがつきます",
+        "status": "missing",
+        "word": "気がつきます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "付く[2]",
+        "着く[2]",
+        "付ける[2]",
+        "浸ける[0]"
+      ],
+      "kana": "つける",
+      "status": "ambiguous",
+      "unidic": [
+        2,
+        0
+      ],
+      "word": "つける"
+    },
+    "id": "mn-34-005",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "つけます",
+        "status": "rule",
+        "word": "付けます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "みつかる",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "見つかる"
+    },
+    "id": "mn-34-006",
+    "items": [
+      {
+        "accents": [
+          5
+        ],
+        "kana": "みつかります",
+        "status": "rule",
+        "word": "見つかります"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "しつもんする",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "質問する"
+    },
+    "id": "mn-34-007",
+    "items": [
+      {
+        "accents": [
+          6
+        ],
+        "kana": "しつもんします",
+        "status": "rule",
+        "word": "質問します"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "さす[0]",
+        "差す-他動詞[1]",
+        "差す-自動詞[1]",
+        "止す[1]"
+      ],
+      "kana": "さす",
+      "kanjium": [
+        0
+      ],
+      "status": "ambiguous",
+      "unidic": [
+        0,
+        1
+      ],
+      "word": "さす"
+    },
+    "id": "mn-34-008",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "さします",
+        "status": "rule",
+        "word": "さします"
+      }
+    ]
+  },
+  {
+    "id": "mn-34-009",
+    "items": [
+      {
+        "accents": [
+          5
+        ],
+        "kana": "スポーツクラブ",
+        "kanjium": [
+          5
+        ],
+        "status": "single",
+        "word": "スポーツクラブ"
+      }
+    ]
+  },
+  {
+    "id": "mn-34-010",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "しろ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "城"
+      }
+    ]
+  },
+  {
+    "id": "mn-34-011",
+    "items": [
+      {
+        "accents": [
+          0,
+          5
+        ],
+        "kana": "せつめいしょ",
+        "kanjium": [
+          0,
+          5
+        ],
+        "status": "single",
+        "word": "説明書"
+      }
+    ]
+  },
+  {
+    "id": "mn-34-012",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "ず",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "図"
+      }
+    ]
+  },
+  {
+    "id": "mn-34-013",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "せん",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "線"
+      }
+    ]
+  },
+  {
+    "id": "mn-34-014",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "やじるし",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "矢印"
+      }
+    ]
+  },
+  {
+    "id": "mn-34-015",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "くろ",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "黒"
+      }
+    ]
+  },
+  {
+    "id": "mn-34-016",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "しろ",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "白"
+      }
+    ]
+  },
+  {
+    "id": "mn-34-017",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "あか",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "赤"
+      }
+    ]
+  },
+  {
+    "id": "mn-34-018",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "あお",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "青"
+      }
+    ]
+  },
+  {
+    "id": "mn-34-019",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "こん",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "紺"
+      }
+    ]
+  },
+  {
+    "id": "mn-34-020",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "きいろ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "黄色"
+      }
+    ]
+  },
+  {
+    "id": "mn-34-021",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "ちゃいろ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "茶色"
+      }
+    ]
+  },
+  {
+    "id": "mn-34-022",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "しょうゆ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "醤油"
+      }
+    ]
+  },
+  {
+    "id": "mn-34-023",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ソース",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "ソース"
+      }
+    ]
+  },
+  {
+    "id": "mn-34-024",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おきゃく",
+        "status": "missing",
+        "word": "お客"
+      }
+    ]
+  },
+  {
+    "id": "mn-34-025",
+    "items": [
+      {
+        "accents": [],
+        "kana": "か",
+        "status": "affix",
+        "word": "～か～"
+      }
+    ]
+  },
+  {
+    "id": "mn-34-026",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "ゆうべ",
+        "kanjium": [
+          3
+        ],
+        "status": "agree",
+        "unidic": [
+          3,
+          0
+        ],
+        "word": "昨夜"
+      }
+    ]
+  },
+  {
+    "id": "mn-34-027",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "さっき",
+        "status": "single",
+        "unidic": [
+          1
+        ],
+        "word": "さっき"
+      }
+    ]
+  }
+]

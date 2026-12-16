@@ -1,0 +1,627 @@
+[
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "さんかする",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "参加する"
+    },
+    "id": "mn-38-001",
+    "items": [
+      {
+        "accents": [
+          5
+        ],
+        "kana": "さんかします",
+        "status": "rule",
+        "word": "参加します"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        3
+      ],
+      "kana": "そだてる",
+      "kanjium": [
+        3
+      ],
+      "status": "agree",
+      "unidic": [
+        3
+      ],
+      "word": "育てる"
+    },
+    "id": "mn-38-002",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "そだてます",
+        "status": "rule",
+        "word": "育てます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "はこぶ",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "運ぶ"
+    },
+    "id": "mn-38-003",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "はこびます",
+        "status": "rule",
+        "word": "運びます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "にゅういんする",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "入院する"
+    },
+    "id": "mn-38-004",
+    "items": [
+      {
+        "accents": [
+          6
+        ],
+        "kana": "にゅういんします",
+        "status": "rule",
+        "word": "入院します"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "たいいんする",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "退院する"
+    },
+    "id": "mn-38-005",
+    "items": [
+      {
+        "accents": [
+          6
+        ],
+        "kana": "たいいんします",
+        "status": "rule",
+        "word": "退院します"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "いれる",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "入れる"
+    },
+    "id": "mn-38-006",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "いれます",
+        "status": "rule",
+        "word": "入れます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        1
+      ],
+      "kana": "きる",
+      "kanjium": [
+        1
+      ],
+      "status": "agree",
+      "unidic": [
+        1
+      ],
+      "word": "切る"
+    },
+    "id": "mn-38-007",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "きります",
+        "status": "rule",
+        "word": "切ります"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        2
+      ],
+      "kana": "かける",
+      "kanjium": [
+        2
+      ],
+      "status": "agree",
+      "unidic": [
+        2
+      ],
+      "word": "掛ける"
+    },
+    "id": "mn-38-008",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "かけます",
+        "status": "rule",
+        "word": "掛けます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "つく[1,2]",
+        "付く[1,2]",
+        "吐く[1,2]",
+        "着く[1,2]",
+        "突く[0,1]"
+      ],
+      "kana": "つく",
+      "status": "ambiguous",
+      "unidic": [
+        1,
+        2,
+        0
+      ],
+      "word": "つく"
+    },
+    "id": "mn-38-009",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "つきます",
+        "status": "rule",
+        "word": "吐きます"
+      }
+    ]
+  },
+  {
+    "id": "mn-38-010",
+    "items": [
+      {
+        "accents": [],
+        "kana": "きもちがいい",
+        "status": "missing",
+        "word": "気持ちがいい"
+      }
+    ]
+  },
+  {
+    "id": "mn-38-011",
+    "items": [
+      {
+        "accents": [],
+        "kana": "きもちがわるい",
+        "status": "missing",
+        "word": "気持ちが悪い"
+      }
+    ]
+  },
+  {
+    "id": "mn-38-012",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "おおきな",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "大きな"
+      }
+    ]
+  },
+  {
+    "id": "mn-38-013",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ちいさな",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "小さな"
+      }
+    ]
+  },
+  {
+    "id": "mn-38-014",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "あかちゃん",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "赤ちゃん"
+      }
+    ]
+  },
+  {
+    "id": "mn-38-015",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "しょうがっこう",
+        "kanjium": [
+          3
+        ],
+        "status": "single",
+        "word": "小学校"
+      }
+    ]
+  },
+  {
+    "id": "mn-38-016",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "ちゅうがっこう",
+        "kanjium": [
+          3
+        ],
+        "status": "single",
+        "word": "中学校"
+      }
+    ]
+  },
+  {
+    "id": "mn-38-017",
+    "items": [
+      {
+        "accents": [
+          3,
+          0
+        ],
+        "kana": "えきまえ",
+        "kanjium": [
+          3,
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          3,
+          0
+        ],
+        "word": "駅前"
+      }
+    ]
+  },
+  {
+    "id": "mn-38-018",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "かいがん",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "海岸"
+      }
+    ]
+  },
+  {
+    "id": "mn-38-019",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "こうじょう",
+        "kanjium": [
+          3
+        ],
+        "status": "agree",
+        "unidic": [
+          3
+        ],
+        "word": "工場"
+      }
+    ]
+  },
+  {
+    "id": "mn-38-020",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "むら",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "村"
+      }
+    ]
+  },
+  {
+    "id": "mn-38-021",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "かな",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "仮名"
+      }
+    ]
+  },
+  {
+    "id": "mn-38-022",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "ゆびわ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "指輪"
+      }
+    ]
+  },
+  {
+    "id": "mn-38-023",
+    "items": [
+      {
+        "accents": [
+          0,
+          3
+        ],
+        "kana": "でんげん",
+        "kanjium": [
+          0,
+          3
+        ],
+        "status": "agree",
+        "unidic": [
+          0,
+          3
+        ],
+        "word": "電源"
+      }
+    ]
+  },
+  {
+    "id": "mn-38-024",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "しゅうかん",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "習慣"
+      }
+    ]
+  },
+  {
+    "id": "mn-38-025",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "けんこう",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "健康"
+      }
+    ]
+  },
+  {
+    "id": "mn-38-026",
+    "items": [
+      {
+        "accents": [],
+        "kana": "せい",
+        "status": "affix",
+        "word": "～製"
+      }
+    ]
+  },
+  {
+    "id": "mn-38-027",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "おととし",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "一昨年"
+      }
+    ]
+  },
+  {
+    "id": "mn-38-028",
+    "items": [
+      {
+        "accents": [],
+        "kana": "いけない",
+        "status": "missing",
+        "word": "いけない"
+      }
+    ]
+  },
+  {
+    "id": "mn-38-029",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おさきに",
+        "status": "missing",
+        "word": "お先に"
+      }
+    ]
+  },
+  {
+    "id": "mn-38-030",
+    "items": [
+      {
+        "accents": [],
+        "kana": "げんばくドーム",
+        "status": "missing",
+        "word": "原爆ドーム"
+      }
+    ]
+  },
+  {
+    "id": "mn-38-031",
+    "items": [
+      {
+        "accents": [],
+        "kana": "いずもたいしゃ",
+        "status": "missing",
+        "word": "出雲大社"
+      }
+    ]
+  },
+  {
+    "id": "mn-38-032",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "チェンマイ",
+        "status": "single",
+        "unidic": [
+          1
+        ],
+        "word": "チェンマイ"
+      }
+    ]
+  }
+]

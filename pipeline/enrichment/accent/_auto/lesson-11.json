@@ -1,0 +1,852 @@
+[
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "入る[0]",
+        "射る[1]",
+        "居る[0]",
+        "炒る[1]",
+        "要る[0]",
+        "鋳る[1]"
+      ],
+      "kana": "いる",
+      "status": "ambiguous",
+      "unidic": [
+        0,
+        1
+      ],
+      "word": "いる"
+    },
+    "id": "mn-11-001",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "います",
+        "status": "rule",
+        "word": "居ます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "入る[0]",
+        "射る[1]",
+        "居る[0]",
+        "炒る[1]",
+        "要る[0]",
+        "鋳る[1]"
+      ],
+      "kana": "いる",
+      "status": "ambiguous",
+      "unidic": [
+        0,
+        1
+      ],
+      "word": "いる"
+    },
+    "id": "mn-11-002",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "います",
+        "status": "rule",
+        "word": "居ます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        2
+      ],
+      "kana": "かかる",
+      "status": "single",
+      "unidic": [
+        2
+      ],
+      "word": "かかる"
+    },
+    "id": "mn-11-003",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "かかります",
+        "status": "rule",
+        "word": "掛かります"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        2
+      ],
+      "kana": "やすむ",
+      "kanjium": [
+        2
+      ],
+      "status": "agree",
+      "unidic": [
+        2
+      ],
+      "word": "休む"
+    },
+    "id": "mn-11-004",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "やすみます",
+        "status": "rule",
+        "word": "休みます"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-005",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "ひとつ",
+        "kanjium": [
+          2
+        ],
+        "status": "single",
+        "word": "一つ"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-006",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "ふたつ",
+        "kanjium": [
+          3
+        ],
+        "status": "single",
+        "word": "二つ"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-007",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "みっつ",
+        "kanjium": [
+          3
+        ],
+        "status": "single",
+        "word": "三つ"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-008",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "よっつ",
+        "kanjium": [
+          3
+        ],
+        "status": "single",
+        "word": "四つ"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-009",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "いつつ",
+        "kanjium": [
+          2
+        ],
+        "status": "single",
+        "word": "五つ"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-010",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "むっつ",
+        "kanjium": [
+          3
+        ],
+        "status": "single",
+        "word": "六つ"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-011",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "ななつ",
+        "kanjium": [
+          2
+        ],
+        "status": "single",
+        "word": "七つ"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-012",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "やっつ",
+        "kanjium": [
+          3
+        ],
+        "status": "single",
+        "word": "八つ"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-013",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "ここのつ",
+        "kanjium": [
+          2
+        ],
+        "status": "single",
+        "word": "九つ"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-014",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "とお",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "十"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-015",
+    "items": [
+      {
+        "accents": [],
+        "kana": "いくつ",
+        "status": "missing",
+        "word": "いくつ"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-016",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "ひとり",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "１人"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-017",
+    "items": [
+      {
+        "accents": [
+          3,
+          0
+        ],
+        "kana": "ふたり",
+        "status": "single",
+        "unidic": [
+          3,
+          0
+        ],
+        "word": "２人"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-018",
+    "items": [
+      {
+        "accents": [],
+        "kana": "にん",
+        "status": "affix",
+        "word": "～人"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-019",
+    "items": [
+      {
+        "accents": [],
+        "kana": "だい",
+        "status": "affix",
+        "word": "～台"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-020",
+    "items": [
+      {
+        "accents": [],
+        "kana": "まい",
+        "status": "affix",
+        "word": "～枚"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-021",
+    "items": [
+      {
+        "accents": [],
+        "kana": "かい",
+        "status": "affix",
+        "word": "～回"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-022",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "りんご",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "林檎"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-023",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "みかん",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "蜜柑"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-024",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "サンドイッチ",
+        "kanjium": [
+          4
+        ],
+        "status": "agree",
+        "unidic": [
+          4
+        ],
+        "word": "サンドイッチ"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-025",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "カレー",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "カレー"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-026",
+    "items": [
+      {
+        "accents": [
+          5
+        ],
+        "kana": "アイスクリーム",
+        "kanjium": [
+          5
+        ],
+        "status": "single",
+        "word": "アイスクリーム"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-027",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "きって",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0,
+          3
+        ],
+        "word": "切手"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-028",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "はがき",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "葉書"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-029",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "ふうとう",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "封筒"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-030",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "りょうしん",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "両親"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-031",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "きょうだい",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "兄弟"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-032",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "あに",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "兄"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-033",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "おにいさん",
+        "kanjium": [
+          2
+        ],
+        "status": "single",
+        "word": "お兄さん"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-034",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "あね",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "姉"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-035",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "おねえさん",
+        "kanjium": [
+          2
+        ],
+        "status": "single",
+        "word": "お姉さん"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-036",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "おとうと",
+        "kanjium": [
+          4
+        ],
+        "status": "agree",
+        "unidic": [
+          4
+        ],
+        "word": "弟"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-037",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おとうとさん",
+        "status": "missing",
+        "word": "弟さん"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-038",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "いもうと",
+        "kanjium": [
+          4
+        ],
+        "status": "agree",
+        "unidic": [
+          4
+        ],
+        "word": "妹"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-039",
+    "items": [
+      {
+        "accents": [],
+        "kana": "いもうとさん",
+        "status": "missing",
+        "word": "妹さん"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-040",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "がいこく",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "外国"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-041",
+    "items": [
+      {
+        "accents": [
+          3,
+          4
+        ],
+        "kana": "りゅうがくせい",
+        "kanjium": [
+          3,
+          4
+        ],
+        "status": "single",
+        "word": "留学生"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-042",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "クラス",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "クラス"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-043",
+    "items": [
+      {
+        "accents": [],
+        "kana": "じかん",
+        "status": "affix",
+        "word": "～時間"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-044",
+    "items": [
+      {
+        "accents": [],
+        "kana": "しゅうかん",
+        "status": "affix",
+        "word": "～週間"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-045",
+    "items": [
+      {
+        "accents": [],
+        "kana": "かげつ",
+        "status": "affix",
+        "word": "～か月"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-046",
+    "items": [
+      {
+        "accents": [],
+        "kana": "ねん",
+        "status": "affix",
+        "word": "～年"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-047",
+    "items": [
+      {
+        "accents": [],
+        "kana": "ぐらい",
+        "status": "affix",
+        "word": "～ぐらい"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-048",
+    "items": [
+      {
+        "accents": [],
+        "kana": "どのくらい",
+        "status": "missing",
+        "word": "どのくらい"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-049",
+    "items": [
+      {
+        "accents": [],
+        "kana": "ぜんぶで",
+        "status": "missing",
+        "word": "全部で"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-050",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "みんな",
+        "kanjium": [
+          3
+        ],
+        "status": "agree",
+        "unidic": [
+          3,
+          0
+        ],
+        "word": "皆"
+      }
+    ]
+  },
+  {
+    "id": "mn-11-051",
+    "items": [
+      {
+        "accents": [],
+        "kana": "だけ",
+        "status": "affix",
+        "word": "～だけ"
+      }
+    ]
+  }
+]

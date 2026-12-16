@@ -15,6 +15,7 @@ import { type AnswerResult, type Question, type Session, createSession } from ".
 import type { Deck, Filter, QuizItem } from "./types";
 import { KEYS, readString, storageAvailable, writeString } from "../storage";
 import { play as playAudio, stop as stopAudio } from "../audio-player";
+import { optionHtml } from "../pitch";
 import { toKana } from "./romaji";
 import { isTypable } from "./typing";
 import { REMEMBER_STREAK, type WrongStore, clearWrong, countWrong, parseStore, recordAnswer, reviewItems } from "./wrong";
@@ -67,7 +68,9 @@ export function renderRuby(el: HTMLElement, s: string): void {
 
 function rubySpan(s: string): HTMLSpanElement {
   const span = document.createElement("span");
-  renderRuby(span, s);
+  const pitch = optionHtml(s); // "はな（が） [2]" → hình trọng âm (plan/trong-am Q5)
+  if (pitch) span.innerHTML = pitch;
+  else renderRuby(span, s);
   return span;
 }
 

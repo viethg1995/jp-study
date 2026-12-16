@@ -1,0 +1,629 @@
+[
+  {
+    "id": "mn-03-001",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "ここ",
+        "status": "single",
+        "unidic": [
+          0
+        ],
+        "word": "ここ"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-002",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "そこ",
+        "status": "single",
+        "unidic": [
+          0
+        ],
+        "word": "そこ"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-003",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "あそこ",
+        "status": "single",
+        "unidic": [
+          0
+        ],
+        "word": "あそこ"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-004",
+    "items": [
+      {
+        "accents": [],
+        "candidates": [
+          "床[0]",
+          "何処[1]"
+        ],
+        "kana": "どこ",
+        "status": "ambiguous",
+        "unidic": [
+          0,
+          1
+        ],
+        "word": "どこ"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-005",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "こちら",
+        "status": "single",
+        "unidic": [
+          0
+        ],
+        "word": "こちら"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-006",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "そちら",
+        "status": "single",
+        "unidic": [
+          0
+        ],
+        "word": "そちら"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-007",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "あちら",
+        "status": "single",
+        "unidic": [
+          0
+        ],
+        "word": "あちら"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-008",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "どちら",
+        "status": "single",
+        "unidic": [
+          1
+        ],
+        "word": "どちら"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-009",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "きょうしつ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "教室"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-010",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "しょくどう",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "食堂"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-011",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "じむしょ",
+        "kanjium": [
+          2
+        ],
+        "status": "single",
+        "word": "事務所"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-012",
+    "items": [
+      {
+        "accents": [],
+        "kana": "かいぎしつ",
+        "status": "missing",
+        "word": "会議室"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-013",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "うけつけ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "受付"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-014",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ロビー",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "ロビー"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-015",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "へや",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "部屋"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-016",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "トイレ",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "トイレ"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-017",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "かいだん",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "階段"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-018",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "エレベーター",
+        "kanjium": [
+          3
+        ],
+        "status": "agree",
+        "unidic": [
+          3
+        ],
+        "word": "エレベーター"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-019",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "エスカレーター",
+        "kanjium": [
+          4
+        ],
+        "status": "agree",
+        "unidic": [
+          4
+        ],
+        "word": "エスカレーター"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-020",
+    "items": [
+      {
+        "accents": [
+          6
+        ],
+        "kana": "じどうはんばいき",
+        "kanjium": [
+          6
+        ],
+        "status": "single",
+        "word": "自動販売機"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-021",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "でんわ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "電話"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-022",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "くに",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "国"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-023",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "かいしゃ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "会社"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-024",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "うち",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "家"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-025",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "くつ",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "靴"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-026",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ネクタイ",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "ネクタイ"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-027",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ワイン",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "ワイン"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-028",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "うりば",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "売り場"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-029",
+    "items": [
+      {
+        "accents": [
+          1,
+          2
+        ],
+        "kana": "ちか",
+        "kanjium": [
+          1,
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          1,
+          2
+        ],
+        "word": "地下"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-030",
+    "items": [
+      {
+        "accents": [],
+        "kana": "かい",
+        "status": "affix",
+        "word": "～階"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-031",
+    "items": [
+      {
+        "accents": [],
+        "kana": "なんがい",
+        "status": "missing",
+        "word": "何階"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-032",
+    "items": [
+      {
+        "accents": [],
+        "kana": "えん",
+        "status": "affix",
+        "word": "～円"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-033",
+    "items": [
+      {
+        "accents": [
+          0,
+          1
+        ],
+        "kana": "いくら",
+        "status": "single",
+        "unidic": [
+          0,
+          1
+        ],
+        "word": "いくら"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-034",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "ひゃく",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "百"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-035",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "せん",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "千"
+      }
+    ]
+  },
+  {
+    "id": "mn-03-036",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "まん",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "万"
+      }
+    ]
+  }
+]

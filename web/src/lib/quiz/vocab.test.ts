@@ -10,6 +10,7 @@ import { misreadings } from "./kana.ts";
 import type { QuizItem } from "./types.ts";
 import { checkDeck, rubyForms } from "./validate.ts";
 import { partCount, partNumbers } from "../vocab-parts.ts";
+import { optionHtml, splitMoras } from "../pitch.ts";
 import { VOCAB_KINDS, VOCAB_LEVELS, type VocabKindSlug, type VocabLevel, buildVocabDeck, cleanMeaning, levelOf, meaningKeys } from "./vocab.ts";
 
 const all = loadVocab();
@@ -25,7 +26,7 @@ const deck = (level: VocabLevel, slug: VocabKindSlug): QuizItem[] => {
 const SLUGS = Object.keys(VOCAB_KINDS) as VocabKindSlug[];
 const JA = /[\u3040-\u30ff\u3400-\u9fff]/u;
 
-describe("18 deck (cấp × loại câu)", () => {
+describe("21 deck (cấp × loại câu)", () => {
   for (const level of VOCAB_LEVELS) {
     for (const slug of SLUGS) {
       test(`${level}-${slug}: checkDeck 0 lỗi, bỏ < 2% câu, kích thước trong giới hạn`, () => {
@@ -115,8 +116,8 @@ describe("v-mean / v-word (nghĩa)", () => {
     const q = deck("n5", "nghia").find((x) => x.id.includes("mn-11-033"))!;
     assert.ok(q, "thiếu câu お兄さん");
     const near = q.pool.slice(0, 6); // = NEAR: makeOptions chỉ bốc trong 6 mục đầu
-    assert.ok(near.every((p) => !/\bcái\b/.test(p)), near.join(" / "));
-    assert.ok(near.filter((p) => /chị|em|bố|mẹ/.test(p)).length >= 3, near.join(" / "));
+    assert.ok(near.every((p) => !/\bcái\b/i.test(p)), near.join(" / "));
+    assert.ok(near.filter((p) => /chị|em|bố|mẹ/i.test(p)).length >= 3, near.join(" / "));
   });
 });
 
@@ -335,5 +336,41 @@ describe("v-listen (nghe → nghĩa, plan/audio-tu-vung Q4)", () => {
         assert.ok(!q.pool.includes(m), `${q.id}: ${m} lọt vào nhiễu`);
       }
     }
+  });
+});
+
+describe("v-pitch (trọng âm, plan/trong-am Q5)", () => {
+  const byId = new Map(all.map((e) => [e.id, e]));
+  const num = (s: string): number => Number(/\[(\d+)\]$/.exec(s)![1]);
+  const every = VOCAB_LEVELS.flatMap((l) => deck(l, "nhan"));
+
+  test("chỉ từ hai nguồn khớp hoặc user duyệt; lựa chọn vẽ được và nằm trong số mora", () => {
+    for (const q of every) {
+      const p = byId.get(q.id.slice("v-pitch:".length))!.pitch!;
+      const ask = p.dict_form ?? p.items[0]!;
+      assert.ok(ask.source === "unidic+kanjium" || p.review === "user", q.id);
+      for (const s of [q.answer, ...q.accepted, ...q.pool]) {
+        assert.ok(optionHtml(s), `${q.id}: ${s}`);
+        assert.ok(num(s) <= splitMoras(ask.kana).length, q.id);
+      }
+    }
+  });
+
+  test("kiểu từ điển có ghi không bao giờ làm nhiễu; [0] và [n] không cùng có mặt khi không kèm が", () => {
+    for (const q of every) {
+      const p = byId.get(q.id.slice("v-pitch:".length))!.pitch!;
+      const ask = p.dict_form ?? p.items[0]!;
+      const known = new Set([...ask.accents, ...ask.also]);
+      assert.ok(q.pool.every((s) => !known.has(num(s))), q.id);
+      const n = splitMoras(ask.kana).length;
+      const shown = [q.answer, ...q.pool].map(num);
+      if (!q.answer.includes("（が）") && n > 1) assert.ok(!(shown.includes(0) && shown.includes(n)), q.id);
+    }
+  });
+
+  test("花 [2], 食べる hỏi thể từ điển", () => {
+    const n5 = deck("n5", "nhan");
+    assert.equal(n5.find((q) => q.prompt === "{花|はな}")?.answer, "はな（が） [2]");
+    assert.equal(n5.find((q) => q.prompt === "{食べる|たべる}")?.answer, "たべる [2]");
   });
 });

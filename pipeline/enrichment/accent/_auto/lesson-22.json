@@ -1,0 +1,399 @@
+[
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "きる",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "着る"
+    },
+    "id": "mn-22-001",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "きます",
+        "status": "rule",
+        "word": "着ます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "佩く[0]",
+        "吐く[1]",
+        "履く[0]",
+        "掃く[1]"
+      ],
+      "kana": "はく",
+      "status": "ambiguous",
+      "unidic": [
+        0,
+        1
+      ],
+      "word": "はく"
+    },
+    "id": "mn-22-002",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "はきます",
+        "status": "rule",
+        "word": "履きます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        2
+      ],
+      "kana": "かぶる",
+      "status": "single",
+      "unidic": [
+        2
+      ],
+      "word": "かぶる"
+    },
+    "id": "mn-22-003",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "かぶります",
+        "status": "rule",
+        "word": "被ります"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "掻く[2]",
+        "書く[2]",
+        "掛ける[2]",
+        "欠ける[0]",
+        "翔る[2]",
+        "駆ける[2]"
+      ],
+      "kana": "かける",
+      "status": "ambiguous",
+      "unidic": [
+        2,
+        0
+      ],
+      "word": "かける"
+    },
+    "id": "mn-22-004",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "かけます",
+        "status": "rule",
+        "word": "掛けます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "擦る[1]",
+        "為る[0]",
+        "剃る[1]"
+      ],
+      "kana": "する",
+      "status": "ambiguous",
+      "unidic": [
+        1,
+        0
+      ],
+      "word": "する"
+    },
+    "id": "mn-22-005",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "します",
+        "status": "rule",
+        "word": "します"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "うまれる",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "生まれる"
+    },
+    "id": "mn-22-006",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "うまれます",
+        "status": "rule",
+        "word": "生まれます"
+      }
+    ]
+  },
+  {
+    "id": "mn-22-007",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "わたしたち",
+        "kanjium": [
+          3
+        ],
+        "status": "single",
+        "word": "私たち"
+      }
+    ]
+  },
+  {
+    "id": "mn-22-008",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "コート",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "コート"
+      }
+    ]
+  },
+  {
+    "id": "mn-22-009",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "セーター",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "セーター"
+      }
+    ]
+  },
+  {
+    "id": "mn-22-010",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "スーツ",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "スーツ"
+      }
+    ]
+  },
+  {
+    "id": "mn-22-011",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "ぼうし",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "帽子"
+      }
+    ]
+  },
+  {
+    "id": "mn-22-012",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "めがね",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "眼鏡"
+      }
+    ]
+  },
+  {
+    "id": "mn-22-013",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ケーキ",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "ケーキ"
+      }
+    ]
+  },
+  {
+    "id": "mn-22-014",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "おべんとう",
+        "kanjium": [
+          0
+        ],
+        "status": "single",
+        "word": "お弁当"
+      }
+    ]
+  },
+  {
+    "id": "mn-22-015",
+    "items": [
+      {
+        "accents": [
+          1,
+          2
+        ],
+        "kana": "ロボット",
+        "kanjium": [
+          1,
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          1,
+          2
+        ],
+        "word": "ロボット"
+      }
+    ]
+  },
+  {
+    "id": "mn-22-016",
+    "items": [
+      {
+        "accents": [
+          1,
+          0
+        ],
+        "kana": "ユーモア",
+        "kanjium": [
+          1,
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          1,
+          0
+        ],
+        "word": "ユーモア"
+      }
+    ]
+  },
+  {
+    "id": "mn-22-017",
+    "items": [
+      {
+        "accents": [
+          0,
+          1
+        ],
+        "kana": "つごう",
+        "kanjium": [
+          0,
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          0,
+          1
+        ],
+        "word": "都合"
+      }
+    ]
+  },
+  {
+    "id": "mn-22-018",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "よく",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "良く"
+      }
+    ]
+  }
+]

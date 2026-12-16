@@ -1,0 +1,775 @@
+[
+  {
+    "dict_form": {
+      "accents": [
+        1
+      ],
+      "kana": "きる",
+      "kanjium": [
+        1
+      ],
+      "status": "agree",
+      "unidic": [
+        1
+      ],
+      "word": "切る"
+    },
+    "id": "mn-07-001",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "きります",
+        "status": "rule",
+        "word": "切ります"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "おくる",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "送る"
+    },
+    "id": "mn-07-002",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "おくります",
+        "status": "rule",
+        "word": "送ります"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "あげる",
+      "status": "single",
+      "unidic": [
+        0
+      ],
+      "word": "あげる"
+    },
+    "id": "mn-07-003",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "あげます",
+        "status": "rule",
+        "word": "上げます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "もらう",
+      "status": "single",
+      "unidic": [
+        0
+      ],
+      "word": "もらう"
+    },
+    "id": "mn-07-004",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "もらいます",
+        "status": "rule",
+        "word": "貰います"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "かす",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "貸す"
+    },
+    "id": "mn-07-005",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "かします",
+        "status": "rule",
+        "word": "貸します"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "かりる",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "借りる"
+    },
+    "id": "mn-07-006",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "かります",
+        "status": "rule",
+        "word": "借ります"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "おしえる",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "教える"
+    },
+    "id": "mn-07-007",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "おしえます",
+        "status": "rule",
+        "word": "教えます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        2
+      ],
+      "kana": "ならう",
+      "kanjium": [
+        2
+      ],
+      "status": "agree",
+      "unidic": [
+        2
+      ],
+      "word": "習う"
+    },
+    "id": "mn-07-008",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "ならいます",
+        "status": "rule",
+        "word": "習います"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "掻く[2]",
+        "書く[2]",
+        "掛ける[2]",
+        "欠ける[0]",
+        "翔る[2]",
+        "駆ける[2]"
+      ],
+      "kana": "かける",
+      "status": "ambiguous",
+      "unidic": [
+        2,
+        0
+      ],
+      "word": "かける"
+    },
+    "id": "mn-07-009",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "かけます",
+        "status": "rule",
+        "word": "かけます"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-010",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "て",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "手"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-011",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "はし",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "箸"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-012",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "スプーン",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "スプーン"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-013",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ナイフ",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "ナイフ"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-014",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "フォーク",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "フォーク"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-015",
+    "items": [
+      {
+        "accents": [
+          2,
+          3
+        ],
+        "kana": "はさみ",
+        "kanjium": [
+          3,
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2,
+          3
+        ],
+        "word": "鋏"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-016",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "パソコン",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "パソコン"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-017",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "ケータイ",
+        "status": "single",
+        "unidic": [
+          0
+        ],
+        "word": "ケータイ"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-018",
+    "items": [
+      {
+        "accents": [],
+        "candidates": [
+          "メール-mail[1,0]",
+          "メール-male[1,0]",
+          "メール-mer[1]"
+        ],
+        "kana": "メール",
+        "kanjium": [
+          1
+        ],
+        "status": "ambiguous",
+        "unidic": [
+          1,
+          0
+        ],
+        "word": "メール"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-019",
+    "items": [
+      {
+        "accents": [
+          3,
+          0
+        ],
+        "kana": "ねんがじょう",
+        "kanjium": [
+          3,
+          0
+        ],
+        "status": "single",
+        "word": "年賀状"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-020",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "パンチ",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "パンチ"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-021",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ホッチキス",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "ホッチキス"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-022",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "セロテープ",
+        "kanjium": [
+          3
+        ],
+        "status": "agree",
+        "unidic": [
+          3
+        ],
+        "word": "セロテープ"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-023",
+    "items": [
+      {
+        "accents": [],
+        "kana": "けしゴム",
+        "status": "missing",
+        "word": "けしゴム"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-024",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "かみ",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "紙"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-025",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "はな",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "花"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-026",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "シャツ",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "シャツ"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-027",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "プレゼント",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "プレゼント"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-028",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "にもつ",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "荷物"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-029",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "おかね",
+        "kanjium": [
+          0
+        ],
+        "status": "single",
+        "word": "お金"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-030",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "きっぷ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "切符"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-031",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "クリスマス",
+        "kanjium": [
+          3
+        ],
+        "status": "agree",
+        "unidic": [
+          3
+        ],
+        "word": "クリスマス"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-032",
+    "items": [
+      {
+        "accents": [
+          2,
+          1
+        ],
+        "kana": "ちち",
+        "kanjium": [
+          2,
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          2,
+          1
+        ],
+        "word": "父"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-033",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "はは",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "母"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-034",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "おとうさん",
+        "kanjium": [
+          2
+        ],
+        "status": "single",
+        "word": "お父さん"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-035",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "おかあさん",
+        "kanjium": [
+          2
+        ],
+        "status": "single",
+        "word": "お母さん"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-036",
+    "items": [
+      {
+        "accents": [
+          0,
+          1
+        ],
+        "kana": "もう",
+        "kanjium": [
+          1,
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0,
+          1
+        ],
+        "word": "もう"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-037",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "まだ",
+        "status": "single",
+        "unidic": [
+          1
+        ],
+        "word": "まだ"
+      }
+    ]
+  },
+  {
+    "id": "mn-07-038",
+    "items": [
+      {
+        "accents": [],
+        "kana": "これから",
+        "status": "missing",
+        "word": "これから"
+      }
+    ]
+  }
+]

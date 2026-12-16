@@ -1,0 +1,916 @@
+[
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "付く[2]",
+        "着く[2]",
+        "付ける[2]",
+        "浸ける[0]"
+      ],
+      "kana": "つける",
+      "status": "ambiguous",
+      "unidic": [
+        2,
+        0
+      ],
+      "word": "つける"
+    },
+    "id": "mn-14-001",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "つけます",
+        "status": "rule",
+        "word": "点けます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "けす",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "消す"
+    },
+    "id": "mn-14-002",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "けします",
+        "status": "rule",
+        "word": "消します"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "あける",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "開ける"
+    },
+    "id": "mn-14-003",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "あけます",
+        "status": "rule",
+        "word": "開けます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        2
+      ],
+      "kana": "しめる",
+      "kanjium": [
+        2
+      ],
+      "status": "agree",
+      "unidic": [
+        2
+      ],
+      "word": "閉める"
+    },
+    "id": "mn-14-004",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "しめます",
+        "status": "rule",
+        "word": "閉めます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        2
+      ],
+      "kana": "いそぐ",
+      "kanjium": [
+        2
+      ],
+      "status": "agree",
+      "unidic": [
+        2
+      ],
+      "word": "急ぐ"
+    },
+    "id": "mn-14-005",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "いそぎます",
+        "status": "rule",
+        "word": "急ぎます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        1
+      ],
+      "kana": "まつ",
+      "kanjium": [
+        1
+      ],
+      "status": "agree",
+      "unidic": [
+        1
+      ],
+      "word": "待つ"
+    },
+    "id": "mn-14-006",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "まちます",
+        "status": "rule",
+        "word": "待ちます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        1
+      ],
+      "kana": "もつ",
+      "kanjium": [
+        1
+      ],
+      "status": "agree",
+      "unidic": [
+        1
+      ],
+      "word": "持つ"
+    },
+    "id": "mn-14-007",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "もちます",
+        "status": "rule",
+        "word": "持ちます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        1
+      ],
+      "kana": "とる",
+      "kanjium": [
+        1
+      ],
+      "status": "agree",
+      "unidic": [
+        1
+      ],
+      "word": "取る"
+    },
+    "id": "mn-14-008",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "とります",
+        "status": "rule",
+        "word": "取ります"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        3
+      ],
+      "kana": "てつだう",
+      "kanjium": [
+        3
+      ],
+      "status": "agree",
+      "unidic": [
+        3
+      ],
+      "word": "手伝う"
+    },
+    "id": "mn-14-009",
+    "items": [
+      {
+        "accents": [
+          5
+        ],
+        "kana": "てつだいます",
+        "status": "rule",
+        "word": "手伝います"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "よぶ",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "呼ぶ"
+    },
+    "id": "mn-14-010",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "よびます",
+        "status": "rule",
+        "word": "呼びます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        2
+      ],
+      "kana": "はなす",
+      "kanjium": [
+        2
+      ],
+      "status": "agree",
+      "unidic": [
+        2
+      ],
+      "word": "話す"
+    },
+    "id": "mn-14-011",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "はなします",
+        "status": "rule",
+        "word": "話します"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "つかう",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "使う"
+    },
+    "id": "mn-14-012",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "つかいます",
+        "status": "rule",
+        "word": "使います"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "とめる",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "止める"
+    },
+    "id": "mn-14-013",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "とめます",
+        "status": "rule",
+        "word": "止めます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        2
+      ],
+      "kana": "みせる",
+      "kanjium": [
+        2
+      ],
+      "status": "agree",
+      "unidic": [
+        2
+      ],
+      "word": "見せる"
+    },
+    "id": "mn-14-014",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "みせます",
+        "status": "rule",
+        "word": "見せます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "おしえる",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "教える"
+    },
+    "id": "mn-14-015",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "おしえます",
+        "status": "rule",
+        "word": "教えます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "すわる",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "座る"
+    },
+    "id": "mn-14-016",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "すわります",
+        "status": "rule",
+        "word": "座ります"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        1
+      ],
+      "kana": "たつ",
+      "kanjium": [
+        1
+      ],
+      "status": "agree",
+      "unidic": [
+        1
+      ],
+      "word": "立つ"
+    },
+    "id": "mn-14-017",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "たちます",
+        "status": "rule",
+        "word": "立ちます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        1
+      ],
+      "kana": "はいる",
+      "kanjium": [
+        1
+      ],
+      "status": "agree",
+      "unidic": [
+        1
+      ],
+      "word": "入る"
+    },
+    "id": "mn-14-018",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "はいります",
+        "status": "rule",
+        "word": "入ります"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        1
+      ],
+      "kana": "でる",
+      "kanjium": [
+        1
+      ],
+      "status": "agree",
+      "unidic": [
+        1
+      ],
+      "word": "出る"
+    },
+    "id": "mn-14-019",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "でます",
+        "status": "rule",
+        "word": "出ます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        1
+      ],
+      "kana": "ふる",
+      "kanjium": [
+        1
+      ],
+      "status": "agree",
+      "unidic": [
+        1
+      ],
+      "word": "降る"
+    },
+    "id": "mn-14-020",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "ふります",
+        "status": "rule",
+        "word": "降ります"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        1
+      ],
+      "kana": "コピーする",
+      "kanjium": [
+        1
+      ],
+      "status": "agree",
+      "unidic": [
+        1
+      ],
+      "word": "コピーする"
+    },
+    "id": "mn-14-021",
+    "items": [
+      {
+        "accents": [
+          5
+        ],
+        "kana": "コピーします",
+        "status": "rule",
+        "word": "コピーします"
+      }
+    ]
+  },
+  {
+    "id": "mn-14-022",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "でんき",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "電気"
+      }
+    ]
+  },
+  {
+    "id": "mn-14-023",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "エアコン",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "エアコン"
+      }
+    ]
+  },
+  {
+    "id": "mn-14-024",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "パスポート",
+        "kanjium": [
+          3
+        ],
+        "status": "agree",
+        "unidic": [
+          3
+        ],
+        "word": "パスポート"
+      }
+    ]
+  },
+  {
+    "id": "mn-14-025",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "なまえ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "名前"
+      }
+    ]
+  },
+  {
+    "id": "mn-14-026",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "じゅうしょ",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "住所"
+      }
+    ]
+  },
+  {
+    "id": "mn-14-027",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ちず",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "地図"
+      }
+    ]
+  },
+  {
+    "id": "mn-14-028",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "しお",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "塩"
+      }
+    ]
+  },
+  {
+    "id": "mn-14-029",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "さとう",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "砂糖"
+      }
+    ]
+  },
+  {
+    "id": "mn-14-030",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "もんだい",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "問題"
+      }
+    ]
+  },
+  {
+    "id": "mn-14-031",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "こたえ",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2,
+          3
+        ],
+        "word": "答え"
+      }
+    ]
+  },
+  {
+    "id": "mn-14-032",
+    "items": [
+      {
+        "accents": [
+          3,
+          0
+        ],
+        "kana": "よみかた",
+        "kanjium": [
+          3,
+          0
+        ],
+        "status": "single",
+        "word": "読み方"
+      }
+    ]
+  },
+  {
+    "id": "mn-14-033",
+    "items": [
+      {
+        "accents": [],
+        "kana": "かた",
+        "status": "affix",
+        "word": "～方"
+      }
+    ]
+  },
+  {
+    "id": "mn-14-034",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "まっすぐ",
+        "kanjium": [
+          3
+        ],
+        "status": "agree",
+        "unidic": [
+          3
+        ],
+        "word": "真っ直ぐ"
+      }
+    ]
+  },
+  {
+    "id": "mn-14-035",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "ゆっくり",
+        "kanjium": [
+          3
+        ],
+        "status": "agree",
+        "unidic": [
+          3
+        ],
+        "word": "ゆっくり"
+      }
+    ]
+  },
+  {
+    "id": "mn-14-036",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "すぐ",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "直ぐ"
+      }
+    ]
+  },
+  {
+    "id": "mn-14-037",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "また",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "又"
+      }
+    ]
+  },
+  {
+    "id": "mn-14-038",
+    "items": [
+      {
+        "accents": [],
+        "kana": "あとで",
+        "status": "missing",
+        "word": "後で"
+      }
+    ]
+  },
+  {
+    "id": "mn-14-039",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "もうすこし",
+        "kanjium": [
+          4
+        ],
+        "status": "single",
+        "word": "もう少し"
+      }
+    ]
+  },
+  {
+    "id": "mn-14-040",
+    "items": [
+      {
+        "accents": [
+          0,
+          1
+        ],
+        "kana": "もう",
+        "kanjium": [
+          1,
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0,
+          1
+        ],
+        "word": "もう"
+      }
+    ]
+  }
+]
