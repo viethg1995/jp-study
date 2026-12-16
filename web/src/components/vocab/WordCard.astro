@@ -9,8 +9,10 @@ import Tooltip from "../ui/Tooltip.astro";
 import CardNav, { type NavLink } from "../ui/CardNav.astro";
 import ExampleBlock from "./ExampleBlock.astro";
 import SpeakButton from "../ui/SpeakButton.astro";
+import PitchAccent from "../jp/PitchAccent.astro";
 import { audioUrl, speechFromKana } from "../../lib/audio";
 import { hasAudio } from "../../lib/audio-index";
+import { headParts, takesParticle } from "../../lib/pitch";
 
 interface Props {
   word: VocabEntry;
@@ -32,6 +34,10 @@ const meta: { k: string; v: string }[] = [
   ...(word.variants.length ? [{ k: "Cách viết khác:", v: word.variants.join("、") }] : []),
   ...(word.antonyms.length ? [{ k: "Trái nghĩa:", v: word.antonyms.join("、") }] : []),
 ];
+// Trọng âm (plan/trong-am Q3): kana chia đoạn, đoạn có trọng âm vẽ đường; null → kana như cũ
+const head = headParts(word.kana, word.pitch?.items ?? []);
+const dictForm = word.pitch?.dict_form ?? null;
+const ghost = takesParticle(word.pos.code);
 const flipId = `flip-${word.id}`;
 const base = import.meta.env.BASE_URL;
 const wordSrc = hasAudio(word.id) ? audioUrl(base, word.id) : null;
@@ -53,14 +59,21 @@ const wordSrc = hasAudio(word.id) ? audioUrl(base, word.id) : null;
         {
           word.kanji ? (
             <>
-              <span class="hw-kana">{word.kana}</span>
+              <span class="hw-kana"><span>{head.map((p) => (p.accents ? <PitchAccent kana={p.text} accents={p.accents} particle={ghost} /> : p.text))}</span></span>
               <span class="hw-kanji">{word.kanji}</span>
             </>
           ) : (
-            <span class="hw-solo">{word.kana}</span>
+            <span class="hw-solo"><span>{head.map((p) => (p.accents ? <PitchAccent kana={p.text} accents={p.accents} particle={ghost} /> : p.text))}</span></span>
           )
         }
       </h2>
+      {
+        dictForm && (
+          <p class="pitch-dict jp" lang="ja">
+            <span class="pitch-dict-label" lang="vi">Từ điển:</span> <PitchAccent kana={dictForm.kana} accents={dictForm.accents} />
+          </p>
+        )
+      }
       <SpeakButton say={speechFromKana(word.kana)} src={wordSrc} primary class="speak-word" />
       <p class="flip-hint text-xs text-ink-faint">Nhấn để xem nghĩa</p>
     </div>
@@ -131,6 +144,7 @@ const wordSrc = hasAudio(word.id) ? audioUrl(base, word.id) : null;
 
 <script>
   import { getAutoplay, setAutoplay } from "../../lib/audio-auto";
+  import { getPitchShow, setPitchShow } from "../../lib/pitch-toggle";
 
   // Phím P (chế độ Từng thẻ): nghe từ của thẻ đang mở (plan/audio-tu-vung Q3).
   document.addEventListener("keydown", (e) => {
@@ -142,6 +156,13 @@ const wordSrc = hasAudio(word.id) ? audioUrl(base, word.id) : null;
     if (!document.querySelector("#view-single:checked")) return;
     document.querySelector<HTMLButtonElement>(".word-card.is-current [data-speak-primary]:not([hidden])")?.click();
   });
+
+  // Công tắc "Trọng âm" (plan/trong-am Q3): #toggle-pitch (LessonView), CSS ẩn hiện; nhớ bằng jp:pitch:show.
+  const pitchBox = document.getElementById("toggle-pitch") as HTMLInputElement | null;
+  if (pitchBox) {
+    pitchBox.checked = getPitchShow();
+    pitchBox.addEventListener("change", () => setPitchShow(pitchBox.checked));
+  }
 
   // "Tự đọc khi sang thẻ" (plan/audio-tu-vung Q4): công tắc #toggle-autoplay (LessonView), nhớ bằng jp:audio:auto.
   // Chỉ đọc sau khi người dùng đã tương tác (trình duyệt chặn tự phát âm thanh trước đó) và ở chế độ Từng thẻ.

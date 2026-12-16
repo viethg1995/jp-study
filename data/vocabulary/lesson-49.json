@@ -25,8 +25,31 @@
       ],
       "legacy_id": "lesson49_1",
       "lesson": 49,
-      "meaning_vi": "sử dụng, tận dụng, dùng",
+      "meaning_vi": "Sử dụng, tận dụng, dùng",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            0
+          ],
+          "also": [],
+          "kana": "りようする",
+          "source": "unidic+kanjium",
+          "word": "利用する"
+        },
+        "items": [
+          {
+            "accents": [
+              5
+            ],
+            "also": [],
+            "kana": "りようします",
+            "source": "rule",
+            "word": "利用します"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V3",
         "label": "Động từ nhóm 3"
@@ -43,7 +66,7 @@
       "senses": [
         {
           "context": null,
-          "text": "sử dụng, tận dụng, dùng"
+          "text": "Sử dụng, tận dụng, dùng"
         }
       ],
       "transitivity": null,
@@ -72,8 +95,31 @@
       ],
       "legacy_id": "lesson49_2",
       "lesson": 49,
-      "meaning_vi": "làm việc ở [công ty]",
+      "meaning_vi": "Làm việc ở [công ty]",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            3
+          ],
+          "also": [],
+          "kana": "つとめる",
+          "source": "unidic+kanjium",
+          "word": "勤める"
+        },
+        "items": [
+          {
+            "accents": [
+              4
+            ],
+            "also": [],
+            "kana": "つとめます",
+            "source": "rule",
+            "word": "勤めます"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V2",
         "label": "Động từ nhóm 2"
@@ -90,7 +136,7 @@
       "senses": [
         {
           "context": "công ty",
-          "text": "làm việc ở"
+          "text": "Làm việc ở"
         }
       ],
       "transitivity": null,
@@ -119,8 +165,31 @@
       ],
       "legacy_id": "lesson49_3",
       "lesson": 49,
-      "meaning_vi": "ngồi [ghế]",
+      "meaning_vi": "Ngồi [ghế]",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            2
+          ],
+          "also": [],
+          "kana": "かける",
+          "source": "unidic+kanjium",
+          "word": "掛ける"
+        },
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "かけます",
+            "source": "rule",
+            "word": "掛けます"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V2",
         "label": "Động từ nhóm 2"
@@ -141,7 +210,7 @@
       "senses": [
         {
           "context": "ghế",
-          "text": "ngồi"
+          "text": "Ngồi"
         }
       ],
       "transitivity": null,
@@ -170,25 +239,48 @@
       ],
       "legacy_id": "lesson49_4",
       "lesson": 49,
-      "meaning_vi": "tiêu thời gian, trải qua",
+      "meaning_vi": "Tiêu thời gian, trải qua",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            2
+          ],
+          "also": [],
+          "kana": "すごす",
+          "source": "unidic+kanjium",
+          "word": "過ごす"
+        },
+        "items": [
+          {
+            "accents": [
+              4
+            ],
+            "also": [],
+            "kana": "すごします",
+            "source": "rule",
+            "word": "過ごします"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
-        "code": "V3",
-        "label": "Động từ nhóm 3"
+        "code": "V1",
+        "label": "Động từ nhóm 1"
       },
       "provenance": {
         "han_viet": "source",
         "kanji": "source",
         "meaning": "source",
-        "pos": "source"
+        "pos": "user"
       },
       "related": [],
-      "review": "auto",
+      "review": "user",
       "same_word": [],
       "senses": [
         {
           "context": null,
-          "text": "tiêu thời gian, trải qua"
+          "text": "Tiêu thời gian, trải qua"
         }
       ],
       "transitivity": null,
@@ -215,8 +307,31 @@
       "kanji_refs": [],
       "legacy_id": "lesson49_5",
       "lesson": 49,
-      "meaning_vi": "ở, có, đi, đến (tôn kính ngữ của います、いきます và きます)",
+      "meaning_vi": "Ở, có, đi, đến (tôn kính ngữ của います、いきます và きます)",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            4
+          ],
+          "also": [],
+          "kana": "いらっしゃる",
+          "source": "unidic+kanjium",
+          "word": "いらっしゃる"
+        },
+        "items": [
+          {
+            "accents": [
+              6
+            ],
+            "also": [],
+            "kana": "いらっしゃいます",
+            "source": "rule",
+            "word": "いらっしゃいます"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V1",
         "label": "Động từ nhóm 1"
@@ -233,7 +348,7 @@
       "senses": [
         {
           "context": null,
-          "text": "ở, có, đi, đến (tôn kính ngữ của います、いきます và きます)"
+          "text": "Ở, có, đi, đến (tôn kính ngữ của います、いきます và きます)"
         }
       ],
       "transitivity": null,
@@ -263,8 +378,32 @@
       ],
       "legacy_id": "lesson49_6",
       "lesson": 49,
-      "meaning_vi": "ăn, uống (tôn kính ngữ của たべます và のみます)",
+      "meaning_vi": "Ăn, uống (tôn kính ngữ của たべます và のみます)",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            0,
+            4
+          ],
+          "also": [],
+          "kana": "めしあがる",
+          "source": "unidic+kanjium",
+          "word": "召し上がる"
+        },
+        "items": [
+          {
+            "accents": [
+              6
+            ],
+            "also": [],
+            "kana": "めしあがります",
+            "source": "rule",
+            "word": "召し上がります"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V1",
         "label": "Động từ nhóm 1"
@@ -281,7 +420,7 @@
       "senses": [
         {
           "context": null,
-          "text": "ăn, uống (tôn kính ngữ của たべます và のみます)"
+          "text": "Ăn, uống (tôn kính ngữ của たべます và のみます)"
         }
       ],
       "transitivity": null,
@@ -308,8 +447,31 @@
       "kanji_refs": [],
       "legacy_id": "lesson49_7",
       "lesson": 49,
-      "meaning_vi": "nói (tôn kính ngữ của いいます)",
+      "meaning_vi": "Nói (tôn kính ngữ của いいます)",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            3
+          ],
+          "also": [],
+          "kana": "おっしゃる",
+          "source": "unidic",
+          "word": "おっしゃる"
+        },
+        "items": [
+          {
+            "accents": [
+              5
+            ],
+            "also": [],
+            "kana": "おっしゃいます",
+            "source": "rule",
+            "word": "おっしゃいます"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V1",
         "label": "Động từ nhóm 1"
@@ -326,7 +488,7 @@
       "senses": [
         {
           "context": null,
-          "text": "nói (tôn kính ngữ của いいます)"
+          "text": "Nói (tôn kính ngữ của いいます)"
         }
       ],
       "transitivity": null,
@@ -353,8 +515,31 @@
       "kanji_refs": [],
       "legacy_id": "lesson49_8",
       "lesson": 49,
-      "meaning_vi": "làm (tôn kính ngữ của します)",
+      "meaning_vi": "Làm (tôn kính ngữ của します)",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            2
+          ],
+          "also": [],
+          "kana": "なさる",
+          "source": "unidic",
+          "word": "なさる"
+        },
+        "items": [
+          {
+            "accents": [
+              4
+            ],
+            "also": [],
+            "kana": "なさいます",
+            "source": "rule",
+            "word": "なさいます"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V1",
         "label": "Động từ nhóm 1"
@@ -371,7 +556,7 @@
       "senses": [
         {
           "context": null,
-          "text": "làm (tôn kính ngữ của します)"
+          "text": "Làm (tôn kính ngữ của します)"
         }
       ],
       "transitivity": null,
@@ -400,8 +585,9 @@
       ],
       "legacy_id": "lesson49_9",
       "lesson": 49,
-      "meaning_vi": "xem, nhìn (tôn kính ngữ của みます)",
+      "meaning_vi": "Xem, nhìn (tôn kính ngữ của みます)",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "V1",
         "label": "Động từ nhóm 1"
@@ -418,7 +604,7 @@
       "senses": [
         {
           "context": null,
-          "text": "xem, nhìn (tôn kính ngữ của みます)"
+          "text": "Xem, nhìn (tôn kính ngữ của みます)"
         }
       ],
       "transitivity": null,
@@ -447,8 +633,9 @@
       ],
       "legacy_id": "lesson49_10",
       "lesson": 49,
-      "meaning_vi": "biết (tôn kính ngữ của しっています)",
+      "meaning_vi": "Biết (tôn kính ngữ của しっています)",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -465,7 +652,7 @@
       "senses": [
         {
           "context": null,
-          "text": "biết (tôn kính ngữ của しっています)"
+          "text": "Biết (tôn kính ngữ của しっています)"
         }
       ],
       "transitivity": null,
@@ -495,8 +682,23 @@
       ],
       "legacy_id": "lesson49_11",
       "lesson": 49,
-      "meaning_vi": "chào hỏi (～をします：chào hỏi)",
+      "meaning_vi": "Chào hỏi (～をします：chào hỏi)",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "あいさつ",
+            "source": "unidic+kanjium",
+            "word": "挨拶"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -513,7 +715,7 @@
       "senses": [
         {
           "context": null,
-          "text": "chào hỏi (～をします：chào hỏi)"
+          "text": "Chào hỏi (～をします：chào hỏi)"
         }
       ],
       "transitivity": null,
@@ -543,8 +745,23 @@
       ],
       "legacy_id": "lesson49_12",
       "lesson": 49,
-      "meaning_vi": "khách sạn kiểu Nhật",
+      "meaning_vi": "Khách sạn kiểu Nhật",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "りょかん",
+            "source": "unidic+kanjium",
+            "word": "旅館"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -561,7 +778,7 @@
       "senses": [
         {
           "context": null,
-          "text": "khách sạn kiểu Nhật"
+          "text": "Khách sạn kiểu Nhật"
         }
       ],
       "transitivity": null,
@@ -590,8 +807,23 @@
       ],
       "legacy_id": "lesson49_13",
       "lesson": 49,
-      "meaning_vi": "bến xe buýt, điểm lên xuống xe buýt",
+      "meaning_vi": "Bến xe buýt, điểm lên xuống xe buýt",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "バスてい",
+            "source": "kanjium",
+            "word": "バス停"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -608,7 +840,7 @@
       "senses": [
         {
           "context": null,
-          "text": "bến xe buýt, điểm lên xuống xe buýt"
+          "text": "Bến xe buýt, điểm lên xuống xe buýt"
         }
       ],
       "transitivity": null,
@@ -638,8 +870,23 @@
       ],
       "legacy_id": "lesson49_14",
       "lesson": 49,
-      "meaning_vi": "vợ người khác (kính ngữ của おくさん）",
+      "meaning_vi": "Vợ người khác (kính ngữ của おくさん）",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "おくさま",
+            "source": "kanjium",
+            "word": "奥様"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -656,7 +903,7 @@
       "senses": [
         {
           "context": null,
-          "text": "vợ người khác (kính ngữ của おくさん）"
+          "text": "Vợ người khác (kính ngữ của おくさん）"
         }
       ],
       "transitivity": null,
@@ -685,8 +932,9 @@
       ],
       "legacy_id": "lesson49_15",
       "lesson": 49,
-      "meaning_vi": "ngài ～, ông ～, bà ～ (tôn kính ngữ của ～さん)",
+      "meaning_vi": "Ngài ～, ông ～, bà ～ (tôn kính ngữ của ～さん)",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "Suf",
         "label": "Hậu tố"
@@ -703,7 +951,7 @@
       "senses": [
         {
           "context": null,
-          "text": "ngài ～, ông ～, bà ～ (tôn kính ngữ của ～さん)"
+          "text": "Ngài ～, ông ～, bà ～ (tôn kính ngữ của ～さん)"
         }
       ],
       "transitivity": null,
@@ -732,8 +980,23 @@
       ],
       "legacy_id": "lesson49_16",
       "lesson": 49,
-      "meaning_vi": "thỉnh thoảng (tần suất nhỏ hơn ときどき)",
+      "meaning_vi": "Thỉnh thoảng (tần suất nhỏ hơn ときどき)",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "たまに",
+            "source": "unidic+kanjium",
+            "word": "偶に"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "Adv",
         "label": "Trạng từ"
@@ -750,7 +1013,7 @@
       "senses": [
         {
           "context": null,
-          "text": "thỉnh thoảng (tần suất nhỏ hơn ときどき)"
+          "text": "Thỉnh thoảng (tần suất nhỏ hơn ときどき)"
         }
       ],
       "transitivity": null,
@@ -777,8 +1040,9 @@
       "kanji_refs": [],
       "legacy_id": "lesson49_17",
       "lesson": 49,
-      "meaning_vi": "vị nào cũng (kính ngữ của だれでも)",
+      "meaning_vi": "Vị nào cũng (kính ngữ của だれでも)",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -795,7 +1059,7 @@
       "senses": [
         {
           "context": null,
-          "text": "vị nào cũng (kính ngữ của だれでも)"
+          "text": "Vị nào cũng (kính ngữ của だれでも)"
         }
       ],
       "transitivity": null,
@@ -822,8 +1086,9 @@
       "kanji_refs": [],
       "legacy_id": "lesson49_18",
       "lesson": 49,
-      "meaning_vi": "tên là ～",
+      "meaning_vi": "Tên là ～",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "Suf",
         "label": "Hậu tố"
@@ -840,7 +1105,7 @@
       "senses": [
         {
           "context": null,
-          "text": "tên là ～"
+          "text": "Tên là ～"
         }
       ],
       "transitivity": null,
@@ -848,5 +1113,5 @@
     }
   ],
   "lesson": 49,
-  "schema_version": 4
+  "schema_version": 5
 }

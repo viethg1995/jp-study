@@ -1,0 +1,168 @@
+---
+// Trọng âm (plan/trong-am Q3 + Q5): cách đọc ký hiệu trên thẻ từ, 4 kiểu nhấn, thể ます, các cặp dễ nhầm có nút nghe,
+// quiz "Nghe phân biệt" (v-pair). Giấy phép dữ liệu ở /chinh-sach-quyen-rieng-tu/#giay-phep.
+import { getCollection } from "astro:content";
+import rawPairs from "../../../../data/pitch-pairs.json";
+import PitchAccent from "../../components/jp/PitchAccent.astro";
+import QuizRunner from "../../components/quiz/QuizRunner.astro";
+import SpeakButton from "../../components/ui/SpeakButton.astro";
+import Base from "../../layouts/Base.astro";
+import { audioUrl } from "../../lib/audio";
+import { audioCredit, hasAudio } from "../../lib/audio-index";
+import { pitchType, splitMoras } from "../../lib/pitch";
+import { buildPairDeck, PAIR_KIND, PAIR_KIND_LABEL } from "../../lib/quiz/pair";
+import { vocabHref } from "../../lib/quiz/vocab";
+import { pitchPairFile } from "../../lib/schemas";
+
+const baseUrl = import.meta.env.BASE_URL;
+const base = baseUrl.replace(/\/$/, "");
+const words = new Map(
+  [...(await getCollection("vocabulary")), ...(await getCollection("vocabularyN3"))].flatMap((l) => l.data.entries.map((e) => [e.id, e] as const)),
+);
+// Ví dụ lấy từ dữ liệu thật; từ mất trọng âm hoặc đổi kiểu → build dừng để sửa trang, không hiện sai
+const wordOf = (id: string) => {
+  const e = words.get(id);
+  const p = e?.pitch?.items[0];
+  if (!e || !p) throw new Error(`/vocabulary/trong-am/: ${id} không có trọng âm`);
+  return { e, p, dict: e.pitch!.dict_form };
+};
+const TYPES = [
+  { id: "mn-16-026", name: "平板", vi: "bằng", rule: "Mora đầu thấp, từ mora thứ hai trở đi cao, trợ từ theo sau vẫn cao." },
+  { id: "mn-07-011", name: "頭高", vi: "cao đầu", rule: "Mora đầu cao, hạ ngay từ mora thứ hai." },
+  { id: "mn-06-021", name: "中高", vi: "cao giữa", rule: "Lên cao ở mora thứ hai, hạ xuống trước khi hết từ." },
+  { id: "mn-07-025", name: "尾高", vi: "cao cuối", rule: "Cao tới hết từ, trợ từ theo sau mới hạ." },
+].map((t) => {
+  const w = wordOf(t.id);
+  const real = pitchType(splitMoras(w.p.kana).length, w.p.accents[0]!);
+  if (real !== t.name) throw new Error(`/vocabulary/trong-am/: ${t.id} là ${real}, không phải ${t.name}`);
+  return { ...t, ...w };
+});
+const VERBS = ["mn-06-002", "mn-06-001", "mn-06-008"].map((id) => wordOf(id));
+const { pairs } = pitchPairFile.parse(rawPairs);
+const deck = buildPairDeck(pairs, (id) => vocabHref(words.get(id)!), hasAudio);
+const src = (id: string): string | null => (hasAudio(id) ? audioUrl(baseUrl, id) : null);
+const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
+const h2 = "text-lg font-bold text-ink";
+const box = "rounded-lg border border-line bg-surface";
+---
+
+<Base
+  title="Trọng âm tiếng Nhật"
+  description="Cách đọc trọng âm tiếng Nhật trên thẻ từ: đường kẻ cao thấp, số [n], bốn kiểu nhấn, thể ます, nghe phân biệt các từ cùng cách đọc như 箸 và 橋."
+>
+  <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
+    <a href={`${base}/vocabulary/`} class={navLink}>Từ vựng</a>
+    <a href="#luyen-nghe" class={navLink}>Luyện nghe</a>
+  </nav>
+
+  <div class="mx-auto max-w-2xl text-ink-muted">
+    <h1 class="text-2xl font-bold text-ink">Trọng âm</h1>
+    <p class="mt-2">
+      Tiếng Nhật phân biệt từ bằng độ cao của giọng, không phải độ mạnh. <span class="jp" lang="ja">はし</span> hạ giọng sau{" "}
+      <span class="jp" lang="ja">は</span> là đũa, hạ giọng sau <span class="jp" lang="ja">し</span> là cầu. Các kiểu dưới đây theo giọng Tokyo.
+    </p>
+
+    <section class="mt-8">
+      <h2 class={h2}>Đọc ký hiệu trên thẻ từ</h2>
+      <p class={`${box} mt-3 px-4 py-5 text-center text-3xl text-ink`}><PitchAccent kana={TYPES[2]!.p.kana} accents={TYPES[2]!.p.accents} particle /></p>
+      <ul class="mt-3 list-disc space-y-1.5 pl-5">
+        <li>Có đường kẻ phía trên là giọng cao, không có là giọng thấp. Nét gãy xuống là chỗ hạ giọng.</li>
+        <li>Số trong ngoặc là vị trí mora cuối còn cao. [2] là hạ sau mora thứ hai, [0] là không hạ.</li>
+        <li>Chữ <span class="jp" lang="ja">が</span> mờ sau danh từ cho biết trợ từ đọc cao hay thấp, không thuộc về từ.</li>
+        <li>Có hai số như [0][3] là cả hai cách đều đúng, đường kẻ vẽ theo số đầu.</li>
+        <li>Thẻ không có đường kẻ là từ chưa có nguồn tra được trọng âm.</li>
+      </ul>
+      <p class="mt-3">
+        Mora là một nhịp đọc. Mỗi chữ kana là một mora, kể cả <span class="jp" lang="ja">ん</span>, <span class="jp" lang="ja">っ</span> và{" "}
+        <span class="jp" lang="ja">ー</span>. Chữ nhỏ <span class="jp" lang="ja">ゃ ゅ ょ</span> ghép với chữ đứng trước, nên{" "}
+        <span class="jp" lang="ja">きょう</span> có hai mora.
+      </p>
+    </section>
+
+    <section class="mt-8">
+      <h2 class={h2}>Bốn kiểu nhấn</h2>
+      <ul class={`${box} mt-3 divide-y divide-line`} data-pitch-types>
+        {
+          TYPES.map((t) => (
+            <li class="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3">
+              <span class="w-44 shrink-0 text-xl text-ink">
+                <PitchAccent kana={t.p.kana} accents={t.p.accents} particle />
+              </span>
+              <span class="min-w-0 flex-1 basis-60 text-sm">
+                <b class="text-ink"><span class="jp" lang="ja">{t.name}</span> · {t.vi}</b>
+                <span class="block">{t.rule}</span>
+                <span class="block text-ink-faint">Ví dụ: <span class="jp" lang="ja">{t.e.kanji}</span>, {t.e.meaning_vi.toLowerCase()}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-3">
+        <span class="jp" lang="ja">鼻</span> và <span class="jp" lang="ja">花</span> đọc riêng thì giống nhau, chỉ khác khi có trợ từ theo sau. Vì
+        vậy phần nghe bên dưới đọc danh từ kèm <span class="jp" lang="ja">が</span>.
+      </p>
+    </section>
+
+    <section class="mt-8">
+      <h2 class={h2}>Động từ thể <span class="jp" lang="ja">ます</span></h2>
+      <p class="mt-2">
+        Mọi động từ ở thể <span class="jp" lang="ja">ます</span> đều hạ giọng sau <span class="jp" lang="ja">ま</span>. Trọng âm riêng của động từ nằm
+        ở thể từ điển, nên thẻ động từ có thêm dòng "Từ điển".
+      </p>
+      <ul class={`${box} mt-3 divide-y divide-line`}>
+        {
+          VERBS.map((v) => (
+            <li class="flex flex-wrap items-baseline gap-x-6 gap-y-1 px-4 py-2.5 text-lg text-ink">
+              <span class="w-36"><PitchAccent kana={v.p.kana} accents={v.p.accents} /></span>
+              {v.dict && <span class="w-28"><PitchAccent kana={v.dict.kana} accents={v.dict.accents} /></span>}
+              <span class="text-sm text-ink-muted">{v.e.meaning_vi}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="mt-8">
+      <h2 class={h2}>Cùng cách đọc, khác trọng âm</h2>
+      <p class="mt-2">{pairs.length} nhóm từ trong giáo trình chỉ phân biệt được bằng trọng âm khi nghe.</p>
+      <ul class="mt-3 grid gap-3 sm:grid-cols-2" data-pitch-pairs>
+        {
+          pairs.map((p) => (
+            <li class={`${box} px-4 py-2`}>
+              {p.members.map((m) => (
+                <div class="flex items-center gap-3 py-1.5">
+                  <SpeakButton say={m.kana + (p.particle ?? "")} src={src(m.audio_id)} label={`Nghe ${m.word}`} />
+                  <span class="min-w-0">
+                    <span class="text-lg text-ink"><PitchAccent kana={m.kana} accents={[m.accent]} particle={p.particle !== null} /></span>
+                    <span class="block text-sm">
+                      <a href={`${base}/${vocabHref(words.get(m.vocab_id)!)}`} class="jp text-primary hover:underline" lang="ja">{m.word}</a> · {m.meaning_vi}
+                    </span>
+                  </span>
+                </div>
+              ))}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="mt-8 scroll-mt-20" id="luyen-nghe">
+      <h2 class={h2}>Luyện nghe phân biệt</h2>
+      <p class="mt-2 mb-3">
+        Muốn luyện trọng âm của từng từ theo bài, chọn loại câu "Trọng âm" ở <a href={`${base}/vocabulary/quiz/?loai=nhan`} class="text-primary hover:underline">Luyện tập từ vựng</a>.
+      </p>
+      <QuizRunner items={deck.items} question="Nghe và chọn từ đúng" linkLabel="Xem thẻ từ →" kindLabels={{ [PAIR_KIND]: PAIR_KIND_LABEL }} />
+    </section>
+
+    <p class="mt-10 border-t border-line pt-4 text-xs text-ink-faint">
+      Âm thanh: giọng đọc tổng hợp {audioCredit}, không phải người thật đọc.{" "}
+      <a href={`${base}/chinh-sach-quyen-rieng-tu/#giay-phep`} class="text-primary hover:underline">Nguồn dữ liệu và giấy phép</a>
+    </p>
+  </div>
+</Base>
+
+<script>
+  import { mountQuiz } from "../../lib/quiz/runner";
+
+  mountQuiz(document.querySelector<HTMLElement>("[data-quiz]")!).setFilter({});
+</script>

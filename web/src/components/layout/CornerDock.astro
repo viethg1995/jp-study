@@ -2,6 +2,8 @@
 // Cụm nút nổi góc phải dưới, gắn trong Base nên có ở mọi trang:
 // Aa Hiển thị: cỡ chữ + giao diện sáng/tối (DisplayPicker) · 💬 Liên hệ · ¥ Mời cà phê (luôn hiện; nút ứng với trang đang mở thì ẩn) + "↑ Lên đầu" (hiện khi đã cuộn).
 // Gom chung một khung fixed để các nút tự xếp chồng, không đè nhau.
+// Điện thoại (< 40rem): Aa · Liên hệ · Mời cà phê gộp sau một nút "⋯" để không che nội dung; bấm mở ra kèm nhãn chữ,
+// bấm lại / bấm ra ngoài / Esc để đóng. "↑ Lên đầu" vẫn đứng riêng. Tắt JS: Liên hệ, Mời cà phê còn ở chân trang.
 import BackToTop from "./BackToTop.astro";
 import DisplayPicker from "./DisplayPicker.astro";
 
@@ -16,33 +18,98 @@ const links = [
 ---
 
 <div class="corner-dock pointer-events-none fixed right-4 bottom-4 z-30 flex flex-col items-end gap-2 md:right-6 md:bottom-6 print:hidden">
-  <DisplayPicker />
-  {
-    links.map((l) => (
-      <a
-        href={l.href}
-        data-dock-link={l.id}
-        aria-label={l.label}
-        class="group pointer-events-auto relative grid size-11 place-items-center rounded-full border border-line bg-surface text-primary shadow-md transition-colors hover:bg-primary-soft"
-      >
-        <span
-          aria-hidden="true"
-          class="dock-icon bg-current"
-          style={`--icon: url("${l.icon}"); width: ${l.size}rem; height: ${l.size}rem;`}
-        />
-        <span class="pointer-events-none absolute right-full mr-2 rounded-md border border-line bg-surface px-2 py-1 text-xs font-medium whitespace-nowrap text-ink opacity-0 shadow-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
-          {l.label}
-        </span>
-      </a>
-    ))
-  }
+  <div id="dock-items" class="dock-items flex flex-col items-end gap-2">
+    <DisplayPicker />
+    {
+      links.map((l) => (
+        <a
+          href={l.href}
+          data-dock-link={l.id}
+          aria-label={l.label}
+          class="group pointer-events-auto relative grid size-11 place-items-center rounded-full border border-line bg-surface text-primary shadow-md transition-colors hover:bg-primary-soft"
+        >
+          <span
+            aria-hidden="true"
+            class="dock-icon bg-current"
+            style={`--icon: url("${l.icon}"); width: ${l.size}rem; height: ${l.size}rem;`}
+          />
+          <span data-dock-label class="pointer-events-none absolute right-full mr-2 rounded-md border border-line bg-surface px-2 py-1 text-xs font-medium whitespace-nowrap text-ink opacity-0 shadow-sm transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
+            {l.label}
+          </span>
+        </a>
+      ))
+    }
+  </div>
   <BackToTop />
+  <button
+    type="button"
+    data-dock-toggle
+    aria-label="Hiển thị, liên hệ, mời cà phê"
+    aria-expanded="false"
+    aria-controls="dock-items"
+    class="dock-toggle pointer-events-auto size-11 place-items-center rounded-full border border-line bg-surface text-primary shadow-md transition-colors hover:bg-primary-soft aria-expanded:bg-primary-soft"
+  >
+    <svg aria-hidden="true" viewBox="0 0 24 24" class="dock-dots size-6" fill="currentColor">
+      <circle cx="5" cy="12" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="19" cy="12" r="2" />
+    </svg>
+    <svg aria-hidden="true" viewBox="0 0 24 24" class="dock-close size-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M6 6l12 12M18 6L6 18" />
+    </svg>
+  </button>
 </div>
+
+<script>
+  const dock = document.querySelector<HTMLElement>(".corner-dock");
+  const toggle = dock?.querySelector<HTMLButtonElement>("[data-dock-toggle]");
+  if (dock && toggle) {
+    const isOpen = (): boolean => toggle.getAttribute("aria-expanded") === "true";
+    const open = (yes: boolean): void => {
+      toggle.setAttribute("aria-expanded", String(yes));
+      dock.toggleAttribute("data-open", yes);
+    };
+    toggle.addEventListener("click", () => open(!isOpen()));
+    document.addEventListener("click", (e) => {
+      if (isOpen() && !dock.contains(e.target as Node)) open(false);
+    });
+    // capture: xét trước DisplayPicker — popover đang mở thì Esc chỉ đóng popover, Esc lần nữa mới đóng cụm nút
+    dock.addEventListener(
+      "keydown",
+      (e) => {
+        if (e.key !== "Escape" || !isOpen() || dock.querySelector('[data-fs-toggle][aria-expanded="true"]')) return;
+        open(false);
+        toggle.focus();
+      },
+      true,
+    );
+  }
+</script>
 
 <style>
   .dock-icon {
     display: block;
     -webkit-mask: var(--icon) center / contain no-repeat;
     mask: var(--icon) center / contain no-repeat;
+  }
+  .dock-toggle {
+    display: none;
+  }
+  .dock-close,
+  [data-open] .dock-dots {
+    display: none;
+  }
+  [data-open] .dock-close {
+    display: block;
+  }
+  @media (max-width: 39.99rem) {
+    .dock-toggle {
+      display: grid;
+    }
+    .corner-dock:not([data-open]) .dock-items {
+      display: none;
+    }
+    /* màn cảm ứng không rê chuột được → mở cụm là hiện luôn nhãn chữ */
+    .dock-items :global([data-dock-label]) {
+      opacity: 1;
+    }
   }
 </style>

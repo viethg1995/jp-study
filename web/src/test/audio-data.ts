@@ -11,5 +11,5 @@ export function loadAudioManifest(): AudioManifest {
 
 /** = listenableIds() ở lib/audio-index.ts: có file, cách đọc đã đối chiếu. */
 export function loadListenableIds(): Set<string> {
-  return new Set(loadAudioManifest().items.filter((i) => i.mode !== "text-unchecked").map((i) => i.id));
+  return new Set(loadAudioManifest().items.filter((i) => i.mode !== "text-unchecked" && !i.id.endsWith("-p")).map((i) => i.id));
 }

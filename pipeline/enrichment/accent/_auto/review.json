@@ -1,0 +1,3286 @@
+[
+  {
+    "id": "mn-01-021",
+    "items": [
+      {
+        "accents": [],
+        "kana": "なんさい",
+        "status": "missing",
+        "word": "何歳"
+      }
+    ],
+    "meaning_vi": "Mấy tuổi, bao nhiêu tuổi",
+    "pos": "QW",
+    "status": "missing"
+  },
+  {
+    "id": "mn-01-022",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おいくつ",
+        "status": "missing",
+        "word": "おいくつ"
+      }
+    ],
+    "meaning_vi": "Mấy tuổi, bao nhiêu tuổi (cách nói lịch sự của なんさい)",
+    "pos": "QW",
+    "status": "missing"
+  },
+  {
+    "id": "mn-01-027",
+    "items": [
+      {
+        "accents": [],
+        "kana": "どうぞよろしく",
+        "status": "missing",
+        "word": "どうぞよろしく"
+      }
+    ],
+    "meaning_vi": "Rất vui khi được làm quen",
+    "pos": "Greet",
+    "status": "missing"
+  },
+  {
+    "id": "mn-01-028",
+    "items": [
+      {
+        "accents": [],
+        "kana": "しつれいですが",
+        "status": "missing",
+        "word": "失礼ですが"
+      }
+    ],
+    "meaning_vi": "Xin lỗi, … (dùng trước khi hỏi thông tin cá nhân ai đó)",
+    "pos": "Conv",
+    "status": "missing"
+  },
+  {
+    "id": "mn-01-029",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おなまえは",
+        "status": "missing",
+        "word": "お名前は"
+      }
+    ],
+    "meaning_vi": "Tên anh/chị là gì?",
+    "pos": "Conv",
+    "status": "missing"
+  },
+  {
+    "id": "mn-01-035",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "かんこく",
+        "kanjium": [
+          0
+        ],
+        "status": "conflict",
+        "unidic": [
+          1
+        ],
+        "word": "韓国"
+      }
+    ],
+    "meaning_vi": "Hàn Quốc",
+    "pos": "PN",
+    "status": "conflict"
+  },
+  {
+    "id": "mn-01-037",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ちゅうごく",
+        "kanjium": [
+          0
+        ],
+        "status": "conflict",
+        "unidic": [
+          1
+        ],
+        "word": "中国"
+      }
+    ],
+    "meaning_vi": "Trung Quốc",
+    "pos": "PN",
+    "status": "conflict"
+  },
+  {
+    "id": "mn-01-043",
+    "items": [
+      {
+        "accents": [],
+        "kana": "こうべびょういん",
+        "status": "missing",
+        "word": "神戸病院"
+      }
+    ],
+    "meaning_vi": "Bệnh viện Kobe (giả định)",
+    "pos": "PN",
+    "status": "missing"
+  },
+  {
+    "id": "mn-01-044",
+    "items": [
+      {
+        "accents": [],
+        "kana": "さくらだいがく",
+        "status": "missing",
+        "word": "さくら大学"
+      }
+    ],
+    "meaning_vi": "Trường Đại học Sakura (giả định)",
+    "pos": "PN",
+    "status": "missing"
+  },
+  {
+    "id": "mn-01-045",
+    "items": [
+      {
+        "accents": [],
+        "kana": "ふじだいがく",
+        "status": "missing",
+        "word": "富士大学"
+      }
+    ],
+    "meaning_vi": "Trường Đại học Phú Sĩ (giả định)",
+    "pos": "PN",
+    "status": "missing"
+  },
+  {
+    "id": "mn-02-001",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "これ",
+        "kanjium": [
+          1
+        ],
+        "status": "conflict",
+        "unidic": [
+          0
+        ],
+        "word": "これ"
+      }
+    ],
+    "meaning_vi": "Cái này, đây (vật ở gần người nói)",
+    "pos": "Pro",
+    "status": "conflict"
+  },
+  {
+    "id": "mn-02-002",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "それ",
+        "kanjium": [
+          1
+        ],
+        "status": "conflict",
+        "unidic": [
+          0
+        ],
+        "word": "それ"
+      }
+    ],
+    "meaning_vi": "Cái đó, đó (vật ở gần người nghe)",
+    "pos": "Pro",
+    "status": "conflict"
+  },
+  {
+    "id": "mn-03-004",
+    "items": [
+      {
+        "accents": [],
+        "candidates": [
+          "床[0]",
+          "何処[1]"
+        ],
+        "kana": "どこ",
+        "status": "ambiguous",
+        "unidic": [
+          0,
+          1
+        ],
+        "word": "どこ"
+      }
+    ],
+    "meaning_vi": "Chỗ nào, đâu",
+    "pos": "Pro",
+    "status": "ambiguous"
+  },
+  {
+    "id": "mn-03-012",
+    "items": [
+      {
+        "accents": [],
+        "kana": "かいぎしつ",
+        "status": "missing",
+        "word": "会議室"
+      }
+    ],
+    "meaning_vi": "Phòng họp",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-03-031",
+    "items": [
+      {
+        "accents": [],
+        "kana": "なんがい",
+        "status": "missing",
+        "word": "何階"
+      }
+    ],
+    "meaning_vi": "Tầng mấy",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-05-012",
+    "items": [
+      {
+        "accents": [],
+        "candidates": [
+          "蓮[0]",
+          "バス-bass（音）[1]",
+          "バス-bass（魚）[1]",
+          "バス-bath[1]",
+          "バス-bus[1]"
+        ],
+        "kana": "バス",
+        "kanjium": [
+          1
+        ],
+        "status": "ambiguous",
+        "unidic": [
+          0,
+          1
+        ],
+        "word": "バス"
+      }
+    ],
+    "meaning_vi": "Xe buýt",
+    "pos": "N",
+    "status": "ambiguous"
+  },
+  {
+    "id": "mn-05-015",
+    "items": [
+      {
+        "accents": [],
+        "kana": "あるいて",
+        "status": "missing",
+        "word": "歩いて"
+      }
+    ],
+    "meaning_vi": "Đi bộ",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-05-045",
+    "items": [
+      {
+        "accents": [],
+        "kana": "じゅうよっか",
+        "status": "missing",
+        "word": "１４日"
+      }
+    ],
+    "meaning_vi": "Ngày 14, 14 ngày",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-05-047",
+    "items": [
+      {
+        "accents": [],
+        "kana": "にじゅうよっか",
+        "status": "missing",
+        "word": "２４日"
+      }
+    ],
+    "meaning_vi": "Ngày 24, 24 ngày",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "擦る[1]",
+        "為る[0]",
+        "剃る[1]"
+      ],
+      "kana": "する",
+      "status": "ambiguous",
+      "unidic": [
+        1,
+        0
+      ],
+      "word": "する"
+    },
+    "id": "mn-06-010",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "します",
+        "status": "rule",
+        "word": "します"
+      }
+    ],
+    "meaning_vi": "Làm",
+    "pos": "V3",
+    "status": "ambiguous"
+  },
+  {
+    "id": "mn-06-041",
+    "items": [
+      {
+        "accents": [],
+        "kana": "いっしょに",
+        "status": "missing",
+        "word": "一緒に"
+      }
+    ],
+    "meaning_vi": "Cùng, cùng nhau",
+    "pos": "Adv",
+    "status": "missing"
+  },
+  {
+    "id": "mn-06-043",
+    "items": [
+      {
+        "accents": [],
+        "kana": "いつも",
+        "status": "missing",
+        "word": "いつも"
+      }
+    ],
+    "meaning_vi": "Luôn luôn, lúc nào cũng",
+    "pos": "Adv",
+    "status": "missing"
+  },
+  {
+    "id": "mn-06-045",
+    "items": [
+      {
+        "accents": [],
+        "kana": "それから",
+        "status": "missing",
+        "word": "それから"
+      }
+    ],
+    "meaning_vi": "Sau đó, tiếp theo",
+    "pos": "Conj",
+    "status": "missing"
+  },
+  {
+    "id": "mn-06-047",
+    "items": [
+      {
+        "accents": [],
+        "kana": "いいですね",
+        "status": "missing",
+        "word": "いいですね"
+      }
+    ],
+    "meaning_vi": "Được đấy nhỉ, hay quá.",
+    "pos": "Conv",
+    "status": "missing"
+  },
+  {
+    "id": "mn-06-048",
+    "items": [
+      {
+        "accents": [],
+        "kana": "わかりました",
+        "status": "missing",
+        "word": "わかりました"
+      }
+    ],
+    "meaning_vi": "Tôi hiểu rồi, vâng ạ.",
+    "pos": "Conv",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "掻く[2]",
+        "書く[2]",
+        "掛ける[2]",
+        "欠ける[0]",
+        "翔る[2]",
+        "駆ける[2]"
+      ],
+      "kana": "かける",
+      "status": "ambiguous",
+      "unidic": [
+        2,
+        0
+      ],
+      "word": "かける"
+    },
+    "id": "mn-07-009",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "かけます",
+        "status": "rule",
+        "word": "かけます"
+      }
+    ],
+    "meaning_vi": "Gọi [điện thoại]",
+    "pos": "V2",
+    "status": "ambiguous"
+  },
+  {
+    "id": "mn-07-018",
+    "items": [
+      {
+        "accents": [],
+        "candidates": [
+          "メール-mail[1,0]",
+          "メール-male[1,0]",
+          "メール-mer[1]"
+        ],
+        "kana": "メール",
+        "kanjium": [
+          1
+        ],
+        "status": "ambiguous",
+        "unidic": [
+          1,
+          0
+        ],
+        "word": "メール"
+      }
+    ],
+    "meaning_vi": "Thư điện tử, email",
+    "pos": "N",
+    "status": "ambiguous"
+  },
+  {
+    "id": "mn-07-023",
+    "items": [
+      {
+        "accents": [],
+        "kana": "けしゴム",
+        "status": "missing",
+        "word": "けしゴム"
+      }
+    ],
+    "meaning_vi": "Cái tẩy",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-07-038",
+    "items": [
+      {
+        "accents": [],
+        "kana": "これから",
+        "status": "missing",
+        "word": "これから"
+      }
+    ],
+    "meaning_vi": "Từ bây giờ, sau đây",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-08-042",
+    "items": [
+      {
+        "accents": [],
+        "candidates": [
+          "どう[1]",
+          "どう-（オノマトペ）[1]",
+          "堂[1,0]",
+          "筒[1]"
+        ],
+        "kana": "どう",
+        "kanjium": [
+          1
+        ],
+        "status": "ambiguous",
+        "unidic": [
+          1,
+          0
+        ],
+        "word": "どう"
+      }
+    ],
+    "meaning_vi": "Thế nào",
+    "pos": "QP",
+    "status": "ambiguous"
+  },
+  {
+    "id": "mn-08-045",
+    "items": [
+      {
+        "accents": [],
+        "candidates": [
+          "余り[3,0]",
+          "余り[0]",
+          "余り[3]"
+        ],
+        "kana": "あまり",
+        "kanjium": [
+          3,
+          1,
+          0
+        ],
+        "status": "ambiguous",
+        "unidic": [
+          3,
+          0
+        ],
+        "word": "余り"
+      }
+    ],
+    "meaning_vi": "Không ～ lắm",
+    "pos": "Adv",
+    "status": "ambiguous"
+  },
+  {
+    "id": "mn-09-011",
+    "items": [
+      {
+        "accents": [],
+        "candidates": [
+          "箪笥[0]",
+          "ダンス-dance[1]"
+        ],
+        "kana": "ダンス",
+        "kanjium": [
+          1
+        ],
+        "status": "ambiguous",
+        "unidic": [
+          0,
+          1
+        ],
+        "word": "ダンス"
+      }
+    ],
+    "meaning_vi": "Nhảy, khiêu vũ(～をします：nhảy, khiêu vũ)",
+    "pos": "N",
+    "status": "ambiguous"
+  },
+  {
+    "id": "mn-09-026",
+    "items": [
+      {
+        "accents": [],
+        "kana": "こまかいおかね",
+        "status": "missing",
+        "word": "細かいお金"
+      }
+    ],
+    "meaning_vi": "Tiền lẻ",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-09-032",
+    "items": [
+      {
+        "accents": [],
+        "kana": "ごしゅじん",
+        "status": "missing",
+        "word": "ご主人"
+      }
+    ],
+    "meaning_vi": "Chồng (dùng khi nói về chồng người khác)",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-09-039",
+    "items": [
+      {
+        "accents": [],
+        "candidates": [
+          "沢山[0]",
+          "沢山[3]"
+        ],
+        "kana": "たくさん",
+        "kanjium": [
+          3
+        ],
+        "status": "ambiguous",
+        "unidic": [
+          0,
+          3
+        ],
+        "word": "沢山"
+      }
+    ],
+    "meaning_vi": "Nhiều",
+    "pos": "Adv",
+    "status": "ambiguous"
+  },
+  {
+    "id": "mn-09-044",
+    "items": [
+      {
+        "accents": [],
+        "kana": "どうして",
+        "status": "missing",
+        "word": "どうして"
+      }
+    ],
+    "meaning_vi": "Tại sao",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "入る[0]",
+        "射る[1]",
+        "居る[0]",
+        "炒る[1]",
+        "要る[0]",
+        "鋳る[1]"
+      ],
+      "kana": "いる",
+      "status": "ambiguous",
+      "unidic": [
+        0,
+        1
+      ],
+      "word": "いる"
+    },
+    "id": "mn-10-002",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "います",
+        "status": "rule",
+        "word": "居ます"
+      }
+    ],
+    "meaning_vi": "Có, ở (tồn tại, dùng cho người và động vật)",
+    "pos": "V2",
+    "status": "ambiguous"
+  },
+  {
+    "id": "mn-10-004",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おとこのひと",
+        "status": "missing",
+        "word": "男の人"
+      }
+    ],
+    "meaning_vi": "Người đàn ông",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-10-005",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おんなのひと",
+        "status": "missing",
+        "word": "女の人"
+      }
+    ],
+    "meaning_vi": "Người đàn bà",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "入る[0]",
+        "射る[1]",
+        "居る[0]",
+        "炒る[1]",
+        "要る[0]",
+        "鋳る[1]"
+      ],
+      "kana": "いる",
+      "status": "ambiguous",
+      "unidic": [
+        0,
+        1
+      ],
+      "word": "いる"
+    },
+    "id": "mn-11-001",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "います",
+        "status": "rule",
+        "word": "居ます"
+      }
+    ],
+    "meaning_vi": "Có [con]",
+    "pos": "V2",
+    "status": "ambiguous"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "入る[0]",
+        "射る[1]",
+        "居る[0]",
+        "炒る[1]",
+        "要る[0]",
+        "鋳る[1]"
+      ],
+      "kana": "いる",
+      "status": "ambiguous",
+      "unidic": [
+        0,
+        1
+      ],
+      "word": "いる"
+    },
+    "id": "mn-11-002",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "います",
+        "status": "rule",
+        "word": "居ます"
+      }
+    ],
+    "meaning_vi": "Ở [Nhật]",
+    "pos": "V2",
+    "status": "ambiguous"
+  },
+  {
+    "id": "mn-11-015",
+    "items": [
+      {
+        "accents": [],
+        "kana": "いくつ",
+        "status": "missing",
+        "word": "いくつ"
+      }
+    ],
+    "meaning_vi": "Mấy cái, bao nhiêu cái",
+    "pos": "QW",
+    "status": "missing"
+  },
+  {
+    "id": "mn-11-037",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おとうとさん",
+        "status": "missing",
+        "word": "弟さん"
+      }
+    ],
+    "meaning_vi": "Em trai (dùng cho người khác)",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-11-039",
+    "items": [
+      {
+        "accents": [],
+        "kana": "いもうとさん",
+        "status": "missing",
+        "word": "妹さん"
+      }
+    ],
+    "meaning_vi": "Em gái (dùng cho người khác)",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-11-048",
+    "items": [
+      {
+        "accents": [],
+        "kana": "どのくらい",
+        "status": "missing",
+        "word": "どのくらい"
+      }
+    ],
+    "meaning_vi": "Bao lâu",
+    "pos": "QW",
+    "status": "missing"
+  },
+  {
+    "id": "mn-11-049",
+    "items": [
+      {
+        "accents": [],
+        "kana": "ぜんぶで",
+        "status": "missing",
+        "word": "全部で"
+      }
+    ],
+    "meaning_vi": "Tổng cộng",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-12-041",
+    "items": [
+      {
+        "accents": [],
+        "kana": "どちらも",
+        "status": "missing",
+        "word": "どちらも"
+      }
+    ],
+    "meaning_vi": "Cả hai",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-13-022",
+    "items": [
+      {
+        "accents": [],
+        "kana": "どこか",
+        "status": "missing",
+        "word": "どこか"
+      }
+    ],
+    "meaning_vi": "Đâu đó, chỗ nào đó",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "付く[2]",
+        "着く[2]",
+        "付ける[2]",
+        "浸ける[0]"
+      ],
+      "kana": "つける",
+      "status": "ambiguous",
+      "unidic": [
+        2,
+        0
+      ],
+      "word": "つける"
+    },
+    "id": "mn-14-001",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "つけます",
+        "status": "rule",
+        "word": "点けます"
+      }
+    ],
+    "meaning_vi": "Bật (điện, máy điều hòa)",
+    "pos": "V2",
+    "status": "ambiguous"
+  },
+  {
+    "id": "mn-14-038",
+    "items": [
+      {
+        "accents": [],
+        "kana": "あとで",
+        "status": "missing",
+        "word": "後で"
+      }
+    ],
+    "meaning_vi": "Sau",
+    "pos": "Adv",
+    "status": "missing"
+  },
+  {
+    "id": "mn-15-013",
+    "items": [
+      {
+        "accents": [],
+        "kana": "でんしじしょ",
+        "status": "missing",
+        "word": "電子辞書"
+      }
+    ],
+    "meaning_vi": "Kim từ điển",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-16-039",
+    "items": [
+      {
+        "accents": [],
+        "kana": "どうやって",
+        "status": "missing",
+        "word": "どうやって"
+      }
+    ],
+    "meaning_vi": "Làm thế nào～",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "kana": "もっていく",
+      "status": "missing",
+      "word": "持って行く"
+    },
+    "id": "mn-17-008",
+    "items": [
+      {
+        "accents": [],
+        "kana": "もっていきます",
+        "status": "missing",
+        "word": "持って行きます"
+      }
+    ],
+    "meaning_vi": "Mang đi, mang theo",
+    "pos": "V1",
+    "status": "missing"
+  },
+  {
+    "id": "mn-17-019",
+    "items": [
+      {
+        "accents": [],
+        "kana": "ほけんしょう",
+        "status": "missing",
+        "word": "保険証"
+      }
+    ],
+    "meaning_vi": "Thẻ bảo hiểm [y tế]",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "成る[1]",
+        "生る[1]",
+        "鳴る[0]"
+      ],
+      "kana": "なる",
+      "status": "ambiguous",
+      "unidic": [
+        1,
+        0
+      ],
+      "word": "なる"
+    },
+    "id": "mn-19-005",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "なります",
+        "status": "rule",
+        "word": "成ります"
+      }
+    ],
+    "meaning_vi": "Trở thành, trở nên",
+    "pos": "V1",
+    "status": "ambiguous"
+  },
+  {
+    "id": "mn-19-017",
+    "items": [
+      {
+        "accents": [],
+        "kana": "もうすぐ",
+        "status": "missing",
+        "word": "もう直ぐ"
+      }
+    ],
+    "meaning_vi": "Sắp",
+    "pos": "Adv",
+    "status": "missing"
+  },
+  {
+    "id": "mn-19-018",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おかげさまで",
+        "status": "missing",
+        "word": "お陰様で"
+      }
+    ],
+    "meaning_vi": "Nhờ ơn anh/chị mà ～ / Nhờ trời ～",
+    "pos": "Greet",
+    "status": "missing"
+  },
+  {
+    "id": "mn-20-005",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "きみ",
+        "kanjium": [
+          0
+        ],
+        "status": "conflict",
+        "unidic": [
+          1
+        ],
+        "word": "君"
+      }
+    ],
+    "meaning_vi": "Cậu, bạn (cách gọi thân mật của あなた, dùng cho người ngang hàng hoặc ít tuổi hơn)",
+    "pos": "N",
+    "status": "conflict"
+  },
+  {
+    "id": "mn-20-018",
+    "items": [
+      {
+        "accents": [],
+        "kana": "みんなで",
+        "status": "missing",
+        "word": "みんなで"
+      }
+    ],
+    "meaning_vi": "Mọi người cùng",
+    "pos": "Adv",
+    "status": "missing"
+  },
+  {
+    "id": "mn-20-020",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おなかがいっぱいです",
+        "status": "missing",
+        "word": "おなかがいっぱいです"
+      }
+    ],
+    "meaning_vi": "(Tôi) no rồi",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "kana": "やくにたつ",
+      "status": "missing",
+      "word": "役に立つ"
+    },
+    "id": "mn-21-006",
+    "items": [
+      {
+        "accents": [],
+        "kana": "やくにたちます",
+        "status": "missing",
+        "word": "役に立ちます"
+      }
+    ],
+    "meaning_vi": "Giúp ích",
+    "pos": "V1",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "kana": "きをつける",
+      "status": "missing",
+      "word": "気をつける"
+    },
+    "id": "mn-21-009",
+    "items": [
+      {
+        "accents": [],
+        "kana": "きをつけます",
+        "status": "missing",
+        "word": "気をつけます"
+      }
+    ],
+    "meaning_vi": "Chú ý, bảo trọng",
+    "pos": "V2",
+    "status": "missing"
+  },
+  {
+    "id": "mn-21-032",
+    "items": [
+      {
+        "accents": [],
+        "candidates": [
+          "多分[0]",
+          "多分[1]"
+        ],
+        "kana": "たぶん",
+        "kanjium": [
+          0,
+          1
+        ],
+        "status": "ambiguous",
+        "unidic": [
+          0,
+          1
+        ],
+        "word": "多分"
+      }
+    ],
+    "meaning_vi": "Chắc, có thể",
+    "pos": "Adv",
+    "status": "ambiguous"
+  },
+  {
+    "id": "mn-21-034",
+    "items": [
+      {
+        "accents": [],
+        "kana": "ほんとうに",
+        "status": "missing",
+        "word": "ほんとうに"
+      }
+    ],
+    "meaning_vi": "Thật sự",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "佩く[0]",
+        "吐く[1]",
+        "履く[0]",
+        "掃く[1]"
+      ],
+      "kana": "はく",
+      "status": "ambiguous",
+      "unidic": [
+        0,
+        1
+      ],
+      "word": "はく"
+    },
+    "id": "mn-22-002",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "はきます",
+        "status": "rule",
+        "word": "履きます"
+      }
+    ],
+    "meaning_vi": "Đi, mặc [giầy, quần âu, v.v.]",
+    "pos": "V1",
+    "status": "ambiguous"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "掻く[2]",
+        "書く[2]",
+        "掛ける[2]",
+        "欠ける[0]",
+        "翔る[2]",
+        "駆ける[2]"
+      ],
+      "kana": "かける",
+      "status": "ambiguous",
+      "unidic": [
+        2,
+        0
+      ],
+      "word": "かける"
+    },
+    "id": "mn-22-004",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "かけます",
+        "status": "rule",
+        "word": "掛けます"
+      }
+    ],
+    "meaning_vi": "Đeo [kính]",
+    "pos": "V2",
+    "status": "ambiguous"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "擦る[1]",
+        "為る[0]",
+        "剃る[1]"
+      ],
+      "kana": "する",
+      "status": "ambiguous",
+      "unidic": [
+        1,
+        0
+      ],
+      "word": "する"
+    },
+    "id": "mn-22-005",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "します",
+        "status": "rule",
+        "word": "します"
+      }
+    ],
+    "meaning_vi": "Đeo [cà vạt]",
+    "pos": "V3",
+    "status": "ambiguous"
+  },
+  {
+    "id": "mn-23-022",
+    "items": [
+      {
+        "accents": [],
+        "kana": "なんかいも",
+        "status": "missing",
+        "word": "何回も"
+      }
+    ],
+    "meaning_vi": "Nhiều lần",
+    "pos": "QW",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "kana": "つれていく",
+      "status": "missing",
+      "word": "連れて行く"
+    },
+    "id": "mn-24-003",
+    "items": [
+      {
+        "accents": [],
+        "kana": "つれていきます",
+        "status": "missing",
+        "word": "連れて行きます"
+      }
+    ],
+    "meaning_vi": "Dẫn đi",
+    "pos": "V1",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "kana": "つれてくる",
+      "status": "missing",
+      "word": "連れて来る"
+    },
+    "id": "mn-24-004",
+    "items": [
+      {
+        "accents": [],
+        "kana": "つれてきます",
+        "status": "missing",
+        "word": "連れて来ます"
+      }
+    ],
+    "meaning_vi": "Dẫn đến",
+    "pos": "V3",
+    "status": "missing"
+  },
+  {
+    "id": "mn-24-009",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おじいさん",
+        "status": "missing",
+        "word": "おじいさん"
+      },
+      {
+        "accents": [],
+        "kana": "おじいちゃん",
+        "status": "missing",
+        "word": "おじいちゃん"
+      }
+    ],
+    "meaning_vi": "Ông nội, ông ngoại, ông",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-24-010",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おばあさん",
+        "status": "missing",
+        "word": "おばあさん"
+      },
+      {
+        "accents": [],
+        "kana": "おばあちゃん",
+        "status": "missing",
+        "word": "おばあちゃん"
+      }
+    ],
+    "meaning_vi": "Bà nội, bà ngoại, bà",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-24-016",
+    "items": [
+      {
+        "accents": [],
+        "kana": "じぶんで",
+        "status": "missing",
+        "word": "自分で"
+      }
+    ],
+    "meaning_vi": "Tự (mình)",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-26-008",
+    "items": [
+      {
+        "accents": [],
+        "kana": "きぶんがいい",
+        "status": "missing",
+        "word": "気分がいい"
+      }
+    ],
+    "meaning_vi": "Cảm thấy tốt, cảm thấy khỏe",
+    "pos": "Ai",
+    "status": "missing"
+  },
+  {
+    "id": "mn-26-009",
+    "items": [
+      {
+        "accents": [],
+        "kana": "きぶんがわるい",
+        "status": "missing",
+        "word": "気分が悪い"
+      }
+    ],
+    "meaning_vi": "Cảm thấy không tốt, cảm thấy mệt",
+    "pos": "Ai",
+    "status": "missing"
+  },
+  {
+    "id": "mn-26-023",
+    "items": [
+      {
+        "accents": [],
+        "kana": "いつでも",
+        "status": "missing",
+        "word": "いつでも"
+      }
+    ],
+    "meaning_vi": "Lúc nào cũng",
+    "pos": "Adv",
+    "status": "missing"
+  },
+  {
+    "id": "mn-26-024",
+    "items": [
+      {
+        "accents": [],
+        "kana": "どこでも",
+        "status": "missing",
+        "word": "どこでも"
+      }
+    ],
+    "meaning_vi": "Ở đâu cũng",
+    "pos": "Adv",
+    "status": "missing"
+  },
+  {
+    "id": "mn-26-025",
+    "items": [
+      {
+        "accents": [],
+        "kana": "だれでも",
+        "status": "missing",
+        "word": "だれでも"
+      }
+    ],
+    "meaning_vi": "Ai cũng",
+    "pos": "Adv",
+    "status": "missing"
+  },
+  {
+    "id": "mn-26-030",
+    "items": [
+      {
+        "accents": [],
+        "kana": "エドヤストア",
+        "status": "missing",
+        "word": "エドヤストア"
+      }
+    ],
+    "meaning_vi": "Tên một cửa hàng (giả định)",
+    "pos": "PN",
+    "status": "missing"
+  },
+  {
+    "id": "mn-27-019",
+    "items": [
+      {
+        "accents": [],
+        "kana": "パーティールーム",
+        "status": "missing",
+        "word": "パーティールーム"
+      }
+    ],
+    "meaning_vi": "Phòng tiệc",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-27-023",
+    "items": [
+      {
+        "accents": [],
+        "kana": "ほかの",
+        "status": "missing",
+        "word": "ほかの"
+      }
+    ],
+    "meaning_vi": "Khác",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "噛む[1]",
+        "擤む[0]"
+      ],
+      "kana": "かむ",
+      "kanjium": [
+        0
+      ],
+      "status": "ambiguous",
+      "unidic": [
+        1,
+        0
+      ],
+      "word": "かむ"
+    },
+    "id": "mn-28-003",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "かみます",
+        "status": "rule",
+        "word": "噛みます"
+      }
+    ],
+    "meaning_vi": "Nhai",
+    "pos": "V1",
+    "status": "ambiguous"
+  },
+  {
+    "id": "mn-28-010",
+    "items": [
+      {
+        "accents": [],
+        "kana": "ちょうどいい",
+        "status": "missing",
+        "word": "ちょうどいい"
+      }
+    ],
+    "meaning_vi": "Vừa đủ, vừa đúng",
+    "pos": "Adv",
+    "status": "missing"
+  },
+  {
+    "id": "mn-28-034",
+    "items": [
+      {
+        "accents": [],
+        "kana": "むすこさん",
+        "status": "missing",
+        "word": "息子さん"
+      }
+    ],
+    "meaning_vi": "Con trai (dùng cho người khác)",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-28-041",
+    "items": [
+      {
+        "accents": [],
+        "kana": "それに",
+        "status": "missing",
+        "word": "それに"
+      }
+    ],
+    "meaning_vi": "Thêm nữa là, thêm vào đó là",
+    "pos": "Conj",
+    "status": "missing"
+  },
+  {
+    "id": "mn-28-042",
+    "items": [
+      {
+        "accents": [],
+        "kana": "それで",
+        "status": "missing",
+        "word": "それで"
+      }
+    ],
+    "meaning_vi": "Thế thì, thế nên",
+    "pos": "Conj",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "つく[1,2]",
+        "付く[1,2]",
+        "吐く[1,2]",
+        "着く[1,2]",
+        "突く[0,1]"
+      ],
+      "kana": "つく",
+      "status": "ambiguous",
+      "unidic": [
+        1,
+        2,
+        0
+      ],
+      "word": "つく"
+    },
+    "id": "mn-29-003",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "つきます",
+        "status": "rule",
+        "word": "つきます"
+      }
+    ],
+    "meaning_vi": "Sáng [điện ～]",
+    "pos": "V1",
+    "status": "ambiguous"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "吹く[1,2]",
+        "拭く[0]",
+        "葺く[0,1,2]"
+      ],
+      "kana": "ふく",
+      "status": "ambiguous",
+      "unidic": [
+        1,
+        2,
+        0
+      ],
+      "word": "ふく"
+    },
+    "id": "mn-29-016",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "ふきます",
+        "status": "rule",
+        "word": "拭きます"
+      }
+    ],
+    "meaning_vi": "Lau, chùi",
+    "pos": "V1",
+    "status": "ambiguous"
+  },
+  {
+    "id": "mn-29-022",
+    "items": [
+      {
+        "accents": [],
+        "candidates": [
+          "烏[1]",
+          "ガラス-glass[0]"
+        ],
+        "kana": "ガラス",
+        "status": "ambiguous",
+        "unidic": [
+          1,
+          0
+        ],
+        "word": "ガラス"
+      }
+    ],
+    "meaning_vi": "Thủy tinh (glass)",
+    "pos": "N",
+    "status": "ambiguous"
+  },
+  {
+    "id": "mn-29-030",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おさきにどうぞ",
+        "status": "missing",
+        "word": "お先にどうぞ"
+      }
+    ],
+    "meaning_vi": "Xin mời anh/chị đi trước.",
+    "pos": "Conv",
+    "status": "missing"
+  },
+  {
+    "id": "mn-29-031",
+    "items": [
+      {
+        "accents": [],
+        "kana": "げんじものがたり",
+        "status": "missing",
+        "word": "源氏物語"
+      }
+    ],
+    "meaning_vi": "Tiểu thuyết được viết bởi Murasaki Shikibu vào thời Heian",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "kana": "そのままにする",
+      "status": "missing",
+      "word": "そのままにする"
+    },
+    "id": "mn-30-012",
+    "items": [
+      {
+        "accents": [],
+        "kana": "そのままにします",
+        "status": "missing",
+        "word": "そのままにします"
+      }
+    ],
+    "meaning_vi": "Để nguyên như thế",
+    "pos": "V3",
+    "status": "missing"
+  },
+  {
+    "id": "mn-30-017",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おしらせ",
+        "status": "missing",
+        "word": "お知らせ"
+      }
+    ],
+    "meaning_vi": "Bản thông báo",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-30-031",
+    "items": [
+      {
+        "accents": [],
+        "kana": "もとのところ",
+        "status": "missing",
+        "word": "元の所"
+      }
+    ],
+    "meaning_vi": "Địa điểm ban đầu, địa điểm gốc",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-31-025",
+    "items": [
+      {
+        "accents": [],
+        "candidates": [
+          "針[1]",
+          "バリ-burr[0]"
+        ],
+        "kana": "バリ",
+        "kanjium": [
+          0
+        ],
+        "status": "ambiguous",
+        "unidic": [
+          1,
+          0
+        ],
+        "word": "バリ"
+      }
+    ],
+    "meaning_vi": "Ba li (hòn đảo ở Indonesia)",
+    "pos": "PN",
+    "status": "ambiguous"
+  },
+  {
+    "id": "mn-31-028",
+    "items": [
+      {
+        "accents": [],
+        "kana": "しんこうべ",
+        "status": "missing",
+        "word": "新神戸"
+      }
+    ],
+    "meaning_vi": "Tên ga ở tỉnh Hyogo",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "好く[1,2]",
+        "梳く[0]",
+        "漉く[0]",
+        "空く[0]",
+        "鋤く[0]"
+      ],
+      "kana": "すく",
+      "status": "ambiguous",
+      "unidic": [
+        1,
+        2,
+        0
+      ],
+      "word": "すく"
+    },
+    "id": "mn-32-012",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "すきます",
+        "status": "rule",
+        "word": "空きます"
+      }
+    ],
+    "meaning_vi": "Vắng [đường]",
+    "pos": "V1",
+    "status": "ambiguous"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "kana": "むりをする",
+      "status": "missing",
+      "word": "無理をする"
+    },
+    "id": "mn-32-014",
+    "items": [
+      {
+        "accents": [],
+        "kana": "むりをします",
+        "status": "missing",
+        "word": "無理をします"
+      }
+    ],
+    "meaning_vi": "Gắng sức",
+    "pos": "V3",
+    "status": "missing"
+  },
+  {
+    "id": "mn-32-039",
+    "items": [
+      {
+        "accents": [],
+        "kana": "こんなに",
+        "status": "missing",
+        "word": "こんなに"
+      }
+    ],
+    "meaning_vi": "Như thế này",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-33-023",
+    "items": [
+      {
+        "accents": [],
+        "kana": "しようきんし",
+        "status": "missing",
+        "word": "使用禁止"
+      }
+    ],
+    "meaning_vi": "Cấm sử dụng",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-33-031",
+    "items": [
+      {
+        "accents": [],
+        "kana": "のみほうだい",
+        "status": "missing",
+        "word": "飲み放題"
+      }
+    ],
+    "meaning_vi": "Uống thoải mái không giới hạn",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-33-032",
+    "items": [
+      {
+        "accents": [],
+        "kana": "しようちゅう",
+        "status": "missing",
+        "word": "使用中"
+      }
+    ],
+    "meaning_vi": "Đang sử dụng",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-33-033",
+    "items": [
+      {
+        "accents": [],
+        "kana": "ぼしゅうちゅう",
+        "status": "missing",
+        "word": "募集中"
+      }
+    ],
+    "meaning_vi": "Đang tuyển",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-33-035",
+    "items": [
+      {
+        "accents": [],
+        "kana": "どういう",
+        "status": "missing",
+        "word": "どういう"
+      }
+    ],
+    "meaning_vi": "～ gì, ～ thế nào",
+    "pos": "Det",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "kana": "きがつく",
+      "status": "missing",
+      "word": "気がつく"
+    },
+    "id": "mn-34-004",
+    "items": [
+      {
+        "accents": [],
+        "kana": "きがつきます",
+        "status": "missing",
+        "word": "気がつきます"
+      }
+    ],
+    "meaning_vi": "Nhận thấy, phát hiện [đồ bỏ quên]",
+    "pos": "V1",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "付く[2]",
+        "着く[2]",
+        "付ける[2]",
+        "浸ける[0]"
+      ],
+      "kana": "つける",
+      "status": "ambiguous",
+      "unidic": [
+        2,
+        0
+      ],
+      "word": "つける"
+    },
+    "id": "mn-34-005",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "つけます",
+        "status": "rule",
+        "word": "付けます"
+      }
+    ],
+    "meaning_vi": "Chấm [xì-dầu]",
+    "pos": "V2",
+    "status": "ambiguous"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "さす[0]",
+        "差す-他動詞[1]",
+        "差す-自動詞[1]",
+        "止す[1]"
+      ],
+      "kana": "さす",
+      "kanjium": [
+        0
+      ],
+      "status": "ambiguous",
+      "unidic": [
+        0,
+        1
+      ],
+      "word": "さす"
+    },
+    "id": "mn-34-008",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "さします",
+        "status": "rule",
+        "word": "さします"
+      }
+    ],
+    "meaning_vi": "Che [ô]",
+    "pos": "V1",
+    "status": "ambiguous"
+  },
+  {
+    "id": "mn-34-024",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おきゃく",
+        "status": "missing",
+        "word": "お客"
+      }
+    ],
+    "meaning_vi": "Vị [khách]",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-35-027",
+    "items": [
+      {
+        "accents": [],
+        "candidates": [
+          "端[1]",
+          "葉[0]"
+        ],
+        "kana": "は",
+        "kanjium": [
+          0
+        ],
+        "status": "ambiguous",
+        "unidic": [
+          1,
+          0
+        ],
+        "word": "葉"
+      }
+    ],
+    "meaning_vi": "Cái lá",
+    "pos": "N",
+    "status": "ambiguous"
+  },
+  {
+    "id": "mn-35-030",
+    "items": [
+      {
+        "accents": [],
+        "kana": "これでおわりましょう",
+        "status": "missing",
+        "word": "これで終わりましょう"
+      }
+    ],
+    "meaning_vi": "Chúng ta dừng lại ở đây nhé.",
+    "pos": "Conv",
+    "status": "missing"
+  },
+  {
+    "id": "mn-35-034",
+    "items": [
+      {
+        "accents": [],
+        "kana": "マンガミュージアム",
+        "status": "missing",
+        "word": "マンガミュージアム"
+      }
+    ],
+    "meaning_vi": "Bảo tàng truyện tranh quốc tế Kyoto",
+    "pos": "PN",
+    "status": "missing"
+  },
+  {
+    "id": "mn-35-035",
+    "items": [
+      {
+        "accents": [],
+        "kana": "みんなのがっこう",
+        "status": "missing",
+        "word": "みんなの学校"
+      }
+    ],
+    "meaning_vi": "Tên trường tiếng Nhật giả định",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-35-036",
+    "items": [
+      {
+        "accents": [],
+        "kana": "だいこくずし",
+        "status": "missing",
+        "word": "大黒ずし"
+      }
+    ],
+    "meaning_vi": "Tên quán Sushi giả định",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-35-038",
+    "items": [
+      {
+        "accents": [],
+        "kana": "ははのあじ",
+        "status": "missing",
+        "word": "母の味"
+      }
+    ],
+    "meaning_vi": "Tiêu đề cuốn sách giả định",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-35-040",
+    "items": [
+      {
+        "accents": [],
+        "kana": "さとうしか",
+        "status": "missing",
+        "word": "佐藤歯科"
+      }
+    ],
+    "meaning_vi": "Phòng nha khoa giả định",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-35-041",
+    "items": [
+      {
+        "accents": [],
+        "kana": "まいにちクッキング",
+        "status": "missing",
+        "word": "毎日クッキング"
+      }
+    ],
+    "meaning_vi": "Trường dạy nấu ăn giả định",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-36-018",
+    "items": [
+      {
+        "accents": [],
+        "kana": "ぜったいに",
+        "status": "missing",
+        "word": "絶対に"
+      }
+    ],
+    "meaning_vi": "Nhất định, tuyệt đối",
+    "pos": "Adv",
+    "status": "missing"
+  },
+  {
+    "id": "mn-36-019",
+    "items": [
+      {
+        "accents": [],
+        "kana": "じょうずに",
+        "status": "missing",
+        "word": "上手に"
+      }
+    ],
+    "meaning_vi": "Giỏi, khéo",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-36-020",
+    "items": [
+      {
+        "accents": [],
+        "kana": "できるだけ",
+        "status": "missing",
+        "word": "出来るだけ"
+      }
+    ],
+    "meaning_vi": "Cố gắng",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-37-021",
+    "items": [
+      {
+        "accents": [],
+        "kana": "インスタントラーメン",
+        "status": "missing",
+        "word": "インスタントラーメン"
+      }
+    ],
+    "meaning_vi": "Mỳ ăn liền, mỳ gói",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-37-030",
+    "items": [
+      {
+        "accents": [],
+        "kana": "よかったですね",
+        "status": "missing",
+        "word": "よかったですね"
+      }
+    ],
+    "meaning_vi": "Hay quá nhỉ, vui quá nhỉ.",
+    "pos": "Conv",
+    "status": "missing"
+  },
+  {
+    "id": "mn-37-033",
+    "items": [
+      {
+        "accents": [],
+        "kana": "とうだいじ",
+        "status": "missing",
+        "word": "東大寺"
+      }
+    ],
+    "meaning_vi": "Chùa Todaiji",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "つく[1,2]",
+        "付く[1,2]",
+        "吐く[1,2]",
+        "着く[1,2]",
+        "突く[0,1]"
+      ],
+      "kana": "つく",
+      "status": "ambiguous",
+      "unidic": [
+        1,
+        2,
+        0
+      ],
+      "word": "つく"
+    },
+    "id": "mn-38-009",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "つきます",
+        "status": "rule",
+        "word": "吐きます"
+      }
+    ],
+    "meaning_vi": "Nói dối",
+    "pos": "V1",
+    "status": "ambiguous"
+  },
+  {
+    "id": "mn-38-010",
+    "items": [
+      {
+        "accents": [],
+        "kana": "きもちがいい",
+        "status": "missing",
+        "word": "気持ちがいい"
+      }
+    ],
+    "meaning_vi": "Dễ chịu, thư giãn",
+    "pos": "Ai",
+    "status": "missing"
+  },
+  {
+    "id": "mn-38-011",
+    "items": [
+      {
+        "accents": [],
+        "kana": "きもちがわるい",
+        "status": "missing",
+        "word": "気持ちが悪い"
+      }
+    ],
+    "meaning_vi": "Khó chịu",
+    "pos": "Ai",
+    "status": "missing"
+  },
+  {
+    "id": "mn-38-028",
+    "items": [
+      {
+        "accents": [],
+        "kana": "いけない",
+        "status": "missing",
+        "word": "いけない"
+      }
+    ],
+    "meaning_vi": "Ôi, không được rồi / Ôi, trời ơi.",
+    "pos": "Conv",
+    "status": "missing"
+  },
+  {
+    "id": "mn-38-029",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おさきに",
+        "status": "missing",
+        "word": "お先に"
+      }
+    ],
+    "meaning_vi": "Tôi xin phép về trước",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-38-030",
+    "items": [
+      {
+        "accents": [],
+        "kana": "げんばくドーム",
+        "status": "missing",
+        "word": "原爆ドーム"
+      }
+    ],
+    "meaning_vi": "Nhà vòm Bom nguyên tử, một di tích",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-38-031",
+    "items": [
+      {
+        "accents": [],
+        "kana": "いずもたいしゃ",
+        "status": "missing",
+        "word": "出雲大社"
+      }
+    ],
+    "meaning_vi": "Đền thờ ở thành phố Izumo, tình Shimae",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-39-038",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おつかれさまでした",
+        "status": "missing",
+        "word": "お疲れ様でした"
+      }
+    ],
+    "meaning_vi": "Chắc anh chị đã mệt vì làm việc.",
+    "pos": "Conv",
+    "status": "missing"
+  },
+  {
+    "id": "mn-39-039",
+    "items": [
+      {
+        "accents": [],
+        "kana": "うかがいます",
+        "status": "missing",
+        "word": "伺います"
+      }
+    ],
+    "meaning_vi": "Tôi đến thăm. (cách nói khiêm nhường của いきます)",
+    "pos": "Conv",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "kana": "うまくいく",
+      "status": "missing",
+      "word": "うまくいく"
+    },
+    "id": "mn-40-008",
+    "items": [
+      {
+        "accents": [],
+        "kana": "うまくいきます",
+        "status": "missing",
+        "word": "上手く行きます"
+      }
+    ],
+    "meaning_vi": "Tốt, thuận lợi",
+    "pos": "V1",
+    "status": "missing"
+  },
+  {
+    "id": "mn-40-043",
+    "items": [
+      {
+        "accents": [],
+        "kana": "とうしょうぐう",
+        "status": "missing",
+        "word": "東照宮"
+      }
+    ],
+    "meaning_vi": "Tên đền thờ Tokugawa Ieyasu ở Nikko, tỉnh Tochigi",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "kana": "しんせつにする",
+      "status": "missing",
+      "word": "親切にする"
+    },
+    "id": "mn-41-006",
+    "items": [
+      {
+        "accents": [],
+        "kana": "しんせつにします",
+        "status": "missing",
+        "word": "親切にします"
+      }
+    ],
+    "meaning_vi": "Giúp đỡ, đối xử thân thiện",
+    "pos": "V3",
+    "status": "missing"
+  },
+  {
+    "id": "mn-41-032",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おまごさん",
+        "status": "missing",
+        "word": "お孫さん"
+      }
+    ],
+    "meaning_vi": "Cháu (dùng với người khác)",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-41-034",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おじさん",
+        "status": "missing",
+        "word": "おじさん"
+      }
+    ],
+    "meaning_vi": "Chú, cậu, bác (dùng với người khác)",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-41-036",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おばさん",
+        "status": "missing",
+        "word": "おばさん"
+      }
+    ],
+    "meaning_vi": "Cô, dì, bác (dùng với người khác)",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-42-036",
+    "items": [
+      {
+        "accents": [],
+        "kana": "どのくらい",
+        "status": "missing",
+        "word": "どのくらい"
+      }
+    ],
+    "meaning_vi": "Bao nhiêu",
+    "pos": "QW",
+    "status": "missing"
+  },
+  {
+    "id": "mn-42-038",
+    "items": [
+      {
+        "accents": [],
+        "kana": "エリーゼのために",
+        "status": "missing",
+        "word": "エリーゼのために"
+      }
+    ],
+    "meaning_vi": "Dành cho Elise (tên bản nhạc)",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-42-040",
+    "items": [
+      {
+        "accents": [],
+        "kana": "こどもニュース",
+        "status": "missing",
+        "word": "こどもニュース"
+      }
+    ],
+    "meaning_vi": "Bản tin thiếu nhi (chương trình tin tức giả định)",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-43-014",
+    "items": [
+      {
+        "accents": [],
+        "kana": "つまらない",
+        "status": "missing",
+        "word": "つまらない"
+      }
+    ],
+    "meaning_vi": "Buồn tẻ, không hấp dẫn, không thú vị",
+    "pos": "Ai",
+    "status": "missing"
+  },
+  {
+    "id": "mn-44-027",
+    "items": [
+      {
+        "accents": [],
+        "kana": "ホテルひろしま",
+        "status": "missing",
+        "word": "ホテルひろしま"
+      }
+    ],
+    "meaning_vi": "Tên khách sạn giả định",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-45-010",
+    "items": [
+      {
+        "accents": [],
+        "kana": "ひゃくとおばん",
+        "status": "missing",
+        "word": "110番"
+      }
+    ],
+    "meaning_vi": "Số điện thoại",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-45-013",
+    "items": [
+      {
+        "accents": [],
+        "kana": "むりに",
+        "status": "missing",
+        "word": "無理に"
+      }
+    ],
+    "meaning_vi": "Cố, gắng(làm không hợp lý)",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "kana": "たのしみにしている",
+      "status": "missing",
+      "word": "たのしみにしている"
+    },
+    "id": "mn-45-014",
+    "items": [
+      {
+        "accents": [],
+        "kana": "たのしみにしています",
+        "status": "missing",
+        "word": "楽しみにしています"
+      }
+    ],
+    "meaning_vi": "Mong đợi, lấy làm vui",
+    "pos": "V2",
+    "status": "missing"
+  },
+  {
+    "id": "mn-45-015",
+    "items": [
+      {
+        "accents": [],
+        "kana": "いじょうです",
+        "status": "missing",
+        "word": "以上です"
+      }
+    ],
+    "meaning_vi": "Xin hết.",
+    "pos": "Conv",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "kana": "かえってくる",
+      "status": "missing",
+      "word": "帰って来る"
+    },
+    "id": "mn-46-002",
+    "items": [
+      {
+        "accents": [],
+        "kana": "かえってきます",
+        "status": "missing",
+        "word": "帰って来ます"
+      }
+    ],
+    "meaning_vi": "Về, trở lại",
+    "pos": "V3",
+    "status": "missing"
+  },
+  {
+    "id": "mn-46-017",
+    "items": [
+      {
+        "accents": [],
+        "kana": "いまいいですか",
+        "status": "missing",
+        "word": "今いいですか"
+      }
+    ],
+    "meaning_vi": "Bây giờ nói chuyện có được không ạ?",
+    "pos": "Conv",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "擦る[1]",
+        "為る[0]",
+        "剃る[1]"
+      ],
+      "kana": "する",
+      "status": "ambiguous",
+      "unidic": [
+        1,
+        0
+      ],
+      "word": "する"
+    },
+    "id": "mn-47-006",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "します",
+        "status": "rule",
+        "word": "します"
+      }
+    ],
+    "meaning_vi": "Có [âm thanh, tiếng] / Có [vị] / Có [mùi]",
+    "pos": "V3",
+    "status": "ambiguous"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "kana": "せわをする",
+      "status": "missing",
+      "word": "世話をする"
+    },
+    "id": "mn-48-003",
+    "items": [
+      {
+        "accents": [],
+        "kana": "せわをします",
+        "status": "missing",
+        "word": "世話をします"
+      }
+    ],
+    "meaning_vi": "Chăm sóc",
+    "pos": "V3",
+    "status": "missing"
+  },
+  {
+    "id": "mn-48-009",
+    "items": [
+      {
+        "accents": [],
+        "kana": "じゆうに",
+        "status": "missing",
+        "word": "自由に"
+      }
+    ],
+    "meaning_vi": "Tự do",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-48-011",
+    "items": [
+      {
+        "accents": [],
+        "kana": "いいことですね",
+        "status": "missing",
+        "word": "いいことですね"
+      }
+    ],
+    "meaning_vi": "Hay nhỉ, được đấy nhỉ.",
+    "pos": "Conv",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "kana": "ごらんになる",
+      "status": "missing",
+      "word": "ご覧になる"
+    },
+    "id": "mn-49-009",
+    "items": [
+      {
+        "accents": [],
+        "kana": "ごらんになります",
+        "status": "missing",
+        "word": "ご覧になります"
+      }
+    ],
+    "meaning_vi": "Xem, nhìn (tôn kính ngữ của みます)",
+    "pos": "V1",
+    "status": "missing"
+  },
+  {
+    "id": "mn-49-010",
+    "items": [
+      {
+        "accents": [],
+        "kana": "ごぞんじです",
+        "status": "missing",
+        "word": "ご存じです"
+      }
+    ],
+    "meaning_vi": "Biết (tôn kính ngữ của しっています)",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-49-017",
+    "items": [
+      {
+        "accents": [],
+        "kana": "どなたでも",
+        "status": "missing",
+        "word": "どなたでも"
+      }
+    ],
+    "meaning_vi": "Vị nào cũng (kính ngữ của だれでも)",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "kana": "おめにかかる",
+      "status": "missing",
+      "word": "お目にかかる"
+    },
+    "id": "mn-50-009",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おめにかかります",
+        "status": "missing",
+        "word": "お目にかかります"
+      }
+    ],
+    "meaning_vi": "Gặp (khiêm nhường ngữ của あいます)",
+    "pos": "V1",
+    "status": "missing"
+  },
+  {
+    "id": "mn-50-014",
+    "items": [
+      {
+        "accents": [],
+        "kana": "メールアドレス",
+        "status": "missing",
+        "word": "メールアドレス"
+      }
+    ],
+    "meaning_vi": "Địa chỉ email",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-50-019",
+    "items": [
+      {
+        "accents": [],
+        "kana": "はじめに",
+        "status": "missing",
+        "word": "初めに"
+      }
+    ],
+    "meaning_vi": "Đầu tiên, trước hết",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "mn-50-020",
+    "items": [
+      {
+        "accents": [],
+        "kana": "えどとうきょうはくぶつかん",
+        "status": "missing",
+        "word": "江戸東京博物館"
+      }
+    ],
+    "meaning_vi": "Bảo tàng Edo-Tokyo",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "n3-154",
+    "items": [
+      {
+        "accents": [],
+        "candidates": [
+          "吹く[1,2]",
+          "拭く[0]",
+          "葺く[0,1,2]"
+        ],
+        "kana": "ふく",
+        "status": "ambiguous",
+        "unidic": [
+          1,
+          2,
+          0
+        ],
+        "word": "ふく"
+      }
+    ],
+    "meaning_vi": "Lau",
+    "pos": "V1",
+    "status": "ambiguous"
+  },
+  {
+    "id": "n3-218",
+    "items": [
+      {
+        "accents": [],
+        "candidates": [
+          "結構[0,3]",
+          "結構[1]"
+        ],
+        "kana": "けっこうな",
+        "kanjium": [
+          0,
+          3,
+          1
+        ],
+        "status": "ambiguous",
+        "unidic": [
+          0,
+          3,
+          1
+        ],
+        "word": "結構な"
+      }
+    ],
+    "meaning_vi": "Được, tốt / Đủ rồi",
+    "pos": "An",
+    "status": "ambiguous"
+  },
+  {
+    "id": "n3-231",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おわび",
+        "status": "missing",
+        "word": "お詫び"
+      }
+    ],
+    "meaning_vi": "Xin lỗi",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "n3-301",
+    "items": [
+      {
+        "accents": [],
+        "kana": "このあたり",
+        "status": "missing",
+        "word": "この辺り"
+      }
+    ],
+    "meaning_vi": "Vùng Không gian / Khoảng, tầm khoảng Thời gian",
+    "pos": "N",
+    "status": "missing"
+  },
+  {
+    "id": "n3-319",
+    "items": [
+      {
+        "accents": [],
+        "candidates": [
+          "掻く[1]",
+          "書く[1]",
+          "欠く[0]"
+        ],
+        "kana": "かく",
+        "status": "ambiguous",
+        "unidic": [
+          1,
+          0
+        ],
+        "word": "かく"
+      }
+    ],
+    "meaning_vi": "Gãi / Toát (mồ hôi) / Ngáy / Xấu hổ (恥をかく)",
+    "pos": "V1",
+    "status": "ambiguous"
+  },
+  {
+    "id": "n3-352",
+    "items": [
+      {
+        "accents": [],
+        "candidates": [
+          "積む[0]",
+          "詰める[2]"
+        ],
+        "kana": "つめる",
+        "status": "ambiguous",
+        "unidic": [
+          0,
+          2
+        ],
+        "word": "つめる"
+      }
+    ],
+    "meaning_vi": "Nhét / Nhồi / Lèn / Rút ngắn",
+    "pos": "V2",
+    "status": "ambiguous"
+  },
+  {
+    "id": "n3-355",
+    "items": [
+      {
+        "accents": [],
+        "candidates": [
+          "振る[0]",
+          "降る[1]"
+        ],
+        "kana": "ふる",
+        "status": "ambiguous",
+        "unidic": [
+          0,
+          1
+        ],
+        "word": "ふる"
+      }
+    ],
+    "meaning_vi": "Vẫy, rung, lắc / Lắc / Rắc / Từ chối",
+    "pos": "V1",
+    "status": "ambiguous"
+  },
+  {
+    "id": "n3-399",
+    "items": [
+      {
+        "accents": [],
+        "candidates": [
+          "アマ-amateur[1]",
+          "亜麻[1]",
+          "尼[1,0]"
+        ],
+        "kana": "アマ",
+        "kanjium": [
+          1
+        ],
+        "status": "ambiguous",
+        "unidic": [
+          1,
+          0
+        ],
+        "word": "アマ"
+      }
+    ],
+    "meaning_vi": "Nghiệp dư",
+    "pos": "N",
+    "status": "ambiguous"
+  },
+  {
+    "id": "n3-415",
+    "items": [
+      {
+        "accents": [],
+        "candidates": [
+          "デザート-desert[1]",
+          "デザート-dessert[2]"
+        ],
+        "kana": "デザート",
+        "kanjium": [
+          2
+        ],
+        "status": "ambiguous",
+        "unidic": [
+          1,
+          2
+        ],
+        "word": "デザート"
+      }
+    ],
+    "meaning_vi": "Món tráng miệng",
+    "pos": "N",
+    "status": "ambiguous"
+  },
+  {
+    "id": "n3-418",
+    "items": [
+      {
+        "accents": [],
+        "kana": "メッセージがのこる",
+        "status": "missing",
+        "word": "メッセージが残る"
+      }
+    ],
+    "meaning_vi": "Để lại lời nhắn",
+    "pos": "Phr",
+    "status": "missing"
+  },
+  {
+    "id": "n3-422",
+    "items": [
+      {
+        "accents": [],
+        "kana": "データをあつめる",
+        "status": "missing",
+        "word": "データを集める"
+      }
+    ],
+    "meaning_vi": "Thu thập dữ liệu",
+    "pos": "Phr",
+    "status": "missing"
+  },
+  {
+    "id": "n3-444",
+    "items": [
+      {
+        "accents": [],
+        "kana": "もったいない",
+        "status": "missing",
+        "word": "もったいない"
+      }
+    ],
+    "meaning_vi": "Tiếc lãng phí",
+    "pos": "Ai",
+    "status": "missing"
+  },
+  {
+    "id": "n3-479",
+    "items": [
+      {
+        "accents": [],
+        "kana": "あいかわらず",
+        "status": "missing",
+        "word": "あいかわらず"
+      }
+    ],
+    "meaning_vi": "Như mọi khi",
+    "pos": "Adv",
+    "status": "missing"
+  },
+  {
+    "id": "n3-483",
+    "items": [
+      {
+        "accents": [],
+        "candidates": [
+          "到頭[1]",
+          "滔々[0]",
+          "蕩々[0]"
+        ],
+        "kana": "とうとう",
+        "status": "ambiguous",
+        "unidic": [
+          1,
+          0
+        ],
+        "word": "とうとう"
+      }
+    ],
+    "meaning_vi": "Cuối cùng / Cuối cùng cũng đã Sau một / Khoảng thời gian dài / Cuối cùng cũng không",
+    "pos": "Adv",
+    "status": "ambiguous"
+  },
+  {
+    "id": "n3-491",
+    "items": [
+      {
+        "accents": [],
+        "kana": "もしかすると",
+        "status": "missing",
+        "word": "もしかすると"
+      }
+    ],
+    "meaning_vi": "Có lẽ",
+    "pos": "Adv",
+    "status": "missing"
+  },
+  {
+    "id": "n3-496",
+    "items": [
+      {
+        "accents": [],
+        "candidates": [
+          "ほっと[0,1]",
+          "ホット-hot[1]"
+        ],
+        "kana": "ほっとする",
+        "kanjium": [
+          0,
+          1
+        ],
+        "status": "ambiguous",
+        "unidic": [
+          0,
+          1
+        ],
+        "word": "ほっとする"
+      }
+    ],
+    "meaning_vi": "Yên tâm, thở phào nhẹ nhõm",
+    "pos": "V3",
+    "status": "ambiguous"
+  },
+  {
+    "id": "n3-534",
+    "items": [
+      {
+        "accents": [],
+        "kana": "こうかがでる",
+        "status": "missing",
+        "word": "効果が出る"
+      }
+    ],
+    "meaning_vi": "Có hiệu quả",
+    "pos": "Phr",
+    "status": "missing"
+  },
+  {
+    "id": "n3-647",
+    "items": [
+      {
+        "accents": [],
+        "kana": "スタイルがいい",
+        "status": "missing",
+        "word": "スタイルがいい"
+      }
+    ],
+    "meaning_vi": "Dáng đẹp",
+    "pos": "Phr",
+    "status": "missing"
+  },
+  {
+    "id": "n3-667",
+    "items": [
+      {
+        "accents": [],
+        "kana": "べつべつに",
+        "status": "missing",
+        "word": "別々に"
+      }
+    ],
+    "meaning_vi": "Riêng rẽ, riêng biệt",
+    "pos": "Adv",
+    "status": "missing"
+  },
+  {
+    "id": "n3-678",
+    "items": [
+      {
+        "accents": [],
+        "kana": "どうしても",
+        "status": "missing",
+        "word": "どうしても"
+      }
+    ],
+    "meaning_vi": "Kiểu gì thì kiểu (bất chấp lý do) / Bất kể (ý chí mạnh) / Dù ～ cũng không",
+    "pos": "Adv",
+    "status": "missing"
+  },
+  {
+    "id": "n3-680",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "たった",
+        "kanjium": [
+          0
+        ],
+        "status": "conflict",
+        "unidic": [
+          3
+        ],
+        "word": "たった"
+      }
+    ],
+    "meaning_vi": "Chỉ vẻn vẹn",
+    "pos": "Det",
+    "status": "conflict"
+  },
+  {
+    "id": "n3-682",
+    "items": [
+      {
+        "accents": [],
+        "kana": "それで",
+        "status": "missing",
+        "word": "それで"
+      }
+    ],
+    "meaning_vi": "Vì vậy (Lý do khách quan) / Rồi sao nữa, thì sao / Do vậy, vì thế",
+    "pos": "Conj",
+    "status": "missing"
+  },
+  {
+    "id": "n3-683",
+    "items": [
+      {
+        "accents": [],
+        "kana": "そのうえ",
+        "status": "missing",
+        "word": "そのうえ"
+      }
+    ],
+    "meaning_vi": "Hơn nữa",
+    "pos": "Conj",
+    "status": "missing"
+  },
+  {
+    "id": "n3-685",
+    "items": [
+      {
+        "accents": [],
+        "kana": "または",
+        "status": "missing",
+        "word": "または"
+      }
+    ],
+    "meaning_vi": "Hoặc",
+    "pos": "Conj",
+    "status": "missing"
+  },
+  {
+    "id": "n3-686",
+    "items": [
+      {
+        "accents": [],
+        "kana": "それとも",
+        "status": "missing",
+        "word": "それとも"
+      }
+    ],
+    "meaning_vi": "A hay là B",
+    "pos": "Conj",
+    "status": "missing"
+  }
+]

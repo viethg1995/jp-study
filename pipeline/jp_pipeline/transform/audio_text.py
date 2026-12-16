@@ -11,7 +11,7 @@ import hashlib
 import re
 from dataclasses import dataclass
 
-from jp_pipeline.schemas import AudioMode, VocabEntry, VocabExample
+from jp_pipeline.schemas import AudioMode, PitchPairMember, VocabEntry, VocabExample
 from jp_pipeline.transform.examples import parse_ruby, reading_of, surface
 
 # Mora âm vị: (phụ âm, nguyên âm) — engine trả về mỗi mora; nguyên âm vô thanh viết hoa (I, U).
@@ -65,6 +65,12 @@ def example_text(example: VocabExample, overrides: dict[str, str]) -> TtsText:
     return TtsText(example.id, text, kana, "text" if checkable(kana) else "text-unchecked")
 
 
+def pair_text(member: PitchPairMember, particle: str | None) -> TtsText:
+    """Mục nghe phân biệt trọng âm (<id>-p): từ + が (danh từ) hoặc thể từ điển, trọng âm ép theo từ điển."""
+    tail = particle or ""
+    return TtsText(member.audio_id, f"acc:{member.accent}:{member.word}{tail}", member.kana + tail, "override")
+
+
 def source_hash(t: TtsText, engine: str, speaker: int, speed: float, kbps: int) -> str:
     """Hash nguồn: đổi chữ/kana/override/giọng/engine/tốc độ/bitrate → sinh lại file."""
     key = "|".join([t.text, t.kana, t.mode, engine, str(speaker), f"{speed:.3f}", str(kbps)])
@@ -88,6 +94,11 @@ def _norm(moras: list[Mora]) -> list[Mora]:
 
 def same_reading(a: list[Mora], b: list[Mora]) -> bool:
     return _norm(a) == _norm(b)
+
+
+def voice_accent_ok(said: int, moras: int, allowed: list[int]) -> bool:
+    """Trọng âm engine (1…số mora; 平板 và 尾高 đều ghi = số mora) có nằm trong các kiểu từ điển không."""
+    return bool(({0, moras} if said == moras else {said}) & set(allowed))
 
 
 def parse_overrides(text: str) -> dict[str, str]:

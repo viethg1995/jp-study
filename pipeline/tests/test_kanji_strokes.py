@@ -69,3 +69,56 @@ def test_parse_stories() -> None:
     assert out == {"休": ("Người nghỉ.", "user")}
     with pytest.raises(ValueError):
         parse_stories([("x.txt", "休 thiếu dấu gạch\n")])
+
+
+def _svg(body: str) -> str:
+    return ('<svg xmlns="http://www.w3.org/2000/svg" xmlns:kvg="https://kanjivg.tagaini.net/">'
+            f'<g id="kvg:StrokePaths_0"><g id="kvg:0abcd" kvg:element="X">{body}</g></g></svg>')
+
+
+def _g(element: str | None, *nums: int, extra: str = "", inner: str = "") -> str:
+    el = f'kvg:element="{element}" ' if element else ""
+    return f"<g {el}{extra}>" + "".join(f'<path id="kvg:0abcd-s{n}" d="M0,0"/>' for n in nums) + inner + "</g>"
+
+
+def test_components_descend_unnamed_groups() -> None:
+    """親: [立 木] 見 — nhóm không tên phải được mở ra, nhóm có tên thì không."""
+    from jp_pipeline.transform.kanji_strokes import parse_components
+
+    body = _g(None, inner=_g("立", 1, 2) + _g("木", 3)) + _g("見", 4, inner=_g("目", 5))
+    assert parse_components(_svg(body)) == [("立", None, [1, 2]), ("木", None, [3]), ("見", None, [4, 5])]
+
+
+def test_components_merge_parts_keep_repeats() -> None:
+    from jp_pipeline.transform.kanji_strokes import parse_components
+
+    split = _g("囗", 1, 2, extra='kvg:part="1"') + _g("玉", 3) + _g("囗", 4, extra='kvg:part="2"')
+    assert parse_components(_svg(split)) == [("囗", None, [1, 2, 4]), ("玉", None, [3])]
+    assert parse_components(_svg(_g("夕", 1) + _g("夕", 2))) == [("夕", None, [1]), ("夕", None, [2])]
+
+
+def test_parse_component_splits() -> None:
+    from jp_pipeline.transform.kanji_strokes import parse_component_splits
+
+    assert parse_component_splits("# by: ai\n妻|十:1,5|⺕<彐:2-4\n三|\n") == {
+        "妻": [("十", None, [1, 5]), ("⺕", "彐", [2, 3, 4])], "三": []}
+    for bad in ("妻 thiếu", "妻|十:1|女:1-2", "妻|十", "妻|\n妻|", "妻|十:3-1"):
+        with pytest.raises(ValueError):
+            parse_component_splits(bad)
+
+
+def test_build_uses_splits_and_names() -> None:
+    from jp_pipeline.transform.kanji_strokes import missing_in_story
+
+    out, _ = build_strokes([kanji("二", 2)], {"二": SVG}, {"一": ("NHẤT", "một")},
+                           {"二": [("一", None, [1]), ("𠂉", None, [2])]}, {"𠂉": (None, "người cúi", "ai-draft")})
+    a, b = out[0].components
+    assert (a.name_vi, a.name_source) == ("NHẤT", None)
+    assert (b.name_vi, b.meaning_vi, b.name_source) == (None, "Người cúi", "ai-draft")
+    with pytest.raises(ValueError):
+        build_strokes([kanji("二", 2)], {"二": SVG}, splits={"二": [("一", None, [3])]})
+    with pytest.raises(ValueError):
+        build_strokes([kanji("二", 2)], {"二": SVG}, splits={"木": []})
+    two = a.model_copy(update={"char": "亻", "original": "人", "strokes": [1, 2]})
+    assert missing_in_story("Một cái cây.", [two]) == ["亻"]
+    assert missing_in_story("Một người (人).", [two]) == []

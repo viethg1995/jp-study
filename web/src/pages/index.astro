@@ -1,5 +1,6 @@
 ---
-// Trang chủ: lời chào (tiêu đề + khẩu hiệu ngẫu nhiên) + thẻ dẫn vào từng phần học.
+// Trang chủ: banner + lời giới thiệu + nút học (tiếp) → câu chào ngẫu nhiên → phần học.
+import { getCollection } from "astro:content";
 import Furigana from "../components/jp/Furigana.astro";
 import Base from "../layouts/Base.astro";
 import { NAV } from "../lib/nav";
@@ -7,36 +8,60 @@ import { QUOTES } from "../lib/quotes";
 import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from "../lib/seo";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const HERO = ["日本へ行きたい。", "将来はお金持ちになりたい。"]; // tiêu đề không furigana
 const sections = NAV.filter((n) => !n.home && !n.extra);
+const featured = sections.filter((s) => s.featured);
+const others = sections.filter((s) => !s.featured);
+const n3Last = (await getCollection("vocabularyN3")).length;
 ---
 
-<Base title={`${SITE_TAGLINE} · 日本語`} fullTitle pattern jsonLd={{ "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, description: DEFAULT_DESCRIPTION, inLanguage: "vi", url: Astro.site ? new URL(import.meta.env.BASE_URL, Astro.site).href : undefined }}>
-  <section class="flex flex-col items-center py-10 text-center [container-type:inline-size] sm:py-16">
-    <h1 class="hero-title hero-glow jp text-[clamp(1.25rem,6.8cqi,3rem)] leading-tight font-bold text-ink">
-      {HERO.map((line) => <span class="block">{line}</span>)}
-    </h1>
-
-    <div class="mt-10 w-full max-w-xl rounded-lg border border-line bg-surface px-6 py-5">
-      {
-        QUOTES.map((q, i) => (
-          <figure class="quote" data-quote hidden={i !== 0}>
-            <blockquote class="text-lg font-semibold text-ink">“{q.vi}”</blockquote>
-            <p class="mt-3 text-xl text-ink">
-              <Furigana ruby={q.jp} />
-            </p>
-            <figcaption class="text-sm text-ink-muted">{q.jpVi}</figcaption>
-          </figure>
-        ))
-      }
+<Base title={`${SITE_NAME} · ${SITE_TAGLINE}`} fullTitle pattern jsonLd={{ "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, alternateName: "Lu-JP · Học tiếng Nhật", description: DEFAULT_DESCRIPTION, inLanguage: "vi", url: Astro.site ? new URL(import.meta.env.BASE_URL, Astro.site).href : undefined }}>
+  <section class="grid items-center gap-5 sm:gap-6 lg:grid-cols-[3fr_2fr] lg:gap-8">
+    <!-- Banner nhận diện; điện thoại dùng logo vì chữ trong banner thu nhỏ không đọc được -->
+    <picture>
+      <source media="(min-width: 40rem)" srcset={`${base}/brand/banner.webp`} width="1600" height="595" />
+      <img
+        src={`${base}/brand/logo.webp`}
+        alt="Lu-JP · Học nhiều ngu nhiều, học ít ngu ít, không học ngu hẳn"
+        width="720"
+        height="517"
+        fetchpriority="high"
+        class="mx-auto h-auto w-full max-w-52 sm:max-w-none sm:rounded-lg"
+        data-brand-hero
+      />
+    </picture>
+    <div class="text-center lg:text-left">
+      <h1 class="text-3xl leading-tight font-bold text-balance text-ink">Học tiếng Nhật N5–N3</h1>
+      <p class="mt-3 text-balance text-ink-muted">
+        Từ vựng, Kanji, chia thể theo từng bài <span class="jp whitespace-nowrap" lang="ja">みんなの日本語</span> và sách N3, giải thích bằng tiếng Việt.
+      </p>
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 lg:justify-start">
+        <a
+          href={`${base}/vocabulary/1/`}
+          class="inline-flex min-h-11 items-center rounded-md bg-primary px-5 py-2.5 font-medium text-on-primary transition hover:bg-primary-strong"
+          data-continue
+          data-base={base}
+          data-n3-last={n3Last}
+        >
+          Bắt đầu từ Bài 1
+        </a>
+        <a href={`${base}/vocabulary/`} class="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline">Chọn bài khác</a>
+      </div>
     </div>
+  </section>
 
-    <a
-      href={`${base}/vocabulary/`}
-      class="mt-8 inline-flex items-center gap-2 rounded-md bg-primary px-5 py-2.5 font-medium text-on-primary transition hover:bg-primary-strong"
-    >
-      Bắt đầu học từ vựng →
-    </a>
+  <!-- Câu chào ngẫu nhiên: ngay dưới banner để thấy lúc vừa vào trang -->
+  <section class="py-8 text-center" aria-label="Câu chào" data-greeting>
+    {
+      QUOTES.map((q, i) => (
+        <figure data-quote hidden={i !== 0}>
+          {q.vi && <blockquote class="font-semibold text-ink">“{q.vi}”</blockquote>}
+          <p class="mt-1 text-xl font-bold text-balance text-ink sm:text-2xl">
+            <Furigana ruby={q.jp} />
+          </p>
+          <figcaption class="mt-1 text-sm text-ink-muted">{q.jpVi}</figcaption>
+        </figure>
+      ))
+    }
   </section>
 
   <!-- Câu hay sai (Q10): chỉ hiện khi đã lưu câu sai trên trình duyệt này (script dưới) -->
@@ -46,36 +71,61 @@ const sections = NAV.filter((n) => !n.home && !n.extra);
     <ul class="mt-3 flex flex-wrap gap-2" data-wrong-list data-base={base}></ul>
   </section>
 
-  <section class="pb-10">
+  <section>
     <h2 class="text-lg font-bold">Nội dung học</h2>
-    <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    <ul class="mt-4 grid gap-3 lg:grid-cols-2">
       {
-        sections.map((s) => {
+        featured.map((s) => (
+          <li class="rounded-lg border border-line bg-surface p-5" data-section={s.id}>
+            <a href={`${base}/${s.href}`} class="group flex gap-4">
+              <span class="jp inline-flex size-14 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-3xl text-primary" aria-hidden="true">
+                {s.glyph}
+              </span>
+              <span class="min-w-0">
+                <span class="block text-lg font-semibold text-ink group-hover:text-primary">{s.label}</span>
+                <span class="mt-0.5 block text-sm text-ink-muted">{s.description}</span>
+              </span>
+            </a>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              {s.children?.map((c) => (
+                <li>
+                  <a
+                    href={`${base}/${c.href}`}
+                    class="inline-flex min-h-9 items-center rounded-md border border-line px-3 py-1 text-sm text-ink transition hover:border-primary hover:text-primary"
+                  >
+                    {c.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+    {/* 5 thẻ nhỏ: 3 thẻ hàng đầu, 2 thẻ hàng sau rộng hơn → không lẻ ô */}
+    <ul class="mt-3 grid gap-3 lg:grid-cols-6">
+      {
+        others.map((s, i) => {
           const inner = (
             <>
-              <span class="jp inline-flex size-12 shrink-0 items-center justify-center rounded-lg border border-line text-2xl text-ink">
+              <span class="jp inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-line text-xl text-ink" aria-hidden="true">
                 {s.glyph}
               </span>
               <span class="min-w-0">
                 <span class="flex items-center gap-2 font-semibold text-ink">
                   {s.label}
-                  {s.href === null && (
-                    <span class="rounded border border-line px-1 text-[0.625rem] font-normal text-ink-faint">Sắp có</span>
-                  )}
+                  {s.href === null && <span class="rounded border border-line px-1 text-[0.625rem] font-normal text-ink-faint">Sắp có</span>}
                 </span>
                 <span class="mt-0.5 block text-sm text-ink-muted">{s.description}</span>
               </span>
             </>
           );
           return (
-            <li>
+            <li class={i < 3 ? "lg:col-span-2" : "lg:col-span-3"} data-section={s.id}>
               {s.href === null ? (
-                <div class="flex h-full gap-4 rounded-lg border border-line bg-surface p-4 opacity-60">{inner}</div>
+                <div class="flex h-full gap-3 rounded-lg border border-line bg-surface p-4 opacity-60">{inner}</div>
               ) : (
-                <a
-                  href={`${base}/${s.href}`}
-                  class="flex h-full gap-4 rounded-lg border border-line bg-surface p-4 transition hover:border-primary"
-                >
+                <a href={`${base}/${s.href}`} class="flex h-full gap-3 rounded-lg border border-line bg-surface p-4 transition hover:border-primary">
                   {inner}
                 </a>
               )}
@@ -88,9 +138,18 @@ const sections = NAV.filter((n) => !n.home && !n.extra);
 </Base>
 
 <script>
+  import { getLastLesson } from "../lib/last-lesson";
   import { KEYS, readString } from "../lib/storage";
   import { summarizeWrong } from "../lib/quiz/wrong-summary";
   import { parseStore } from "../lib/quiz/wrong";
+
+  // Đã mở một bài từ vựng trên trình duyệt này → nút chính dẫn về đúng bài đó.
+  const cta = document.querySelector<HTMLAnchorElement>("[data-continue]");
+  const last = cta && getLastLesson(Number(cta.dataset.n3Last));
+  if (cta && last) {
+    cta.href = `${cta.dataset.base ?? ""}/${last.href}`;
+    cta.textContent = `Học tiếp ${last.label}`;
+  }
 
   // Lối vào "Câu hay sai": mỗi trang quiz một nút (Từ vựng tách theo cấp) → mở trang đó ở chế độ ôn (?on=sai).
   // localStorage bị chặn / chưa có câu sai → giữ ẩn.

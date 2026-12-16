@@ -13,6 +13,7 @@ import xml.etree.ElementTree as ET
 from pydantic import BaseModel
 
 from jp_pipeline.schemas import KanjiComponent, KanjiEntry, KanjiStroke, KanjiStrokes
+from jp_pipeline.transform.vocab_text import capitalize_vi
 
 SVG_NS = "{http://www.w3.org/2000/svg}"
 _STROKE_ID = re.compile(r"-s(\d+)$")
@@ -70,21 +71,93 @@ def _stroke_nums(el: ET.Element) -> list[int]:
 
 
 def parse_components(text: str) -> list[tuple[str, str | None, list[int]]]:
-    """Thành phần cấp 1 của chữ: nhóm <g kvg:element> con trực tiếp của nhóm gốc `kvg:XXXXX`.
-    Nhóm tách đôi (`kvg:part`, vd 囗 bao quanh 玉 trong 国) gộp lại. Chữ không tách được → []."""
+    """Thành phần của chữ: nhóm <g kvg:element> ngoài cùng; nhóm không tên (hoặc mã ngoài Unicode
+    'CDP-8BC4') → đi sâu vào trong lấy nhóm có tên (親 = [立 木] 見 → 立 + 木 + 見).
+    Nhóm tách đôi (`kvg:part`, vd 囗 bao quanh 玉 trong 国) gộp lại; phần tử lặp (品 = 口 口 口) giữ riêng.
+    Chữ không tách được (< 2 thành phần) → []."""
     root = ET.fromstring(_DOCTYPE.sub("", text, count=1))
     top = next((g for g in root.iter(f"{SVG_NS}g") if re.fullmatch(r"kvg:[0-9a-f]+", g.get("id", ""))), None)
     if top is None:
         return []
-    merged: dict[tuple[str, str | None], list[int]] = {}
-    for g in top:
-        el = _kvg(g, "element") if g.tag == f"{SVG_NS}g" else None
-        if el is None or len(el) != 1:  # 'CDP-8BC4' = bộ phận ngoài Unicode → bỏ
-            continue
-        key = (el, _kvg(g, "original"))
-        merged.setdefault(key, []).extend(_stroke_nums(g))
-    comps = [(el, orig, sorted(set(nums))) for (el, orig), nums in merged.items() if nums]
+    found: list[tuple[str, str | None, list[int]]] = []
+    split: dict[tuple[str, str | None], int] = {}  # phần tử tách đôi → vị trí trong found
+
+    def walk(parent: ET.Element) -> None:
+        for g in parent:
+            if g.tag != f"{SVG_NS}g":
+                continue
+            el = _kvg(g, "element")
+            if el is None or len(el) != 1:
+                walk(g)
+                continue
+            key, part, nums = (el, _kvg(g, "original")), _kvg(g, "part"), _stroke_nums(g)
+            if part is not None and part != "1" and key in split:
+                found[split[key]][2].extend(nums)
+                continue
+            if part is not None:
+                split[key] = len(found)
+            found.append((*key, nums))
+
+    walk(top)
+    comps = [(el, orig, sorted(set(nums))) for el, orig, nums in found if nums]
     return comps if len(comps) >= 2 else []
+
+
+Component = tuple[str, str | None, list[int]]
+
+# kvg:original gây hiểu nhầm (儿 ghi gốc 八, 冫 ghi gốc 二, ⺍ ghi gốc kana つ) → bỏ, lấy tên theo dạng viết
+WRONG_ORIGINAL = {("儿", "八"), ("冫", "二"), ("⺍", "つ")}
+
+
+def parse_component_splits(text: str, name: str = "") -> dict[str, list[Component]]:
+    """enrichment/kanji/components/splits-*.txt — `字|thành phần[<gốc]:1-3,5|…` → {字: thành phần}.
+    `字|` = chữ đơn. Sai cú pháp, chữ lặp, hai thành phần trùng nét → lỗi."""
+    out: dict[str, list[Component]] = {}
+    for n, raw in enumerate(text.splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        ch, sep, rest = line.partition("|")
+        if not sep or len(ch) != 1 or ch in out:
+            raise ValueError(f"{name}:{n}: cần `字|thành phần:nét|…`, mỗi chữ một dòng: {line!r}")
+        comps: list[Component] = []
+        used: set[int] = set()
+        for item in filter(None, rest.split("|")):
+            m = re.fullmatch(r"(.)(?:<(.))?:(\d+(?:-\d+)?(?:,\d+(?:-\d+)?)*)", item)
+            if m is None:
+                raise ValueError(f"{name}:{n}: thành phần sai cú pháp: {item!r}")
+            nums: list[int] = []
+            for r in m[3].split(","):
+                lo, _, hi = r.partition("-")
+                nums.extend(range(int(lo), int(hi or lo) + 1))
+            if not nums or used & set(nums):
+                raise ValueError(f"{name}:{n}: nét rỗng hoặc trùng giữa hai thành phần: {item!r}")
+            used |= set(nums)
+            comps.append((m[1], m[2], sorted(nums)))
+        out[ch] = comps
+    return out
+
+
+def parse_component_names(text: str, name: str = "") -> dict[str, tuple[str | None, str | None, str]]:
+    """enrichment/kanji/components/names-*.txt — `thành phần|TÊN|nghĩa` → {thành phần: (tên, nghĩa, nguồn)}.
+    Header `# by: ai|user`. Tên / nghĩa để trống → None."""
+    by = "user" if re.search(r"^# by:\s*user\s*$", text, re.M) else "ai-draft"
+    out: dict[str, tuple[str | None, str | None, str]] = {}
+    for n, raw in enumerate(text.splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        f = [x.strip() for x in line.split("|")]
+        if len(f) != 3 or len(f[0]) != 1 or not (f[1] or f[2]) or f[0] in out:
+            raise ValueError(f"{name}:{n}: cần `thành phần|TÊN|nghĩa`, mỗi thành phần một dòng: {line!r}")
+        out[f[0]] = (f[1] or None, f[2] or None, by)
+    return out
+
+
+def missing_in_story(story: str, components: list[KanjiComponent]) -> list[str]:
+    """Thành phần ≥ 2 nét mà câu chuyện không nhắc tới (dạng viết hoặc dạng gốc)."""
+    return [c.char for c in components
+            if len(c.strokes) >= 2 and c.char not in story and not (c.original and c.original in story)]
 
 
 class TreeNode(BaseModel):
@@ -118,10 +191,15 @@ def build_strokes(
     kanji: list[KanjiEntry],
     svgs: dict[str, str],
     names: dict[str, tuple[str | None, str | None]] | None = None,
+    splits: dict[str, list[Component]] | None = None,
+    extra_names: dict[str, tuple[str | None, str | None, str]] | None = None,
 ) -> tuple[list[KanjiStrokes], StrokeReport]:
     """svgs: {字: nội dung SVG} (chỉ những chữ có trong KanjiVG).
-    names: {thành phần: (tên Hán-Việt, nghĩa)} — tra theo dạng gốc trước (亻 → 人), rồi dạng viết."""
-    names = names or {}
+    names: {thành phần: (tên Hán-Việt, nghĩa)} — tra theo dạng gốc trước (亻 → 人), rồi dạng viết.
+    splits: tách tay, thay kết quả tự động. extra_names: tên bổ sung theo dạng viết, ưu tiên hơn `names`."""
+    names, splits, extra_names = names or {}, splits or {}, extra_names or {}
+    if unknown := sorted(set(splits) - {k.char for k in kanji}):
+        raise ValueError(f"components/splits: chữ không có trong kanji.json: {''.join(unknown)}")
     out: list[KanjiStrokes] = []
     missing: list[str] = []
     mismatch: dict[str, tuple[int, int]] = {}
@@ -137,9 +215,15 @@ def build_strokes(
         if k.strokes is not None and len(strokes) != k.strokes:
             mismatch[k.char] = (len(strokes), k.strokes)
         comps = []
-        for el, orig, nums in parse_components(svg):
-            nm = names.get(orig or el) or names.get(el) or (None, None)
+        for el, orig, nums in splits[k.char] if k.char in splits else parse_components(svg):
+            if nums[-1] > len(strokes):
+                raise ValueError(f"components/splits {k.char}: nét {nums[-1]} vượt quá {len(strokes)} nét")
+            if (el, orig) in WRONG_ORIGINAL:
+                orig = None
+            base = names.get(orig or el) or names.get(el) or (None, None)
+            name_vi, meaning_vi, source = extra_names.get(el) or (*base, None)
             comps.append(KanjiComponent(char=el, original=orig if orig != el else None, strokes=nums,
-                                        name_vi=nm[0], meaning_vi=nm[1]))
+                                        name_vi=name_vi, meaning_vi=capitalize_vi(meaning_vi) if meaning_vi else None,
+                                        name_source=source))
         out.append(KanjiStrokes(id=k.id, char=k.char, strokes=strokes, components=comps))
     return out, StrokeReport(total=len(out), missing=missing, count_mismatch=mismatch)

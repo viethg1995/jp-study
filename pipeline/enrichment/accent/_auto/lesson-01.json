@@ -1,0 +1,695 @@
+[
+  {
+    "id": "mn-01-001",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "わたし",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "私"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-002",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "あなた",
+        "kanjium": [
+          2,
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "貴方"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-003",
+    "items": [
+      {
+        "accents": [
+          2,
+          4
+        ],
+        "kana": "あのひと",
+        "kanjium": [
+          2,
+          4
+        ],
+        "status": "single",
+        "word": "あの人"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-004",
+    "items": [
+      {
+        "accents": [
+          3,
+          4
+        ],
+        "kana": "あのかた",
+        "kanjium": [
+          3,
+          4
+        ],
+        "status": "single",
+        "word": "あの方"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-005",
+    "items": [
+      {
+        "accents": [],
+        "kana": "さん",
+        "status": "affix",
+        "word": "～さん"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-006",
+    "items": [
+      {
+        "accents": [],
+        "kana": "ちゃん",
+        "status": "affix",
+        "word": "～ちゃん"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-007",
+    "items": [
+      {
+        "accents": [],
+        "kana": "じん",
+        "status": "affix",
+        "word": "～人"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-008",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "せんせい",
+        "kanjium": [
+          3
+        ],
+        "status": "agree",
+        "unidic": [
+          3
+        ],
+        "word": "先生"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-009",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "きょうし",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "教師"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-010",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "がくせい",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "学生"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-011",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "かいしゃいん",
+        "kanjium": [
+          3
+        ],
+        "status": "single",
+        "word": "会社員"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-012",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "しゃいん",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "社員"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-013",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "ぎんこういん",
+        "kanjium": [
+          3
+        ],
+        "status": "single",
+        "word": "銀行員"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-014",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "いしゃ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "医者"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-015",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "けんきゅうしゃ",
+        "kanjium": [
+          3
+        ],
+        "status": "single",
+        "word": "研究者"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-016",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "だいがく",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "大学"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-017",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "びょういん",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "病院"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-018",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "だれ",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "誰"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-019",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "どなた",
+        "status": "single",
+        "unidic": [
+          1
+        ],
+        "word": "どなた"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-020",
+    "items": [
+      {
+        "accents": [],
+        "kana": "さい",
+        "status": "affix",
+        "word": "～歳"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-021",
+    "items": [
+      {
+        "accents": [],
+        "kana": "なんさい",
+        "status": "missing",
+        "word": "何歳"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-022",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おいくつ",
+        "status": "missing",
+        "word": "おいくつ"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-023",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "はい",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "はい"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-024",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "いいえ",
+        "status": "single",
+        "unidic": [
+          3
+        ],
+        "word": "いいえ"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-025",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "はじめまして",
+        "kanjium": [
+          4
+        ],
+        "status": "agree",
+        "unidic": [
+          4
+        ],
+        "word": "初めまして"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-026",
+    "items": [
+      {
+        "accents": [],
+        "kana": "からきました",
+        "status": "affix",
+        "word": "～から来ました"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-027",
+    "items": [
+      {
+        "accents": [],
+        "kana": "どうぞよろしく",
+        "status": "missing",
+        "word": "どうぞよろしく"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-028",
+    "items": [
+      {
+        "accents": [],
+        "kana": "しつれいですが",
+        "status": "missing",
+        "word": "失礼ですが"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-029",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おなまえは",
+        "status": "missing",
+        "word": "お名前は"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-030",
+    "items": [
+      {
+        "accents": [],
+        "kana": "こちらは～さんです",
+        "status": "skipped",
+        "word": "こちらは～さんです"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-031",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "アメリカ",
+        "status": "single",
+        "unidic": [
+          0
+        ],
+        "word": "アメリカ"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-032",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "イギリス",
+        "status": "single",
+        "unidic": [
+          0
+        ],
+        "word": "イギリス"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-033",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "インド",
+        "status": "single",
+        "unidic": [
+          1
+        ],
+        "word": "インド"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-034",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "インドネシア",
+        "status": "single",
+        "unidic": [
+          4
+        ],
+        "word": "インドネシア"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-035",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "かんこく",
+        "kanjium": [
+          0
+        ],
+        "status": "conflict",
+        "unidic": [
+          1
+        ],
+        "word": "韓国"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-036",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "タイ",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "タイ"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-037",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ちゅうごく",
+        "kanjium": [
+          0
+        ],
+        "status": "conflict",
+        "unidic": [
+          1
+        ],
+        "word": "中国"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-038",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ドイツ",
+        "status": "single",
+        "unidic": [
+          1
+        ],
+        "word": "ドイツ"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-039",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "にほん",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "日本"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-040",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "ブラジル",
+        "status": "single",
+        "unidic": [
+          0
+        ],
+        "word": "ブラジル"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-041",
+    "items": [
+      {
+        "accents": [],
+        "kana": "ＩＭＣ / パワーでんき / ブラジルエアー",
+        "status": "skipped",
+        "word": "ＩＭＣ / パワーでんき / ブラジルエアー"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-042",
+    "items": [
+      {
+        "accents": [],
+        "kana": "ＡＫＣ",
+        "status": "skipped",
+        "word": "ＡＫＣ"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-043",
+    "items": [
+      {
+        "accents": [],
+        "kana": "こうべびょういん",
+        "status": "missing",
+        "word": "神戸病院"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-044",
+    "items": [
+      {
+        "accents": [],
+        "kana": "さくらだいがく",
+        "status": "missing",
+        "word": "さくら大学"
+      }
+    ]
+  },
+  {
+    "id": "mn-01-045",
+    "items": [
+      {
+        "accents": [],
+        "kana": "ふじだいがく",
+        "status": "missing",
+        "word": "富士大学"
+      }
+    ]
+  }
+]

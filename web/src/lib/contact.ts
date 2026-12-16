@@ -39,4 +39,4 @@ export const DONATE_METHODS: DonateMethod[] = [
 ];
 
 /** Ngày cập nhật chính sách quyền riêng tư (hiện cuối trang). */
-export const PRIVACY_UPDATED = "09/12/2026";
+export const PRIVACY_UPDATED = "16/12/2026";

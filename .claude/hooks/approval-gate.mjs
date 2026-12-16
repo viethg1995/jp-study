@@ -31,7 +31,7 @@ export function isApproval(text) {
 // jp_pipeline: lệnh chỉ đọc thì cho qua, còn lại (build, apply-*, extract-*...) đều ghi file.
 const PIPELINE_READONLY = new Set([
   "check", "status", "show", "check-passages", "check-n3-examples",
-  "check-examples", "inspect-zip", "layout-dump",
+  "check-examples", "check-accent", "inspect-zip", "layout-dump",
 ]);
 
 const SHELL_WRITE_PATTERNS = [

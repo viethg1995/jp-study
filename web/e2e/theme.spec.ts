@@ -1,7 +1,7 @@
 // E2E giao diện Sáng / Tối / Theo hệ thống (plan/che-do-toi Q6): dòng "Giao diện" trong popover "Aa", lưu jp:theme,
 // script đầu trang gắn <html data-theme="dark"> trước khi vẽ, theo hệ điều hành khi đang mở, trang vui luôn sáng.
 // playwright.config ghim colorScheme "light"; test cần hệ điều hành tối tự đổi bằng test.use / emulateMedia.
-import { expect, expectNoHorizontalScroll, presetFontScale, presetTheme, test } from "./fixtures";
+import { expect, openDock, expectNoHorizontalScroll, presetFontScale, presetTheme, test } from "./fixtures";
 
 // Mặc định giảm chuyển động → đổi giao diện áp ngay, không chờ animation 2s (Q7). Test animation tự bật lại ở cuối file.
 test.use({ reducedMotion: "reduce" });
@@ -12,6 +12,7 @@ const html = (page: import("@playwright/test").Page) => page.locator("html");
 const bodyBg = (page: import("@playwright/test").Page): Promise<string> =>
   page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 async function openPicker(page: import("@playwright/test").Page) {
+  await openDock(page);
   await page.locator("[data-fs-toggle]").click();
   const pop = page.locator("[data-fs-pop]");
   await expect(pop).toBeVisible();

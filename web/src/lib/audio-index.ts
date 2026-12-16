@@ -12,7 +12,7 @@ export function hasAudio(id: string): boolean {
   return ids.has(id);
 }
 
-/** Id từ dùng được cho quiz nghe: có file và cách đọc đã đối chiếu (bỏ `text-unchecked` — số, chữ Latin). */
+/** Id từ dùng được cho quiz nghe: có file và cách đọc đã đối chiếu (bỏ `text-unchecked` — số, chữ Latin; bỏ `-p` — file nghe trọng âm). */
 export function listenableIds(): Set<string> {
-  return new Set(manifest.items.filter((i) => i.mode !== "text-unchecked").map((i) => i.id));
+  return new Set(manifest.items.filter((i) => i.mode !== "text-unchecked" && !i.id.endsWith("-p")).map((i) => i.id));
 }

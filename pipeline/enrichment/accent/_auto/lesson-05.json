@@ -1,0 +1,901 @@
+[
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "いく",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "行く"
+    },
+    "id": "mn-05-001",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "いきます",
+        "status": "rule",
+        "word": "行きます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        1
+      ],
+      "kana": "くる",
+      "kanjium": [
+        1
+      ],
+      "status": "agree",
+      "unidic": [
+        1
+      ],
+      "word": "来る"
+    },
+    "id": "mn-05-002",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "きます",
+        "status": "rule",
+        "word": "来ます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        1
+      ],
+      "kana": "かえる",
+      "kanjium": [
+        1
+      ],
+      "status": "agree",
+      "unidic": [
+        1
+      ],
+      "word": "帰る"
+    },
+    "id": "mn-05-003",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "かえります",
+        "status": "rule",
+        "word": "帰ります"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-004",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "がっこう",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "学校"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-005",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "スーパー",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "スーパー"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-006",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "えき",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "駅"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-007",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "ひこうき",
+        "kanjium": [
+          2
+        ],
+        "status": "single",
+        "word": "飛行機"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-008",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ふね",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "船"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-009",
+    "items": [
+      {
+        "accents": [
+          0,
+          1
+        ],
+        "kana": "でんしゃ",
+        "kanjium": [
+          0,
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          0,
+          1
+        ],
+        "word": "電車"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-010",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "ちかてつ",
+        "kanjium": [
+          0
+        ],
+        "status": "single",
+        "word": "地下鉄"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-011",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "しんかんせん",
+        "kanjium": [
+          3
+        ],
+        "status": "single",
+        "word": "新幹線"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-012",
+    "items": [
+      {
+        "accents": [],
+        "candidates": [
+          "蓮[0]",
+          "バス-bass（音）[1]",
+          "バス-bass（魚）[1]",
+          "バス-bath[1]",
+          "バス-bus[1]"
+        ],
+        "kana": "バス",
+        "kanjium": [
+          1
+        ],
+        "status": "ambiguous",
+        "unidic": [
+          0,
+          1
+        ],
+        "word": "バス"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-013",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "タクシー",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "タクシー"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-014",
+    "items": [
+      {
+        "accents": [
+          2,
+          0
+        ],
+        "kana": "じてんしゃ",
+        "kanjium": [
+          2,
+          0
+        ],
+        "status": "single",
+        "word": "自転車"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-015",
+    "items": [
+      {
+        "accents": [],
+        "kana": "あるいて",
+        "status": "missing",
+        "word": "歩いて"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-016",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "ひと",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "人"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-017",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "ともだち",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "友達"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-018",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "かれ",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "彼"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-019",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "かのじょ",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "彼女"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-020",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "かぞく",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "家族"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-021",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "by_kana": true,
+        "kana": "ひとりで",
+        "status": "single",
+        "unidic": [
+          0
+        ],
+        "word": "一人で"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-022",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "せんしゅう",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "先週"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-023",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "こんしゅう",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "今週"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-024",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "らいしゅう",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "来週"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-025",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "せんげつ",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "先月"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-026",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "こんげつ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "今月"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-027",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "らいげつ",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "来月"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-028",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "きょねん",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "去年"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-029",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "ことし",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "今年"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-030",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "らいねん",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "来年"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-031",
+    "items": [
+      {
+        "accents": [],
+        "kana": "ねん",
+        "status": "affix",
+        "word": "～年"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-032",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "なんねん",
+        "kanjium": [
+          1
+        ],
+        "status": "single",
+        "word": "何年"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-033",
+    "items": [
+      {
+        "accents": [],
+        "kana": "がつ",
+        "status": "affix",
+        "word": "～月"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-034",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "なんがつ",
+        "kanjium": [
+          1
+        ],
+        "status": "single",
+        "word": "何月"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-035",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "ついたち",
+        "kanjium": [
+          4
+        ],
+        "status": "agree",
+        "unidic": [
+          4
+        ],
+        "word": "１日"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-036",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "ふつか",
+        "kanjium": [
+          0
+        ],
+        "status": "single",
+        "word": "２日"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-037",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "みっか",
+        "kanjium": [
+          0
+        ],
+        "status": "single",
+        "word": "３日"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-038",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "よっか",
+        "kanjium": [
+          0
+        ],
+        "status": "single",
+        "word": "４日"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-039",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "いつか",
+        "kanjium": [
+          0
+        ],
+        "status": "single",
+        "word": "５日"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-040",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "むいか",
+        "kanjium": [
+          0
+        ],
+        "status": "single",
+        "word": "６日"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-041",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "なのか",
+        "kanjium": [
+          0
+        ],
+        "status": "single",
+        "word": "７日"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-042",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "ようか",
+        "kanjium": [
+          0
+        ],
+        "status": "single",
+        "word": "８日"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-043",
+    "items": [
+      {
+        "accents": [
+          0,
+          4
+        ],
+        "kana": "ここのか",
+        "kanjium": [
+          0,
+          4
+        ],
+        "status": "single",
+        "word": "９日"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-044",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "とおか",
+        "kanjium": [
+          0
+        ],
+        "status": "single",
+        "word": "１０日"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-045",
+    "items": [
+      {
+        "accents": [],
+        "kana": "じゅうよっか",
+        "status": "missing",
+        "word": "１４日"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-046",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "はつか",
+        "kanjium": [
+          0
+        ],
+        "status": "single",
+        "word": "２０日"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-047",
+    "items": [
+      {
+        "accents": [],
+        "kana": "にじゅうよっか",
+        "status": "missing",
+        "word": "２４日"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-048",
+    "items": [
+      {
+        "accents": [],
+        "kana": "にち",
+        "status": "affix",
+        "word": "～日"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-049",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "なんにち",
+        "kanjium": [
+          1
+        ],
+        "status": "single",
+        "word": "何日"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-050",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "いつ",
+        "status": "single",
+        "unidic": [
+          1
+        ],
+        "word": "いつ"
+      }
+    ]
+  },
+  {
+    "id": "mn-05-051",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "たんじょうび",
+        "kanjium": [
+          3
+        ],
+        "status": "single",
+        "word": "誕生日"
+      }
+    ]
+  }
+]

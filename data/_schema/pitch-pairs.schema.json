@@ -1,0 +1,105 @@
+{
+  "$defs": {
+    "PitchPair": {
+      "additionalProperties": false,
+      "properties": {
+        "kana": {
+          "description": "Cách đọc chung (hiragana)",
+          "title": "Kana",
+          "type": "string"
+        },
+        "members": {
+          "items": {
+            "$ref": "#/$defs/PitchPairMember"
+          },
+          "minItems": 2,
+          "title": "Members",
+          "type": "array"
+        },
+        "particle": {
+          "anyOf": [
+            {
+              "const": "が",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Trợ từ đọc kèm (danh từ) để nghe ra 平板 / 尾高",
+          "title": "Particle"
+        }
+      },
+      "required": [
+        "kana",
+        "particle",
+        "members"
+      ],
+      "title": "PitchPair",
+      "type": "object"
+    },
+    "PitchPairMember": {
+      "additionalProperties": false,
+      "properties": {
+        "accent": {
+          "minimum": 0,
+          "title": "Accent",
+          "type": "integer"
+        },
+        "audio_id": {
+          "description": "ID file audio (<vocab_id>-p): từ + が, hoặc thể từ điển",
+          "title": "Audio Id",
+          "type": "string"
+        },
+        "kana": {
+          "title": "Kana",
+          "type": "string"
+        },
+        "meaning_vi": {
+          "title": "Meaning Vi",
+          "type": "string"
+        },
+        "vocab_id": {
+          "description": "ID từ vựng",
+          "title": "Vocab Id",
+          "type": "string"
+        },
+        "word": {
+          "description": "Chữ hiện (động từ: thể từ điển), vd 切る",
+          "title": "Word",
+          "type": "string"
+        }
+      },
+      "required": [
+        "vocab_id",
+        "word",
+        "kana",
+        "accent",
+        "meaning_vi",
+        "audio_id"
+      ],
+      "title": "PitchPairMember",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "pairs": {
+      "items": {
+        "$ref": "#/$defs/PitchPair"
+      },
+      "title": "Pairs",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "pairs"
+  ],
+  "title": "PitchPairFile",
+  "type": "object"
+}

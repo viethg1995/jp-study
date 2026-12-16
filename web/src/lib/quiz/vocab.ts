@@ -5,9 +5,11 @@
 //   v-word  nghĩa → {先生|せんせい}     nhiễu: từ cùng từ loại; từ đồng nghĩa vào "Cũng đúng"
 //   v-hv    学生 → HỌC SINH            nhiễu: âm Hán-Việt từ có chung chữ, cùng số âm tiết
 //   v-listen nghe audio → nghĩa       chỉ từ có file mp3 (plan/audio-tu-vung Q4); nghĩa của từ đồng âm vào "Cũng đúng"
+//   v-pitch từ → hình trọng âm        chỉ từ hai từ điển khớp hoặc user duyệt (không hỏi từ đồng âm AI chọn); nhiễu: kiểu nhấn khác của chính từ (plan/trong-am Q5)
 //   v-cloze câu ví dụ có chỗ trống     từ đích giữ nguyên dạng (Q4-2) hoặc đã chia (Q4b: nhiễu = từ khác cùng thể
 //                                      + dạng chia sai của chính từ); gợi ý = câu dịch
 import { speechFromKana } from "../audio";
+import { describePitch, pitchOption, splitMoras, takesParticle } from "../pitch";
 import { parseRuby } from "../ruby";
 import type { VocabEntry, VocabExample } from "../schemas";
 import { badForms, type ConjRow, type ConjTable, shownText as conjText } from "./conjugation";
@@ -20,9 +22,9 @@ import { type DeckIssue, finalizeDeck, leaks, rubyForms } from "./validate";
 export type VocabLevel = "n5" | "n4" | "n3";
 export const VOCAB_LEVELS: readonly VocabLevel[] = ["n5", "n4", "n3"];
 /** Chữ trên URL / tên file → kind. */
-export const VOCAB_KINDS = { doc: "v-read", nghia: "v-mean", tu: "v-word", hv: "v-hv", dien: "v-cloze", nghe: "v-listen" } as const;
+export const VOCAB_KINDS = { doc: "v-read", nghia: "v-mean", tu: "v-word", hv: "v-hv", dien: "v-cloze", nghe: "v-listen", nhan: "v-pitch" } as const;
 export type VocabKindSlug = keyof typeof VOCAB_KINDS;
-export const VOCAB_KIND_LABEL: Record<VocabKindSlug, string> = { doc: "Đọc", nghia: "Nghĩa", tu: "Từ", hv: "Hán-Việt", dien: "Điền từ", nghe: "Nghe" };
+export const VOCAB_KIND_LABEL: Record<VocabKindSlug, string> = { doc: "Đọc", nghia: "Nghĩa", tu: "Từ", hv: "Hán-Việt", dien: "Điền từ", nghe: "Nghe", nhan: "Trọng âm" };
 /** Khoảng bài mỗi cấp (D6): N5 = Minna 1–25, N4 = Minna 26–50, N3 = sách N3 1–14. */
 export const LEVEL_LESSONS: Record<VocabLevel, { from: number; to: number; label: string }> = {
   n5: { from: 1, to: 25, label: "N5" },
@@ -354,6 +356,45 @@ function listenItems(level: VocabLevel, mine: readonly VocabEntry[], audioIds: R
   });
 }
 
+/**
+ * Trọng âm: nhìn từ → chọn hình. Động từ hỏi thể từ điển (thể ます luôn hạ sau ま, không có gì để hỏi).
+ * Nhiễu là kiểu khác của chính từ, gần thật nhất trước; kiểu nguồn khác ghi (`also`) không bao giờ làm nhiễu.
+ */
+function pitchItems(level: VocabLevel, mine: readonly VocabEntry[]): QuizItem[] {
+  const askOf = (e: VocabEntry) => (e.pitch?.items.length === 1 ? (e.pitch.dict_form ?? e.pitch.items[0]!) : null);
+  const eligible = mine.filter((e) => {
+    const p = askOf(e);
+    return p !== null && p.source !== "rule" && (e.pitch!.review === "user" || (p.source === "unidic+kanjium" && e.pitch!.review === "auto"));
+  });
+  return groupBy(eligible, (e) => `${askOf(e)!.word}|${askOf(e)!.kana}`).flatMap((g) => {
+    const e = g.first;
+    const p = askOf(e)!;
+    const n = splitMoras(p.kana).length;
+    const ghost = takesParticle(e.pos.code);
+    const ok = new Set([...p.accents, ...p.also]);
+    // không có が thì [0] và [n] vẽ giống nhau → không đưa [n] làm nhiễu
+    const all = Array.from({ length: n + 1 }, (_, i) => i).filter((i) => !ok.has(i) && (ghost || i < n || n === 1));
+    if (!ghost && ok.has(n) && !ok.has(0)) all.splice(0, all.length, ...all.filter((i) => i !== 0));
+    const rank = [0, n - 2, 1, n - 1, 2, n]; // kiểu hay gặp trước
+    const order = (i: number): number => (rank.includes(i) ? rank.indexOf(i) : rank.length + i);
+    const pool = all.sort((a, b) => order(a) - order(b)).slice(0, 3);
+    if (pool.length === 0) return [];
+    const show = (a: number): string => pitchOption(p.kana, a, ghost);
+    return [
+      {
+        ...baseItem("v-pitch", g, level),
+        prompt: /[㐀-鿿々]/u.test(p.word) ? `{${p.word}|${p.kana}}` : p.kana,
+        promptLang: "ja" as const,
+        question: "Nhấn giọng thế nào?",
+        answer: show(p.accents[0]!),
+        accepted: p.accents.slice(1).map(show),
+        pool: pool.map(show),
+        explain: `${explainOf(e)}\n${describePitch(p.kana, p.accents[0]!)}`,
+      },
+    ];
+  });
+}
+
 /** Từ đích [[…]] của câu ví dụ có giữ nguyên dạng của từ không (Q4-2). */
 export function clozeTarget(e: VocabEntry, ex: VocabExample): string | null {
   const m = /\[\[(.*?)\]\]/u.exec(ex.ruby);
@@ -672,6 +713,8 @@ export function buildVocabDeck(
             ? hvItems(level, mine)
             : slug === "nghe"
               ? listenItems(level, mine, audioIds)
+              : slug === "nhan"
+                ? pitchItems(level, mine)
               : clozeItems(level, mine, conj);
   // câu tự lộ đáp án (hỏi "đĩa CD" → CD; chỗ trống mà furigana câu chứa cách đọc đáp án) → bỏ trước khi kiểm
   return finalizeDeck(items.filter((it) => !leaks(it)).sort((a, b) => a.id.localeCompare(b.id)));

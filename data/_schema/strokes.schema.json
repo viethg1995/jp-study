@@ -21,6 +21,23 @@
           "description": "Nghĩa ngắn, vd 'người'",
           "title": "Meaning Vi"
         },
+        "name_source": {
+          "anyOf": [
+            {
+              "enum": [
+                "ai-draft",
+                "user"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Tên / nghĩa từ enrichment/kanji/components/names-*; null = từ bảng Kanji / 214 bộ thủ",
+          "title": "Name Source"
+        },
         "name_vi": {
           "anyOf": [
             {
@@ -160,7 +177,7 @@
       "type": "string"
     },
     "schema_version": {
-      "default": 9,
+      "default": 10,
       "title": "Schema Version",
       "type": "integer"
     },

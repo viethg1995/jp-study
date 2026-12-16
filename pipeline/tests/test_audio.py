@@ -135,3 +135,30 @@ def test_review_pick_and_reviewed() -> None:
     assert parse_reviewed("# c\nmn-01-001 abc  # ok\n") == {"mn-01-001": "abc"}
     with pytest.raises(ValueError):
         parse_reviewed("mn-01-001")
+
+
+def test_force_accent() -> None:
+    from jp_pipeline.enrich.tts import TtsError, force_accent
+
+    phrases: list[dict[str, object]] = [{"moras": ["a", "b"]}, {"moras": ["c"]}]
+    assert force_accent(phrases, 2)["accent"] == 2
+    assert force_accent(phrases, 0) == {"moras": ["a", "b", "c"], "accent": 3, "pause_mora": None, "is_interrogative": False}
+    for bad in (4, -1):
+        with pytest.raises(TtsError):
+            force_accent(phrases, bad)
+
+
+def test_voice_accent_ok() -> None:
+    from jp_pipeline.transform.audio_text import voice_accent_ok
+
+    assert voice_accent_ok(3, 3, [0]) and voice_accent_ok(3, 3, [3])  # engine ghi 平板 và 尾高 giống nhau
+    assert voice_accent_ok(1, 3, [1]) and not voice_accent_ok(1, 3, [0, 3])
+
+
+def test_pair_text() -> None:
+    from jp_pipeline.schemas import PitchPairMember
+    from jp_pipeline.transform.audio_text import pair_text
+
+    m = PitchPairMember(vocab_id="mn-07-011", word="箸", kana="はし", accent=1, meaning_vi="Đũa", audio_id="mn-07-011-p")
+    assert (pair_text(m, "が").text, pair_text(m, "が").kana) == ("acc:1:箸が", "はしが")
+    assert pair_text(m, None).text == "acc:1:箸"

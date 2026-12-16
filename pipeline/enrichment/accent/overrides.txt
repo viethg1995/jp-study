@@ -1,0 +1,45 @@
+# Trọng âm do người / AI quyết, áp sau _auto/ (plan/trong-am Q2, Q4). Script không ghi đè file này.
+# Định dạng: id|kiểu nhấn|ghi chú   (nhiều kiểu: 0,3 — phổ biến trước; '-' = xác nhận để trống)
+#   - Động từ thể ます: kiểu nhấn là của THỂ TỪ ĐIỂN.
+#   - '# by: ai' / '# by: user' áp cho các dòng bên dưới nó.
+#   - ai chỉ được CHỌN kiểu có trong UniDic / Kanjium (chọn đúng từ đồng âm theo nghĩa), không tự nghĩ ra; build chặn.
+#   - user nhập được mọi giá trị hợp lệ (nguồn ghi "user").
+
+# by: ai
+mn-03-004|1|何処 (床 [0])
+mn-05-012|1|bus (蓮 [0])
+mn-06-010|0|為る: làm
+mn-07-009|2|掛ける: gọi điện
+mn-07-018|1,0|mail
+mn-08-042|1|どう: thế nào (堂, 筒 là từ khác)
+mn-08-045|0|余り phó từ (không ～ lắm)
+mn-09-011|1|dance (箪笥 [0])
+mn-09-039|0,3|phó từ [0], dạng な [3]
+mn-10-002|0|居る
+mn-11-001|0|居る
+mn-11-002|0|居る
+mn-14-001|2|点ける / 付ける (浸ける [0] là ngâm)
+mn-19-005|1|成る (鳴る [0])
+mn-21-032|1|多分 phó từ
+mn-22-002|0|履く (吐く, 掃く [1])
+mn-22-004|2|掛ける: đeo kính
+mn-22-005|0|為る: đeo cà vạt
+mn-28-003|1|噛む (擤む [0] là hỉ mũi)
+mn-29-003|1,2|付く: đèn sáng
+mn-29-016|0|拭く (吹く [1])
+mn-29-022|0|glass
+mn-32-012|0|空く: vắng (好く [1])
+mn-34-005|2|付ける: chấm xì dầu
+mn-34-008|1|差す: che ô
+mn-35-027|0|葉 (端 [1] là từ khác)
+mn-38-009|1,2|吐く: nói dối
+mn-47-006|0|為る: có âm thanh, mùi, vị
+n3-154|0|拭く
+n3-218|1|結構 dạng な
+n3-319|1|掻く (欠く [0])
+n3-352|2|詰める (積む là từ khác)
+n3-355|0|振る (降る [1])
+n3-399|1|amateur (尼 là từ khác)
+n3-415|2|dessert (desert [1])
+n3-483|1|到頭
+n3-496|0,1|ほっと

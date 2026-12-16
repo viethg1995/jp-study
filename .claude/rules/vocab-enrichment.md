@@ -57,3 +57,17 @@ python -m jp_pipeline check-meanings                  # lọc nghĩa/kanji nghi 
 - Câu ví dụ: dòng `# by: user` đầu file `_examples/lesson-XX.txt` = bài đã duyệt; `apply-all-examples` áp lại mọi file theo header (trước đây trạng thái duyệt bài 1 bị mất khi áp lại không kèm `--by user`).
 
 - Trợ số từ / đơn vị đi sau số (～人, ～枚, ～台, ～回, ～本, ～杯, ～個, ～歳, ～階, ～メートル…) mang mã **`Cnt`** (`_decisions/12-counters-pos.txt`); hậu tố không đi sau số (～さん, ～語, ～屋, ～中) giữ `Suf`.
+
+## Trọng âm (`pitch`, plan/trong-am)
+
+```bash
+python -m jp_pipeline enrich-accent          # UniDic + Kanjium → enrichment/accent/_auto/ (chạy lại khi đổi kana / kanji / từ loại)
+python -m jp_pipeline check-accent           # danh sách từ lệch, thiếu, chờ duyệt (chỉ đọc)
+python -m jp_pipeline accent-audio-check     # cần VOICEVOX: audio nhấn lệch từ điển; --html <file ngoài repo> để nghe, --write sửa từ hai nguồn khớp
+```
+
+- Duyệt ghi vào `enrichment/accent/overrides.txt`: `id|kiểu nhấn|ghi chú`, vd `mn-09-039|0,3|phó từ`; `-` = để trống. Động từ thể ます ghi kiểu của **thể từ điển**.
+- Dòng `# by: ai` / `# by: user` áp cho các dòng bên dưới. AI chỉ **chọn** kiểu có trong từ điển (build chặn giá trị khác); chỉ user nhập được giá trị mới.
+- Từ `by: ai` hiện trên thẻ nhưng không ra đề quiz.
+- `enrichment/audio/accent-auto.txt` do lệnh sinh, không sửa tay; muốn khác thì ghi id đó vào `audio/overrides.txt`.
+- Đổi trọng âm xong: `build` rồi `build-audio --book all`.

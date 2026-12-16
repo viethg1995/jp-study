@@ -483,13 +483,13 @@
     },
     {
       "file": "vocab/mn-01-025.mp3",
-      "hash": "998b3b720e6b378f",
+      "hash": "4ef12cd316dfb2ab",
       "id": "mn-01-025",
       "kana": "はじめまして",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "初めまして"
+      "text": "acc:4:初めまして"
     },
     {
       "file": "vocab/mn-01-026.mp3",
@@ -2403,13 +2403,13 @@
     },
     {
       "file": "vocab/mn-04-005.mp3",
-      "hash": "b7d50934298d5c72",
+      "hash": "9b354235fca9fcc7",
       "id": "mn-04-005",
       "kana": "べんきょうします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "勉強します"
+      "text": "acc:6:勉強します"
     },
     {
       "file": "vocab/mn-04-005-e1.mp3",
@@ -2760,6 +2760,16 @@
       "review": "auto",
       "source": "tts",
       "text": "晩１０時まで勉強します。"
+    },
+    {
+      "file": "vocab/mn-04-022-p.mp3",
+      "hash": "ffbf907fb77fb8ed",
+      "id": "mn-04-022-p",
+      "kana": "ばんが",
+      "mode": "override",
+      "review": "auto",
+      "source": "tts",
+      "text": "acc:0:晩が"
     },
     {
       "file": "vocab/mn-04-023.mp3",
@@ -3340,6 +3350,16 @@
       "review": "auto",
       "source": "tts",
       "text": "毎晩９時に家へ帰ります。"
+    },
+    {
+      "file": "vocab/mn-05-003-p.mp3",
+      "hash": "49af06c123fd4a08",
+      "id": "mn-05-003-p",
+      "kana": "かえる",
+      "mode": "override",
+      "review": "auto",
+      "source": "tts",
+      "text": "acc:1:帰る"
     },
     {
       "file": "vocab/mn-05-004.mp3",
@@ -4462,6 +4482,16 @@
       "text": "駅で新聞を買いました。"
     },
     {
+      "file": "vocab/mn-06-008-p.mp3",
+      "hash": "b6d40b8978068fff",
+      "id": "mn-06-008-p",
+      "kana": "かう",
+      "mode": "override",
+      "review": "auto",
+      "source": "tts",
+      "text": "acc:0:買う"
+    },
+    {
       "file": "vocab/mn-06-009.mp3",
       "hash": "91fdbd90edc47670",
       "id": "mn-06-009",
@@ -4563,13 +4593,13 @@
     },
     {
       "file": "vocab/mn-06-014.mp3",
-      "hash": "b06d89d1dd17ec9e",
+      "hash": "20a7bf65f31e19b5",
       "id": "mn-06-014",
       "kana": "ひるごはん",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "昼ごはん"
+      "text": "acc:3:昼ごはん"
     },
     {
       "file": "vocab/mn-06-014-e1.mp3",
@@ -5262,6 +5292,16 @@
       "text": "ナイフで肉を切ります。"
     },
     {
+      "file": "vocab/mn-07-001-p.mp3",
+      "hash": "b3e704fa799b3ad7",
+      "id": "mn-07-001-p",
+      "kana": "きる",
+      "mode": "override",
+      "review": "auto",
+      "source": "tts",
+      "text": "acc:1:切る"
+    },
+    {
       "file": "vocab/mn-07-002.mp3",
       "hash": "3b9af3219327f748",
       "id": "mn-07-002",
@@ -5460,6 +5500,16 @@
       "review": "auto",
       "source": "tts",
       "text": "箸でご飯を食べます。"
+    },
+    {
+      "file": "vocab/mn-07-011-p.mp3",
+      "hash": "fca1941975995098",
+      "id": "mn-07-011-p",
+      "kana": "はしが",
+      "mode": "override",
+      "review": "auto",
+      "source": "tts",
+      "text": "acc:1:箸が"
     },
     {
       "file": "vocab/mn-07-012.mp3",
@@ -5742,6 +5792,16 @@
       "text": "彼女に花を上げました。"
     },
     {
+      "file": "vocab/mn-07-025-p.mp3",
+      "hash": "5a1e3143f35de926",
+      "id": "mn-07-025-p",
+      "kana": "はなが",
+      "mode": "override",
+      "review": "auto",
+      "source": "tts",
+      "text": "acc:2:花が"
+    },
+    {
       "file": "vocab/mn-07-026.mp3",
       "hash": "59c6308e5f89a90d",
       "id": "mn-07-026",
@@ -6003,13 +6063,13 @@
     },
     {
       "file": "vocab/mn-08-001.mp3",
-      "hash": "3d1f98c58db61cc2",
+      "hash": "cb80c171c387b074",
       "id": "mn-08-001",
       "kana": "ハンサム",
-      "mode": "kana",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "ハンサム"
+      "text": "acc:1:ハンサム"
     },
     {
       "file": "vocab/mn-08-001-e1.mp3",
@@ -7763,13 +7823,13 @@
     },
     {
       "file": "vocab/mn-09-042.mp3",
-      "hash": "d491a47107e3253e",
+      "hash": "d82b504560ce03ac",
       "id": "mn-09-042",
       "kana": "はやく",
-      "mode": "kana-fallback",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "はやく"
+      "text": "acc:1:はやく"
     },
     {
       "file": "vocab/mn-09-042-e1.mp3",
@@ -10663,13 +10723,13 @@
     },
     {
       "file": "vocab/mn-13-005.mp3",
-      "hash": "d85aba3e44c5cacf",
+      "hash": "2fb9b09de5ef163c",
       "id": "mn-13-005",
       "kana": "けっこんします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "結婚します"
+      "text": "acc:6:結婚します"
     },
     {
       "file": "vocab/mn-13-005-e1.mp3",
@@ -10683,13 +10743,13 @@
     },
     {
       "file": "vocab/mn-13-006.mp3",
-      "hash": "e9acedc6c8d2d891",
+      "hash": "90329be749552427",
       "id": "mn-13-006",
       "kana": "かいものします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "買い物します"
+      "text": "acc:6:買い物します"
     },
     {
       "file": "vocab/mn-13-006-e1.mp3",
@@ -10703,13 +10763,13 @@
     },
     {
       "file": "vocab/mn-13-007.mp3",
-      "hash": "45f3e5a7f2d2ae1b",
+      "hash": "c70762143326bc99",
       "id": "mn-13-007",
       "kana": "しょくじします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "食事します"
+      "text": "acc:5:食事します"
     },
     {
       "file": "vocab/mn-13-007-e1.mp3",
@@ -10723,13 +10783,13 @@
     },
     {
       "file": "vocab/mn-13-008.mp3",
-      "hash": "b53857e36a43ca6c",
+      "hash": "510bdb114f022a23",
       "id": "mn-13-008",
       "kana": "さんぽします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "散歩します"
+      "text": "acc:5:散歩します"
     },
     {
       "file": "vocab/mn-13-008-e1.mp3",
@@ -11423,13 +11483,13 @@
     },
     {
       "file": "vocab/mn-14-021.mp3",
-      "hash": "728b20aa6d40c5c4",
+      "hash": "fa06ff0d771b60f3",
       "id": "mn-14-021",
       "kana": "コピーします",
-      "mode": "kana",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "コピーします"
+      "text": "acc:5:コピーします"
     },
     {
       "file": "vocab/mn-14-021-e1.mp3",
@@ -11923,13 +11983,13 @@
     },
     {
       "file": "vocab/mn-15-006.mp3",
-      "hash": "52f1e01e03181c3b",
+      "hash": "d9851321e427cc58",
       "id": "mn-15-006",
       "kana": "けんきゅうします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "研究します"
+      "text": "acc:6:研究します"
     },
     {
       "file": "vocab/mn-15-006-e1.mp3",
@@ -12443,13 +12503,13 @@
     },
     {
       "file": "vocab/mn-16-013.mp3",
-      "hash": "091f2f693c06795a",
+      "hash": "42bf6722e3a067f0",
       "id": "mn-16-013",
       "kana": "けんがくします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "見学します"
+      "text": "acc:6:見学します"
     },
     {
       "file": "vocab/mn-16-013-e1.mp3",
@@ -12463,13 +12523,13 @@
     },
     {
       "file": "vocab/mn-16-014.mp3",
-      "hash": "50420d9bc66ef99f",
+      "hash": "96adad998e224183",
       "id": "mn-16-014",
       "kana": "でんわします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "電話します"
+      "text": "acc:5:電話します"
     },
     {
       "file": "vocab/mn-16-014-e1.mp3",
@@ -12720,6 +12780,16 @@
       "review": "auto",
       "source": "tts",
       "text": "象は鼻が長いです。"
+    },
+    {
+      "file": "vocab/mn-16-026-p.mp3",
+      "hash": "8f9383761ee37bef",
+      "id": "mn-16-026-p",
+      "kana": "はなが",
+      "mode": "override",
+      "review": "auto",
+      "source": "tts",
+      "text": "acc:0:鼻が"
     },
     {
       "file": "vocab/mn-16-027.mp3",
@@ -13183,13 +13253,13 @@
     },
     {
       "file": "vocab/mn-17-009.mp3",
-      "hash": "1f969fbbf8467846",
+      "hash": "21ac5da292d3b2b7",
       "id": "mn-17-009",
       "kana": "もってきます",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "持って来ます"
+      "text": "acc:5:持って来ます"
     },
     {
       "file": "vocab/mn-17-009-e1.mp3",
@@ -13203,13 +13273,13 @@
     },
     {
       "file": "vocab/mn-17-010.mp3",
-      "hash": "5efddda64b1ac577",
+      "hash": "ff1b36e8ade7f653",
       "id": "mn-17-010",
       "kana": "しんぱいします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "心配します"
+      "text": "acc:6:心配します"
     },
     {
       "file": "vocab/mn-17-010-e1.mp3",
@@ -13223,13 +13293,13 @@
     },
     {
       "file": "vocab/mn-17-011.mp3",
-      "hash": "b2ad19471d5ce303",
+      "hash": "604450985cdd689e",
       "id": "mn-17-011",
       "kana": "ざんぎょうします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "残業します"
+      "text": "acc:6:残業します"
     },
     {
       "file": "vocab/mn-17-011-e1.mp3",
@@ -13243,13 +13313,13 @@
     },
     {
       "file": "vocab/mn-17-012.mp3",
-      "hash": "eee52e6ac73c9930",
+      "hash": "aafdd8bd9b78fb84",
       "id": "mn-17-012",
       "kana": "しゅっちょうします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "出張します"
+      "text": "acc:6:出張します"
     },
     {
       "file": "vocab/mn-17-012-e1.mp3",
@@ -13742,14 +13812,24 @@
       "text": "銀行でドルを円に換えます。"
     },
     {
-      "file": "vocab/mn-18-008.mp3",
-      "hash": "785f64510f3d8ccd",
-      "id": "mn-18-008",
-      "kana": "うんてんします",
-      "mode": "text",
+      "file": "vocab/mn-18-007-p.mp3",
+      "hash": "2eb4c4ee92e5730f",
+      "id": "mn-18-007-p",
+      "kana": "かえる",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "運転します"
+      "text": "acc:0:換える"
+    },
+    {
+      "file": "vocab/mn-18-008.mp3",
+      "hash": "06fe79b61f651f8d",
+      "id": "mn-18-008",
+      "kana": "うんてんします",
+      "mode": "override",
+      "review": "auto",
+      "source": "tts",
+      "text": "acc:6:運転します"
     },
     {
       "file": "vocab/mn-18-008-e1.mp3",
@@ -13763,13 +13843,13 @@
     },
     {
       "file": "vocab/mn-18-009.mp3",
-      "hash": "f45536017aaca429",
+      "hash": "d12ff495179d4018",
       "id": "mn-18-009",
       "kana": "よやくします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "予約します"
+      "text": "acc:5:予約します"
     },
     {
       "file": "vocab/mn-18-009-e1.mp3",
@@ -14063,13 +14143,13 @@
     },
     {
       "file": "vocab/mn-19-003.mp3",
-      "hash": "7aca535ad23bcc36",
+      "hash": "a1a7dcf8a53f8d93",
       "id": "mn-19-003",
       "kana": "そうじします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "掃除します"
+      "text": "acc:5:掃除します"
     },
     {
       "file": "vocab/mn-19-003-e1.mp3",
@@ -14083,13 +14163,13 @@
     },
     {
       "file": "vocab/mn-19-004.mp3",
-      "hash": "b9f1ac666f130311",
+      "hash": "45aefb7a73001503",
       "id": "mn-19-004",
       "kana": "せんたくします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "洗濯します"
+      "text": "acc:6:洗濯します"
     },
     {
       "file": "vocab/mn-19-004-e1.mp3",
@@ -14433,13 +14513,13 @@
     },
     {
       "file": "vocab/mn-20-003.mp3",
-      "hash": "fa36591a335de7e3",
+      "hash": "35571b7b2b491913",
       "id": "mn-20-003",
       "kana": "しゅうりします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "修理します"
+      "text": "acc:5:修理します"
     },
     {
       "file": "vocab/mn-20-003-e1.mp3",
@@ -14533,13 +14613,13 @@
     },
     {
       "file": "vocab/mn-20-008.mp3",
-      "hash": "67c20e2b0fa67692",
+      "hash": "3ecf39bb91edb145",
       "id": "mn-20-008",
       "kana": "ううん",
-      "mode": "kana",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "ううん"
+      "text": "acc:0:ううん"
     },
     {
       "file": "vocab/mn-20-008-e1.mp3",
@@ -14973,13 +15053,13 @@
     },
     {
       "file": "vocab/mn-21-010.mp3",
-      "hash": "ec2902d0352926f6",
+      "hash": "f6012224a38374f1",
       "id": "mn-21-010",
       "kana": "りゅうがくします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "留学します"
+      "text": "acc:6:留学します"
     },
     {
       "file": "vocab/mn-21-010-e1.mp3",
@@ -15532,6 +15612,16 @@
       "text": "着物を着ている人は誰ですか。"
     },
     {
+      "file": "vocab/mn-22-001-p.mp3",
+      "hash": "524f9449618184c6",
+      "id": "mn-22-001-p",
+      "kana": "きる",
+      "mode": "override",
+      "review": "auto",
+      "source": "tts",
+      "text": "acc:0:着る"
+    },
+    {
       "file": "vocab/mn-22-002.mp3",
       "hash": "fca61cefba1e750e",
       "id": "mn-22-002",
@@ -15773,13 +15863,13 @@
     },
     {
       "file": "vocab/mn-22-014.mp3",
-      "hash": "c79345f0b785fc23",
+      "hash": "19e2b46b7c4c26a4",
       "id": "mn-22-014",
-      "kana": "べんとう",
-      "mode": "kana-fallback",
+      "kana": "おべんとう",
+      "mode": "text",
       "review": "auto",
       "source": "tts",
-      "text": "べんとう"
+      "text": "お弁当"
     },
     {
       "file": "vocab/mn-22-014-e1.mp3",
@@ -16252,6 +16342,16 @@
       "text": "橋を渡って、真っ直ぐ行ってください。"
     },
     {
+      "file": "vocab/mn-23-019-p.mp3",
+      "hash": "959487620de6dd1d",
+      "id": "mn-23-019-p",
+      "kana": "はしが",
+      "mode": "override",
+      "review": "auto",
+      "source": "tts",
+      "text": "acc:2:橋が"
+    },
+    {
       "file": "vocab/mn-23-020.mp3",
       "hash": "919e195f0734815b",
       "id": "mn-23-020",
@@ -16433,13 +16533,13 @@
     },
     {
       "file": "vocab/mn-24-006.mp3",
-      "hash": "f535d40e5ec71920",
+      "hash": "b838776f9f460510",
       "id": "mn-24-006",
       "kana": "しょうかいします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "紹介します"
+      "text": "acc:6:紹介します"
     },
     {
       "file": "vocab/mn-24-006-e1.mp3",
@@ -16453,13 +16553,13 @@
     },
     {
       "file": "vocab/mn-24-007.mp3",
-      "hash": "01a05bc4b8563d30",
+      "hash": "da92927cf98d6657",
       "id": "mn-24-007",
       "kana": "あんないします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "案内します"
+      "text": "acc:6:案内します"
     },
     {
       "file": "vocab/mn-24-007-e1.mp3",
@@ -16473,13 +16573,13 @@
     },
     {
       "file": "vocab/mn-24-008.mp3",
-      "hash": "3ada5c0546464ec1",
+      "hash": "997fdf33ade26070",
       "id": "mn-24-008",
       "kana": "せつめいします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "説明します"
+      "text": "acc:6:説明します"
     },
     {
       "file": "vocab/mn-24-008-e1.mp3",
@@ -16953,13 +17053,13 @@
     },
     {
       "file": "vocab/mn-26-007.mp3",
-      "hash": "bda5e5b9036f38ac",
+      "hash": "b979da43eb7ed4c2",
       "id": "mn-26-007",
       "kana": "れんらくします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "連絡します"
+      "text": "acc:6:連絡します"
     },
     {
       "file": "vocab/mn-26-007-e1.mp3",
@@ -17450,6 +17550,16 @@
       "review": "auto",
       "source": "tts",
       "text": "私は犬を飼っています。"
+    },
+    {
+      "file": "vocab/mn-27-001-p.mp3",
+      "hash": "55167575818016ad",
+      "id": "mn-27-001-p",
+      "kana": "かう",
+      "mode": "override",
+      "review": "auto",
+      "source": "tts",
+      "text": "acc:1:飼う"
     },
     {
       "file": "vocab/mn-27-002.mp3",
@@ -18013,13 +18123,13 @@
     },
     {
       "file": "vocab/mn-28-006.mp3",
-      "hash": "9a1c3bda9e591497",
+      "hash": "233743c8130faebd",
       "id": "mn-28-006",
       "kana": "メモします",
-      "mode": "kana",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "メモします"
+      "text": "acc:4:メモします"
     },
     {
       "file": "vocab/mn-28-006-e1.mp3",
@@ -19543,13 +19653,13 @@
     },
     {
       "file": "vocab/mn-30-010.mp3",
-      "hash": "ae6bf93b0a9bf6ef",
+      "hash": "73b58eee05467d50",
       "id": "mn-30-010",
       "kana": "よしゅうします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "予習します"
+      "text": "acc:5:予習します"
     },
     {
       "file": "vocab/mn-30-010-e1.mp3",
@@ -19563,13 +19673,13 @@
     },
     {
       "file": "vocab/mn-30-011.mp3",
-      "hash": "da2f35b0ffcfcb7d",
+      "hash": "1f765285a711448d",
       "id": "mn-30-011",
       "kana": "ふくしゅうします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "復習します"
+      "text": "acc:6:復習します"
     },
     {
       "file": "vocab/mn-30-011-e1.mp3",
@@ -19623,13 +19733,13 @@
     },
     {
       "file": "vocab/mn-30-014.mp3",
-      "hash": "f344a57429a8ccf4",
+      "hash": "c2cacb3100e160ae",
       "id": "mn-30-014",
       "kana": "こうぎ",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "講義"
+      "text": "acc:3:講義"
     },
     {
       "file": "vocab/mn-30-014-e1.mp3",
@@ -20163,13 +20273,13 @@
     },
     {
       "file": "vocab/mn-31-006.mp3",
-      "hash": "550171f7347005a9",
+      "hash": "d199c0f94ac55b9c",
       "id": "mn-31-006",
       "kana": "きゅうけいします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "休憩します"
+      "text": "acc:6:休憩します"
     },
     {
       "file": "vocab/mn-31-006-e1.mp3",
@@ -20623,13 +20733,13 @@
     },
     {
       "file": "vocab/mn-32-001.mp3",
-      "hash": "169d7ff714b03c3a",
+      "hash": "53c5856c1bc29f29",
       "id": "mn-32-001",
       "kana": "うんどうします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "運動します"
+      "text": "acc:6:運動します"
     },
     {
       "file": "vocab/mn-32-001-e1.mp3",
@@ -20643,13 +20753,13 @@
     },
     {
       "file": "vocab/mn-32-002.mp3",
-      "hash": "6ee4bf22b69d32a3",
+      "hash": "952f823ca00b2d9f",
       "id": "mn-32-002",
       "kana": "せいこうします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "成功します"
+      "text": "acc:6:成功します"
     },
     {
       "file": "vocab/mn-32-002-e1.mp3",
@@ -20663,13 +20773,13 @@
     },
     {
       "file": "vocab/mn-32-003.mp3",
-      "hash": "88f909cd024d6279",
+      "hash": "94088f3bef8d7b16",
       "id": "mn-32-003",
       "kana": "しっぱいします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "失敗します"
+      "text": "acc:6:失敗します"
     },
     {
       "file": "vocab/mn-32-003-e1.mp3",
@@ -20683,13 +20793,13 @@
     },
     {
       "file": "vocab/mn-32-004.mp3",
-      "hash": "7b81d3ed55c4e24a",
+      "hash": "01cf6167f5f67b5f",
       "id": "mn-32-004",
       "kana": "ごうかくします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "合格します"
+      "text": "acc:6:合格します"
     },
     {
       "file": "vocab/mn-32-004-e1.mp3",
@@ -21042,6 +21152,16 @@
       "text": "咳が出ます。"
     },
     {
+      "file": "vocab/mn-32-021-p.mp3",
+      "hash": "d15c7e5b8ce544f8",
+      "id": "mn-32-021-p",
+      "kana": "せきが",
+      "mode": "override",
+      "review": "auto",
+      "source": "tts",
+      "text": "acc:2:咳が"
+    },
+    {
       "file": "vocab/mn-32-022.mp3",
       "hash": "47cef425870484cc",
       "id": "mn-32-022",
@@ -21363,13 +21483,13 @@
     },
     {
       "file": "vocab/mn-32-038.mp3",
-      "hash": "d8377d02f2b75c8c",
+      "hash": "56a0aea703e382fd",
       "id": "mn-32-038",
       "kana": "おそく",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "遅く"
+      "text": "acc:0:遅く"
     },
     {
       "file": "vocab/mn-32-038-e1.mp3",
@@ -21583,13 +21703,13 @@
     },
     {
       "file": "vocab/mn-33-007.mp3",
-      "hash": "2367a1e7572ac146",
+      "hash": "28b177b4b67c32c0",
       "id": "mn-33-007",
       "kana": "しゅっせきします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "出席します"
+      "text": "acc:6:出席します"
     },
     {
       "file": "vocab/mn-33-007-e1.mp3",
@@ -21623,13 +21743,13 @@
     },
     {
       "file": "vocab/mn-33-009.mp3",
-      "hash": "1b2b6b9092be2b1a",
+      "hash": "49f3d102b9526445",
       "id": "mn-33-009",
       "kana": "ちゅういします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "注意します"
+      "text": "acc:5:注意します"
     },
     {
       "file": "vocab/mn-33-009-e1.mp3",
@@ -21703,13 +21823,13 @@
     },
     {
       "file": "vocab/mn-33-013.mp3",
-      "hash": "97f3cba7ccef706c",
+      "hash": "19ddd73737c14478",
       "id": "mn-33-013",
       "kana": "リサイクルします",
-      "mode": "kana",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "リサイクルします"
+      "text": "acc:7:リサイクルします"
     },
     {
       "file": "vocab/mn-33-013-e1.mp3",
@@ -21800,6 +21920,16 @@
       "review": "auto",
       "source": "tts",
       "text": "この席は空いていますか。"
+    },
+    {
+      "file": "vocab/mn-33-017-p.mp3",
+      "hash": "213643accb5c5a29",
+      "id": "mn-33-017-p",
+      "kana": "せきが",
+      "mode": "override",
+      "review": "auto",
+      "source": "tts",
+      "text": "acc:1:席が"
     },
     {
       "file": "vocab/mn-33-018.mp3",
@@ -22363,13 +22493,13 @@
     },
     {
       "file": "vocab/mn-34-007.mp3",
-      "hash": "b35dca1887489324",
+      "hash": "99f91045b60b9ceb",
       "id": "mn-34-007",
       "kana": "しつもんします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "質問します"
+      "text": "acc:6:質問します"
     },
     {
       "file": "vocab/mn-34-007-e1.mp3",
@@ -22440,6 +22570,16 @@
       "review": "auto",
       "source": "tts",
       "text": "あの城は古いです。"
+    },
+    {
+      "file": "vocab/mn-34-010-p.mp3",
+      "hash": "268026997ec6d83b",
+      "id": "mn-34-010-p",
+      "kana": "しろが",
+      "mode": "override",
+      "review": "auto",
+      "source": "tts",
+      "text": "acc:0:城が"
     },
     {
       "file": "vocab/mn-34-011.mp3",
@@ -22560,6 +22700,16 @@
       "review": "auto",
       "source": "tts",
       "text": "白のシャツを買いました。"
+    },
+    {
+      "file": "vocab/mn-34-016-p.mp3",
+      "hash": "1cc14f191c21fab7",
+      "id": "mn-34-016-p",
+      "kana": "しろが",
+      "mode": "override",
+      "review": "auto",
+      "source": "tts",
+      "text": "acc:1:白が"
     },
     {
       "file": "vocab/mn-34-017.mp3",
@@ -22883,13 +23033,13 @@
     },
     {
       "file": "vocab/mn-35-006.mp3",
-      "hash": "78fec2ac3d1acad1",
+      "hash": "288b1f5f41ed91fd",
       "id": "mn-35-006",
       "kana": "クリックします",
-      "mode": "kana",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "クリックします"
+      "text": "acc:6:クリックします"
     },
     {
       "file": "vocab/mn-35-006-e1.mp3",
@@ -22903,13 +23053,13 @@
     },
     {
       "file": "vocab/mn-35-007.mp3",
-      "hash": "a274b88e37447ea2",
+      "hash": "64933989876822d7",
       "id": "mn-35-007",
       "kana": "にゅうりょくします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "入力します"
+      "text": "acc:6:入力します"
     },
     {
       "file": "vocab/mn-35-007-e1.mp3",
@@ -23103,13 +23253,13 @@
     },
     {
       "file": "vocab/mn-35-017.mp3",
-      "hash": "8033b798d8257a2f",
+      "hash": "2a0651ce42b0bbe8",
       "id": "mn-35-017",
       "kana": "きかい",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "機会"
+      "text": "acc:2:機会"
     },
     {
       "file": "vocab/mn-35-017-e1.mp3",
@@ -23613,13 +23763,13 @@
     },
     {
       "file": "vocab/mn-36-002.mp3",
-      "hash": "9475c9bc322c8049",
+      "hash": "ab55a94f42f748a8",
       "id": "mn-36-002",
       "kana": "ちょきんします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "貯金します"
+      "text": "acc:5:貯金します"
     },
     {
       "file": "vocab/mn-36-002-e1.mp3",
@@ -24093,13 +24243,13 @@
     },
     {
       "file": "vocab/mn-37-004.mp3",
-      "hash": "ce4ea2e276e04740",
+      "hash": "ffb25fa9e24949db",
       "id": "mn-37-004",
       "kana": "しょうたいします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "招待します"
+      "text": "acc:6:招待します"
     },
     {
       "file": "vocab/mn-37-004-e1.mp3",
@@ -24133,13 +24283,13 @@
     },
     {
       "file": "vocab/mn-37-006.mp3",
-      "hash": "1b2b6b9092be2b1a",
+      "hash": "49f3d102b9526445",
       "id": "mn-37-006",
       "kana": "ちゅういします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "注意します"
+      "text": "acc:5:注意します"
     },
     {
       "file": "vocab/mn-37-006-e1.mp3",
@@ -24253,13 +24403,13 @@
     },
     {
       "file": "vocab/mn-37-012.mp3",
-      "hash": "66339d6b9b7ffbf8",
+      "hash": "e4dce718fbd4f6db",
       "id": "mn-37-012",
       "kana": "ゆしゅつします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "輸出します"
+      "text": "acc:5:輸出します"
     },
     {
       "file": "vocab/mn-37-012-e1.mp3",
@@ -24273,13 +24423,13 @@
     },
     {
       "file": "vocab/mn-37-013.mp3",
-      "hash": "3d2322e2da33893e",
+      "hash": "314a7eae3438b117",
       "id": "mn-37-013",
       "kana": "ゆにゅうします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "輸入します"
+      "text": "acc:5:輸入します"
     },
     {
       "file": "vocab/mn-37-013-e1.mp3",
@@ -24293,13 +24443,13 @@
     },
     {
       "file": "vocab/mn-37-014.mp3",
-      "hash": "49829a8a8c4f1be7",
+      "hash": "09f450c22f3629a2",
       "id": "mn-37-014",
       "kana": "ほんやくします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "翻訳します"
+      "text": "acc:6:翻訳します"
     },
     {
       "file": "vocab/mn-37-014-e1.mp3",
@@ -24313,13 +24463,13 @@
     },
     {
       "file": "vocab/mn-37-015.mp3",
-      "hash": "0ba09c7a90c2b555",
+      "hash": "1b1af62d6fe8d7e0",
       "id": "mn-37-015",
       "kana": "はつめいします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "発明します"
+      "text": "acc:6:発明します"
     },
     {
       "file": "vocab/mn-37-015-e1.mp3",
@@ -24333,13 +24483,13 @@
     },
     {
       "file": "vocab/mn-37-016.mp3",
-      "hash": "9bbd063ed3314c91",
+      "hash": "2e44faee30a51930",
       "id": "mn-37-016",
       "kana": "はっけんします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "発見します"
+      "text": "acc:6:発見します"
     },
     {
       "file": "vocab/mn-37-016-e1.mp3",
@@ -24783,13 +24933,13 @@
     },
     {
       "file": "vocab/mn-38-001.mp3",
-      "hash": "62cf91ecb0cb0df9",
+      "hash": "40a539190f1b5300",
       "id": "mn-38-001",
       "kana": "さんかします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "参加します"
+      "text": "acc:5:参加します"
     },
     {
       "file": "vocab/mn-38-001-e1.mp3",
@@ -24843,13 +24993,13 @@
     },
     {
       "file": "vocab/mn-38-004.mp3",
-      "hash": "c972bd3c2dd9ae9c",
+      "hash": "2f31aa491e57b53c",
       "id": "mn-38-004",
       "kana": "にゅういんします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "入院します"
+      "text": "acc:6:入院します"
     },
     {
       "file": "vocab/mn-38-004-e1.mp3",
@@ -24863,13 +25013,13 @@
     },
     {
       "file": "vocab/mn-38-005.mp3",
-      "hash": "7a87a571bb14f4e1",
+      "hash": "c5869c5ffee667de",
       "id": "mn-38-005",
       "kana": "たいいんします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "退院します"
+      "text": "acc:6:退院します"
     },
     {
       "file": "vocab/mn-38-005-e1.mp3",
@@ -25493,13 +25643,13 @@
     },
     {
       "file": "vocab/mn-39-005.mp3",
-      "hash": "1e705ff7ad63e1ca",
+      "hash": "2dc2bbff79cd737b",
       "id": "mn-39-005",
       "kana": "びっくりします",
-      "mode": "kana",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "びっくりします"
+      "text": "acc:6:びっくりします"
     },
     {
       "file": "vocab/mn-39-005-e1.mp3",
@@ -25513,13 +25663,13 @@
     },
     {
       "file": "vocab/mn-39-006.mp3",
-      "hash": "f01b753586f7b53a",
+      "hash": "f53b951b26834d2d",
       "id": "mn-39-006",
       "kana": "がっかりします",
-      "mode": "kana",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "がっかりします"
+      "text": "acc:6:がっかりします"
     },
     {
       "file": "vocab/mn-39-006-e1.mp3",
@@ -25533,13 +25683,13 @@
     },
     {
       "file": "vocab/mn-39-007.mp3",
-      "hash": "51313c90dcbf24c3",
+      "hash": "74ba64a5f43befc1",
       "id": "mn-39-007",
       "kana": "あんしんします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "安心します"
+      "text": "acc:6:安心します"
     },
     {
       "file": "vocab/mn-39-007-e1.mp3",
@@ -25553,13 +25703,13 @@
     },
     {
       "file": "vocab/mn-39-008.mp3",
-      "hash": "a0cfc8070b130d82",
+      "hash": "e3967ceae6bb8d3c",
       "id": "mn-39-008",
       "kana": "けんかします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "喧嘩します"
+      "text": "acc:5:喧嘩します"
     },
     {
       "file": "vocab/mn-39-008-e1.mp3",
@@ -25573,13 +25723,13 @@
     },
     {
       "file": "vocab/mn-39-009.mp3",
-      "hash": "1152ffed698817c6",
+      "hash": "7f85779a511ba974",
       "id": "mn-39-009",
       "kana": "りこんします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "離婚します"
+      "text": "acc:5:離婚します"
     },
     {
       "file": "vocab/mn-39-009-e1.mp3",
@@ -26253,13 +26403,13 @@
     },
     {
       "file": "vocab/mn-40-005.mp3",
-      "hash": "ec01e93315c01834",
+      "hash": "5b25ab05375abd3d",
       "id": "mn-40-005",
       "kana": "しゅっぱつします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "出発します"
+      "text": "acc:6:出発します"
     },
     {
       "file": "vocab/mn-40-005-e1.mp3",
@@ -26273,13 +26423,13 @@
     },
     {
       "file": "vocab/mn-40-006.mp3",
-      "hash": "a101b2a574f71905",
+      "hash": "725b9e55763a37fc",
       "id": "mn-40-006",
       "kana": "とうちゃくします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "到着します"
+      "text": "acc:6:到着します"
     },
     {
       "file": "vocab/mn-40-006-e1.mp3",
@@ -26353,13 +26503,13 @@
     },
     {
       "file": "vocab/mn-40-010.mp3",
-      "hash": "41827b7da89983e6",
+      "hash": "e04a4a9a134973a6",
       "id": "mn-40-010",
       "kana": "そうだんします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "相談します"
+      "text": "acc:6:相談します"
     },
     {
       "file": "vocab/mn-40-010-e1.mp3",
@@ -26553,13 +26703,13 @@
     },
     {
       "file": "vocab/mn-40-020.mp3",
-      "hash": "391b7196e9b82d95",
+      "hash": "4fcf5a595e0e65ad",
       "id": "mn-40-020",
       "kana": "おもて",
-      "mode": "kana-fallback",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "おもて"
+      "text": "acc:3:おもて"
     },
     {
       "file": "vocab/mn-40-020-e1.mp3",
@@ -27873,13 +28023,13 @@
     },
     {
       "file": "vocab/mn-42-004.mp3",
-      "hash": "5755c8626849d29e",
+      "hash": "7d4aba13d49fa0ee",
       "id": "mn-42-004",
       "kana": "けいさんします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "計算します"
+      "text": "acc:6:計算します"
     },
     {
       "file": "vocab/mn-42-004-e1.mp3",
@@ -29153,13 +29303,13 @@
     },
     {
       "file": "vocab/mn-44-008.mp3",
-      "hash": "f3224b420aa4e4ef",
+      "hash": "09573a04f29e9dfd",
       "id": "mn-44-008",
       "kana": "ちょうせつします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "調節します"
+      "text": "acc:6:調節します"
     },
     {
       "file": "vocab/mn-44-008-e1.mp3",
@@ -29573,13 +29723,13 @@
     },
     {
       "file": "vocab/mn-45-002.mp3",
-      "hash": "883822932cf6a25d",
+      "hash": "ecc91d49f78d43ef",
       "id": "mn-45-002",
       "kana": "キャンセルします",
-      "mode": "kana",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "キャンセルします"
+      "text": "acc:6:キャンセルします"
     },
     {
       "file": "vocab/mn-45-002-e1.mp3",
@@ -29733,10 +29883,10 @@
     },
     {
       "file": "vocab/mn-45-010.mp3",
-      "hash": "2a628ca0a043b565",
+      "hash": "1084fd916464849b",
       "id": "mn-45-010",
-      "kana": "110はん",
-      "mode": "text-unchecked",
+      "kana": "ひゃくとおばん",
+      "mode": "text",
       "review": "auto",
       "source": "tts",
       "text": "110番"
@@ -29923,13 +30073,13 @@
     },
     {
       "file": "vocab/mn-46-005.mp3",
-      "hash": "b8ed183c1899dd9a",
+      "hash": "12f919f74e6e98f1",
       "id": "mn-46-005",
       "kana": "にゅうがくします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "入学します"
+      "text": "acc:6:入学します"
     },
     {
       "file": "vocab/mn-46-005-e1.mp3",
@@ -29943,13 +30093,13 @@
     },
     {
       "file": "vocab/mn-46-006.mp3",
-      "hash": "13666ce931acca00",
+      "hash": "d5a4e03cf2b824db",
       "id": "mn-46-006",
       "kana": "そつぎょうします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "卒業します"
+      "text": "acc:6:卒業します"
     },
     {
       "file": "vocab/mn-46-006-e1.mp3",
@@ -30673,13 +30823,13 @@
     },
     {
       "file": "vocab/mn-48-004.mp3",
-      "hash": "519ac5125201ce4d",
+      "hash": "61c5f4423b690e63",
       "id": "mn-48-004",
       "kana": "ろくおんします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "録音します"
+      "text": "acc:6:録音します"
     },
     {
       "file": "vocab/mn-48-004-e1.mp3",
@@ -30823,13 +30973,13 @@
     },
     {
       "file": "vocab/mn-49-001.mp3",
-      "hash": "6cf8af78c4d48e9f",
+      "hash": "a706936cd2d54e82",
       "id": "mn-49-001",
       "kana": "りようします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "利用します"
+      "text": "acc:5:利用します"
     },
     {
       "file": "vocab/mn-49-001-e1.mp3",
@@ -31283,13 +31433,13 @@
     },
     {
       "file": "vocab/mn-50-006.mp3",
-      "hash": "a16f7f35285911bf",
+      "hash": "9fba82a0b05267ff",
       "id": "mn-50-006",
       "kana": "はいけんします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "拝見します"
+      "text": "acc:6:拝見します"
     },
     {
       "file": "vocab/mn-50-006-e1.mp3",
@@ -31383,13 +31533,13 @@
     },
     {
       "file": "vocab/mn-50-011.mp3",
-      "hash": "c2c0f23a979c62aa",
+      "hash": "23e0f46885b3eb8e",
       "id": "mn-50-011",
       "kana": "よういします",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "用意します"
+      "text": "acc:5:用意します"
     },
     {
       "file": "vocab/mn-50-011-e1.mp3",
@@ -33420,6 +33570,16 @@
       "review": "auto",
       "source": "tts",
       "text": "次は私の番です。"
+    },
+    {
+      "file": "vocab/n3-092-p.mp3",
+      "hash": "e84e2f22c9c412ab",
+      "id": "n3-092-p",
+      "kana": "ばんが",
+      "mode": "override",
+      "review": "auto",
+      "source": "tts",
+      "text": "acc:1:番が"
     },
     {
       "file": "vocab/n3-093.mp3",
@@ -35963,13 +36123,13 @@
     },
     {
       "file": "vocab/n3-220.mp3",
-      "hash": "0efdc9dbfde05831",
+      "hash": "f283dbfef17faa24",
       "id": "n3-220",
       "kana": "じみな",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "地味な"
+      "text": "acc:2:地味な"
     },
     {
       "file": "vocab/n3-220-e1.mp3",
@@ -39943,13 +40103,13 @@
     },
     {
       "file": "vocab/n3-420.mp3",
-      "hash": "c6b116ede76ced5e",
+      "hash": "b2eef195f1dbd7b9",
       "id": "n3-420",
       "kana": "インタビューする",
-      "mode": "kana",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "インタビューする"
+      "text": "acc:1:インタビューする"
     },
     {
       "file": "vocab/n3-420-e1.mp3",
@@ -40923,13 +41083,13 @@
     },
     {
       "file": "vocab/n3-469.mp3",
-      "hash": "79fcf173afc5696c",
+      "hash": "3d75f9d4a3ba6a40",
       "id": "n3-469",
       "kana": "ぎりぎり",
-      "mode": "kana",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "ぎりぎり"
+      "text": "acc:1:ぎりぎり"
     },
     {
       "file": "vocab/n3-469-e1.mp3",
@@ -41403,13 +41563,13 @@
     },
     {
       "file": "vocab/n3-493.mp3",
-      "hash": "188633248942a6c6",
+      "hash": "9870ab11c1ab291f",
       "id": "n3-493",
       "kana": "うっかりする",
-      "mode": "kana",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "うっかりする"
+      "text": "acc:3:うっかりする"
     },
     {
       "file": "vocab/n3-493-e1.mp3",
@@ -41463,13 +41623,13 @@
     },
     {
       "file": "vocab/n3-496.mp3",
-      "hash": "9123937f48bb7aab",
+      "hash": "8eb8713a1cdfd018",
       "id": "n3-496",
       "kana": "ほっとする",
-      "mode": "kana",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "ほっとする"
+      "text": "acc:0:ほっとする"
     },
     {
       "file": "vocab/n3-496-e1.mp3",
@@ -41503,13 +41663,13 @@
     },
     {
       "file": "vocab/n3-498.mp3",
-      "hash": "3188444091ba29c3",
+      "hash": "89b150948817684b",
       "id": "n3-498",
       "kana": "のんびりする",
-      "mode": "kana",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "のんびりする"
+      "text": "acc:3:のんびりする"
     },
     {
       "file": "vocab/n3-498-e1.mp3",
@@ -41903,13 +42063,13 @@
     },
     {
       "file": "vocab/n3-518.mp3",
-      "hash": "6b19118a9a2ff1b5",
+      "hash": "3b6d72c4d40fc74d",
       "id": "n3-518",
       "kana": "きんえんする",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "禁煙する"
+      "text": "acc:0:禁煙する"
     },
     {
       "file": "vocab/n3-518-e1.mp3",
@@ -41923,13 +42083,13 @@
     },
     {
       "file": "vocab/n3-519.mp3",
-      "hash": "66d7fc5dd76c6b01",
+      "hash": "8cb44c8f72a8b633",
       "id": "n3-519",
       "kana": "きんしする",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "禁止する"
+      "text": "acc:0:禁止する"
     },
     {
       "file": "vocab/n3-519-e1.mp3",
@@ -41943,13 +42103,13 @@
     },
     {
       "file": "vocab/n3-520.mp3",
-      "hash": "6978139843a47780",
+      "hash": "be526a44d35fc4bd",
       "id": "n3-520",
       "kana": "かんせいする",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "完成する"
+      "text": "acc:0:完成する"
     },
     {
       "file": "vocab/n3-520-e1.mp3",
@@ -42063,13 +42223,13 @@
     },
     {
       "file": "vocab/n3-526.mp3",
-      "hash": "8033b798d8257a2f",
+      "hash": "2a0651ce42b0bbe8",
       "id": "n3-526",
       "kana": "きかい",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "機会"
+      "text": "acc:2:機会"
     },
     {
       "file": "vocab/n3-526-e1.mp3",
@@ -42103,13 +42263,13 @@
     },
     {
       "file": "vocab/n3-528.mp3",
-      "hash": "0003a65bebcf4560",
+      "hash": "31997bf30194b240",
       "id": "n3-528",
       "kana": "ていあんする",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "提案する"
+      "text": "acc:0:提案する"
     },
     {
       "file": "vocab/n3-528-e1.mp3",
@@ -42183,13 +42343,13 @@
     },
     {
       "file": "vocab/n3-532.mp3",
-      "hash": "1c6649b823e22883",
+      "hash": "e99f97b9c283e509",
       "id": "n3-532",
       "kana": "だいひょうする",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "代表する"
+      "text": "acc:0:代表する"
     },
     {
       "file": "vocab/n3-532-e1.mp3",
@@ -42283,13 +42443,13 @@
     },
     {
       "file": "vocab/n3-537.mp3",
-      "hash": "b30caaebe988d6b1",
+      "hash": "58f90c39bec54bd9",
       "id": "n3-537",
       "kana": "あいずする",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "合図する"
+      "text": "acc:1:合図する"
     },
     {
       "file": "vocab/n3-537-e1.mp3",
@@ -42303,13 +42463,13 @@
     },
     {
       "file": "vocab/n3-538.mp3",
-      "hash": "64aba9fab317f4fc",
+      "hash": "df9e1074a9eb99a8",
       "id": "n3-538",
       "kana": "きょうつうする",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "共通する"
+      "text": "acc:0:共通する"
     },
     {
       "file": "vocab/n3-538-e1.mp3",
@@ -42323,13 +42483,13 @@
     },
     {
       "file": "vocab/n3-539.mp3",
-      "hash": "87847f410d627de7",
+      "hash": "5a5c8a9eb15e6d46",
       "id": "n3-539",
       "kana": "きょうちょうする",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "強調する"
+      "text": "acc:0:強調する"
     },
     {
       "file": "vocab/n3-539-e1.mp3",
@@ -42343,13 +42503,13 @@
     },
     {
       "file": "vocab/n3-540.mp3",
-      "hash": "fd3453e0522dabd0",
+      "hash": "476b0c136c166384",
       "id": "n3-540",
       "kana": "しょうりゃくする",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "省略する"
+      "text": "acc:0:省略する"
     },
     {
       "file": "vocab/n3-540-e1.mp3",
@@ -42363,13 +42523,13 @@
     },
     {
       "file": "vocab/n3-541.mp3",
-      "hash": "1313171307f295b0",
+      "hash": "738227e34f112447",
       "id": "n3-541",
       "kana": "ちょうせんする",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "挑戦する"
+      "text": "acc:0:挑戦する"
     },
     {
       "file": "vocab/n3-541-e1.mp3",
@@ -42423,13 +42583,13 @@
     },
     {
       "file": "vocab/n3-544.mp3",
-      "hash": "d697ce8558227a20",
+      "hash": "e004d4d4db58aa25",
       "id": "n3-544",
       "kana": "しんせいする",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "申請する"
+      "text": "acc:0:申請する"
     },
     {
       "file": "vocab/n3-544-e1.mp3",
@@ -42463,13 +42623,13 @@
     },
     {
       "file": "vocab/n3-546.mp3",
-      "hash": "db15414b4f3edd33",
+      "hash": "d9ce36945c7adac6",
       "id": "n3-546",
       "kana": "けいやくする",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "契約する"
+      "text": "acc:0:契約する"
     },
     {
       "file": "vocab/n3-546-e1.mp3",
@@ -42483,13 +42643,13 @@
     },
     {
       "file": "vocab/n3-547.mp3",
-      "hash": "b73b2655a2764acc",
+      "hash": "57730fc6a193d049",
       "id": "n3-547",
       "kana": "しょうめいする",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "証明する"
+      "text": "acc:0:証明する"
     },
     {
       "file": "vocab/n3-547-e1.mp3",
@@ -42503,13 +42663,13 @@
     },
     {
       "file": "vocab/n3-548.mp3",
-      "hash": "c389c940209c89ff",
+      "hash": "e1e301ec3189bd05",
       "id": "n3-548",
       "kana": "へんこうする",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "変更する"
+      "text": "acc:0:変更する"
     },
     {
       "file": "vocab/n3-548-e1.mp3",
@@ -42523,13 +42683,13 @@
     },
     {
       "file": "vocab/n3-549.mp3",
-      "hash": "a3be96f589b3d454",
+      "hash": "e7f4238e75c1079c",
       "id": "n3-549",
       "kana": "ほぞんする",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "保存する"
+      "text": "acc:0:保存する"
     },
     {
       "file": "vocab/n3-549-e1.mp3",
@@ -42543,13 +42703,13 @@
     },
     {
       "file": "vocab/n3-550.mp3",
-      "hash": "96bedfdc51eadf6d",
+      "hash": "1546626f788b6afc",
       "id": "n3-550",
       "kana": "ほごする",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "保護する"
+      "text": "acc:1:保護する"
     },
     {
       "file": "vocab/n3-550-e1.mp3",
@@ -42603,13 +42763,13 @@
     },
     {
       "file": "vocab/n3-553.mp3",
-      "hash": "ad05d36de484dee2",
+      "hash": "2a4a4e1a7c56b30a",
       "id": "n3-553",
       "kana": "ふそくする",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "不足する"
+      "text": "acc:0:不足する"
     },
     {
       "file": "vocab/n3-553-e1.mp3",
@@ -42623,13 +42783,13 @@
     },
     {
       "file": "vocab/n3-554.mp3",
-      "hash": "17a20cc8ceae6dcd",
+      "hash": "94f3484b02ac95b4",
       "id": "n3-554",
       "kana": "へいきんする",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "平均する"
+      "text": "acc:0:平均する"
     },
     {
       "file": "vocab/n3-554-e1.mp3",
@@ -42663,13 +42823,13 @@
     },
     {
       "file": "vocab/n3-556.mp3",
-      "hash": "260ade021cf22cf5",
+      "hash": "a2df4a9a087eba29",
       "id": "n3-556",
       "kana": "しょうばいする",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "商売する"
+      "text": "acc:1:商売する"
     },
     {
       "file": "vocab/n3-556-e1.mp3",
@@ -42803,13 +42963,13 @@
     },
     {
       "file": "vocab/n3-563.mp3",
-      "hash": "f3896007cf858755",
+      "hash": "1abfcfd35c47706d",
       "id": "n3-563",
       "kana": "とうさんする",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "倒産する"
+      "text": "acc:0:倒産する"
     },
     {
       "file": "vocab/n3-563-e1.mp3",
@@ -42863,13 +43023,13 @@
     },
     {
       "file": "vocab/n3-566.mp3",
-      "hash": "faf138d9dad10e6d",
+      "hash": "57b794fc9f1e7122",
       "id": "n3-566",
       "kana": "せんそうする",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "戦争する"
+      "text": "acc:0:戦争する"
     },
     {
       "file": "vocab/n3-566-e1.mp3",
@@ -43263,13 +43423,13 @@
     },
     {
       "file": "vocab/n3-586.mp3",
-      "hash": "c4cc5997c5784abe",
+      "hash": "1b1fa3019e530de8",
       "id": "n3-586",
       "kana": "ねっちゅうする",
-      "mode": "text",
+      "mode": "override",
       "review": "auto",
       "source": "tts",
-      "text": "熱中する"
+      "text": "acc:0:熱中する"
     },
     {
       "file": "vocab/n3-586-e1.mp3",

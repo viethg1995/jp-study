@@ -43,6 +43,10 @@ describe("summarizeWrong", () => {
     ]);
   });
 
+  test("nghe phân biệt trọng âm → trang /vocabulary/trong-am/", () => {
+    assert.deepEqual(summarizeWrong(store("v-pair:mn-07-011")), [{ label: "Nghe trọng âm", href: "vocabulary/trong-am/?on=sai", count: 1 }]);
+  });
+
   test("loại câu lạ / ID từ vựng không nhận ra → bỏ qua", () => {
     assert.deepEqual(summarizeWrong(store("x-foo:1", "v-mean:abc")), []);
   });

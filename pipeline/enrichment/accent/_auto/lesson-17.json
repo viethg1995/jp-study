@@ -1,0 +1,620 @@
+[
+  {
+    "dict_form": {
+      "accents": [
+        3
+      ],
+      "kana": "おぼえる",
+      "kanjium": [
+        3
+      ],
+      "status": "agree",
+      "unidic": [
+        3
+      ],
+      "word": "覚える"
+    },
+    "id": "mn-17-001",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "おぼえます",
+        "status": "rule",
+        "word": "覚えます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "わすれる",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "忘れる"
+    },
+    "id": "mn-17-002",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "わすれます",
+        "status": "rule",
+        "word": "忘れます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "なくす",
+      "status": "single",
+      "unidic": [
+        0
+      ],
+      "word": "なくす"
+    },
+    "id": "mn-17-003",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "なくします",
+        "status": "rule",
+        "word": "なくします"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        2
+      ],
+      "kana": "はらう",
+      "kanjium": [
+        2
+      ],
+      "status": "agree",
+      "unidic": [
+        2
+      ],
+      "word": "払う"
+    },
+    "id": "mn-17-004",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "はらいます",
+        "status": "rule",
+        "word": "払います"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        1
+      ],
+      "kana": "かえす",
+      "kanjium": [
+        1
+      ],
+      "status": "agree",
+      "unidic": [
+        1
+      ],
+      "word": "返す"
+    },
+    "id": "mn-17-005",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "かえします",
+        "status": "rule",
+        "word": "返します"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "でかける",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "出かける"
+    },
+    "id": "mn-17-006",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "でかけます",
+        "status": "rule",
+        "word": "出かけます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        1
+      ],
+      "kana": "ぬぐ",
+      "kanjium": [
+        1
+      ],
+      "status": "agree",
+      "unidic": [
+        1
+      ],
+      "word": "脱ぐ"
+    },
+    "id": "mn-17-007",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "ぬぎます",
+        "status": "rule",
+        "word": "脱ぎます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "kana": "もっていく",
+      "status": "missing",
+      "word": "持って行く"
+    },
+    "id": "mn-17-008",
+    "items": [
+      {
+        "accents": [],
+        "kana": "もっていきます",
+        "status": "missing",
+        "word": "持って行きます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        4
+      ],
+      "kana": "もってくる",
+      "kanjium": [
+        4
+      ],
+      "status": "single",
+      "word": "持って来る"
+    },
+    "id": "mn-17-009",
+    "items": [
+      {
+        "accents": [
+          5
+        ],
+        "kana": "もってきます",
+        "status": "rule",
+        "word": "持って来ます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "しんぱいする",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "心配する"
+    },
+    "id": "mn-17-010",
+    "items": [
+      {
+        "accents": [
+          6
+        ],
+        "kana": "しんぱいします",
+        "status": "rule",
+        "word": "心配します"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "ざんぎょうする",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "残業する"
+    },
+    "id": "mn-17-011",
+    "items": [
+      {
+        "accents": [
+          6
+        ],
+        "kana": "ざんぎょうします",
+        "status": "rule",
+        "word": "残業します"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "しゅっちょうする",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "出張する"
+    },
+    "id": "mn-17-012",
+    "items": [
+      {
+        "accents": [
+          6
+        ],
+        "kana": "しゅっちょうします",
+        "status": "rule",
+        "word": "出張します"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        1
+      ],
+      "kana": "のむ",
+      "kanjium": [
+        1
+      ],
+      "status": "agree",
+      "unidic": [
+        1
+      ],
+      "word": "飲む"
+    },
+    "id": "mn-17-013",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "のみます",
+        "status": "rule",
+        "word": "飲みます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        1
+      ],
+      "kana": "はいる",
+      "kanjium": [
+        1
+      ],
+      "status": "agree",
+      "unidic": [
+        1
+      ],
+      "word": "入る"
+    },
+    "id": "mn-17-014",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "はいります",
+        "status": "rule",
+        "word": "入ります"
+      }
+    ]
+  },
+  {
+    "id": "mn-17-015",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "たいせつ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "大切"
+      }
+    ]
+  },
+  {
+    "id": "mn-17-016",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "だいじょうぶ",
+        "kanjium": [
+          3
+        ],
+        "status": "agree",
+        "unidic": [
+          3
+        ],
+        "word": "大丈夫"
+      }
+    ]
+  },
+  {
+    "id": "mn-17-017",
+    "items": [
+      {
+        "accents": [
+          0,
+          3
+        ],
+        "kana": "あぶない",
+        "kanjium": [
+          0,
+          3
+        ],
+        "status": "agree",
+        "unidic": [
+          0,
+          3
+        ],
+        "word": "危ない"
+      }
+    ]
+  },
+  {
+    "id": "mn-17-018",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "きんえん",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "禁煙"
+      }
+    ]
+  },
+  {
+    "id": "mn-17-019",
+    "items": [
+      {
+        "accents": [],
+        "kana": "ほけんしょう",
+        "status": "missing",
+        "word": "保険証"
+      }
+    ]
+  },
+  {
+    "id": "mn-17-020",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "ねつ",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "熱"
+      }
+    ]
+  },
+  {
+    "id": "mn-17-021",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "びょうき",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "病気"
+      }
+    ]
+  },
+  {
+    "id": "mn-17-022",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "くすり",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "薬"
+      }
+    ]
+  },
+  {
+    "id": "mn-17-023",
+    "items": [
+      {
+        "accents": [
+          2,
+          1
+        ],
+        "kana": "ふろ",
+        "kanjium": [
+          2,
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          2,
+          1
+        ],
+        "word": "風呂"
+      }
+    ]
+  },
+  {
+    "id": "mn-17-024",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "うわぎ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "上着"
+      }
+    ]
+  },
+  {
+    "id": "mn-17-025",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "したぎ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "下着"
+      }
+    ]
+  },
+  {
+    "id": "mn-17-026",
+    "items": [
+      {
+        "accents": [],
+        "kana": "２，３にち",
+        "status": "skipped",
+        "word": "２，３日"
+      }
+    ]
+  },
+  {
+    "id": "mn-17-027",
+    "items": [
+      {
+        "accents": [],
+        "kana": "２，３～",
+        "status": "skipped",
+        "word": "２，３～"
+      }
+    ]
+  },
+  {
+    "id": "mn-17-028",
+    "items": [
+      {
+        "accents": [],
+        "kana": "までに",
+        "status": "affix",
+        "word": "～までに"
+      }
+    ]
+  },
+  {
+    "id": "mn-17-029",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ですから",
+        "kanjium": [
+          1
+        ],
+        "status": "single",
+        "word": "ですから"
+      }
+    ]
+  }
+]

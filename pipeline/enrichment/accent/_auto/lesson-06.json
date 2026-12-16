@@ -1,0 +1,967 @@
+[
+  {
+    "dict_form": {
+      "accents": [
+        2
+      ],
+      "kana": "たべる",
+      "kanjium": [
+        2
+      ],
+      "status": "agree",
+      "unidic": [
+        2
+      ],
+      "word": "食べる"
+    },
+    "id": "mn-06-001",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "たべます",
+        "status": "rule",
+        "word": "食べます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        1
+      ],
+      "kana": "のむ",
+      "kanjium": [
+        1
+      ],
+      "status": "agree",
+      "unidic": [
+        1
+      ],
+      "word": "飲む"
+    },
+    "id": "mn-06-002",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "のみます",
+        "status": "rule",
+        "word": "飲みます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "すう",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "吸う"
+    },
+    "id": "mn-06-003",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "すいます",
+        "status": "rule",
+        "word": "吸います"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        1
+      ],
+      "kana": "みる",
+      "kanjium": [
+        1
+      ],
+      "status": "agree",
+      "unidic": [
+        1
+      ],
+      "word": "見る"
+    },
+    "id": "mn-06-004",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "みます",
+        "status": "rule",
+        "word": "見ます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "きく",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "聞く"
+    },
+    "id": "mn-06-005",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "ききます",
+        "status": "rule",
+        "word": "聞きます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        1
+      ],
+      "kana": "よむ",
+      "kanjium": [
+        1
+      ],
+      "status": "agree",
+      "unidic": [
+        1
+      ],
+      "word": "読む"
+    },
+    "id": "mn-06-006",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "よみます",
+        "status": "rule",
+        "word": "読みます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        1
+      ],
+      "kana": "かく",
+      "kanjium": [
+        1
+      ],
+      "status": "agree",
+      "unidic": [
+        1
+      ],
+      "word": "書く"
+    },
+    "id": "mn-06-007",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "かきます",
+        "status": "rule",
+        "word": "書きます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "かう",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "買う"
+    },
+    "id": "mn-06-008",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "かいます",
+        "status": "rule",
+        "word": "買います"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        1
+      ],
+      "kana": "とる",
+      "kanjium": [
+        1
+      ],
+      "status": "agree",
+      "unidic": [
+        1
+      ],
+      "word": "撮る"
+    },
+    "id": "mn-06-009",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "とります",
+        "status": "rule",
+        "word": "撮ります"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "candidates": [
+        "擦る[1]",
+        "為る[0]",
+        "剃る[1]"
+      ],
+      "kana": "する",
+      "status": "ambiguous",
+      "unidic": [
+        1,
+        0
+      ],
+      "word": "する"
+    },
+    "id": "mn-06-010",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "します",
+        "status": "rule",
+        "word": "します"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        1
+      ],
+      "kana": "あう",
+      "kanjium": [
+        1
+      ],
+      "status": "agree",
+      "unidic": [
+        1
+      ],
+      "word": "会う"
+    },
+    "id": "mn-06-011",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "あいます",
+        "status": "rule",
+        "word": "会います"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-012",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ごはん",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "ご飯"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-013",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "あさごはん",
+        "kanjium": [
+          3
+        ],
+        "status": "agree",
+        "unidic": [
+          3
+        ],
+        "word": "朝ごはん"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-014",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "ひるごはん",
+        "kanjium": [
+          3
+        ],
+        "status": "agree",
+        "unidic": [
+          3
+        ],
+        "word": "昼ごはん"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-015",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "ばんごはん",
+        "status": "single",
+        "unidic": [
+          3
+        ],
+        "word": "晩ごはん"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-016",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "パン",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "パン"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-017",
+    "items": [
+      {
+        "accents": [
+          0,
+          2
+        ],
+        "kana": "たまご",
+        "kanjium": [
+          2,
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0,
+          2
+        ],
+        "word": "卵"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-018",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "にく",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "肉"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-019",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "さかな",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "魚"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-020",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "やさい",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "野菜"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-021",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "くだもの",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "果物"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-022",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "みず",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "水"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-023",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "おちゃ",
+        "kanjium": [
+          0
+        ],
+        "status": "single",
+        "word": "お茶"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-024",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "こうちゃ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "紅茶"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-025",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "ぎゅうにゅう",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "牛乳"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-026",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ジュース",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "ジュース"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-027",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ビール",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "ビール"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-028",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "さけ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "酒"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-029",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "たばこ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "煙草"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-030",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "てがみ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "手紙"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-031",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "レポート",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "レポート"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-032",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "しゃしん",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "写真"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-033",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ビデオ",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "ビデオ"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-034",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "みせ",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "店"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-035",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "にわ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "庭"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-036",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "しゅくだい",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "宿題"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-037",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "テニス",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "テニス"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-038",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "サッカー",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "サッカー"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-039",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "はなみ",
+        "kanjium": [
+          3
+        ],
+        "status": "agree",
+        "unidic": [
+          3
+        ],
+        "word": "花見"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-040",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "なに",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          0,
+          1
+        ],
+        "word": "何"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-041",
+    "items": [
+      {
+        "accents": [],
+        "kana": "いっしょに",
+        "status": "missing",
+        "word": "一緒に"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-042",
+    "items": [
+      {
+        "accents": [
+          1,
+          0,
+          3
+        ],
+        "kana": "ちょっと",
+        "status": "single",
+        "unidic": [
+          1,
+          0,
+          3
+        ],
+        "word": "ちょっと"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-043",
+    "items": [
+      {
+        "accents": [],
+        "kana": "いつも",
+        "status": "missing",
+        "word": "いつも"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-044",
+    "items": [
+      {
+        "accents": [
+          2,
+          0
+        ],
+        "kana": "ときどき",
+        "kanjium": [
+          0,
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2,
+          0
+        ],
+        "word": "時々"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-045",
+    "items": [
+      {
+        "accents": [],
+        "kana": "それから",
+        "status": "missing",
+        "word": "それから"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-046",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ええ",
+        "kanjium": [
+          1,
+          2,
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "ええ"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-047",
+    "items": [
+      {
+        "accents": [],
+        "kana": "いいですね",
+        "status": "missing",
+        "word": "いいですね"
+      }
+    ]
+  },
+  {
+    "id": "mn-06-048",
+    "items": [
+      {
+        "accents": [],
+        "kana": "わかりました",
+        "status": "missing",
+        "word": "わかりました"
+      }
+    ]
+  }
+]

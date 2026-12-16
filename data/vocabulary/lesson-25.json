@@ -24,8 +24,32 @@
       ],
       "legacy_id": "lesson25_1",
       "lesson": 25,
-      "meaning_vi": "nghĩ, suy nghĩ",
+      "meaning_vi": "Nghĩ, suy nghĩ",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            3,
+            4
+          ],
+          "also": [],
+          "kana": "かんがえる",
+          "source": "unidic+kanjium",
+          "word": "考える"
+        },
+        "items": [
+          {
+            "accents": [
+              5
+            ],
+            "also": [],
+            "kana": "かんがえます",
+            "source": "rule",
+            "word": "考えます"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V2",
         "label": "Động từ nhóm 2"
@@ -42,7 +66,7 @@
       "senses": [
         {
           "context": null,
-          "text": "nghĩ, suy nghĩ"
+          "text": "Nghĩ, suy nghĩ"
         }
       ],
       "transitivity": null,
@@ -71,8 +95,32 @@
       ],
       "legacy_id": "lesson25_2",
       "lesson": 25,
-      "meaning_vi": "đến",
+      "meaning_vi": "Đến",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            1,
+            2
+          ],
+          "also": [],
+          "kana": "つく",
+          "source": "unidic+kanjium",
+          "word": "着く"
+        },
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "つきます",
+            "source": "rule",
+            "word": "着きます"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V1",
         "label": "Động từ nhóm 1"
@@ -89,7 +137,7 @@
       "senses": [
         {
           "context": null,
-          "text": "đến"
+          "text": "Đến"
         }
       ],
       "transitivity": null,
@@ -118,8 +166,31 @@
       ],
       "legacy_id": "lesson25_3",
       "lesson": 25,
-      "meaning_vi": "thêm [tuổi]",
+      "meaning_vi": "Thêm [tuổi]",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            1
+          ],
+          "also": [],
+          "kana": "とる",
+          "source": "unidic+kanjium",
+          "word": "取る"
+        },
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "とります",
+            "source": "rule",
+            "word": "取ります"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V1",
         "label": "Động từ nhóm 1"
@@ -139,7 +210,7 @@
       "senses": [
         {
           "context": "tuổi",
-          "text": "thêm"
+          "text": "Thêm"
         }
       ],
       "transitivity": null,
@@ -168,8 +239,31 @@
       ],
       "legacy_id": "lesson25_4",
       "lesson": 25,
-      "meaning_vi": "đủ",
+      "meaning_vi": "Đủ",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            0
+          ],
+          "also": [],
+          "kana": "たりる",
+          "source": "unidic+kanjium",
+          "word": "足りる"
+        },
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "たります",
+            "source": "rule",
+            "word": "足ります"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V2",
         "label": "Động từ nhóm 2"
@@ -186,7 +280,7 @@
       "senses": [
         {
           "context": null,
-          "text": "đủ"
+          "text": "Đủ"
         }
       ],
       "transitivity": null,
@@ -216,8 +310,23 @@
       ],
       "legacy_id": "lesson25_5",
       "lesson": 25,
-      "meaning_vi": "quê, nông thôn",
+      "meaning_vi": "Quê, nông thôn",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "いなか",
+            "source": "unidic+kanjium",
+            "word": "田舎"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -234,7 +343,7 @@
       "senses": [
         {
           "context": null,
-          "text": "quê, nông thôn"
+          "text": "Quê, nông thôn"
         }
       ],
       "transitivity": null,
@@ -261,8 +370,23 @@
       "kanji_refs": [],
       "legacy_id": "lesson25_6",
       "lesson": 25,
-      "meaning_vi": "cơ hội",
+      "meaning_vi": "Cơ hội",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "チャンス",
+            "source": "unidic+kanjium",
+            "word": "チャンス"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -279,7 +403,7 @@
       "senses": [
         {
           "context": null,
-          "text": "cơ hội"
+          "text": "Cơ hội"
         }
       ],
       "transitivity": null,
@@ -308,8 +432,23 @@
       ],
       "legacy_id": "lesson25_7",
       "lesson": 25,
-      "meaning_vi": "một trăm triệu",
+      "meaning_vi": "Một trăm triệu",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "おく",
+            "source": "unidic+kanjium",
+            "word": "億"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -326,7 +465,7 @@
       "senses": [
         {
           "context": null,
-          "text": "một trăm triệu"
+          "text": "Một trăm triệu"
         }
       ],
       "transitivity": null,
@@ -353,8 +492,23 @@
       "kanji_refs": [],
       "legacy_id": "lesson25_8",
       "lesson": 25,
-      "meaning_vi": "nếu [～ thì]",
+      "meaning_vi": "Nếu [～ thì]",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "もし",
+            "source": "unidic+kanjium",
+            "word": "もし"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -371,7 +525,7 @@
       "senses": [
         {
           "context": "～ thì",
-          "text": "nếu"
+          "text": "Nếu"
         }
       ],
       "transitivity": null,
@@ -401,8 +555,23 @@
       ],
       "legacy_id": "lesson25_9",
       "lesson": 25,
-      "meaning_vi": "nghĩa, ý nghĩa",
+      "meaning_vi": "Nghĩa, ý nghĩa",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "いみ",
+            "source": "unidic+kanjium",
+            "word": "意味"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -419,7 +588,7 @@
       "senses": [
         {
           "context": null,
-          "text": "nghĩa, ý nghĩa"
+          "text": "Nghĩa, ý nghĩa"
         }
       ],
       "transitivity": null,
@@ -427,5 +596,5 @@
     }
   ],
   "lesson": 25,
-  "schema_version": 4
+  "schema_version": 5
 }

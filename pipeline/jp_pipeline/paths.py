@@ -23,6 +23,8 @@ DICT_KANJIDIC = SRC_DICT / "kanjidic2" / "kanjidic2.xml.gz"
 DICT_UNIHAN = SRC_DICT / "unihan" / "Unihan.zip"
 DICT_JLPT = SRC_DICT / "jlpt"  # n1.csv … n5.csv — JLPT Waller (CC BY), kèm jmdict_seq (stephenmk/yomitan-jlpt-vocab)
 DICT_KANJIVG = SRC_DICT / "kanjivg"  # kanjivg-YYYYMMDD-main.zip (CC BY-SA 3.0) — lấy bản mới nhất
+DICT_UNIDIC = SRC_DICT / "unidic" / "unidic-lite-1.0.8.tar.gz"  # trọng âm, nguồn chính (BSD)
+DICT_KANJIUM = SRC_DICT / "kanjium" / "accents.txt"  # trọng âm, đối chiếu (CC BY-SA 4.0)
 DICT_INDEX = SRC_DICT / "_index"
 JMDICT_INDEX = DICT_INDEX / "jmdict-v3.json"  # v3: thêm JmEntry.common_reading (đổi cấu trúc → đổi tên để build lại cache)
 DICT_TESSDATA = SRC_DICT / "tessdata"  # jpn.traineddata (tessdata_best) cho OCR
@@ -48,6 +50,11 @@ ENRICH_TRANSLATION_PASSAGES = ENRICH_TRANSLATION / "passages"  # đoạn văn: n
 ENRICH_CONNECTIVES = ROOT / "pipeline" / "enrichment" / "connectives"
 # Game Cửa hàng 数え (plan/cua-hang-dem): món hàng (ID từ vựng + trợ số từ + mẫu 3D) + mẫu câu
 ENRICH_SHOP = ROOT / "pipeline" / "enrichment" / "game" / "shop-items.json"
+# Trọng âm (plan/trong-am): _auto/ do enrich-accent sinh; file ngoài _auto/ do người duyệt
+ENRICH_ACCENT = ROOT / "pipeline" / "enrichment" / "accent"
+ENRICH_ACCENT_AUTO = ENRICH_ACCENT / "_auto"
+ENRICH_ACCENT_OVERRIDES = ENRICH_ACCENT / "overrides.txt"
+ENRICH_AUDIO_ACCENT = ROOT / "pipeline" / "enrichment" / "audio" / "accent-auto.txt"  # accent-audio-check --write sinh
 ENRICH_VOCAB_AUTO = ENRICH_VOCAB / "_auto"
 ENRICH_VOCAB_DECISIONS = ENRICH_VOCAB / "_decisions"  # áp theo thứ tự tên file: 01-, 02-…
 
@@ -69,6 +76,7 @@ OUT_COUNTERS = DATA / "counters.json"
 OUT_CONJUGATION = DATA / "conjugation.json"
 OUT_TRANSLATION = DATA / "translation.json"
 OUT_CONNECTIVES = DATA / "connectives.json"
+OUT_PITCH_PAIRS = DATA / "pitch-pairs.json"  # từ cùng kana khác trọng âm (plan/trong-am Q5)
 OUT_SHOP = DATA / "game" / "shop.json"
 # Audio TTS từ vựng (plan/audio-tu-vung): vocab/<id>.mp3 + manifest.json — commit (ngoại lệ *.mp3 trong .gitignore)
 OUT_AUDIO = DATA / "audio"

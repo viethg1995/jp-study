@@ -1,5 +1,6 @@
 ---
 // Nút "↑ Lên đầu" dùng chung mọi trang (nằm trong CornerDock, gắn ở Base): hiện khi đã cuộn quá 600px, bấm → cuộn mượt lên đầu.
+// Điện thoại (< 40rem): nút tròn chỉ có "↑", cùng cỡ nút "⋯" để ít che nội dung.
 ---
 
 <button
@@ -8,10 +9,27 @@
   hidden
   aria-label="Lên đầu trang"
   title="Lên đầu trang"
-  class="pointer-events-auto rounded-full border border-line bg-surface px-3.5 py-2 text-sm font-medium text-primary shadow-md transition-colors hover:bg-primary-soft"
+  class="back-to-top pointer-events-auto rounded-full border border-line bg-surface px-3.5 py-2 text-sm font-medium text-primary shadow-md transition-colors hover:bg-primary-soft"
 >
-  ↑ Lên đầu
+  <span aria-hidden="true">↑</span><span class="back-to-top-text"> Lên đầu</span>
 </button>
+
+<style>
+  @media (max-width: 39.99rem) {
+    .back-to-top:not([hidden]) {
+      display: grid;
+      place-items: center;
+      width: 2.75rem;
+      height: 2.75rem;
+      padding: 0;
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+    .back-to-top-text {
+      display: none;
+    }
+  }
+</style>
 
 <script>
   const btn = document.querySelector<HTMLButtonElement>("[data-back-to-top]");

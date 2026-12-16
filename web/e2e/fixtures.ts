@@ -30,6 +30,12 @@ export async function openDisplayOptions(page: Page): Promise<void> {
   if ((await btn.isVisible()) && !(await page.locator("#toggle-display-opts").isChecked())) await btn.click();
 }
 
+/** Cụm nút nổi góc phải dưới: điện thoại gộp sau nút "⋯" → mở ra trước khi bấm Aa / Liên hệ / Mời cà phê. PC: không làm gì. */
+export async function openDock(page: Page): Promise<void> {
+  const btn = page.locator("[data-dock-toggle]");
+  if ((await btn.isVisible()) && (await btn.getAttribute("aria-expanded")) !== "true") await btn.click();
+}
+
 /** Màu thật (rgb) của một token CSS, vd "--color-success". */
 export async function tokenColor(page: Page, token: string, prop: "color" | "backgroundColor" = "color"): Promise<string> {
   return page.evaluate(

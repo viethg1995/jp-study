@@ -18,20 +18,45 @@ async function touch(page: Page, type: "touchstart" | "touchmove" | "touchend", 
   );
 }
 
-/** Giả lập kéo trên thẻ đang xem. fast: hất nhanh (không dừng); mặc định kéo chậm, dừng tay rồi mới thả. */
-async function drag(page: Page, dx: number, dy = 0, opts: { fast?: boolean; release?: boolean } = {}): Promise<void> {
+/**
+ * Hất nhanh: phát cả cú vuốt trong một lượt, ghi sẵn mốc thời gian 16ms/bước (~1,9 px/ms với 90px).
+ * Gọi touch() từng bước thì mỗi bước là một lượt qua lại với trình duyệt: máy bận > 60ms/bước → tốc độ < FLICK
+ * (card-deck.ts), trang coi là kéo chưa đủ và trả về thẻ cũ → test lúc đạt lúc lỗi.
+ */
+async function flick(page: Page, dx: number): Promise<void> {
+  const box = await page.locator(current).boundingBox();
+  if (!box) throw new Error("không thấy thẻ đang xem");
+  await page.locator(".word-list").evaluate(
+    (el, [x, y, dist]) => {
+      const t0 = performance.now();
+      const fire = (type: string, i: number, cx: number): void => {
+        const pt = new Touch({ identifier: 1, target: el, clientX: cx, clientY: y });
+        const e = new TouchEvent(type, { bubbles: true, cancelable: true, touches: type === "touchend" ? [] : [pt], changedTouches: [pt] });
+        Object.defineProperty(e, "timeStamp", { value: t0 + i * 16 });
+        el.dispatchEvent(e);
+      };
+      fire("touchstart", 0, x);
+      for (let i = 1; i <= 3; i++) fire("touchmove", i, x + (dist * i) / 3);
+      fire("touchend", 4, x + dist);
+    },
+    [box.x + box.width / 2, box.y + box.height / 2, dx] as const,
+  );
+}
+
+/** Giả lập kéo trên thẻ đang xem. Kéo chậm, dừng tay rồi mới thả (không tính là hất). */
+async function drag(page: Page, dx: number, dy = 0, opts: { release?: boolean } = {}): Promise<void> {
   const box = await page.locator(current).boundingBox();
   if (!box) throw new Error("không thấy thẻ đang xem");
   const x = box.x + box.width / 2;
   const y = box.y + box.height / 2;
   await touch(page, "touchstart", x, y);
-  const n = opts.fast ? 3 : 6;
+  const n = 6;
   for (let i = 1; i <= n; i++) {
     await touch(page, "touchmove", x + (dx * i) / n, y + (dy * i) / n);
-    if (!opts.fast) await page.waitForTimeout(30);
+    await page.waitForTimeout(30);
   }
   if (opts.release === false) return;
-  if (!opts.fast) await page.waitForTimeout(150);
+  await page.waitForTimeout(150);
   await touch(page, "touchend", x + dx, y + dy);
 }
 
@@ -107,9 +132,10 @@ test("mobile: kéo theo tay — ≥ 1/3 thẻ thì chuyển, chưa đủ thì gi
 
   // Hất nhanh dù chưa tới 1/3 → vẫn chuyển
   expect(90).toBeLessThan(w / 3);
-  await drag(page, -90, 0, { fast: true });
+  await flick(page, -90);
+  await expect(ghost).toHaveCount(0); // chờ xong hiệu ứng: lúc đang kéo, thẻ xem trước cũng mang .is-current
   await expect(page.locator(current)).toHaveAttribute("id", "mn-01-001");
-  await expect(ghost).toHaveCount(0);
+  await expect(page).toHaveURL(/#mn-01-001$/);
 
   // Kéo chủ yếu theo chiều dọc → không tạo bản sao, không đổi thẻ
   await drag(page, -40, 160);

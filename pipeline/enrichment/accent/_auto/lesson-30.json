@@ -1,0 +1,728 @@
+[
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "はる",
+      "status": "single",
+      "unidic": [
+        0
+      ],
+      "word": "はる"
+    },
+    "id": "mn-30-001",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "はります",
+        "status": "rule",
+        "word": "張ります"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        2
+      ],
+      "kana": "かける",
+      "kanjium": [
+        2
+      ],
+      "status": "agree",
+      "unidic": [
+        2
+      ],
+      "word": "掛ける"
+    },
+    "id": "mn-30-002",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "かけます",
+        "status": "rule",
+        "word": "掛けます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "かざる",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "飾る"
+    },
+    "id": "mn-30-003",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "かざります",
+        "status": "rule",
+        "word": "飾ります"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "ならべる",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "並べる"
+    },
+    "id": "mn-30-004",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "ならべます",
+        "status": "rule",
+        "word": "並べます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "うえる",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "植える"
+    },
+    "id": "mn-30-005",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "うえます",
+        "status": "rule",
+        "word": "植えます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        2
+      ],
+      "kana": "もどす",
+      "kanjium": [
+        2
+      ],
+      "status": "agree",
+      "unidic": [
+        2
+      ],
+      "word": "戻す"
+    },
+    "id": "mn-30-006",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "もどします",
+        "status": "rule",
+        "word": "戻します"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "まとめる",
+      "status": "single",
+      "unidic": [
+        0
+      ],
+      "word": "まとめる"
+    },
+    "id": "mn-30-007",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "まとめます",
+        "status": "rule",
+        "word": "纏めます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "しまう",
+      "status": "single",
+      "unidic": [
+        0
+      ],
+      "word": "しまう"
+    },
+    "id": "mn-30-008",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "しまいます",
+        "status": "rule",
+        "word": "仕舞います"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "きめる",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "決める"
+    },
+    "id": "mn-30-009",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "きめます",
+        "status": "rule",
+        "word": "決めます"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "よしゅうする",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "予習する"
+    },
+    "id": "mn-30-010",
+    "items": [
+      {
+        "accents": [
+          5
+        ],
+        "kana": "よしゅうします",
+        "status": "rule",
+        "word": "予習します"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [
+        0
+      ],
+      "kana": "ふくしゅうする",
+      "kanjium": [
+        0
+      ],
+      "status": "agree",
+      "unidic": [
+        0
+      ],
+      "word": "復習する"
+    },
+    "id": "mn-30-011",
+    "items": [
+      {
+        "accents": [
+          6
+        ],
+        "kana": "ふくしゅうします",
+        "status": "rule",
+        "word": "復習します"
+      }
+    ]
+  },
+  {
+    "dict_form": {
+      "accents": [],
+      "kana": "そのままにする",
+      "status": "missing",
+      "word": "そのままにする"
+    },
+    "id": "mn-30-012",
+    "items": [
+      {
+        "accents": [],
+        "kana": "そのままにします",
+        "status": "missing",
+        "word": "そのままにします"
+      }
+    ]
+  },
+  {
+    "id": "mn-30-013",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "じゅぎょう",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "授業"
+      }
+    ]
+  },
+  {
+    "id": "mn-30-014",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "こうぎ",
+        "kanjium": [
+          3
+        ],
+        "status": "agree",
+        "unidic": [
+          3
+        ],
+        "word": "講義"
+      }
+    ]
+  },
+  {
+    "id": "mn-30-015",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "ミーティング",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "ミーティング"
+      }
+    ]
+  },
+  {
+    "id": "mn-30-016",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "よてい",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "予定"
+      }
+    ]
+  },
+  {
+    "id": "mn-30-017",
+    "items": [
+      {
+        "accents": [],
+        "kana": "おしらせ",
+        "status": "missing",
+        "word": "お知らせ"
+      }
+    ]
+  },
+  {
+    "id": "mn-30-018",
+    "items": [
+      {
+        "accents": [
+          4
+        ],
+        "kana": "ガイドブック",
+        "kanjium": [
+          4
+        ],
+        "status": "agree",
+        "unidic": [
+          4
+        ],
+        "word": "ガイドブック"
+      }
+    ]
+  },
+  {
+    "id": "mn-30-019",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "カレンダー",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "カレンダー"
+      }
+    ]
+  },
+  {
+    "id": "mn-30-020",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "ポスター",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "ポスター"
+      }
+    ]
+  },
+  {
+    "id": "mn-30-021",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "よていひょう",
+        "kanjium": [
+          0
+        ],
+        "status": "single",
+        "word": "予定表"
+      }
+    ]
+  },
+  {
+    "id": "mn-30-022",
+    "items": [
+      {
+        "accents": [
+          3,
+          0,
+          2
+        ],
+        "kana": "ごみばこ",
+        "kanjium": [
+          0,
+          2,
+          3
+        ],
+        "status": "agree",
+        "unidic": [
+          3,
+          0,
+          2
+        ],
+        "word": "ごみ箱"
+      }
+    ]
+  },
+  {
+    "id": "mn-30-023",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "にんぎょう",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "人形"
+      }
+    ]
+  },
+  {
+    "id": "mn-30-024",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "かびん",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "花瓶"
+      }
+    ]
+  },
+  {
+    "id": "mn-30-025",
+    "items": [
+      {
+        "accents": [
+          3
+        ],
+        "kana": "かがみ",
+        "kanjium": [
+          3
+        ],
+        "status": "agree",
+        "unidic": [
+          3
+        ],
+        "word": "鏡"
+      }
+    ]
+  },
+  {
+    "id": "mn-30-026",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "ひきだし",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "引き出し"
+      }
+    ]
+  },
+  {
+    "id": "mn-30-027",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "げんかん",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "玄関"
+      }
+    ]
+  },
+  {
+    "id": "mn-30-028",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "ろうか",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "廊下"
+      }
+    ]
+  },
+  {
+    "id": "mn-30-029",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "かべ",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "壁"
+      }
+    ]
+  },
+  {
+    "id": "mn-30-030",
+    "items": [
+      {
+        "accents": [
+          2
+        ],
+        "kana": "いけ",
+        "kanjium": [
+          2
+        ],
+        "status": "agree",
+        "unidic": [
+          2
+        ],
+        "word": "池"
+      }
+    ]
+  },
+  {
+    "id": "mn-30-031",
+    "items": [
+      {
+        "accents": [],
+        "kana": "もとのところ",
+        "status": "missing",
+        "word": "元の所"
+      }
+    ]
+  },
+  {
+    "id": "mn-30-032",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "まわり",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "周り"
+      }
+    ]
+  },
+  {
+    "id": "mn-30-033",
+    "items": [
+      {
+        "accents": [
+          0
+        ],
+        "kana": "まんなか",
+        "kanjium": [
+          0
+        ],
+        "status": "agree",
+        "unidic": [
+          0
+        ],
+        "word": "真ん中"
+      }
+    ]
+  },
+  {
+    "id": "mn-30-034",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "すみ",
+        "kanjium": [
+          1
+        ],
+        "status": "agree",
+        "unidic": [
+          1
+        ],
+        "word": "隅"
+      }
+    ]
+  },
+  {
+    "id": "mn-30-035",
+    "items": [
+      {
+        "accents": [
+          1
+        ],
+        "kana": "まだ",
+        "status": "single",
+        "unidic": [
+          1
+        ],
+        "word": "まだ"
+      }
+    ]
+  }
+]

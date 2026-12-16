@@ -24,8 +24,31 @@
       ],
       "legacy_id": "lesson4_1",
       "lesson": 4,
-      "meaning_vi": "dậy, thức dậy",
+      "meaning_vi": "Dậy, thức dậy",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            2
+          ],
+          "also": [],
+          "kana": "おきる",
+          "source": "unidic+kanjium",
+          "word": "起きる"
+        },
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "おきます",
+            "source": "rule",
+            "word": "起きます"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V2",
         "label": "Động từ nhóm 2"
@@ -44,7 +67,7 @@
       "senses": [
         {
           "context": null,
-          "text": "dậy, thức dậy"
+          "text": "Dậy, thức dậy"
         }
       ],
       "transitivity": null,
@@ -73,8 +96,31 @@
       ],
       "legacy_id": "lesson4_2",
       "lesson": 4,
-      "meaning_vi": "ngủ, đi ngủ",
+      "meaning_vi": "Ngủ, đi ngủ",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            0
+          ],
+          "also": [],
+          "kana": "ねる",
+          "source": "unidic+kanjium",
+          "word": "寝る"
+        },
+        "items": [
+          {
+            "accents": [
+              2
+            ],
+            "also": [],
+            "kana": "ねます",
+            "source": "rule",
+            "word": "寝ます"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V2",
         "label": "Động từ nhóm 2"
@@ -91,7 +137,7 @@
       "senses": [
         {
           "context": null,
-          "text": "ngủ, đi ngủ"
+          "text": "Ngủ, đi ngủ"
         }
       ],
       "transitivity": null,
@@ -120,8 +166,31 @@
       ],
       "legacy_id": "lesson4_3",
       "lesson": 4,
-      "meaning_vi": "làm việc",
+      "meaning_vi": "Làm việc",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            0
+          ],
+          "also": [],
+          "kana": "はたらく",
+          "source": "unidic+kanjium",
+          "word": "働く"
+        },
+        "items": [
+          {
+            "accents": [
+              5
+            ],
+            "also": [],
+            "kana": "はたらきます",
+            "source": "rule",
+            "word": "働きます"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V1",
         "label": "Động từ nhóm 1"
@@ -138,7 +207,7 @@
       "senses": [
         {
           "context": null,
-          "text": "làm việc"
+          "text": "Làm việc"
         }
       ],
       "transitivity": null,
@@ -167,8 +236,31 @@
       ],
       "legacy_id": "lesson4_4",
       "lesson": 4,
-      "meaning_vi": "nghỉ, nghỉ ngơi",
+      "meaning_vi": "Nghỉ, nghỉ ngơi",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            2
+          ],
+          "also": [],
+          "kana": "やすむ",
+          "source": "unidic+kanjium",
+          "word": "休む"
+        },
+        "items": [
+          {
+            "accents": [
+              4
+            ],
+            "also": [],
+            "kana": "やすみます",
+            "source": "rule",
+            "word": "休みます"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V1",
         "label": "Động từ nhóm 1"
@@ -187,7 +279,7 @@
       "senses": [
         {
           "context": null,
-          "text": "nghỉ, nghỉ ngơi"
+          "text": "Nghỉ, nghỉ ngơi"
         }
       ],
       "transitivity": null,
@@ -217,8 +309,31 @@
       ],
       "legacy_id": "lesson4_5",
       "lesson": 4,
-      "meaning_vi": "học",
+      "meaning_vi": "Học",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            0
+          ],
+          "also": [],
+          "kana": "べんきょうする",
+          "source": "unidic+kanjium",
+          "word": "勉強する"
+        },
+        "items": [
+          {
+            "accents": [
+              6
+            ],
+            "also": [],
+            "kana": "べんきょうします",
+            "source": "rule",
+            "word": "勉強します"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V3",
         "label": "Động từ nhóm 3"
@@ -235,7 +350,7 @@
       "senses": [
         {
           "context": null,
-          "text": "học"
+          "text": "Học"
         }
       ],
       "transitivity": null,
@@ -264,8 +379,31 @@
       ],
       "legacy_id": "lesson4_6",
       "lesson": 4,
-      "meaning_vi": "hết, kết thúc, xong",
+      "meaning_vi": "Hết, kết thúc, xong",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            0
+          ],
+          "also": [],
+          "kana": "おわる",
+          "source": "unidic+kanjium",
+          "word": "終わる"
+        },
+        "items": [
+          {
+            "accents": [
+              4
+            ],
+            "also": [],
+            "kana": "おわります",
+            "source": "rule",
+            "word": "終わります"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V1",
         "label": "Động từ nhóm 1"
@@ -282,7 +420,7 @@
       "senses": [
         {
           "context": null,
-          "text": "hết, kết thúc, xong"
+          "text": "Hết, kết thúc, xong"
         }
       ],
       "transitivity": null,
@@ -309,8 +447,23 @@
       "kanji_refs": [],
       "legacy_id": "lesson4_7",
       "lesson": 4,
-      "meaning_vi": "bách hóa",
+      "meaning_vi": "Bách hóa",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              2
+            ],
+            "also": [],
+            "kana": "デパート",
+            "source": "unidic+kanjium",
+            "word": "デパート"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -327,7 +480,7 @@
       "senses": [
         {
           "context": null,
-          "text": "bách hóa"
+          "text": "Bách hóa"
         }
       ],
       "transitivity": null,
@@ -357,8 +510,23 @@
       ],
       "legacy_id": "lesson4_8",
       "lesson": 4,
-      "meaning_vi": "ngân hàng",
+      "meaning_vi": "Ngân hàng",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "ぎんこう",
+            "source": "unidic+kanjium",
+            "word": "銀行"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -375,7 +543,7 @@
       "senses": [
         {
           "context": null,
-          "text": "ngân hàng"
+          "text": "Ngân hàng"
         }
       ],
       "transitivity": null,
@@ -406,8 +574,23 @@
       ],
       "legacy_id": "lesson4_9",
       "lesson": 4,
-      "meaning_vi": "bưu điện",
+      "meaning_vi": "Bưu điện",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "ゆうびんきょく",
+            "source": "kanjium",
+            "word": "郵便局"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -424,7 +607,7 @@
       "senses": [
         {
           "context": null,
-          "text": "bưu điện"
+          "text": "Bưu điện"
         }
       ],
       "transitivity": null,
@@ -455,8 +638,23 @@
       ],
       "legacy_id": "lesson4_10",
       "lesson": 4,
-      "meaning_vi": "thư viện",
+      "meaning_vi": "Thư viện",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              2
+            ],
+            "also": [],
+            "kana": "としょかん",
+            "source": "kanjium",
+            "word": "図書館"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -473,7 +671,7 @@
       "senses": [
         {
           "context": null,
-          "text": "thư viện"
+          "text": "Thư viện"
         }
       ],
       "transitivity": null,
@@ -504,8 +702,23 @@
       ],
       "legacy_id": "lesson4_11",
       "lesson": 4,
-      "meaning_vi": "bảo tàng mỹ thuật",
+      "meaning_vi": "Bảo tàng mỹ thuật",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "びじゅつかん",
+            "source": "kanjium",
+            "word": "美術館"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -522,7 +735,7 @@
       "senses": [
         {
           "context": null,
-          "text": "bảo tàng mỹ thuật"
+          "text": "Bảo tàng mỹ thuật"
         }
       ],
       "transitivity": null,
@@ -551,8 +764,23 @@
       ],
       "legacy_id": "lesson4_12",
       "lesson": 4,
-      "meaning_vi": "bây giờ",
+      "meaning_vi": "Bây giờ",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "いま",
+            "source": "unidic+kanjium",
+            "word": "今"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -569,7 +797,7 @@
       "senses": [
         {
           "context": null,
-          "text": "bây giờ"
+          "text": "Bây giờ"
         }
       ],
       "transitivity": null,
@@ -600,6 +828,7 @@
       "lesson": 4,
       "meaning_vi": "～giờ",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "Cnt",
         "label": "Lượng từ"
@@ -647,6 +876,7 @@
       "lesson": 4,
       "meaning_vi": "～ phút",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "Cnt",
         "label": "Lượng từ"
@@ -692,8 +922,23 @@
       ],
       "legacy_id": "lesson4_15",
       "lesson": 4,
-      "meaning_vi": "rưỡi, nửa",
+      "meaning_vi": "Rưỡi, nửa",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "はん",
+            "source": "unidic+kanjium",
+            "word": "半"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -710,7 +955,7 @@
       "senses": [
         {
           "context": null,
-          "text": "rưỡi, nửa"
+          "text": "Rưỡi, nửa"
         }
       ],
       "transitivity": null,
@@ -740,8 +985,23 @@
       ],
       "legacy_id": "lesson4_16",
       "lesson": 4,
-      "meaning_vi": "mấy giờ",
+      "meaning_vi": "Mấy giờ",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "なんじ",
+            "source": "kanjium",
+            "word": "何時"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "QW",
         "label": "Nghi vấn từ"
@@ -758,7 +1018,7 @@
       "senses": [
         {
           "context": null,
-          "text": "mấy giờ"
+          "text": "Mấy giờ"
         }
       ],
       "transitivity": null,
@@ -788,8 +1048,23 @@
       ],
       "legacy_id": "lesson4_17",
       "lesson": 4,
-      "meaning_vi": "mấy phút",
+      "meaning_vi": "Mấy phút",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "なんぷん",
+            "source": "kanjium",
+            "word": "何分"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "QW",
         "label": "Nghi vấn từ"
@@ -806,7 +1081,7 @@
       "senses": [
         {
           "context": null,
-          "text": "mấy phút"
+          "text": "Mấy phút"
         }
       ],
       "transitivity": null,
@@ -836,8 +1111,23 @@
       ],
       "legacy_id": "lesson4_18",
       "lesson": 4,
-      "meaning_vi": "sáng, trước 12 giờ trưa",
+      "meaning_vi": "Sáng, trước 12 giờ trưa",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "ごぜん",
+            "source": "unidic+kanjium",
+            "word": "午前"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -854,7 +1144,7 @@
       "senses": [
         {
           "context": null,
-          "text": "sáng, trước 12 giờ trưa"
+          "text": "Sáng, trước 12 giờ trưa"
         }
       ],
       "transitivity": null,
@@ -884,8 +1174,23 @@
       ],
       "legacy_id": "lesson4_19",
       "lesson": 4,
-      "meaning_vi": "chiều, sau 12 giờ trưa",
+      "meaning_vi": "Chiều, sau 12 giờ trưa",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "ごご",
+            "source": "unidic+kanjium",
+            "word": "午後"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -902,7 +1207,7 @@
       "senses": [
         {
           "context": null,
-          "text": "chiều, sau 12 giờ trưa"
+          "text": "Chiều, sau 12 giờ trưa"
         }
       ],
       "transitivity": null,
@@ -931,8 +1236,23 @@
       ],
       "legacy_id": "lesson4_20",
       "lesson": 4,
-      "meaning_vi": "buổi sáng, sáng",
+      "meaning_vi": "Buổi sáng, sáng",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "あさ",
+            "source": "unidic+kanjium",
+            "word": "朝"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -949,7 +1269,7 @@
       "senses": [
         {
           "context": null,
-          "text": "buổi sáng, sáng"
+          "text": "Buổi sáng, sáng"
         }
       ],
       "transitivity": null,
@@ -978,8 +1298,23 @@
       ],
       "legacy_id": "lesson4_21",
       "lesson": 4,
-      "meaning_vi": "buổi trưa, trưa",
+      "meaning_vi": "Buổi trưa, trưa",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              2
+            ],
+            "also": [],
+            "kana": "ひる",
+            "source": "unidic+kanjium",
+            "word": "昼"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -996,7 +1331,7 @@
       "senses": [
         {
           "context": null,
-          "text": "buổi trưa, trưa"
+          "text": "Buổi trưa, trưa"
         }
       ],
       "transitivity": null,
@@ -1025,8 +1360,23 @@
       ],
       "legacy_id": "lesson4_22",
       "lesson": 4,
-      "meaning_vi": "buổi tối, tối",
+      "meaning_vi": "Buổi tối, tối",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "ばん",
+            "source": "unidic+kanjium",
+            "word": "晩"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1043,7 +1393,7 @@
       "senses": [
         {
           "context": null,
-          "text": "buổi tối, tối"
+          "text": "Buổi tối, tối"
         }
       ],
       "transitivity": null,
@@ -1074,8 +1424,25 @@
       ],
       "legacy_id": "lesson4_23",
       "lesson": 4,
-      "meaning_vi": "hôm kia",
+      "meaning_vi": "Hôm kia",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [
+              0
+            ],
+            "kana": "おととい",
+            "source": "unidic+kanjium",
+            "word": "一昨日"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1092,7 +1459,7 @@
       "senses": [
         {
           "context": null,
-          "text": "hôm kia"
+          "text": "Hôm kia"
         }
       ],
       "transitivity": null,
@@ -1122,8 +1489,25 @@
       ],
       "legacy_id": "lesson4_24",
       "lesson": 4,
-      "meaning_vi": "hôm qua",
+      "meaning_vi": "Hôm qua",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              2
+            ],
+            "also": [
+              0
+            ],
+            "kana": "きのう",
+            "source": "unidic+kanjium",
+            "word": "昨日"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1140,7 +1524,7 @@
       "senses": [
         {
           "context": null,
-          "text": "hôm qua"
+          "text": "Hôm qua"
         }
       ],
       "transitivity": null,
@@ -1170,8 +1554,23 @@
       ],
       "legacy_id": "lesson4_25",
       "lesson": 4,
-      "meaning_vi": "hôm nay",
+      "meaning_vi": "Hôm nay",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "きょう",
+            "source": "unidic+kanjium",
+            "word": "今日"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1188,7 +1587,7 @@
       "senses": [
         {
           "context": null,
-          "text": "hôm nay"
+          "text": "Hôm nay"
         }
       ],
       "transitivity": null,
@@ -1218,8 +1617,25 @@
       ],
       "legacy_id": "lesson4_26",
       "lesson": 4,
-      "meaning_vi": "ngày mai",
+      "meaning_vi": "Ngày mai",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [
+              0
+            ],
+            "kana": "あした",
+            "source": "unidic+kanjium",
+            "word": "明日"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1236,7 +1652,7 @@
       "senses": [
         {
           "context": null,
-          "text": "ngày mai"
+          "text": "Ngày mai"
         }
       ],
       "transitivity": null,
@@ -1267,8 +1683,23 @@
       ],
       "legacy_id": "lesson4_27",
       "lesson": 4,
-      "meaning_vi": "ngày kia",
+      "meaning_vi": "Ngày kia",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              2
+            ],
+            "also": [],
+            "kana": "あさって",
+            "source": "kanjium",
+            "word": "明後日"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1285,7 +1716,7 @@
       "senses": [
         {
           "context": null,
-          "text": "ngày kia"
+          "text": "Ngày kia"
         }
       ],
       "transitivity": null,
@@ -1315,8 +1746,23 @@
       ],
       "legacy_id": "lesson4_28",
       "lesson": 4,
-      "meaning_vi": "sáng nay",
+      "meaning_vi": "Sáng nay",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "けさ",
+            "source": "unidic+kanjium",
+            "word": "今朝"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1333,7 +1779,7 @@
       "senses": [
         {
           "context": null,
-          "text": "sáng nay"
+          "text": "Sáng nay"
         }
       ],
       "transitivity": null,
@@ -1363,8 +1809,23 @@
       ],
       "legacy_id": "lesson4_29",
       "lesson": 4,
-      "meaning_vi": "tối nay",
+      "meaning_vi": "Tối nay",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "こんばん",
+            "source": "unidic+kanjium",
+            "word": "今晩"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1381,7 +1842,7 @@
       "senses": [
         {
           "context": null,
-          "text": "tối nay"
+          "text": "Tối nay"
         }
       ],
       "transitivity": null,
@@ -1410,8 +1871,23 @@
       ],
       "legacy_id": "lesson4_30",
       "lesson": 4,
-      "meaning_vi": "nghỉ, nghỉ phép, ngày nghỉ",
+      "meaning_vi": "Nghỉ, nghỉ phép, ngày nghỉ",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "やすみ",
+            "source": "unidic+kanjium",
+            "word": "休み"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1428,7 +1904,7 @@
       "senses": [
         {
           "context": null,
-          "text": "nghỉ, nghỉ phép, ngày nghỉ"
+          "text": "Nghỉ, nghỉ phép, ngày nghỉ"
         }
       ],
       "transitivity": null,
@@ -1458,8 +1934,23 @@
       ],
       "legacy_id": "lesson4_31",
       "lesson": 4,
-      "meaning_vi": "nghỉ trưa",
+      "meaning_vi": "Nghỉ trưa",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "ひるやすみ",
+            "source": "unidic+kanjium",
+            "word": "昼休み"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1476,7 +1967,7 @@
       "senses": [
         {
           "context": null,
-          "text": "nghỉ trưa"
+          "text": "Nghỉ trưa"
         }
       ],
       "transitivity": null,
@@ -1506,8 +1997,23 @@
       ],
       "legacy_id": "lesson4_32",
       "lesson": 4,
-      "meaning_vi": "thi, kỳ thi, kiểm tra",
+      "meaning_vi": "Thi, kỳ thi, kiểm tra",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              2
+            ],
+            "also": [],
+            "kana": "しけん",
+            "source": "unidic+kanjium",
+            "word": "試験"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1524,7 +2030,7 @@
       "senses": [
         {
           "context": null,
-          "text": "thi, kỳ thi, kiểm tra"
+          "text": "Thi, kỳ thi, kiểm tra"
         }
       ],
       "transitivity": null,
@@ -1554,8 +2060,24 @@
       ],
       "legacy_id": "lesson4_33",
       "lesson": 4,
-      "meaning_vi": "cuộc họp, hội nghị (～を します： tổ chức cuộc họp, hội nghị)",
+      "meaning_vi": "Cuộc họp, hội nghị (～を します： tổ chức cuộc họp, hội nghị)",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1,
+              3
+            ],
+            "also": [],
+            "kana": "かいぎ",
+            "source": "unidic+kanjium",
+            "word": "会議"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1572,7 +2094,7 @@
       "senses": [
         {
           "context": null,
-          "text": "cuộc họp, hội nghị (～を します： tổ chức cuộc họp, hội nghị)"
+          "text": "Cuộc họp, hội nghị (～を します： tổ chức cuộc họp, hội nghị)"
         }
       ],
       "transitivity": null,
@@ -1602,8 +2124,24 @@
       ],
       "legacy_id": "lesson4_34",
       "lesson": 4,
-      "meaning_vi": "phim, điện ảnh",
+      "meaning_vi": "Phim, điện ảnh",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0,
+              1
+            ],
+            "also": [],
+            "kana": "えいが",
+            "source": "unidic+kanjium",
+            "word": "映画"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1620,7 +2158,7 @@
       "senses": [
         {
           "context": null,
-          "text": "phim, điện ảnh"
+          "text": "Phim, điện ảnh"
         }
       ],
       "transitivity": null,
@@ -1650,8 +2188,24 @@
       ],
       "legacy_id": "lesson4_35",
       "lesson": 4,
-      "meaning_vi": "hàng sáng, mỗi sáng",
+      "meaning_vi": "Hàng sáng, mỗi sáng",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0,
+              1
+            ],
+            "also": [],
+            "kana": "まいあさ",
+            "source": "unidic+kanjium",
+            "word": "毎朝"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1668,7 +2222,7 @@
       "senses": [
         {
           "context": null,
-          "text": "hàng sáng, mỗi sáng"
+          "text": "Hàng sáng, mỗi sáng"
         }
       ],
       "transitivity": null,
@@ -1698,8 +2252,24 @@
       ],
       "legacy_id": "lesson4_36",
       "lesson": 4,
-      "meaning_vi": "hàng tối, mỗi tối",
+      "meaning_vi": "Hàng tối, mỗi tối",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0,
+              1
+            ],
+            "also": [],
+            "kana": "まいばん",
+            "source": "unidic+kanjium",
+            "word": "毎晩"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1716,7 +2286,7 @@
       "senses": [
         {
           "context": null,
-          "text": "hàng tối, mỗi tối"
+          "text": "Hàng tối, mỗi tối"
         }
       ],
       "transitivity": null,
@@ -1746,8 +2316,25 @@
       ],
       "legacy_id": "lesson4_37",
       "lesson": 4,
-      "meaning_vi": "hàng ngày, mỗi ngày",
+      "meaning_vi": "Hàng ngày, mỗi ngày",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [
+              0
+            ],
+            "kana": "まいにち",
+            "source": "unidic+kanjium",
+            "word": "毎日"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1764,7 +2351,7 @@
       "senses": [
         {
           "context": null,
-          "text": "hàng ngày, mỗi ngày"
+          "text": "Hàng ngày, mỗi ngày"
         }
       ],
       "transitivity": null,
@@ -1795,8 +2382,23 @@
       ],
       "legacy_id": "lesson4_38",
       "lesson": 4,
-      "meaning_vi": "thứ hai",
+      "meaning_vi": "Thứ hai",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "げつようび",
+            "source": "kanjium",
+            "word": "月曜日"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1813,7 +2415,7 @@
       "senses": [
         {
           "context": null,
-          "text": "thứ hai"
+          "text": "Thứ hai"
         }
       ],
       "transitivity": null,
@@ -1844,8 +2446,23 @@
       ],
       "legacy_id": "lesson4_39",
       "lesson": 4,
-      "meaning_vi": "thứ ba",
+      "meaning_vi": "Thứ ba",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              2
+            ],
+            "also": [],
+            "kana": "かようび",
+            "source": "kanjium",
+            "word": "火曜日"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1862,7 +2479,7 @@
       "senses": [
         {
           "context": null,
-          "text": "thứ ba"
+          "text": "Thứ ba"
         }
       ],
       "transitivity": null,
@@ -1893,8 +2510,23 @@
       ],
       "legacy_id": "lesson4_40",
       "lesson": 4,
-      "meaning_vi": "thứ tư",
+      "meaning_vi": "Thứ tư",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "すいようび",
+            "source": "kanjium",
+            "word": "水曜日"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1911,7 +2543,7 @@
       "senses": [
         {
           "context": null,
-          "text": "thứ tư"
+          "text": "Thứ tư"
         }
       ],
       "transitivity": null,
@@ -1942,8 +2574,23 @@
       ],
       "legacy_id": "lesson4_41",
       "lesson": 4,
-      "meaning_vi": "thứ năm",
+      "meaning_vi": "Thứ năm",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "もくようび",
+            "source": "kanjium",
+            "word": "木曜日"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -1960,7 +2607,7 @@
       "senses": [
         {
           "context": null,
-          "text": "thứ năm"
+          "text": "Thứ năm"
         }
       ],
       "transitivity": null,
@@ -1991,8 +2638,23 @@
       ],
       "legacy_id": "lesson4_42",
       "lesson": 4,
-      "meaning_vi": "thứ sáu",
+      "meaning_vi": "Thứ sáu",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "きんようび",
+            "source": "kanjium",
+            "word": "金曜日"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -2009,7 +2671,7 @@
       "senses": [
         {
           "context": null,
-          "text": "thứ sáu"
+          "text": "Thứ sáu"
         }
       ],
       "transitivity": null,
@@ -2040,8 +2702,23 @@
       ],
       "legacy_id": "lesson4_43",
       "lesson": 4,
-      "meaning_vi": "thứ bảy",
+      "meaning_vi": "Thứ bảy",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              2
+            ],
+            "also": [],
+            "kana": "どようび",
+            "source": "kanjium",
+            "word": "土曜日"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -2058,7 +2735,7 @@
       "senses": [
         {
           "context": null,
-          "text": "thứ bảy"
+          "text": "Thứ bảy"
         }
       ],
       "transitivity": null,
@@ -2088,8 +2765,23 @@
       ],
       "legacy_id": "lesson4_44",
       "lesson": 4,
-      "meaning_vi": "chủ nhật",
+      "meaning_vi": "Chủ nhật",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "にちようび",
+            "source": "kanjium",
+            "word": "日曜日"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -2106,7 +2798,7 @@
       "senses": [
         {
           "context": null,
-          "text": "chủ nhật"
+          "text": "Chủ nhật"
         }
       ],
       "transitivity": null,
@@ -2137,8 +2829,23 @@
       ],
       "legacy_id": "lesson4_45",
       "lesson": 4,
-      "meaning_vi": "thứ mấy",
+      "meaning_vi": "Thứ mấy",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "なんようび",
+            "source": "kanjium",
+            "word": "何曜日"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "QW",
         "label": "Nghi vấn từ"
@@ -2155,7 +2862,7 @@
       "senses": [
         {
           "context": null,
-          "text": "thứ mấy"
+          "text": "Thứ mấy"
         }
       ],
       "transitivity": null,
@@ -2184,6 +2891,7 @@
       "lesson": 4,
       "meaning_vi": "～ từ",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "Suf",
         "label": "Hậu tố"
@@ -2231,6 +2939,7 @@
       "lesson": 4,
       "meaning_vi": "～ đến",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "Suf",
         "label": "Hậu tố"
@@ -2276,6 +2985,7 @@
       "lesson": 4,
       "meaning_vi": "～ và (dùng để nối hai danh từ)",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "Suf",
         "label": "Hậu tố"
@@ -2300,5 +3010,5 @@
     }
   ],
   "lesson": 4,
-  "schema_version": 4
+  "schema_version": 5
 }

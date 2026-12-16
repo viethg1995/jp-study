@@ -1,5 +1,6 @@
 // Tiện ích chia thể dùng chung cho các trang /chia-the/ — chỉ nhận dữ liệu, không gọi getCollection.
 import type { ConjEntry, ConjFormDef, ConjGroup, ConjKind } from "../content.config";
+import { clip, plainRuby } from "./seo";
 
 export const KIND_LABEL: Record<ConjKind | "V", string> = {
   V: "Cả 3 nhóm",
@@ -105,3 +106,38 @@ export const VERB_FORM_SECTIONS: { title: string; ids: string[] }[] = [
   { title: "Điều kiện", ids: ["tara", "ba"] },
   { title: "Thể khác", ids: ["potential", "volitional", "imperative", "prohibitive", "passive", "causative", "causative_passive"] },
 ];
+
+/** Các thể nêu trong meta description của trang một từ (nhãn ngắn + id thể) — chỉ lấy thể từ đó thật sự có. */
+const SEO_FORMS: Record<ConjGroup, [id: string, label: string][]> = {
+  verb: [["dict", "thể từ điển"], ["te", "thể て"], ["nai", "thể ない"], ["ta", "thể た"], ["potential", "khả năng"], ["passive", "bị động"]],
+  "adj-i": [["neg", "phủ định"], ["past", "quá khứ"], ["past_neg", "quá khứ phủ định"], ["te", "thể て"], ["ba", "điều kiện"]],
+  "adj-na": [["neg", "phủ định"], ["past", "quá khứ"], ["past_neg", "quá khứ phủ định"], ["te", "thể て"], ["nara", "điều kiện"]],
+  noun: [["neg", "phủ định"], ["past", "quá khứ"], ["past_neg", "quá khứ phủ định"], ["te", "thể て"], ["nara", "điều kiện"]],
+};
+
+type SeoEntry = Pick<ConjEntry, "ruby" | "meaning_vi" | "kind" | "forms">;
+
+/** "Động từ nhóm 1" / "Tính từ い"… — KIND_LABEL của động từ chỉ ghi "Nhóm 1", đứng riêng thì khó hiểu. */
+const seoKind = (kind: ConjKind): string =>
+  GROUP_OF_KIND[kind] === "verb" ? `Động từ ${KIND_LABEL[kind].toLowerCase()}` : KIND_LABEL[kind];
+
+/** Nghĩa đầu tiên (các nghĩa ngăn bằng " / "), cắt ngắn cho vừa tiêu đề; nằm trong ngoặc nên viết thường chữ đầu. */
+function seoMeaning(meaning: string): string {
+  const m = clip(meaning.split(" / ")[0] ?? meaning, 40);
+  return m.charAt(0).toLowerCase() + m.slice(1);
+}
+
+/** Tiêu đề trang chia của một từ: "Cách chia 重い (nặng) · Tính từ い". */
+export const entryTitle = (e: SeoEntry): string =>
+  `Cách chia ${plainRuby(e.ruby)} (${seoMeaning(e.meaning_vi)}) · ${seoKind(e.kind)}`;
+
+/** Meta description: kết quả chia thật của từ, vd "phủ định 重くない, quá khứ 重かった…". */
+export function entryDescription(e: SeoEntry): string {
+  const ruby = new Map(e.forms.map((f) => [f.form, f.ruby]));
+  const parts = SEO_FORMS[GROUP_OF_KIND[e.kind]].flatMap(([id, label]) => {
+    const r = ruby.get(id);
+    return r ? [`${label} ${plainRuby(r)}`] : [];
+  });
+  const word = `${plainRuby(e.ruby)} (${seoMeaning(e.meaning_vi)})`;
+  return clip(`Cách chia ${word}, ${seoKind(e.kind).toLowerCase()}: ${parts.join(", ")}. Có furigana và quy tắc chia.`);
+}

@@ -24,8 +24,33 @@
       ],
       "legacy_id": "lesson45_1",
       "lesson": 45,
-      "meaning_vi": "tin, tin tưởng",
+      "meaning_vi": "Tin, tin tưởng",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            3
+          ],
+          "also": [
+            0
+          ],
+          "kana": "しんじる",
+          "source": "unidic+kanjium",
+          "word": "信じる"
+        },
+        "items": [
+          {
+            "accents": [
+              4
+            ],
+            "also": [],
+            "kana": "しんじます",
+            "source": "rule",
+            "word": "信じます"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V2",
         "label": "Động từ nhóm 2"
@@ -42,7 +67,7 @@
       "senses": [
         {
           "context": null,
-          "text": "tin, tin tưởng"
+          "text": "Tin, tin tưởng"
         }
       ],
       "transitivity": null,
@@ -69,8 +94,31 @@
       "kanji_refs": [],
       "legacy_id": "lesson45_2",
       "lesson": 45,
-      "meaning_vi": "hủy bỏ, hủy",
+      "meaning_vi": "Hủy bỏ, hủy",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            1
+          ],
+          "also": [],
+          "kana": "キャンセルする",
+          "source": "unidic+kanjium",
+          "word": "キャンセルする"
+        },
+        "items": [
+          {
+            "accents": [
+              6
+            ],
+            "also": [],
+            "kana": "キャンセルします",
+            "source": "rule",
+            "word": "キャンセルします"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V3",
         "label": "Động từ nhóm 3"
@@ -87,7 +135,7 @@
       "senses": [
         {
           "context": null,
-          "text": "hủy bỏ, hủy"
+          "text": "Hủy bỏ, hủy"
         }
       ],
       "transitivity": null,
@@ -116,8 +164,31 @@
       ],
       "legacy_id": "lesson45_3",
       "lesson": 45,
-      "meaning_vi": "thông báo, báo",
+      "meaning_vi": "Thông báo, báo",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            0
+          ],
+          "also": [],
+          "kana": "しらせる",
+          "source": "kanjium",
+          "word": "知らせる"
+        },
+        "items": [
+          {
+            "accents": [
+              4
+            ],
+            "also": [],
+            "kana": "しらせます",
+            "source": "rule",
+            "word": "知らせます"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V2",
         "label": "Động từ nhóm 2"
@@ -134,7 +205,7 @@
       "senses": [
         {
           "context": null,
-          "text": "thông báo, báo"
+          "text": "Thông báo, báo"
         }
       ],
       "transitivity": null,
@@ -165,8 +236,24 @@
       ],
       "legacy_id": "lesson45_4",
       "lesson": 45,
-      "meaning_vi": "giấy bảo hành",
+      "meaning_vi": "Giấy bảo hành",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0,
+              4
+            ],
+            "also": [],
+            "kana": "ほしょうしょ",
+            "source": "kanjium",
+            "word": "保証書"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -183,7 +270,7 @@
       "senses": [
         {
           "context": null,
-          "text": "giấy bảo hành"
+          "text": "Giấy bảo hành"
         }
       ],
       "transitivity": null,
@@ -214,8 +301,23 @@
       ],
       "legacy_id": "lesson45_5",
       "lesson": 45,
-      "meaning_vi": "hóa đơn",
+      "meaning_vi": "Hóa đơn",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "りょうしゅうしょ",
+            "source": "kanjium",
+            "word": "領収書"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -232,7 +334,7 @@
       "senses": [
         {
           "context": null,
-          "text": "hóa đơn"
+          "text": "Hóa đơn"
         }
       ],
       "transitivity": null,
@@ -259,8 +361,23 @@
       "kanji_refs": [],
       "legacy_id": "lesson45_6",
       "lesson": 45,
-      "meaning_vi": "trại",
+      "meaning_vi": "Trại",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "キャンプ",
+            "source": "unidic+kanjium",
+            "word": "キャンプ"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -277,7 +394,7 @@
       "senses": [
         {
           "context": null,
-          "text": "trại"
+          "text": "Trại"
         }
       ],
       "transitivity": null,
@@ -307,8 +424,23 @@
       ],
       "legacy_id": "lesson45_7",
       "lesson": 45,
-      "meaning_vi": "dừng, đình chỉ",
+      "meaning_vi": "Dừng, đình chỉ",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "ちゅうし",
+            "source": "unidic+kanjium",
+            "word": "中止"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -325,7 +457,7 @@
       "senses": [
         {
           "context": null,
-          "text": "dừng, đình chỉ"
+          "text": "Dừng, đình chỉ"
         }
       ],
       "transitivity": null,
@@ -354,8 +486,23 @@
       ],
       "legacy_id": "lesson45_8",
       "lesson": 45,
-      "meaning_vi": "điểm",
+      "meaning_vi": "Điểm",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "てん",
+            "source": "unidic+kanjium",
+            "word": "点"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -372,7 +519,7 @@
       "senses": [
         {
           "context": null,
-          "text": "điểm"
+          "text": "Điểm"
         }
       ],
       "transitivity": null,
@@ -401,8 +548,23 @@
       ],
       "legacy_id": "lesson45_9",
       "lesson": 45,
-      "meaning_vi": "hoa mơ",
+      "meaning_vi": "Hoa mơ",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "うめ",
+            "source": "unidic+kanjium",
+            "word": "梅"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -419,7 +581,7 @@
       "senses": [
         {
           "context": null,
-          "text": "hoa mơ"
+          "text": "Hoa mơ"
         }
       ],
       "transitivity": null,
@@ -441,15 +603,16 @@
       ],
       "han_viet": "PHIÊN",
       "id": "mn-45-010",
-      "kana": "110はん",
+      "kana": "ひゃくとおばん",
       "kanji": "110番",
       "kanji_refs": [
         "k-番"
       ],
       "legacy_id": "lesson45_10",
       "lesson": 45,
-      "meaning_vi": "số điện thoại",
+      "meaning_vi": "Số điện thoại",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -461,12 +624,12 @@
         "pos": "source"
       },
       "related": [],
-      "review": "auto",
+      "review": "user",
       "same_word": [],
       "senses": [
         {
           "context": null,
-          "text": "số điện thoại"
+          "text": "Số điện thoại"
         }
       ],
       "transitivity": null,
@@ -495,8 +658,9 @@
       ],
       "legacy_id": "lesson45_11",
       "lesson": 45,
-      "meaning_vi": "số 119 (báo cháy khi khẩn cấp)",
+      "meaning_vi": "Số 119 (báo cháy khi khẩn cấp)",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -513,7 +677,7 @@
       "senses": [
         {
           "context": null,
-          "text": "số 119 (báo cháy khi khẩn cấp)"
+          "text": "Số 119 (báo cháy khi khẩn cấp)"
         }
       ],
       "transitivity": null,
@@ -542,8 +706,23 @@
       ],
       "legacy_id": "lesson45_12",
       "lesson": 45,
-      "meaning_vi": "gấp",
+      "meaning_vi": "Gấp",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "きゅうに",
+            "source": "kanjium",
+            "word": "急に"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -560,7 +739,7 @@
       "senses": [
         {
           "context": null,
-          "text": "gấp"
+          "text": "Gấp"
         }
       ],
       "transitivity": null,
@@ -590,8 +769,9 @@
       ],
       "legacy_id": "lesson45_13",
       "lesson": 45,
-      "meaning_vi": "cố, gắng(làm không hợp lý)",
+      "meaning_vi": "Cố, gắng(làm không hợp lý)",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -608,7 +788,7 @@
       "senses": [
         {
           "context": null,
-          "text": "cố, gắng(làm không hợp lý)"
+          "text": "Cố, gắng(làm không hợp lý)"
         }
       ],
       "transitivity": null,
@@ -637,8 +817,9 @@
       ],
       "legacy_id": "lesson45_14",
       "lesson": 45,
-      "meaning_vi": "mong đợi, lấy làm vui",
+      "meaning_vi": "Mong đợi, lấy làm vui",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "V2",
         "label": "Động từ nhóm 2"
@@ -655,7 +836,7 @@
       "senses": [
         {
           "context": null,
-          "text": "mong đợi, lấy làm vui"
+          "text": "Mong đợi, lấy làm vui"
         }
       ],
       "transitivity": null,
@@ -678,6 +859,7 @@
       "lesson": 45,
       "meaning_vi": "Xin hết.",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "Conv",
         "label": "Cụm từ hội thoại"
@@ -702,5 +884,5 @@
     }
   ],
   "lesson": 45,
-  "schema_version": 4
+  "schema_version": 5
 }

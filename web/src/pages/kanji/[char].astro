@@ -12,11 +12,13 @@ import type { KanjiComponent, KanjiEntry, KanjiStroke, Radical, VocabEntry } fro
 import Base from "../../layouts/Base.astro";
 import { clip } from "../../lib/seo";
 import { kanjiNavs, kunReadings, n3VocabLessonMap, type KanjiNav, type KanjiNavLink } from "../../lib/kanji";
+import { picturesFor, type PictureSet } from "../../lib/kanji-pictures";
 import { radicalKanji } from "../../lib/radicals";
 
 export const getStaticPaths = (async () => {
   const kanji = (await getCollection("kanji")).map((k) => k.data);
   const strokes = new Map((await getCollection("strokes")).map((s) => [s.data.char, s.data]));
+  const pictures = new Map((await getCollection("pictures")).map((p) => [p.data.char, p.data]));
   const radicals = new Map((await getCollection("radicals")).map((r) => [r.data.number, r.data]));
   const vocab = new Map<string, VocabEntry>();
   for (const l of [...(await getCollection("vocabulary")), ...(await getCollection("vocabularyN3"))]) {
@@ -36,6 +38,7 @@ export const getStaticPaths = (async () => {
       k,
       strokes: strokes.get(k.char)?.strokes ?? [],
       components: strokes.get(k.char)?.components ?? [],
+      pictures: picturesFor(k.char, strokes.get(k.char)?.components ?? [], pictures),
       radical: k.radical !== null ? (radicals.get(k.radical) ?? null) : null,
       parts: k.radical_parts
         .filter((n) => n !== k.radical && radicalPages.has(n))
@@ -53,10 +56,11 @@ interface Props {
   parts: Radical[]; // bộ thủ khác có trong chữ (radical_parts trừ bộ chính, chỉ bộ có trang)
   strokes: KanjiStroke[];
   components: KanjiComponent[];
+  pictures: PictureSet;
   words: VocabEntry[];
   navs: KanjiNav[]; // ngữ cảnh danh sách chứa chữ; [0] mặc định, script chọn theo ?ds=
 }
-const { k, radical, parts, strokes, components, words, navs } = Astro.props;
+const { k, radical, parts, strokes, components, pictures, words, navs } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const nav = navs[0] ?? null;
 const navHref = (l: KanjiNavLink): string => `${base}/kanji/${l.char}/?ds=${l.key}`;
@@ -178,7 +182,7 @@ const description = clip(
     </header>
 
     {(k.story || components.length > 0) && (
-      <KanjiMnemonic char={k.char} story={k.story} strokes={strokes} components={components} />
+      <KanjiMnemonic char={k.char} story={k.story} strokes={strokes} components={components} pictures={pictures} />
     )}
     </div>
 

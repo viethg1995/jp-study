@@ -1,0 +1,61 @@
+---
+// Một khung hình gợi nhớ: hình vẽ, hình mờ + nét chữ chồng lên (mode="overlay"), hoặc chỉ nét chữ (mode="glyph").
+// `body` là SVG pipeline đã lọc theo danh sách thẻ / thuộc tính cho phép → set:html an toàn.
+import type { KanjiPicture, KanjiStroke } from "../../content.config";
+
+interface Props {
+  picture: KanjiPicture;
+  strokes?: KanjiStroke[];
+  mode?: "picture" | "overlay" | "glyph";
+}
+const { picture, strokes = [], mode = "picture" } = Astro.props;
+const label = { picture: `Hình: ${picture.label_vi}`, overlay: "Nét chữ chồng lên hình", glyph: `Chữ ${picture.char}` }[mode];
+---
+
+<svg viewBox="0 0 109 109" class="kp" role="img" aria-label={label} data-picture={mode}>
+  {mode !== "glyph" && <g class:list={["kp-art", { "kp-dim": mode === "overlay" }]} set:html={picture.body} />}
+  {mode !== "picture" && <g class="kp-glyph">{strokes.map((s) => <path d={s.d} />)}</g>}
+</svg>
+
+<style is:global>
+  .kp {
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+    background: var(--color-pic-frame);
+  }
+  .kp-dim { opacity: 0.35; }
+  .kp-glyph { fill: none; stroke: var(--color-pic-ink); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+  .kp-art [class*="s-"] { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .kp-art .w3 { stroke-width: 3; }
+  .kp-art .w5 { stroke-width: 5.5; }
+  .kp-art .w8 { stroke-width: 8; }
+  .kp-art .w10 { stroke-width: 13; }
+  .kp-art .f-sun { fill: var(--color-pic-sun); }
+  .kp-art .s-sun { stroke: var(--color-pic-sun); }
+  .kp-art .f-leaf { fill: var(--color-pic-leaf); }
+  .kp-art .s-leaf { stroke: var(--color-pic-leaf); }
+  .kp-art .f-leaf-dark { fill: var(--color-pic-leaf-dark); }
+  .kp-art .s-leaf-dark { stroke: var(--color-pic-leaf-dark); }
+  .kp-art .f-wood { fill: var(--color-pic-wood); }
+  .kp-art .s-wood { stroke: var(--color-pic-wood); }
+  .kp-art .f-wood-light { fill: var(--color-pic-wood-light); }
+  .kp-art .s-wood-light { stroke: var(--color-pic-wood-light); }
+  .kp-art .f-water { fill: var(--color-pic-water); }
+  .kp-art .s-water { stroke: var(--color-pic-water); }
+  .kp-art .f-cloud { fill: var(--color-pic-cloud); }
+  .kp-art .s-cloud { stroke: var(--color-pic-cloud); }
+  .kp-art .f-red { fill: var(--color-pic-red); }
+  .kp-art .s-red { stroke: var(--color-pic-red); }
+  .kp-art .f-skin { fill: var(--color-pic-skin); }
+  .kp-art .s-skin { stroke: var(--color-pic-skin); }
+  .kp-art .f-navy { fill: var(--color-pic-navy); }
+  .kp-art .s-navy { stroke: var(--color-pic-navy); }
+  .kp-art .f-ground { fill: var(--color-pic-ground); }
+  .kp-art .s-ground { stroke: var(--color-pic-ground); }
+  .kp-art .f-ink { fill: var(--color-pic-ink); }
+  .kp-art .s-ink { stroke: var(--color-pic-ink); }
+  .kp-art .f-paper { fill: var(--color-pic-paper); }
+  .kp-art .s-paper { stroke: var(--color-pic-paper); }
+</style>

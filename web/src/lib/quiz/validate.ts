@@ -13,8 +13,8 @@ export interface DeckIssue {
 
 /** Số đáp án nhiễu tối thiểu để có 4 lựa chọn. */
 export const MIN_POOL = 3;
-/** Loại câu chỉ có 3 lựa chọn (Q6-3: nhóm động từ I/II/III). */
-export const MIN_POOL_BY_KIND: Readonly<Record<string, number>> = { "c-group": 2 };
+/** Loại câu ít lựa chọn hơn: nhóm động từ I/II/III (Q6-3); trọng âm từ ngắn, cặp đồng âm (plan/trong-am Q5). */
+export const MIN_POOL_BY_KIND: Readonly<Record<string, number>> = { "c-group": 2, "v-pitch": 1, "v-pair": 1 };
 
 // Toàn chuỗi phải là dãy token ruby hợp lệ — parseRuby bỏ qua ký tự lạ ({ lẻ, | ngoài ngoặc) nên không tự báo lỗi.
 const RUBY_FULL = /^(?:\[\[|\]\]|\{[^{}|[\]]+\|[^{}|[\]]+\}|[^[\]{}|])*$/u;

@@ -5,6 +5,7 @@
 //   `loai` = các loại câu đang có câu sai (trang mặc định chỉ chọn 1 loại → câu sai loại khác sẽ bị lọc mất).
 import { CONJ_KINDS } from "./conjugation";
 import { KANJI_KINDS, RADICAL_KINDS } from "./kanji";
+import { PAIR_KIND } from "./pair";
 import { VOCAB_KINDS, type VocabLevel } from "./vocab";
 import { kindOfId, type WrongStore } from "./wrong";
 
@@ -38,6 +39,8 @@ const SECTIONS: readonly Section[] = [
   // Đếm số: mặc định chỉ hỏi ô "Cần nhớ" → o=tat-ca để câu sai ở ô thường vẫn vào lượt
   { key: "counter", label: "Đếm số", path: "dem-so/quiz/", kinds: null, kindIds: ["n-ctr"], extra: { o: "tat-ca" } },
   { key: "number", label: "Số đếm", path: "dem-so/quiz/", kinds: null, kindIds: ["n-num"], extra: { loai: "so" } },
+  // Cặp đồng âm khác trọng âm (plan/trong-am Q5): quiz nằm ngay trên trang giải thích
+  { key: "pair", label: "Nghe trọng âm", path: "vocabulary/trong-am/", kinds: null, kindIds: [PAIR_KIND] },
 ];
 
 const LEVEL_LABEL: Record<VocabLevel, string> = { n5: "N5", n4: "N4", n3: "N3" };

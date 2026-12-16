@@ -22,8 +22,31 @@
       "kanji_refs": [],
       "legacy_id": "lesson24_1",
       "lesson": 24,
-      "meaning_vi": "cho, tặng (tôi)",
+      "meaning_vi": "Cho, tặng (tôi)",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            0
+          ],
+          "also": [],
+          "kana": "くれる",
+          "source": "unidic",
+          "word": "くれる"
+        },
+        "items": [
+          {
+            "accents": [
+              3
+            ],
+            "also": [],
+            "kana": "くれます",
+            "source": "rule",
+            "word": "くれます"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V2",
         "label": "Động từ nhóm 2"
@@ -40,7 +63,7 @@
       "senses": [
         {
           "context": null,
-          "text": "cho, tặng (tôi)"
+          "text": "Cho, tặng (tôi)"
         }
       ],
       "transitivity": null,
@@ -69,8 +92,31 @@
       ],
       "legacy_id": "lesson24_2",
       "lesson": 24,
-      "meaning_vi": "chữa, sửa",
+      "meaning_vi": "Chữa, sửa",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            2
+          ],
+          "also": [],
+          "kana": "なおす",
+          "source": "unidic+kanjium",
+          "word": "直す"
+        },
+        "items": [
+          {
+            "accents": [
+              4
+            ],
+            "also": [],
+            "kana": "なおします",
+            "source": "rule",
+            "word": "直します"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V1",
         "label": "Động từ nhóm 1"
@@ -87,7 +133,7 @@
       "senses": [
         {
           "context": null,
-          "text": "chữa, sửa"
+          "text": "Chữa, sửa"
         }
       ],
       "transitivity": null,
@@ -117,8 +163,9 @@
       ],
       "legacy_id": "lesson24_3",
       "lesson": 24,
-      "meaning_vi": "dẫn đi",
+      "meaning_vi": "Dẫn đi",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "V1",
         "label": "Động từ nhóm 1"
@@ -135,7 +182,7 @@
       "senses": [
         {
           "context": null,
-          "text": "dẫn đi"
+          "text": "Dẫn đi"
         }
       ],
       "transitivity": null,
@@ -165,8 +212,9 @@
       ],
       "legacy_id": "lesson24_4",
       "lesson": 24,
-      "meaning_vi": "dẫn đến",
+      "meaning_vi": "Dẫn đến",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "V3",
         "label": "Động từ nhóm 3"
@@ -183,7 +231,7 @@
       "senses": [
         {
           "context": null,
-          "text": "dẫn đến"
+          "text": "Dẫn đến"
         }
       ],
       "transitivity": null,
@@ -212,8 +260,31 @@
       ],
       "legacy_id": "lesson24_5",
       "lesson": 24,
-      "meaning_vi": "đưa đi, đưa đến, tiễn [một ai đó]",
+      "meaning_vi": "Đưa đi, đưa đến, tiễn [một ai đó]",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            0
+          ],
+          "also": [],
+          "kana": "おくる",
+          "source": "unidic+kanjium",
+          "word": "送る"
+        },
+        "items": [
+          {
+            "accents": [
+              4
+            ],
+            "also": [],
+            "kana": "おくります",
+            "source": "rule",
+            "word": "送ります"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V1",
         "label": "Động từ nhóm 1"
@@ -232,7 +303,7 @@
       "senses": [
         {
           "context": "một ai đó",
-          "text": "đưa đi, đưa đến, tiễn"
+          "text": "Đưa đi, đưa đến, tiễn"
         }
       ],
       "transitivity": null,
@@ -262,8 +333,31 @@
       ],
       "legacy_id": "lesson24_6",
       "lesson": 24,
-      "meaning_vi": "giới thiệu",
+      "meaning_vi": "Giới thiệu",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            0
+          ],
+          "also": [],
+          "kana": "しょうかいする",
+          "source": "unidic+kanjium",
+          "word": "紹介する"
+        },
+        "items": [
+          {
+            "accents": [
+              6
+            ],
+            "also": [],
+            "kana": "しょうかいします",
+            "source": "rule",
+            "word": "紹介します"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V3",
         "label": "Động từ nhóm 3"
@@ -280,7 +374,7 @@
       "senses": [
         {
           "context": null,
-          "text": "giới thiệu"
+          "text": "Giới thiệu"
         }
       ],
       "transitivity": null,
@@ -310,8 +404,31 @@
       ],
       "legacy_id": "lesson24_7",
       "lesson": 24,
-      "meaning_vi": "hướng dẫn, giới thiệu, dẫn đường",
+      "meaning_vi": "Hướng dẫn, giới thiệu, dẫn đường",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            3
+          ],
+          "also": [],
+          "kana": "あんないする",
+          "source": "unidic+kanjium",
+          "word": "案内する"
+        },
+        "items": [
+          {
+            "accents": [
+              6
+            ],
+            "also": [],
+            "kana": "あんないします",
+            "source": "rule",
+            "word": "案内します"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V3",
         "label": "Động từ nhóm 3"
@@ -328,7 +445,7 @@
       "senses": [
         {
           "context": null,
-          "text": "hướng dẫn, giới thiệu, dẫn đường"
+          "text": "Hướng dẫn, giới thiệu, dẫn đường"
         }
       ],
       "transitivity": null,
@@ -358,8 +475,31 @@
       ],
       "legacy_id": "lesson24_8",
       "lesson": 24,
-      "meaning_vi": "giải thích, trình bày",
+      "meaning_vi": "Giải thích, trình bày",
       "particle": null,
+      "pitch": {
+        "dict_form": {
+          "accents": [
+            0
+          ],
+          "also": [],
+          "kana": "せつめいする",
+          "source": "unidic+kanjium",
+          "word": "説明する"
+        },
+        "items": [
+          {
+            "accents": [
+              6
+            ],
+            "also": [],
+            "kana": "せつめいします",
+            "source": "rule",
+            "word": "説明します"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "V3",
         "label": "Động từ nhóm 3"
@@ -376,7 +516,7 @@
       "senses": [
         {
           "context": null,
-          "text": "giải thích, trình bày"
+          "text": "Giải thích, trình bày"
         }
       ],
       "transitivity": null,
@@ -403,8 +543,9 @@
       "kanji_refs": [],
       "legacy_id": "lesson24_9",
       "lesson": 24,
-      "meaning_vi": "ông nội, ông ngoại, ông",
+      "meaning_vi": "Ông nội, ông ngoại, ông",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -421,7 +562,7 @@
       "senses": [
         {
           "context": null,
-          "text": "ông nội, ông ngoại, ông"
+          "text": "Ông nội, ông ngoại, ông"
         }
       ],
       "transitivity": null,
@@ -448,8 +589,9 @@
       "kanji_refs": [],
       "legacy_id": "lesson24_10",
       "lesson": 24,
-      "meaning_vi": "bà nội, bà ngoại, bà",
+      "meaning_vi": "Bà nội, bà ngoại, bà",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -466,7 +608,7 @@
       "senses": [
         {
           "context": null,
-          "text": "bà nội, bà ngoại, bà"
+          "text": "Bà nội, bà ngoại, bà"
         }
       ],
       "transitivity": null,
@@ -496,8 +638,23 @@
       ],
       "legacy_id": "lesson24_11",
       "lesson": 24,
-      "meaning_vi": "chuẩn bị [～します:chuẩn bị]",
+      "meaning_vi": "Chuẩn bị [～します:chuẩn bị]",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "じゅんび",
+            "source": "unidic+kanjium",
+            "word": "準備"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -516,7 +673,7 @@
       "senses": [
         {
           "context": "～します:chuẩn bị",
-          "text": "chuẩn bị"
+          "text": "Chuẩn bị"
         }
       ],
       "transitivity": null,
@@ -546,8 +703,23 @@
       ],
       "legacy_id": "lesson24_12",
       "lesson": 24,
-      "meaning_vi": "sự chuyển nhà",
+      "meaning_vi": "Sự chuyển nhà",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              0
+            ],
+            "also": [],
+            "kana": "ひっこし",
+            "source": "unidic+kanjium",
+            "word": "引っ越し"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -564,7 +736,7 @@
       "senses": [
         {
           "context": null,
-          "text": "sự chuyển nhà"
+          "text": "Sự chuyển nhà"
         }
       ],
       "transitivity": null,
@@ -594,8 +766,23 @@
       ],
       "legacy_id": "lesson24_13",
       "lesson": 24,
-      "meaning_vi": "bánh kẹo",
+      "meaning_vi": "Bánh kẹo",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "かし",
+            "source": "unidic+kanjium",
+            "word": "菓子"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -612,7 +799,7 @@
       "senses": [
         {
           "context": null,
-          "text": "bánh kẹo"
+          "text": "Bánh kẹo"
         }
       ],
       "transitivity": null,
@@ -639,8 +826,23 @@
       "kanji_refs": [],
       "legacy_id": "lesson24_14",
       "lesson": 24,
-      "meaning_vi": "homestay",
+      "meaning_vi": "Homestay",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              5
+            ],
+            "also": [],
+            "kana": "ホームステイ",
+            "source": "unidic+kanjium",
+            "word": "ホームステイ"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -657,7 +859,7 @@
       "senses": [
         {
           "context": null,
-          "text": "homestay"
+          "text": "Homestay"
         }
       ],
       "transitivity": null,
@@ -687,8 +889,23 @@
       ],
       "legacy_id": "lesson24_15",
       "lesson": 24,
-      "meaning_vi": "toàn bộ, tất cả",
+      "meaning_vi": "Toàn bộ, tất cả",
       "particle": null,
+      "pitch": {
+        "dict_form": null,
+        "items": [
+          {
+            "accents": [
+              1
+            ],
+            "also": [],
+            "kana": "ぜんぶ",
+            "source": "unidic+kanjium",
+            "word": "全部"
+          }
+        ],
+        "review": "auto"
+      },
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -705,7 +922,7 @@
       "senses": [
         {
           "context": null,
-          "text": "toàn bộ, tất cả"
+          "text": "Toàn bộ, tất cả"
         }
       ],
       "transitivity": null,
@@ -735,8 +952,9 @@
       ],
       "legacy_id": "lesson24_16",
       "lesson": 24,
-      "meaning_vi": "tự (mình)",
+      "meaning_vi": "Tự (mình)",
       "particle": null,
+      "pitch": null,
       "pos": {
         "code": "N",
         "label": "Danh từ"
@@ -753,7 +971,7 @@
       "senses": [
         {
           "context": null,
-          "text": "tự (mình)"
+          "text": "Tự (mình)"
         }
       ],
       "transitivity": null,
@@ -761,5 +979,5 @@
     }
   ],
   "lesson": 24,
-  "schema_version": 4
+  "schema_version": 5
 }
