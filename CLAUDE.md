@@ -35,6 +35,15 @@ Môi trường: Windows 11, Python 3.12 (venv `pipeline/.venv`, Pydantic v2, PyM
 - Hook `approval-gate.mjs` chặn cứng (exit 2) mọi lần tự ý sửa. Bị chặn → dừng và hỏi user, **không tìm cách lách**.
 - Ngoài phạm vi: file ngoài thư mục dự án (scratchpad tạm, memory của Claude).
 
+## ⛔ Không commit trực tiếp vào `main` (BẮT BUỘC)
+
+- **Nghiêm cấm mọi hành vi đưa commit thẳng vào `main`**: `git commit` khi đang ở `main`, `git merge` / `cherry-pick` / `rebase` vào `main` trên máy, `git push origin main` (kể cả `<nhánh>:main`, `--force`).
+- Cách duy nhất đưa thay đổi vào `main`: commit ở nhánh riêng (`feat/…`, `fix/…`) → push nhánh → tạo PR → merge PR trên GitHub. Push `main` là deploy ngay lên trang công khai.
+- Trước mỗi lần commit: chạy `git branch --show-current`. Đang ở `main` → **dừng, hỏi user tên nhánh**, không tự đặt nhánh mới và không commit tạm vào `main`.
+- `APPLY` / `đồng ý` không cho phép bỏ qua luật này. Push, tạo PR, merge PR chỉ làm khi user yêu cầu.
+- `main` trên máy chỉ cập nhật bằng `git pull --ff-only`.
+- Git hook `check-main.mjs` chặn cứng commit, merge tạo commit và push vào `main`. Bị chặn → chuyển sang nhánh riêng, **không dùng `--no-verify`**. Merge fast-forward và cherry-pick trên máy không kích hoạt các hook này, chỉ bị chặn ở bước push.
+
 ## ⛔ Truy cập `sources/` (BẮT BUỘC)
 
 `sources/` chứa ~1.500 trang PDF + ~280MB audio. **Mọi truy cập phải đi qua pipeline.** Nghiêm cấm:
@@ -77,6 +86,7 @@ Các file dưới tự nạp khi đụng file khớp `paths:`. Nếu task chạm
 | Hook `guard-sources.mjs` + `deny` trong `.claude/settings.json` | Đọc trực tiếp `sources/` trái luật | tự động; kiểm thử: `node .claude/hooks/test-guard.mjs` |
 | Hook `approval-gate.mjs` (UserPromptSubmit + PreToolUse + PostToolUse AskUserQuestion) | Sửa file khi user chưa chat `APPLY` / `đồng ý` | tự động; kiểm thử: `node .claude/hooks/test-approval-gate.mjs` |
 | Git hook `.githooks/` (pre-commit + pre-push) + workflow `guard-copyright.yml` (mọi nhánh) | Commit/push file trong `sources/` ngoài dữ liệu lõi, `*.pdf`/`*.mp4`/`*.zip`…, mp3 ngoài `data/audio/`, file > 10MB, `.gitignore` mất khối chặn bản quyền | kích hoạt: `git config core.hooksPath .githooks` (tự chạy khi `npm install` trong `web/`); kiểm thử: `node --test .githooks/test-check-copyright.mjs` |
+| Git hook `.githooks/check-main.mjs` (pre-commit, pre-merge-commit, pre-push) | Commit / merge / push thẳng vào `main` | kích hoạt như trên; kiểm thử: `node --test .githooks/test-check-main.mjs` |
 | Validate Pydantic trong `build` | Dữ liệu sai schema → không ghi `data/`, exit 1 | `python -m jp_pipeline build` |
 | `check-examples` | Lỗi **E** câu ví dụ (phải về 0) | `python -m jp_pipeline check-examples --lesson N` |
 | `pytest` | Hồi quy pipeline | `cd pipeline && pytest` |

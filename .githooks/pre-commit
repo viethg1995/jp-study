@@ -1,4 +1,7 @@
 #!/bin/sh
-# Chặn commit tài liệu có bản quyền (sources/ ngoài dữ liệu lõi, pdf/mp4/zip…, file > 10MB, .gitignore mất khối chặn).
+# 1. Chặn commit thẳng vào main (chỉ qua PR).
+# 2. Chặn commit tài liệu có bản quyền (sources/ ngoài dữ liệu lõi, pdf/mp4/zip…, file > 10MB, .gitignore mất khối chặn).
 # Kích hoạt: git config core.hooksPath .githooks  (tự chạy khi `npm install` trong web/).
-exec node "$(git rev-parse --show-toplevel)/.githooks/check-copyright.mjs" --staged
+hooks="$(git rev-parse --show-toplevel)/.githooks"
+node "$hooks/check-main.mjs" --commit || exit 1
+exec node "$hooks/check-copyright.mjs" --staged

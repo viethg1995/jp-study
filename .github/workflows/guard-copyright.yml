@@ -24,5 +24,6 @@ jobs:
           node-version: 22
 
       - run: node --test .githooks/test-check-copyright.mjs
+      - run: node --test .githooks/test-check-main.mjs
 
       - run: node .githooks/check-copyright.mjs --history HEAD
