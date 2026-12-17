@@ -1,0 +1,36 @@
+---
+// Game Bẻ ghi đường ray (plan/be-ghi-duong-ray): luyện chia thể — tàu chạy tới ngã rẽ, bẻ ghi vào nhánh có dạng đúng.
+// Câu sinh trên trình duyệt từ bảng chia gọn của quiz chia thể (/chia-the/quiz/<nhóm>-<sách>.json), không có dữ liệu riêng.
+import { getCollection } from "astro:content";
+import RailGame from "../../../components/game/RailGame.astro";
+import Base from "../../../layouts/Base.astro";
+import type { RailGroup } from "../../../lib/game/rail/stages";
+
+const adj: Record<string, RailGroup> = Object.fromEntries(
+  (await getCollection("conjEntries"))
+    .map((e) => e.data)
+    .filter((e) => e.kind === "Ai" || e.kind === "An")
+    .map((e) => [e.vocab_id, e.kind === "Ai" ? "adj-i" : "adj-na"] as const),
+);
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
+---
+
+<Base
+  title="Bẻ ghi đường ray: game luyện chia thể"
+  description="Game luyện chia động từ, tính từ い/な tiếng Nhật: tàu chạy tới ngã rẽ, bẻ ghi vào nhánh có dạng chia đúng. Chia thể, nhận ra thể, phân nhóm động từ, theo bài Minna hoặc từ N3."
+>
+  <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
+    <a href={`${base}/chia-the/`} class={navLink}>Chia thể</a>
+    <a href={`${base}/chia-the/quiz/`} class={navLink}>Luyện tập</a>
+  </nav>
+
+  <div class="rail-page mx-auto max-w-3xl">
+    <h1 class="rail-chrome text-2xl font-bold">🚂 Bẻ ghi đường ray</h1>
+    <p class="rail-chrome mt-1 mb-4 text-sm text-ink-muted">
+      Tàu đang chạy tới ngã rẽ. Chọn nhánh có dạng chia đúng trước khi tàu tới nơi; chọn sai thì tàu vào đường cụt. Qua 15 ngã rẽ là về ga.
+    </p>
+    <RailGame adj={adj} />
+  </div>
+</Base>

@@ -3,21 +3,9 @@
 
 export type AnswerMode = "type" | "pick";
 
-/**
- * Tốc độ người chơi chọn (user 2026-12-15): hệ số nhân thời gian bay / khoảng cách sinh / tốc độ trùm — ×2 = bay lâu
- * gấp đôi. 3 sóng vẫn nhanh dần như bảng WAVES. Chậm hơn Vừa → tối đa 2★ (SLOW_MAX_STARS).
- */
-export type ShipSpeed = "rat-cham" | "cham" | "vua" | "nhanh";
-export const SPEEDS: readonly { id: ShipSpeed; label: string; factor: number }[] = [
-  { id: "rat-cham", label: "Rất chậm", factor: 2 },
-  { id: "cham", label: "Chậm", factor: 1.5 },
-  { id: "vua", label: "Vừa", factor: 1 },
-  { id: "nhanh", label: "Nhanh", factor: 0.75 },
-];
-export const DEFAULT_SPEED: ShipSpeed = "vua";
-export const SLOW_MAX_STARS = 2;
-export const isSpeed = (x: unknown): x is ShipSpeed => SPEEDS.some((s) => s.id === x);
-export const speedFactor = (id: ShipSpeed): number => SPEEDS.find((s) => s.id === id)?.factor ?? 1;
+// Tốc độ dùng chung các game (common/speed.ts): ở đây nhân thời gian bay / khoảng cách sinh / tốc độ trùm, 3 sóng vẫn
+// nhanh dần như bảng WAVES.
+export { DEFAULT_SPEED, isSpeed, SLOW_MAX_STARS, SPEEDS, speedFactor, type GameSpeed as ShipSpeed } from "../common/speed.ts";
 
 /** Số từ trùm cuối khi không sai từ nào. */
 export const BOSS_FALLBACK = 5;

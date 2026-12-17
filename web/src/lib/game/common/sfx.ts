@@ -2,7 +2,7 @@
 // AudioContext chỉ tạo khi gọi lần đầu — gọi từ thao tác của người dùng (trình duyệt chặn tự phát).
 import { pickJaVoice } from "../../audio.ts";
 
-export type Sfx = "ok" | "bad" | "bell" | "coin" | "pick" | "drop" | "win" | "shoot" | "boom" | "hit" | "lose";
+export type Sfx = "ok" | "bad" | "bell" | "coin" | "pick" | "drop" | "win" | "shoot" | "boom" | "hit" | "lose" | "switch" | "whistle" | "pass" | "derail" | "arrive";
 
 // [tần số Hz, thời điểm bắt đầu s, độ dài s, dạng sóng]
 type Note = [number, number, number, OscillatorType];
@@ -17,6 +17,12 @@ const SOUNDS: Record<Sfx, Note[]> = {
   boom: [[140, 0, 0.18, "sawtooth"], [90, 0.06, 0.25, "sawtooth"]],
   hit: [[300, 0, 0.12, "sawtooth"], [150, 0.1, 0.3, "square"]],
   lose: [[440, 0, 0.2, "triangle"], [349, 0.18, 0.2, "triangle"], [262, 0.36, 0.4, "triangle"]],
+  // Bẻ ghi đường ray: cần ghi "cạch", còi tàu hai tiếng (hợp âm), qua ghi, đâm ụ chắn, chuông vào ga
+  switch: [[950, 0, 0.03, "square"], [420, 0.03, 0.06, "square"]],
+  whistle: [[622, 0, 0.16, "triangle"], [740, 0, 0.16, "triangle"], [622, 0.22, 0.45, "triangle"], [740, 0.22, 0.45, "triangle"]],
+  pass: [[784, 0, 0.1, "triangle"], [1047, 0.08, 0.16, "triangle"]],
+  derail: [[170, 0, 0.16, "sawtooth"], [110, 0.06, 0.3, "sawtooth"], [70, 0.12, 0.4, "square"]],
+  arrive: [[784, 0, 0.3, "sine"], [659, 0.22, 0.3, "sine"], [523, 0.44, 0.3, "sine"], [784, 0.7, 0.6, "sine"], [1047, 0.7, 0.6, "sine"]],
   win: [[523, 0, 0.15, "triangle"], [659, 0.13, 0.15, "triangle"], [784, 0.26, 0.15, "triangle"], [1047, 0.39, 0.35, "triangle"]],
 };
 
@@ -26,7 +32,7 @@ let out: AudioNode | null = null;
 let enabled = true;
 const PEAK = 0.35;
 /** Hệ số âm lượng riêng (thiếu = 1). Bắn / nổ lặp liên tục khi trả lời đúng → nhỏ hơn để không át nhạc nền. */
-const GAIN: Partial<Record<Sfx, number>> = { shoot: 0.35, boom: 0.35 };
+const GAIN: Partial<Record<Sfx, number>> = { shoot: 0.35, boom: 0.35, switch: 0.3, pass: 0.4, whistle: 0.4, derail: 0.7 };
 
 export function soundEnabled(): boolean {
   return enabled;

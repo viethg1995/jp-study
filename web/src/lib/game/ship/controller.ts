@@ -11,9 +11,11 @@ import { readingOf } from "../../quiz/typing.ts";
 import type { Deck, QuizItem } from "../../quiz/types.ts";
 import { countWrong, parseStore, recordAnswer } from "../../quiz/wrong.ts";
 import { KEYS, readString, writeString } from "../../storage.ts";
+import { mountAudioSettings } from "../common/audio-settings.ts";
 import { el, reducedMotion, rubyNodes, touchFirst } from "../common/env.ts";
-import { musicStart, musicStop, setMusicDucked, setMusicEnabled, setMusicIntensity } from "../common/music.ts";
-import { playSfx, setSoundEnabled } from "../common/sfx.ts";
+import { createFullscreen } from "../common/fullscreen.ts";
+import { musicStart, musicStop, setMusicDucked, setMusicIntensity } from "../common/music.ts";
+import { playSfx } from "../common/sfx.ts";
 import { inputKey, pickRound, pickWrong, type ShipQuestion } from "./deck.ts";
 import { SHIP_POS, bossPos, rockPos } from "./layout.ts";
 import { type AnswerMode, DEFAULT_SPEED, isSpeed, SPEEDS, type ShipSpeed, speedFactor } from "./levels.ts";
@@ -151,28 +153,16 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
   }
 
   // ---------------------------------------------------------------- âm thanh: 3 công tắc riêng (thiết lập + màn tạm dừng)
-  type AudioPart = "music" | "sfx" | "speak";
-  const audioInputs = [...root.querySelectorAll<HTMLInputElement>("input[data-audio]")];
-  const soundBtn = el<HTMLButtonElement>(root, '[data-act="sound"]');
-  const audioOn = (k: AudioPart): boolean => (k === "music" ? progress.music : k === "sfx" ? progress.sfx : progress.speakHit);
-  function applyAudio(): void {
-    for (const i of audioInputs) i.checked = audioOn(i.dataset.audio as AudioPart);
-    setMusicEnabled(progress.music);
-    setSoundEnabled(progress.sfx);
-    const muted = !progress.music && !progress.sfx && !progress.speakHit;
-    soundBtn.classList.toggle("is-muted", muted);
-    soundBtn.setAttribute("aria-label", muted ? "Âm thanh (đang tắt hết)" : "Âm thanh");
-  }
-  for (const i of audioInputs)
-    i.addEventListener("change", () => {
-      const k = i.dataset.audio as AudioPart;
-      const on = i.checked;
-      progress = k === "music" ? { ...progress, music: on } : k === "sfx" ? { ...progress, sfx: on } : { ...progress, speakHit: on };
-      if (k === "speak" && !on) stopAudio();
+  mountAudioSettings({
+    root,
+    button: el<HTMLButtonElement>(root, '[data-act="sound"]'),
+    get: () => progress,
+    set: (patch) => {
+      progress = { ...progress, ...patch };
       saveProgress();
-      applyAudio();
-    });
-  applyAudio();
+    },
+    onSpeakOff: stopAudio,
+  });
 
   // ---------------------------------------------------------------- chọn phi thuyền (mở theo tổng sao)
   const previews = [...root.querySelectorAll<HTMLCanvasElement>("canvas[data-ship-preview]")];
@@ -386,24 +376,8 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
   };
 
   // ---------------------------------------------------------------- toàn trang
-  // Vào màn chơi → html.ship-full: header trượt lên, menu trái thu lại, khung game phủ cả trang (CSS ở ShipGame.astro).
-  // Thêm một mục lịch sử: nút Back của trình duyệt = thoát về bố cục thường (màn thiết lập).
-  const FULL = "ship-full";
-  const isFull = (): boolean => document.documentElement.classList.contains(FULL);
-  function enterFull(): void {
-    if (isFull()) return;
-    document.documentElement.classList.add(FULL);
-    const navOpen = document.getElementById("nav-open");
-    if (navOpen instanceof HTMLInputElement) navOpen.checked = false;
-    history.pushState({ shipFull: 1 }, "", location.href);
-    window.scrollTo(0, 0);
-  }
-  function leaveFull(viaHistory: boolean): void {
-    if (!isFull()) return;
-    document.documentElement.classList.remove(FULL);
-    // bỏ mục lịch sử đã thêm (popstate sau đó thấy đã thoát → bỏ qua)
-    if (!viaHistory && (history.state as { shipFull?: number } | null)?.shipFull) history.back();
-  }
+  // common/fullscreen.ts; class ship-full cho phần CSS riêng ở ShipGame.astro. Back của trình duyệt = về màn thiết lập.
+  const full = createFullscreen(() => backToSetup(true), "ship-full");
   function backToSetup(viaHistory: boolean): void {
     clearTimeout(finaleTimer);
     endFinale();
@@ -416,15 +390,12 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
     }
     stopAudio();
     musicStop();
-    leaveFull(viaHistory);
+    full.leave(viaHistory);
     renderLessons();
     renderShips();
     renderOptions();
     show("setup");
   }
-  window.addEventListener("popstate", () => {
-    if (isFull()) backToSetup(true);
-  });
 
   async function start(asReview: boolean): Promise<void> {
     mode = currentMode();
@@ -467,7 +438,7 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
     if (review) qs.set("on", "sai");
     if (fixedSeed !== null) qs.set("seed", String(fixedSeed));
     if (!opt.three.checked) qs.set("3d", "0");
-    enterFull();
+    full.enter();
     history.replaceState(history.state, "", `?${qs}`);
     root.dataset.mode = mode.id;
     typeInput.placeholder = mode.typing === "hv" ? "gõ âm Hán-Việt, không dấu… (hoc)" : "gõ cách đọc… (gakusei)";

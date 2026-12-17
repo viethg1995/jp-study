@@ -94,6 +94,33 @@
   --p-space-danger: #ff6b7a;
   --p-space-good: #6dffb5;
   --p-space-gold: #ffd36b;
+  /* Game Bẻ ghi đường ray: đồng cỏ, đường ray, tàu — ban ngày / ban đêm (plan/be-ghi-duong-ray Q3) */
+  --p-rail-ground: #bcd9a3;
+  --p-rail-ground-alt: #b2d197;
+  --p-rail-tree: #76ad6c;
+  --p-rail-tree-dark: #4f8654;
+  --p-rail-ballast: #d3cbbd;
+  --p-rail-tie: #94755a;
+  --p-rail-steel: #5d6675;
+  --p-rail-train: #2b59c3;
+  --p-rail-train-roof: #f1f4fb;
+  --p-rail-train-trim: #f2b632;
+  --p-rail-lamp: #fff3c4;
+  --p-rail-platform: #e2dbcf;
+  --p-rail-roof: #c47b5c;
+  --p-dark-rail-ground: #1a2b28;
+  --p-dark-rail-ground-alt: #1d302c;
+  --p-dark-rail-tree: #2f5446;
+  --p-dark-rail-tree-dark: #14211f;
+  --p-dark-rail-ballast: #3b3d47;
+  --p-dark-rail-tie: #574a42;
+  --p-dark-rail-steel: #a3adbf;
+  --p-dark-rail-train: #4f7bea;
+  --p-dark-rail-train-roof: #c9d3ea;
+  --p-dark-rail-train-trim: #e0a63a;
+  --p-dark-rail-lamp: #ffe9a3;
+  --p-dark-rail-platform: #4a4b57;
+  --p-dark-rail-roof: #7a4c3e;
 
   /* ---- Chế độ tối (plan/che-do-toi): "sumi" tối, không đen tuyệt đối. Tăng tương phản 1 bậc (user 2026-12-10):
      thẻ/trang ≥ 1.19, viền/thẻ ≥ 1.7, ink-muted ≥ 10:1 trên thẻ. Áp qua khối html[data-theme="dark"] cuối file. */
@@ -271,6 +298,20 @@
   --color-space-danger: var(--p-space-danger);
   --color-space-good: var(--p-space-good);
   --color-space-gold: var(--p-space-gold);
+  /* Game Bẻ ghi đường ray: cảnh vẽ (canvas đọc token), giao diện dùng token chung */
+  --color-rail-ground: var(--p-rail-ground);
+  --color-rail-ground-alt: var(--p-rail-ground-alt);
+  --color-rail-tree: var(--p-rail-tree);
+  --color-rail-tree-dark: var(--p-rail-tree-dark);
+  --color-rail-ballast: var(--p-rail-ballast);
+  --color-rail-tie: var(--p-rail-tie);
+  --color-rail-steel: var(--p-rail-steel);
+  --color-rail-train: var(--p-rail-train);
+  --color-rail-train-roof: var(--p-rail-train-roof);
+  --color-rail-train-trim: var(--p-rail-train-trim);
+  --color-rail-lamp: var(--p-rail-lamp);
+  --color-rail-platform: var(--p-rail-platform);
+  --color-rail-roof: var(--p-rail-roof);
 }
 
 /* ---------------------------------------------------------------- Chế độ tối (plan/che-do-toi)
@@ -298,6 +339,19 @@ html[data-theme="dark"] {
   --color-danger: var(--p-dark-red-strong);
   --color-danger-soft: var(--p-dark-red-soft);
   --color-success: var(--p-dark-green);
+  --color-rail-ground: var(--p-dark-rail-ground);
+  --color-rail-ground-alt: var(--p-dark-rail-ground-alt);
+  --color-rail-tree: var(--p-dark-rail-tree);
+  --color-rail-tree-dark: var(--p-dark-rail-tree-dark);
+  --color-rail-ballast: var(--p-dark-rail-ballast);
+  --color-rail-tie: var(--p-dark-rail-tie);
+  --color-rail-steel: var(--p-dark-rail-steel);
+  --color-rail-train: var(--p-dark-rail-train);
+  --color-rail-train-roof: var(--p-dark-rail-train-roof);
+  --color-rail-train-trim: var(--p-dark-rail-train-trim);
+  --color-rail-lamp: var(--p-dark-rail-lamp);
+  --color-rail-platform: var(--p-dark-rail-platform);
+  --color-rail-roof: var(--p-dark-rail-roof);
   --color-notice: var(--p-dark-yellow);
   --color-notice-soft: var(--p-dark-yellow-soft);
   --color-pattern-wave: var(--p-dark-wave);
