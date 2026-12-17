@@ -1,7 +1,7 @@
 // E2E luyện viết (plan/luyen-viet): trang chữ /kanji/字/ — nút "✍ Luyện viết" ở khối Cách viết mở modal thẻ 2 mặt
 // (mặt viết không lộ chữ, mặt sau = cách viết), vẽ từng nét bằng chuột (pointer events), chấm đúng / sai thứ tự /
 // ngược chiều, gợi ý, viết lại, đóng modal (✕ / Esc / bấm ngoài) giữ tiến độ; ảnh nhắc (gợi ý ≥ 4 lần hoặc sai ≥ 3 lần);
-// in giấy luyện (window.print bị thay bằng hàm rỗng); ghi công ở chân trang;
+// in giấy luyện (window.print bị thay bằng hàm rỗng); link ghi công ở chân trang;
 // luyện viết cả bài /kanji/<cấp>/<gt|tv>-<bài>/luyen-viet/ (Q4–Q5, Q7).
 import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "./fixtures";
@@ -241,9 +241,11 @@ test.describe("in giấy luyện + ghi công", () => {
     await expect(sheet).toBeHidden();
   });
 
-  test("chân trang có ghi công JMdict / KANJIDIC2 / KanjiVG / Unihan", async ({ page }) => {
+  test("link Nguồn dữ liệu ở chân trang dẫn tới ghi công JMdict / KANJIDIC2 / KanjiVG / Unihan", async ({ page }) => {
     await page.goto("");
-    const credits = page.locator("[data-credits]");
+    await page.locator("footer [data-credits]").click();
+    await expect(page).toHaveURL(/chinh-sach-quyen-rieng-tu\/#giay-phep$/);
+    const credits = page.locator("article");
     for (const name of ["JMdict", "KANJIDIC2", "KanjiVG", "Unihan", "CC BY-SA 4.0", "CC BY-SA 3.0"]) {
       await expect(credits).toContainText(name);
     }
