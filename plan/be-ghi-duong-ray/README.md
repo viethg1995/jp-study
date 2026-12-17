@@ -66,16 +66,16 @@ Quy trình mỗi task: spec → **user duyệt** → làm → test → gate pass
 | `nai` | ない, なかった | 20 | 107 |
 | `tu-dien-ta` | từ điển, た | 19 | 104 |
 | `kha-nang` | khả năng | 27 | 144 |
-| `y-dinh` | ý định | 31 | 190 |
+| `y-dinh` | ý chí | 31 | 190 |
 | `menh-lenh` | mệnh lệnh, cấm chỉ | 33 | 215 |
 | `dieu-kien` | たら, ば | 35 | 231 |
 | `bi-dong` | bị động | 37 | 250 |
-| `sai-khien` | sai khiến, bị bắt làm | 50 | 334 |
+| `sai-khien` | sai khiến, bị sai khiến | 50 | 334 |
 | `tong-hop` | mọi thể trên | 50 | 339 |
 
-- Số từ là số từ Minna ra được câu Chia thể ở màn đó (đo lại 2026-12-16 bằng `conjItems`). Vài từ không có thể khả năng / ý định / bị động / sai khiến nên bị bỏ.
+- Số từ là số từ Minna ra được câu Chia thể ở màn đó (đo lại 2026-12-16 bằng `conjItems`). Vài từ không có thể khả năng / ý chí / bị động / sai khiến nên bị bỏ.
 - Mọi màn × chế độ đều đủ 15 câu, với cả từ Minna lẫn N3; không màn nào phải ẩn.
-- Thể bị bắt làm là thể ngoài giáo trình, quiz chỉ hỏi khi "đã học tới bài 50", nên màn `sai-khien` đặt bài 50.
+- Thể bị sai khiến là thể ngoài giáo trình, quiz chỉ hỏi khi "đã học tới bài 50", nên màn `sai-khien` đặt bài 50.
 - **Nhận thể ở màn có 1–2 thể:** 10 câu thể của màn + 5 câu thể của các màn trước trong cùng tuyến, chỉ lấy thể đã học tới bài đang chọn (vd `tu-dien-ta` ở bài 19 không có なかった của bài 20). Không trộn thì màn một thể (`te`, `kha-nang`, `y-dinh`, `bi-dong`, và `tu-dien-ta` với từ N3) có cả 15 câu cùng một đáp án. Chia thể không trộn.
 
 ### Động từ: Phân nhóm

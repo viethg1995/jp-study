@@ -505,11 +505,11 @@ const DERIVED: Partial<Record<ConjTable["group"], DerivedForm[]>> = {
     ...([["passive", "Thể bị động", 37], ["causative", "Thể sai khiến", 48], ["potential", "Thể khả năng", 27]] as const).flatMap(
       ([base, name, lesson]) => ICHIDAN_POLITE.map(([add, label]) => ({ id: `${base}+${add}`, name: `${name} → ${label}`, lesson, base, cut: "る", add })),
     ),
-    { id: "nai+nakereba-narimasen", name: "Thể ない → なければなりません", lesson: 17, base: "nai", cut: "い", add: "ければなりません" },
-    { id: "nai+nakereba-naranai", name: "Thể ない → なければならない", lesson: 17, base: "nai", cut: "い", add: "ければならない" },
-    { id: "nai+nakutemo", name: "Thể ない → なくても", lesson: 17, base: "nai", cut: "い", add: "くても" },
-    { id: "nai+nakute", name: "Thể ない → なくて", lesson: 39, base: "nai", cut: "い", add: "くて" },
-    { id: "nai+nakereba", name: "Thể ない → なければ", lesson: 35, base: "nai", cut: "い", add: "ければ" },
+    { id: "nai+nakereba-narimasen", name: "Thể phủ định → なければなりません", lesson: 17, base: "nai", cut: "い", add: "ければなりません" },
+    { id: "nai+nakereba-naranai", name: "Thể phủ định → なければならない", lesson: 17, base: "nai", cut: "い", add: "ければならない" },
+    { id: "nai+nakutemo", name: "Thể phủ định → なくても", lesson: 17, base: "nai", cut: "い", add: "くても" },
+    { id: "nai+nakute", name: "Thể phủ định → なくて", lesson: 39, base: "nai", cut: "い", add: "くて" },
+    { id: "nai+nakereba", name: "Thể phủ định → なければ", lesson: 35, base: "nai", cut: "い", add: "ければ" },
     { id: "masu-stem", name: "Thân ます", lesson: 13, base: "masu", cut: "ます", add: "" },
   ],
   // gốc tính từ い trước そう / すぎる (美味しそう, 濃すぎる); いい → よさ: không sinh (kiểm theo thể phủ định)

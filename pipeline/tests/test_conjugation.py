@@ -86,12 +86,11 @@ def test_identity_kanji_for_merging() -> None:
     assert identity_kanji(None) is None and identity_kanji("掛けます") == "掛"
 
 # ── build_conjugation trên dữ liệu thật (Q13, plan/quiz/q13-conj-n3-rows.md) ─────────────────────────
-def _real_build():  # type: ignore[no-untyped-def]
+def _real_inputs():  # type: ignore[no-untyped-def]
     import json
 
     from jp_pipeline import paths
     from jp_pipeline.schemas import VocabLesson
-    from jp_pipeline.transform.conjugation import build_conjugation
 
     def lessons(d):  # type: ignore[no-untyped-def]
         return [e for f in sorted(d.glob("lesson-*.json"))
@@ -99,7 +98,13 @@ def _real_build():  # type: ignore[no-untyped-def]
 
     vocab = lessons(paths.OUT_VOCABULARY) + lessons(paths.OUT_VOCAB_N3)  # Minna trước N3 như cli
     spec = json.loads((paths.ENRICH_CONJ / "forms.json").read_text(encoding="utf-8"))
-    doc, _ = build_conjugation(vocab, spec)
+    return vocab, spec
+
+
+def _real_build():  # type: ignore[no-untyped-def]
+    from jp_pipeline.transform.conjugation import build_conjugation
+
+    doc, _ = build_conjugation(*_real_inputs())
     return doc
 
 
@@ -126,3 +131,19 @@ def test_alias_only_within_same_book_and_examples_resolve_to_minna() -> None:
     examples = {x for f in doc.forms for r in f.rules for x in r.examples}
     assert all(by_id[x].same_as is None for x in examples)  # ví dụ quy tắc giải về hàng Minna
     assert sum(1 for e in doc.entries if e.same_as) == 63  # 68 trước khi khóa gộp có identity_kanji
+
+
+def test_polite_endings_are_children_of_masu() -> None:
+    doc = _real_build()
+    kids = {f.id: f.parent for f in doc.forms if f.parent}
+    assert kids == {"masen": "masu", "mashita": "masu", "masendeshita": "masu"}
+
+
+def test_parent_must_be_root_form_of_same_lesson() -> None:
+    from jp_pipeline.transform.conjugation import build_conjugation
+
+    vocab, spec = _real_inputs()
+    for kid, parent in (("masen", "te"), ("masen", "nope"), ("masu", "masen")):  # khác bài · không có · cha là con
+        bad = {**spec, "forms": [{**f, "parent": parent} if f["id"] == kid else f for f in spec["forms"]]}
+        with pytest.raises(ValueError, match="parent"):
+            build_conjugation(vocab, bad)

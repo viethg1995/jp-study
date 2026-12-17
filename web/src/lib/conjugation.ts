@@ -67,9 +67,29 @@ export function conjLinks(entries: ConjEntry[]): Map<string, string> {
   return out;
 }
 
-export function formPath(f: Pick<ConjFormDef, "group" | "id">): string {
-  return `chia-the/the/${GROUP_SLUG[f.group]}/${f.id}/`;
+/** Trang của một thể; dạng con (`parent`, vd ません) không có trang riêng → ô của nó trong trang thể cha. */
+export function formPath(f: Pick<ConjFormDef, "group" | "id"> & { parent?: string | null }): string {
+  return f.parent ? `chia-the/the/${GROUP_SLUG[f.group]}/${f.parent}/#${formAnchor(f.id)}` : `chia-the/the/${GROUP_SLUG[f.group]}/${f.id}/`;
 }
+
+/** id phần tử của ô dạng con trong trang thể cha. */
+export const formAnchor = (id: string): string => `dang-${id}`;
+
+/** Thể gốc (không phải dạng con) — mục trên lộ trình, trang riêng, nút trước/sau. */
+export const rootForms = <T extends Pick<ConjFormDef, "parent">>(defs: readonly T[]): T[] => defs.filter((f) => f.parent === null);
+
+/** Dạng con của một thể, theo thứ tự trong data. */
+export const childForms = <T extends Pick<ConjFormDef, "parent" | "id">>(defs: readonly T[], id: string): T[] =>
+  defs.filter((f) => f.parent === id);
+
+/** Bảng 2×2 của thể lịch sự: hàng thời (hiện tại / quá khứ) × cột khẳng định / phủ định. */
+export const POLITE_GRID = {
+  cols: ["Khẳng định", "Phủ định"],
+  rows: [
+    { label: "Hiện tại, tương lai", ids: ["masu", "masen"] },
+    { label: "Quá khứ", ids: ["mashita", "masendeshita"] },
+  ],
+} as const;
 
 /** Thể của một nhóm theo thứ tự bài học (ngoài giáo trình xếp cuối), gom theo bài. */
 export function byLesson(defs: ConjFormDef[]): { lesson: number | null; forms: ConjFormDef[] }[] {
@@ -101,10 +121,10 @@ export function ruleLines(text: string): { head: string | null; items: string[] 
 
 /** Nhóm hiển thị các thể động từ: dùng cho trang chi tiết từ và dropdown chọn thể. Nhóm khác: một nhóm duy nhất. */
 export const VERB_FORM_SECTIONS: { title: string; ids: string[] }[] = [
-  { title: "Lịch sự (thể ます)", ids: ["masu", "masen", "mashita", "masendeshita", "mashou", "tai"] },
+  { title: "Thể lịch sự (ます)", ids: ["masu", "masen", "mashita", "masendeshita", "mashou"] },
   { title: "Thể thường", ids: ["dict", "nai", "ta", "nakatta", "te"] },
   { title: "Điều kiện", ids: ["tara", "ba"] },
-  { title: "Thể khác", ids: ["potential", "volitional", "imperative", "prohibitive", "passive", "causative", "causative_passive"] },
+  { title: "Thể khác", ids: ["tai", "potential", "volitional", "imperative", "prohibitive", "passive", "causative", "causative_passive"] },
 ];
 
 /** Các thể nêu trong meta description của trang một từ (nhãn ngắn + id thể) — chỉ lấy thể từ đó thật sự có. */

@@ -198,7 +198,7 @@ describe("Q6-2: bộ lọc", () => {
     const lesson = new Map(tables.verb.rows.map((r) => [r.id, r.lesson]));
     for (const q of gen("verb", { upTo: 15 })) assert.ok(lesson.get(q.id.split(":")[1]!)! <= 15, q.id);
   });
-  test("thể bị bắt làm (ngoài giáo trình) chỉ khi bài 50", () => {
+  test("thể bị sai khiến (ngoài giáo trình) chỉ khi bài 50", () => {
     assert.ok(!learnedForms(tables.verb, { book: "minna", upTo: 49 }).some((f) => f.id === "causative_passive"));
     assert.ok(learnedForms(tables.verb, { book: "minna", upTo: 50 }).some((f) => f.id === "causative_passive"));
   });

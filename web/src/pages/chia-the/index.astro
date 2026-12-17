@@ -7,7 +7,7 @@ import RubyText from "../../components/jp/RubyText.astro";
 import Segmented from "../../components/ui/Segmented.astro";
 import type { ConjEntry, ConjFormDef } from "../../content.config";
 import Base from "../../layouts/Base.astro";
-import { GROUP_SLUG, LIST_GROUPS, byLesson, formPath } from "../../lib/conjugation";
+import { GROUP_SLUG, LIST_GROUPS, byLesson, childForms, formPath, rootForms } from "../../lib/conjugation";
 
 const groups = (await getCollection("conjGroups")).map((g) => g.data).sort((a, b) => a.order - b.order);
 const forms = (await getCollection("conjForms")).map((f) => f.data).sort((a, b) => a.order - b.order);
@@ -62,7 +62,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
           </div>
 
           <ol class="roadmap mt-8">
-            {byLesson(forms.filter((f) => f.group === g.id)).map((step) => (
+            {byLesson(rootForms(forms.filter((f) => f.group === g.id))).map((step) => (
               <li class="roadmap-step relative grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-4 pb-8 sm:grid-cols-[5.5rem_minmax(0,1fr)]">
                 <div class="relative z-10 pt-3">
                   <span class="inline-block rounded-full border border-primary-line bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">
@@ -73,6 +73,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
                   {step.forms.map((f) => {
                     const s = sample(f);
                     const pid = `fm-${f.group}-${f.id}`;
+                    const kids = childForms(forms.filter((x) => x.group === f.group), f.id);
                     return (
                       <>
                       <button
@@ -86,6 +87,13 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
                             <span class="jp text-sm text-ink-faint" lang="ja">{f.name_ja}</span>
                           </p>
                           <p class="mt-0.5 text-sm text-ink-muted">{f.use_vi}</p>
+                          {kids.length > 0 && (
+                            <p class="jp mt-1 flex flex-wrap gap-x-2 text-sm text-ink-faint" lang="ja" data-form-kids>
+                              {[f, ...kids].map((k, i) => (
+                                <span class="whitespace-nowrap">{i > 0 && "· "}{k.name_ja.replace(/形$/, "")}</span>
+                              ))}
+                            </p>
+                          )}
                         </div>
                         {s && (
                           <p class="flex shrink-0 items-baseline gap-2 text-base">
@@ -109,7 +117,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
                           </button>
                         </div>
                         <div class="px-5 pt-5 pb-8 sm:px-8">
-                          <FormDetail f={f} examples={examplesOf(f)} base={base} titleTag="h2" />
+                          <FormDetail f={f} kids={kids} examples={examplesOf(f)} base={base} titleTag="h2" />
                         </div>
                       </div>
                       </>

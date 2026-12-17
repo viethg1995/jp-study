@@ -108805,7 +108805,8 @@
       "id": "masu",
       "lesson": 4,
       "name_ja": "ます形",
-      "name_vi": "Thể ます",
+      "name_vi": "Thể lịch sự",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -108817,14 +108818,15 @@
           "text": "Thân ます + ます. Đây là dạng gốc trong giáo trình."
         }
       ],
-      "use_vi": "Khẳng định lịch sự ở hiện tại, tương lai, thói quen."
+      "use_vi": "Kết thúc câu lịch sự. Chia thành 4 dạng: khẳng định / phủ định ở hiện tại (cả tương lai, thói quen) và quá khứ."
     },
     {
       "group": "verb",
       "id": "masen",
       "lesson": 4,
       "name_ja": "ません",
-      "name_vi": "Phủ định lịch sự",
+      "name_vi": "Lịch sự · phủ định",
+      "parent": "masu",
       "rules": [
         {
           "examples": [
@@ -108842,7 +108844,8 @@
       "id": "mashita",
       "lesson": 4,
       "name_ja": "ました",
-      "name_vi": "Quá khứ lịch sự",
+      "name_vi": "Lịch sự · quá khứ",
+      "parent": "masu",
       "rules": [
         {
           "examples": [
@@ -108860,7 +108863,8 @@
       "id": "masendeshita",
       "lesson": 4,
       "name_ja": "ませんでした",
-      "name_vi": "Quá khứ phủ định lịch sự",
+      "name_vi": "Lịch sự · quá khứ phủ định",
+      "parent": "masu",
       "rules": [
         {
           "examples": [
@@ -108879,6 +108883,7 @@
       "lesson": 6,
       "name_ja": "ましょう",
       "name_vi": "Rủ rê lịch sự",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -108896,7 +108901,8 @@
       "id": "tai",
       "lesson": 13,
       "name_ja": "たい形",
-      "name_vi": "Thể muốn",
+      "name_vi": "Thể mong muốn",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -108916,6 +108922,7 @@
       "lesson": 14,
       "name_ja": "て形",
       "name_vi": "Thể て",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -108957,7 +108964,8 @@
       "id": "nai",
       "lesson": 17,
       "name_ja": "ない形",
-      "name_vi": "Thể ない",
+      "name_vi": "Thể phủ định",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -108993,7 +109001,8 @@
       "id": "nakatta",
       "lesson": 20,
       "name_ja": "なかった形",
-      "name_vi": "Quá khứ phủ định thể thường",
+      "name_vi": "Thể quá khứ phủ định",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109013,6 +109022,7 @@
       "lesson": 18,
       "name_ja": "辞書形",
       "name_vi": "Thể từ điển",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109047,7 +109057,8 @@
       "id": "ta",
       "lesson": 19,
       "name_ja": "た形",
-      "name_vi": "Thể た",
+      "name_vi": "Thể quá khứ",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109085,7 +109096,8 @@
       "id": "tara",
       "lesson": 25,
       "name_ja": "たら形",
-      "name_vi": "Điều kiện たら",
+      "name_vi": "Thể điều kiện たら",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109105,6 +109117,7 @@
       "lesson": 27,
       "name_ja": "可能形",
       "name_vi": "Thể khả năng",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109139,7 +109152,8 @@
       "id": "volitional",
       "lesson": 31,
       "name_ja": "意向形",
-      "name_vi": "Thể ý định",
+      "name_vi": "Thể ý chí",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109175,6 +109189,7 @@
       "lesson": 33,
       "name_ja": "命令形",
       "name_vi": "Thể mệnh lệnh",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109210,6 +109225,7 @@
       "lesson": 33,
       "name_ja": "禁止形",
       "name_vi": "Thể cấm chỉ",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109227,8 +109243,9 @@
       "group": "verb",
       "id": "ba",
       "lesson": 35,
-      "name_ja": "条件形",
+      "name_ja": "ば形 / 条件形",
       "name_vi": "Thể điều kiện ば",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109264,6 +109281,7 @@
       "lesson": 37,
       "name_ja": "受身形",
       "name_vi": "Thể bị động",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109299,6 +109317,7 @@
       "lesson": 48,
       "name_ja": "使役形",
       "name_vi": "Thể sai khiến",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109333,7 +109352,8 @@
       "id": "causative_passive",
       "lesson": null,
       "name_ja": "使役受身形",
-      "name_vi": "Thể bị bắt làm",
+      "name_vi": "Thể bị sai khiến",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109368,6 +109388,7 @@
       "lesson": 8,
       "name_ja": "普通形",
       "name_vi": "Thể thường",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109386,6 +109407,7 @@
       "lesson": 8,
       "name_ja": "です",
       "name_vi": "Khẳng định lịch sự",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109404,6 +109426,7 @@
       "lesson": 20,
       "name_ja": "くない",
       "name_vi": "Phủ định thể thường",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109422,6 +109445,7 @@
       "lesson": 8,
       "name_ja": "くないです",
       "name_vi": "Phủ định lịch sự",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109440,6 +109464,7 @@
       "lesson": 20,
       "name_ja": "かった",
       "name_vi": "Quá khứ thể thường",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109458,6 +109483,7 @@
       "lesson": 12,
       "name_ja": "かったです",
       "name_vi": "Quá khứ lịch sự",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109476,6 +109502,7 @@
       "lesson": 20,
       "name_ja": "くなかった",
       "name_vi": "Quá khứ phủ định thể thường",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109494,6 +109521,7 @@
       "lesson": 12,
       "name_ja": "くなかったです",
       "name_vi": "Quá khứ phủ định lịch sự",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109512,6 +109540,7 @@
       "lesson": 16,
       "name_ja": "くて",
       "name_vi": "Thể て",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109530,6 +109559,7 @@
       "lesson": 19,
       "name_ja": "く",
       "name_vi": "Dạng trạng từ",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109548,6 +109578,7 @@
       "lesson": 35,
       "name_ja": "ければ",
       "name_vi": "Điều kiện ば",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109566,6 +109597,7 @@
       "lesson": 20,
       "name_ja": "だ",
       "name_vi": "Thể thường",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109584,6 +109616,7 @@
       "lesson": 8,
       "name_ja": "です",
       "name_vi": "Khẳng định lịch sự",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109602,6 +109635,7 @@
       "lesson": 8,
       "name_ja": "な + N",
       "name_vi": "Bổ nghĩa danh từ",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109620,6 +109654,7 @@
       "lesson": 20,
       "name_ja": "じゃない",
       "name_vi": "Phủ định thể thường",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109638,6 +109673,7 @@
       "lesson": 8,
       "name_ja": "じゃありません",
       "name_vi": "Phủ định lịch sự",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109656,6 +109692,7 @@
       "lesson": 20,
       "name_ja": "だった",
       "name_vi": "Quá khứ thể thường",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109674,6 +109711,7 @@
       "lesson": 12,
       "name_ja": "でした",
       "name_vi": "Quá khứ lịch sự",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109692,6 +109730,7 @@
       "lesson": 20,
       "name_ja": "じゃなかった",
       "name_vi": "Quá khứ phủ định thể thường",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109710,6 +109749,7 @@
       "lesson": 12,
       "name_ja": "じゃありませんでした",
       "name_vi": "Quá khứ phủ định lịch sự",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109728,6 +109768,7 @@
       "lesson": 16,
       "name_ja": "で",
       "name_vi": "Thể て",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109746,6 +109787,7 @@
       "lesson": 19,
       "name_ja": "に",
       "name_vi": "Dạng trạng từ",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109764,6 +109806,7 @@
       "lesson": 35,
       "name_ja": "なら",
       "name_vi": "Điều kiện なら",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109782,6 +109825,7 @@
       "lesson": 20,
       "name_ja": "だ",
       "name_vi": "Thể thường",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109800,6 +109844,7 @@
       "lesson": 1,
       "name_ja": "です",
       "name_vi": "Khẳng định lịch sự",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109818,6 +109863,7 @@
       "lesson": 1,
       "name_ja": "の + N",
       "name_vi": "Bổ nghĩa danh từ",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109836,6 +109882,7 @@
       "lesson": 20,
       "name_ja": "じゃない",
       "name_vi": "Phủ định thể thường",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109854,6 +109901,7 @@
       "lesson": 1,
       "name_ja": "じゃありません",
       "name_vi": "Phủ định lịch sự",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109872,6 +109920,7 @@
       "lesson": 20,
       "name_ja": "だった",
       "name_vi": "Quá khứ thể thường",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109890,6 +109939,7 @@
       "lesson": 12,
       "name_ja": "でした",
       "name_vi": "Quá khứ lịch sự",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109908,6 +109958,7 @@
       "lesson": 20,
       "name_ja": "じゃなかった",
       "name_vi": "Quá khứ phủ định thể thường",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109926,6 +109977,7 @@
       "lesson": 12,
       "name_ja": "じゃありませんでした",
       "name_vi": "Quá khứ phủ định lịch sự",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109944,6 +109996,7 @@
       "lesson": 16,
       "name_ja": "で",
       "name_vi": "Thể て",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109962,6 +110015,7 @@
       "lesson": 19,
       "name_ja": "に",
       "name_vi": "Trở thành",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -109980,6 +110034,7 @@
       "lesson": 35,
       "name_ja": "なら",
       "name_vi": "Điều kiện なら",
+      "parent": null,
       "rules": [
         {
           "examples": [
@@ -110028,5 +110083,5 @@
       "name_vi": "Danh từ"
     }
   ],
-  "schema_version": 3
+  "schema_version": 4
 }

@@ -37,19 +37,20 @@ const withAll = (stages: readonly RailStage[]): RailStage[] => [
   { id: "tong-hop", label: "Tổng hợp", forms: stages.flatMap((s) => s.forms), lesson: MAX_LESSON },
 ];
 
+// `id` là một phần khóa lưu sao (jp:game:rail) — đổi nhãn thoải mái, không đổi id (vd y-dinh giữ nguyên dù nhãn là "Ý chí").
 const FORM_STAGES: Record<RailGroup, readonly RailStage[]> = {
   verb: withAll([
-    { id: "lich-su", label: "Lịch sự", forms: ["masen", "mashita", "masendeshita", "mashou", "tai"], lesson: 13 },
+    { id: "lich-su", label: "Lịch sự, mong muốn", forms: ["masen", "mashita", "masendeshita", "mashou", "tai"], lesson: 13 },
     { id: "te", label: "Thể て", forms: ["te"], lesson: 14 },
-    { id: "nai", label: "Thể ない", forms: ["nai", "nakatta"], lesson: 20 },
-    { id: "tu-dien-ta", label: "Từ điển, た", forms: ["dict", "ta"], lesson: 19 },
+    { id: "nai", label: "Phủ định", forms: ["nai", "nakatta"], lesson: 20 },
+    { id: "tu-dien-ta", label: "Từ điển, quá khứ", forms: ["dict", "ta"], lesson: 19 },
     { id: "kha-nang", label: "Khả năng", forms: ["potential"], lesson: 27 },
-    { id: "y-dinh", label: "Ý định", forms: ["volitional"], lesson: 31 },
+    { id: "y-dinh", label: "Ý chí", forms: ["volitional"], lesson: 31 },
     { id: "menh-lenh", label: "Mệnh lệnh, cấm chỉ", forms: ["imperative", "prohibitive"], lesson: 33 },
     { id: "dieu-kien", label: "Điều kiện たら, ば", forms: ["tara", "ba"], lesson: 35 },
     { id: "bi-dong", label: "Bị động", forms: ["passive"], lesson: 37 },
-    // bị bắt làm: ngoài giáo trình, quiz chỉ hỏi khi đã học tới bài 50
-    { id: "sai-khien", label: "Sai khiến, bị bắt làm", forms: ["causative", "causative_passive"], lesson: 50 },
+    // bị sai khiến: ngoài giáo trình, quiz chỉ hỏi khi đã học tới bài 50
+    { id: "sai-khien", label: "Sai khiến, bị sai khiến", forms: ["causative", "causative_passive"], lesson: 50 },
   ]),
   "adj-i": withAll([
     { id: "lich-su", label: "Lịch sự", forms: ["desu", "neg_polite", "past_polite", "past_neg_polite"], lesson: 12 },

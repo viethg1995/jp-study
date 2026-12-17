@@ -37,22 +37,22 @@
     }
   ],
   "forms": [
-    {"id": "masu", "group": "verb", "name_vi": "Thể ます", "name_ja": "ます形", "lesson": 4,
-     "use_vi": "Khẳng định lịch sự ở hiện tại, tương lai, thói quen.",
+    {"id": "masu", "group": "verb", "name_vi": "Thể lịch sự", "name_ja": "ます形", "lesson": 4,
+     "use_vi": "Kết thúc câu lịch sự. Chia thành 4 dạng: khẳng định / phủ định ở hiện tại (cả tương lai, thói quen) và quá khứ.",
      "rules": [{"kind": "V", "text": "Thân ます + ます. Đây là dạng gốc trong giáo trình.", "examples": ["かきます|書きます", "たべます|食べます", "します"]}]},
-    {"id": "masen", "group": "verb", "name_vi": "Phủ định lịch sự", "name_ja": "ません", "lesson": 4,
+    {"id": "masen", "group": "verb", "parent": "masu", "name_vi": "Lịch sự · phủ định", "name_ja": "ません", "lesson": 4,
      "use_vi": "Không làm (lịch sự).",
      "rules": [{"kind": "V", "text": "Thân ます + ません.", "examples": ["かきます|書きます", "たべます|食べます"]}]},
-    {"id": "mashita", "group": "verb", "name_vi": "Quá khứ lịch sự", "name_ja": "ました", "lesson": 4,
+    {"id": "mashita", "group": "verb", "parent": "masu", "name_vi": "Lịch sự · quá khứ", "name_ja": "ました", "lesson": 4,
      "use_vi": "Đã làm (lịch sự).",
      "rules": [{"kind": "V", "text": "Thân ます + ました.", "examples": ["かきます|書きます", "たべます|食べます"]}]},
-    {"id": "masendeshita", "group": "verb", "name_vi": "Quá khứ phủ định lịch sự", "name_ja": "ませんでした", "lesson": 4,
+    {"id": "masendeshita", "group": "verb", "parent": "masu", "name_vi": "Lịch sự · quá khứ phủ định", "name_ja": "ませんでした", "lesson": 4,
      "use_vi": "Đã không làm (lịch sự).",
      "rules": [{"kind": "V", "text": "Thân ます + ませんでした.", "examples": ["かきます|書きます", "たべます|食べます"]}]},
     {"id": "mashou", "group": "verb", "name_vi": "Rủ rê lịch sự", "name_ja": "ましょう", "lesson": 6,
      "use_vi": "Cùng làm … nhé; đề nghị làm giúp (～ましょうか).",
      "rules": [{"kind": "V", "text": "Thân ます + ましょう.", "examples": ["いきます|行きます", "たべます|食べます"]}]},
-    {"id": "tai", "group": "verb", "name_vi": "Thể muốn", "name_ja": "たい形", "lesson": 13,
+    {"id": "tai", "group": "verb", "name_vi": "Thể mong muốn", "name_ja": "たい形", "lesson": 13,
      "use_vi": "Người nói muốn làm …. Chia tiếp như tính từ い (たくない, たかった).",
      "rules": [{"kind": "V", "text": "Thân ます + たい.", "examples": ["いきます|行きます", "たべます|食べます", "します"]}]},
     {"id": "te", "group": "verb", "name_vi": "Thể て", "name_ja": "て形", "lesson": 14,
@@ -63,7 +63,7 @@
        {"kind": "V2", "text": "Thân ます + て.", "examples": ["たべます|食べます", "みます|見ます"]},
        {"kind": "V3", "text": "します → して; きます → きて.", "examples": ["します", "きます|来ます", "べんきょうします|勉強します"]}
      ]},
-    {"id": "nai", "group": "verb", "name_vi": "Thể ない", "name_ja": "ない形", "lesson": 17,
+    {"id": "nai", "group": "verb", "name_vi": "Thể phủ định", "name_ja": "ない形", "lesson": 17,
      "use_vi": "Phủ định thể thường; xin đừng (～ないでください), phải (～なければなりません)…",
      "rules": [
        {"kind": "V1", "text": "Âm cuối thân ます hàng い → hàng あ, thêm ない. Riêng い → わ (かいます → かわない). Ngoại lệ: あります → ない.",
@@ -71,7 +71,7 @@
        {"kind": "V2", "text": "Thân ます + ない.", "examples": ["たべます|食べます", "みます|見ます"]},
        {"kind": "V3", "text": "します → しない; きます → こない.", "examples": ["します", "きます|来ます"]}
      ]},
-    {"id": "nakatta", "group": "verb", "name_vi": "Quá khứ phủ định thể thường", "name_ja": "なかった形", "lesson": 20,
+    {"id": "nakatta", "group": "verb", "name_vi": "Thể quá khứ phủ định", "name_ja": "なかった形", "lesson": 20,
      "use_vi": "Đã không làm (thể thường, nói với bạn bè, người thân).",
      "rules": [{"kind": "V", "text": "Thể ない: ない → なかった.", "examples": ["かきます|書きます", "たべます|食べます", "きます|来ます"]}]},
     {"id": "dict", "group": "verb", "name_vi": "Thể từ điển", "name_ja": "辞書形", "lesson": 18,
@@ -81,7 +81,7 @@
        {"kind": "V2", "text": "Thân ます + る.", "examples": ["たべます|食べます", "みます|見ます"]},
        {"kind": "V3", "text": "します → する; きます → くる.", "examples": ["します", "きます|来ます"]}
      ]},
-    {"id": "ta", "group": "verb", "name_vi": "Thể た", "name_ja": "た形", "lesson": 19,
+    {"id": "ta", "group": "verb", "name_vi": "Thể quá khứ", "name_ja": "た形", "lesson": 19,
      "use_vi": "Quá khứ thể thường; đã từng (～たことがあります), liệt kê (～たり～たり)…",
      "rules": [
        {"kind": "V1", "text": "Giống thể て, đổi て → た, で → だ (かいて → かいた, のんで → のんだ). Ngoại lệ: いきます → いった.",
@@ -89,7 +89,7 @@
        {"kind": "V2", "text": "Thân ます + た.", "examples": ["たべます|食べます", "みます|見ます"]},
        {"kind": "V3", "text": "します → した; きます → きた.", "examples": ["します", "きます|来ます"]}
      ]},
-    {"id": "tara", "group": "verb", "name_vi": "Điều kiện たら", "name_ja": "たら形", "lesson": 25,
+    {"id": "tara", "group": "verb", "name_vi": "Thể điều kiện たら", "name_ja": "たら形", "lesson": 25,
      "use_vi": "Nếu …; sau khi … thì ….",
      "rules": [{"kind": "V", "text": "Thể た + ら.", "examples": ["かきます|書きます", "たべます|食べます", "きます|来ます"]}]},
     {"id": "potential", "group": "verb", "name_vi": "Thể khả năng", "name_ja": "可能形", "lesson": 27,
@@ -99,7 +99,7 @@
        {"kind": "V2", "text": "Thân ます + られる.", "examples": ["たべます|食べます", "みます|見ます"]},
        {"kind": "V3", "text": "します → できる; きます → こられる.", "examples": ["します", "きます|来ます"]}
      ]},
-    {"id": "volitional", "group": "verb", "name_vi": "Thể ý định", "name_ja": "意向形", "lesson": 31,
+    {"id": "volitional", "group": "verb", "name_vi": "Thể ý chí", "name_ja": "意向形", "lesson": 31,
      "use_vi": "Rủ rê thân mật (いこう); định làm (～ようと おもっています).",
      "rules": [
        {"kind": "V1", "text": "Âm cuối thân ます hàng い → hàng お, thêm う (かき → かこう).", "examples": ["かきます|書きます", "いきます|行きます", "かいます|買います"]},
@@ -116,7 +116,7 @@
     {"id": "prohibitive", "group": "verb", "name_vi": "Thể cấm chỉ", "name_ja": "禁止形", "lesson": 33,
      "use_vi": "Cấm, không được làm … (mạnh).",
      "rules": [{"kind": "V", "text": "Thể từ điển + な.", "examples": ["かきます|書きます", "たべます|食べます", "します"]}]},
-    {"id": "ba", "group": "verb", "name_vi": "Thể điều kiện ば", "name_ja": "条件形", "lesson": 35,
+    {"id": "ba", "group": "verb", "name_vi": "Thể điều kiện ば", "name_ja": "ば形 / 条件形", "lesson": 35,
      "use_vi": "Nếu … thì ….",
      "rules": [
        {"kind": "V1", "text": "Âm cuối thân ます hàng い → hàng え, thêm ば (かき → かけば).", "examples": ["かきます|書きます", "かいます|買います", "あります"]},
@@ -137,7 +137,7 @@
        {"kind": "V2", "text": "Thân ます + させる.", "examples": ["たべます|食べます", "みます|見ます"]},
        {"kind": "V3", "text": "します → させる; きます → こさせる.", "examples": ["します", "きます|来ます"]}
      ]},
-    {"id": "causative_passive", "group": "verb", "name_vi": "Thể bị bắt làm", "name_ja": "使役受身形", "lesson": null,
+    {"id": "causative_passive", "group": "verb", "name_vi": "Thể bị sai khiến", "name_ja": "使役受身形", "lesson": null,
      "use_vi": "Bị (ai đó) bắt làm … (trình độ N3). Chia tiếp như động từ nhóm 2.",
      "rules": [
        {"kind": "V1", "text": "Âm cuối thân ます hàng い → hàng あ, thêm される. Thân ます tận cùng し dùng させられる (はなします → はなさせられる).", "examples": ["かきます|書きます", "まちます|待ちます", "はなします|話します"]},

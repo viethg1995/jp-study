@@ -394,8 +394,14 @@ def build_conjugation(vocab: list, spec: dict) -> tuple[object, ConjReport]:  # 
     for f in spec["forms"]:
         rules = [ConjRule(kind=r["kind"], text=r["text"], examples=[resolve(x, r["kind"]) for x in r["examples"]])
                  for r in f["rules"]]
-        forms.append(ConjFormDef(id=f["id"], group=f["group"], name_vi=f["name_vi"], name_ja=f["name_ja"],
-                                 lesson=f["lesson"], use_vi=f["use_vi"], rules=rules))
+        forms.append(ConjFormDef(id=f["id"], group=f["group"], parent=f.get("parent"), name_vi=f["name_vi"],
+                                 name_ja=f["name_ja"], lesson=f["lesson"], use_vi=f["use_vi"], rules=rules))
+    for f in forms:
+        if f.parent is None:
+            continue
+        top = next((x for x in forms if x.id == f.parent and x.group == f.group), None)
+        if top is None or top.parent is not None or top.lesson != f.lesson:
+            raise ValueError(f"forms.json {f.group}/{f.id}: parent {f.parent!r} phải là thể gốc cùng nhóm, cùng bài")
     for g, ids in FORMS_BY_GROUP.items():
         got = tuple(f.id for f in forms if f.group == g)
         if got != ids:
