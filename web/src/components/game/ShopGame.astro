@@ -1,8 +1,10 @@
 ---
-// Game Cửa hàng 数え (plan/cua-hang-dem): khung DOM của 3 màn hình (thiết lập → ca làm → tổng kết).
+// Game Cửa hàng 数え (plan/cua-hang-dem, cua-hang-dem-v2): khung DOM của 3 màn hình (thiết lập → ca làm → tổng kết).
+// Ca làm chạy toàn trang (html.shop-full): khung cao đúng một màn hình = cảnh (HUD đè lên góc) + khay đáp án ở đáy.
 // Logic ở lib/game/shop/controller.ts; cảnh 3D (three) chỉ tải động khi bật 3D. Dữ liệu nhận từ trang (pages/ gọi getCollection).
 import type { GameData } from "../../lib/game/shop/data";
 import { LEVELS, MODES } from "../../lib/game/shop/levels";
+import "../../styles/game-full.css";
 
 interface Props {
   data: GameData;
@@ -16,89 +18,141 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
 ---
 
 <div class="shop" data-shop>
-  <!-- Thiết lập -->
-  <section data-screen="setup" class="shop-card" aria-label="Chọn chế độ và màn">
-    <fieldset class="min-w-0">
-      <legend class="seg-label mb-2 font-semibold">Chế độ</legend>
-      <div class="grid gap-2 sm:grid-cols-2">
-        {
-          MODES.map((m, i) => (
-            <label class="shop-pick">
-              <input type="radio" name="shop-mode" value={m.id} class="sr-only" checked={i === 0} />
-              <span class="text-lg font-semibold">
-                {MODE_ICON[m.id]} {m.label}
-              </span>
-              <span class="text-sm text-ink-muted">{m.hint}</span>
-            </label>
-          ))
-        }
+  <!-- Thiết lập: mặt tiền cửa hàng (plan/cua-hang-dem-v2 Q6) — 4 quầy = 4 chế độ, đường đi 4 màn, tùy chọn trong ⚙.
+       Radio thật (ẩn) giữ cho bàn phím, trình đọc màn hình, ?che-do= / ?man= -->
+  <section data-screen="setup" class="shop-front" aria-label="Chọn chế độ và màn">
+    <div class="shop-awning" aria-hidden="true"></div>
+    <div class="shop-front-body">
+      <div class="shop-sign">
+        <span class="shop-sign-name">🏪 Cửa hàng <span lang="ja">数え</span></span>
+        <span class="shop-sign-coins" title="Tổng xu">🪙 <b data-total-coins>0</b></span>
       </div>
-    </fieldset>
 
-    <fieldset class="mt-4 min-w-0">
-      <legend class="seg-label mb-2 font-semibold">Màn</legend>
-      <div class="grid gap-2 sm:grid-cols-2">
-        {
-          LEVELS.map((l, i) => (
-            <label class="shop-pick">
-              <input type="radio" name="shop-level" value={l.id} class="sr-only" checked={i === 0} />
-              <span class="flex items-baseline justify-between gap-2">
-                <span class="font-semibold">{l.label}</span>
-                <span data-stars class="shop-stars" />
-              </span>
-              <span class="text-sm text-ink-muted" lang="ja">
-                {l.note} · {l.customers} khách
-              </span>
-            </label>
-          ))
-        }
+      <fieldset class="min-w-0">
+        <legend class="shop-legend">Chọn quầy</legend>
+        <div class="shop-counters">
+          {
+            MODES.map((m, i) => (
+              <label class="shop-counter-pick" data-mode-pick={m.id}>
+                <input type="radio" name="shop-mode" value={m.id} class="sr-only" checked={i === 0} />
+                <span class="shop-counter-icon" aria-hidden="true">
+                  {MODE_ICON[m.id]}
+                </span>
+                <span class="font-semibold">{m.label}</span>
+                <span class="shop-counter-hint">{m.hint}</span>
+                <span class="shop-stars" data-mode-stars />
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <fieldset class="mt-4 min-w-0">
+        <legend class="shop-legend">Chọn màn</legend>
+        <ol class="shop-path">
+          {
+            LEVELS.map((l, i) => (
+              <li class="shop-step">
+                <label class="shop-step-pick">
+                  <input type="radio" name="shop-level" value={l.id} class="sr-only" checked={i === 0} />
+                  <span class="shop-step-dot" aria-hidden="true">
+                    {l.id}
+                  </span>
+                  <span class="shop-step-label">{l.label}</span>
+                  <span class="shop-step-note" lang="ja">
+                    {l.note} · {l.customers} khách
+                  </span>
+                  <span data-stars class="shop-stars" />
+                </label>
+              </li>
+            ))
+          }
+        </ol>
+        <button type="button" class="mt-2 text-sm text-primary hover:underline" data-act="unlock">Mở tất cả màn (đã học hết bài)</button>
+      </fieldset>
+
+      <div class="shop-front-actions">
+        <button type="button" class={`${btn} shop-open`} data-act="start">🏪 Mở cửa hàng</button>
+        <details class="shop-opts" data-opts>
+          <summary class="shop-opts-btn">⚙ Tùy chọn</summary>
+          <div class="shop-opts-body">
+            <label class={check}><input type="checkbox" id="shop-furi" checked /> Furigana</label>
+            <label class={check}><input type="checkbox" id="shop-timer" checked /> Giới hạn thời gian</label>
+            <label class={check}><input type="checkbox" id="shop-3d" checked /> Cảnh 3D</label>
+            <label class={check}><input type="checkbox" id="shop-sound" checked /> Âm thanh</label>
+            <label class={check}><input type="checkbox" id="shop-music" checked /> Nhạc nền</label>
+            <label class={check} data-listen-row><input type="checkbox" id="shop-listen" /> Chỉ nghe (Bán hàng: ẩn chữ, nghe khách nói)</label>
+          </div>
+        </details>
       </div>
-      <button type="button" class="mt-2 text-sm text-primary hover:underline" data-act="unlock">Mở tất cả màn (đã học hết bài)</button>
-    </fieldset>
-
-    <fieldset class="mt-4 min-w-0">
-      <legend class="seg-label mb-2 font-semibold">Tùy chọn</legend>
-      <div class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
-        <label class={check}><input type="checkbox" id="shop-furi" checked /> Furigana</label>
-        <label class={check}><input type="checkbox" id="shop-timer" checked /> Giới hạn thời gian</label>
-        <label class={check}><input type="checkbox" id="shop-3d" checked /> Cảnh 3D</label>
-        <label class={check}><input type="checkbox" id="shop-sound" checked /> Âm thanh</label>
-        <label class={check} data-listen-row><input type="checkbox" id="shop-listen" /> Chỉ nghe (Bán hàng: ẩn chữ, nghe khách nói)</label>
-      </div>
-      <p class="mt-1 text-xs text-ink-faint" data-note-3d aria-live="polite"></p>
-    </fieldset>
-
-    <div class="mt-5 flex flex-wrap items-center gap-3">
-      <button type="button" class={btn} data-act="start">🏪 Mở cửa hàng</button>
-      <span class="text-sm text-ink-muted">Tổng xu: <b data-total-coins>0</b> 🪙</span>
+      <p class="mt-2 text-xs text-ink-faint" data-note-3d aria-live="polite"></p>
     </div>
   </section>
 
-  <!-- Ca làm -->
-  <section data-screen="play" hidden aria-label="Ca làm">
-    <div class="shop-hud">
-      <span data-hud="lives" class="shop-lives" aria-live="polite"></span>
-      <span data-hud="progress"></span>
-      <span data-hud="combo" class="font-semibold text-primary"></span>
-      <span class="relative ml-auto">🪙 <b data-hud="coins">0</b></span>
-      <button type="button" class="rounded-md border border-line bg-surface px-3 py-1 text-sm text-ink hover:border-primary-line hover:bg-primary-soft" data-act="quit">Dừng</button>
-    </div>
-    <div class="shop-patience" data-patience><div data-hud="patience"></div></div>
-
-    <div class="shop-stage" data-stage hidden></div>
-
-    <div class="shop-bubble">
-      <span class="shop-avatar" aria-hidden="true">🧑</span>
-      <div class="min-w-0 flex-1">
-        <p data-say lang="ja" class="shop-say" aria-live="polite"></p>
-        <p data-say-vi class="text-sm text-ink-muted" hidden></p>
+  <!-- Ca làm: khung một màn hình = khu cảnh (HUD đè góc trên, bong bóng thoại cạnh khách) + khay đáp án ở đáy -->
+  <section data-screen="play" hidden aria-label="Ca làm" class="shop-arena">
+    <div class="shop-view" data-view>
+      <div class="shop-hud">
+        <div class="shop-hud-cluster">
+          <span data-hud="lives" class="shop-lives" aria-live="polite"></span>
+          <span data-hud="progress" class="shop-hud-num"></span>
+        </div>
+        <div class="shop-hud-cluster shop-hud-right">
+          <span class="shop-combo" data-hud-combo><span class="shop-hud-cap" aria-hidden="true">Combo</span> <b data-hud="combo">×0</b></span>
+          <span class="shop-coins">🪙 <b data-hud="coins">0</b></span>
+        </div>
+        <div class="shop-hud-btns">
+          <button type="button" class="shop-hud-btn" data-act="pause" aria-label="Tạm dừng · cài đặt" title="Tạm dừng · cài đặt (Esc)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path></svg>
+          </button>
+          <button type="button" class="shop-hud-btn" data-act="quit" aria-label="Kết thúc ca" title="Kết thúc ca">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none"></path></svg>
+          </button>
+        </div>
       </div>
-      <button type="button" class="shop-speak" data-act="speak" aria-label="Nghe lại" title="Nghe lại" hidden>🔊</button>
+      <div class="shop-banner" data-banner aria-hidden="true"></div>
+
+      <div class="shop-scene" data-scene>
+        <div class="shop-stage" data-stage hidden></div>
+        <div class="shop-bubble" data-bubble data-mood="happy">
+          <div class="shop-patience" data-patience title="Kiên nhẫn của khách"><div data-hud="patience"></div></div>
+          <span class="shop-avatar" data-avatar aria-hidden="true">🙂</span>
+          <div class="min-w-0 flex-1">
+            <p data-say lang="ja" class="shop-say" aria-live="polite"></p>
+            <p data-say-vi class="text-sm text-ink-muted" hidden></p>
+          </div>
+          <button type="button" class="shop-speak" data-act="speak" aria-label="Nghe lại" title="Nghe lại (R)" hidden>🔊</button>
+          <p class="sr-only" aria-live="polite" data-mood-live></p>
+        </div>
+      </div>
+
+      <div class="shop-content">
+        <div data-panel="sell" hidden>
+          <div class="shop-shelf" data-shelf aria-label="Kệ hàng (phím 1–6)"></div>
+        </div>
+        <div data-panel="stock" hidden>
+          <p class="shop-count" data-count></p>
+        </div>
+        <div data-panel="counter" hidden>
+          <p class="shop-big" data-big></p>
+        </div>
+        <div data-panel="pay" hidden>
+          <table class="shop-receipt" data-receipt></table>
+        </div>
+      </div>
+
+      <div class="shop-feedback" data-feedback hidden aria-live="polite">
+        <p data-fb-title class="font-semibold"></p>
+        <p data-fb-detail lang="ja"></p>
+        <p class="mt-2 flex flex-wrap items-center gap-3">
+          <a data-fb-link class="text-sm text-primary hover:underline" href={`${base}/dem-so/`}>Xem bảng cách đọc →</a>
+          <button type="button" class={`${btn} ml-auto`} data-act="next">Khách tiếp →</button>
+        </p>
+      </div>
     </div>
 
-    <div data-panel="sell" hidden>
-      <div class="shop-shelf" data-shelf></div>
-      <div class="shop-basket">
+    <div class="shop-tray" tabindex="-1">
+      <div class="shop-basket" data-panel="sell" hidden>
         <span class="font-semibold">🧺 Giỏ:</span>
         <span data-basket class="flex flex-wrap gap-1.5"></span>
         <span class="ml-auto flex gap-2">
@@ -106,25 +160,27 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
           <button type="button" class={btn} data-act="submit">Giao hàng</button>
         </span>
       </div>
-    </div>
-    <div data-panel="stock" hidden>
-      <p class="shop-count" data-count></p>
-    </div>
-    <div data-panel="counter" hidden>
-      <p class="shop-big" data-big></p>
-    </div>
-    <div data-panel="pay" hidden>
-      <table class="shop-receipt" data-receipt></table>
-    </div>
-    <div class="shop-options" data-options hidden></div>
-
-    <div class="shop-feedback" data-feedback hidden aria-live="polite">
-      <p data-fb-title class="font-semibold"></p>
-      <p data-fb-detail lang="ja"></p>
-      <p class="mt-2 flex flex-wrap items-center gap-3">
-        <a data-fb-link class="text-sm text-primary hover:underline" href={`${base}/dem-so/`}>Xem bảng cách đọc →</a>
-        <button type="button" class={`${btn} ml-auto`} data-act="next">Khách tiếp →</button>
+      <div class="shop-options" data-options hidden></div>
+      <p class="shop-keys" aria-hidden="true">
+        <kbd>Esc</kbd> tạm dừng
+        <span data-keys="sell"><kbd>1–6</kbd> lấy hàng <kbd>⌫</kbd> bỏ bớt <kbd>Enter</kbd> giao</span>
+        <span data-keys="choice"><kbd>1–4</kbd> chọn đáp án</span>
+        <kbd>R</kbd> nghe lại
       </p>
+    </div>
+
+    <div class="shop-paused" data-paused hidden role="dialog" aria-modal="true" aria-labelledby="shop-paused-title">
+      <div class="shop-paused-panel">
+        <p id="shop-paused-title" class="text-lg font-semibold">⏸️ Tạm dừng</p>
+        <div class="shop-settings" role="group" aria-label="Cài đặt">
+          <label class={check}><input type="checkbox" data-mirror="shop-furi" /> Furigana</label>
+          <label class={check}><input type="checkbox" data-mirror="shop-sound" /> Âm thanh (hiệu ứng + giọng khách)</label>
+          <label class={check}><input type="checkbox" data-mirror="shop-music" /> Nhạc nền</label>
+          <label class={check} data-listen-row><input type="checkbox" data-mirror="shop-listen" /> Chỉ nghe (Bán hàng)</label>
+        </div>
+        <button type="button" class={btn} data-act="resume">▶️ Tiếp tục</button>
+        <button type="button" class={btn2} data-act="exit">Thoát · đổi chế độ / màn</button>
+      </div>
     </div>
   </section>
 
@@ -169,52 +225,421 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
     background: var(--color-surface);
     padding: 1rem;
   }
-  .shop-pick {
+  /* ---- màn thiết lập: mặt tiền cửa hàng (mái hiên sọc + biển tên + 4 quầy + đường đi 4 màn) */
+  .shop-front {
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: var(--shop-radius);
+    background: var(--color-surface);
+  }
+  .shop-awning {
+    height: 1.75rem;
+    border-radius: var(--shop-radius) var(--shop-radius) 0 0;
+    background: repeating-linear-gradient(90deg, var(--color-primary) 0 2.5rem, var(--color-primary-soft) 2.5rem 5rem);
+    -webkit-mask: radial-gradient(1.26rem 0.9rem at 1.25rem 0.85rem, black 98%, transparent) 0 0 / 2.5rem 100%, linear-gradient(black 0 0) top / 100% 0.85rem no-repeat;
+    mask: radial-gradient(1.26rem 0.9rem at 1.25rem 0.85rem, black 98%, transparent) 0 0 / 2.5rem 100%, linear-gradient(black 0 0) top / 100% 0.85rem no-repeat;
+  }
+  .shop-front-body {
+    padding: 0.5rem 1rem 1rem;
+  }
+  .shop-sign {
     display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+    border: 2px solid var(--color-ink);
+    border-radius: 0.5rem;
+    padding: 0.4rem 0.8rem;
+  }
+  .shop-sign-name {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .shop-sign-coins {
+    font-variant-numeric: tabular-nums;
+  }
+  .shop-legend {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+  .shop-counters {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  @media (min-width: 44rem) {
+    .shop-counters {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .shop-counter-pick,
+  .shop-step-pick {
     cursor: pointer;
     border: 1px solid var(--color-line);
     border-radius: var(--shop-radius);
     background: var(--color-surface);
-    padding: 0.6rem 0.8rem;
   }
-  .shop-pick:hover {
+  .shop-counter-pick {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.15rem;
+    border-top-width: 0.35rem;
+    padding: 0.6rem 0.5rem;
+    text-align: center;
+  }
+  .shop-counter-icon {
+    font-size: 2rem;
+    line-height: 1.2;
+  }
+  .shop-counter-hint {
+    font-size: 0.8rem;
+    line-height: 1.35;
+    color: var(--color-ink-muted);
+  }
+  .shop-counter-pick:hover,
+  .shop-step-pick:hover {
     border-color: var(--color-primary-line);
   }
-  .shop-pick:has(input:checked) {
+  .shop-counter-pick:has(input:checked),
+  .shop-step-pick:has(input:checked) {
     border-color: var(--color-primary);
     background: var(--color-primary-soft);
-    box-shadow: inset 0 0 0 1px var(--color-primary);
   }
-  .shop-pick:has(input:focus-visible) {
+  .shop-counter-pick:has(input:focus-visible),
+  .shop-step-pick:has(input:focus-visible) {
     outline: 2px solid var(--color-primary);
     outline-offset: 2px;
   }
-  .shop-pick:has(input:disabled) {
+  .shop-path {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .shop-step {
+    position: relative;
+  }
+  /* đường nối giữa các chấm màn */
+  .shop-step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 1.55rem;
+    left: calc(50% + 1.1rem);
+    right: calc(-50% + 0.9rem);
+    border-top: 2px dashed var(--color-line);
+  }
+  .shop-step-pick {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.1rem;
+    height: 100%;
+    border-color: transparent;
+    padding: 0.4rem 0.25rem;
+    text-align: center;
+  }
+  .shop-step-dot {
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border: 2px solid var(--color-primary);
+    border-radius: 50%;
+    background: var(--color-surface);
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+  .shop-step-pick:has(input:checked) .shop-step-dot {
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+  }
+  .shop-step-label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .shop-step-note {
+    font-size: 0.75rem;
+    line-height: 1.3;
+    color: var(--color-ink-muted);
+  }
+  .shop-step-pick:has(input:disabled),
+  .shop-counter-pick:has(input:disabled) {
     cursor: not-allowed;
     opacity: 0.55;
+  }
+  .shop-step-pick:has(input:disabled) .shop-step-dot {
+    border-color: var(--color-line);
+    color: var(--color-ink-faint);
+  }
+  .shop-front-actions {
+    margin-top: 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .shop-open {
+    padding: 0.7rem 1.4rem;
+    font-size: 1.1rem;
+  }
+  /* điện thoại: thanh "Mở cửa hàng" + ⚙ dính đáy màn hình → luôn thấy ngay khi vào trang */
+  @media (max-width: 39.99rem) {
+    .shop-front {
+      overflow: visible;
+    }
+    .shop-front-actions {
+      position: sticky;
+      bottom: 0;
+      z-index: 2;
+      margin-inline: -1rem;
+      border-top: 1px solid var(--color-line);
+      background: var(--color-surface);
+      padding: 0.6rem 1rem max(0.6rem, env(safe-area-inset-bottom));
+    }
+  }
+  .shop-opts {
+    flex: 1 1 14rem;
+  }
+  .shop-opts-btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    cursor: pointer;
+    list-style: none;
+    border: 1px solid var(--color-line);
+    border-radius: 0.375rem;
+    padding: 0 0.9rem;
+  }
+  .shop-opts-btn::-webkit-details-marker {
+    display: none;
+  }
+  .shop-opts-btn:hover {
+    border-color: var(--color-primary-line);
+    background: var(--color-primary-soft);
+  }
+  .shop-opts[open] .shop-opts-btn {
+    border-color: var(--color-primary);
+  }
+  .shop-opts-body {
+    margin-top: 0.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    font-size: 0.9rem;
   }
   .shop-stars {
     color: var(--color-notice);
     letter-spacing: 0.1em;
   }
+
+  /* ---- khung ca làm: cao đúng một màn hình khi toàn trang (html.shop-full); ngoài toàn trang vẫn xếp dọc bình thường */
+  .shop-arena:not([hidden]) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 34rem;
+    overflow: hidden;
+    border: 1px solid var(--color-line);
+    border-radius: var(--shop-radius);
+    background: var(--color-surface-sunken);
+  }
+  .shop-view {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  /* HUD đè lên góc trên khu cảnh; lớp bọc không nhận chuột, chỉ nút bấm nhận */
   .shop-hud {
+    pointer-events: none;
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 3;
     display: flex;
     flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.4rem;
+    padding: max(0.45rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right)) 0 max(0.5rem, env(safe-area-inset-left));
+  }
+  /* 2D: không có cảnh để đè → HUD nằm trong luồng, nội dung bắt đầu ngay dưới (không bị che khi HUD xuống dòng) */
+  .shop:not(.is-3d) .shop-hud {
+    position: relative;
+  }
+  .shop-hud-cluster {
+    display: flex;
     align-items: center;
-    gap: 0.5rem 1rem;
-    font-size: 0.95rem;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.6rem;
+    background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+    padding: 0 0.7rem;
+    font-variant-numeric: tabular-nums;
+    box-shadow: var(--shadow-popover);
+  }
+  .shop-hud-right {
+    margin-left: auto;
   }
   .shop-lives {
     color: var(--color-danger);
+    font-size: 1.1rem;
     letter-spacing: 0.1em;
   }
+  .shop-hud-num {
+    display: inline-block;
+    min-width: 6.5ch;
+  }
+  .shop-hud-cap {
+    font-size: 0.75rem;
+    color: var(--color-ink-muted);
+  }
+  .shop-combo b {
+    display: inline-block;
+    min-width: 2.5ch;
+  }
+  .shop-combo:not([data-on="1"]) {
+    opacity: 0.45;
+  }
+  .shop-combo[data-on="1"] b {
+    color: var(--color-primary);
+  }
+  /* giờ cao điểm (Q5): ô combo nhấn màu + viền nhấp nháy nhẹ */
+  .shop-hud-cluster:has(.shop-combo[data-rush="1"]) {
+    border-color: var(--color-notice);
+    animation: shop-rush 1.2s ease-in-out infinite;
+  }
+  .shop-combo[data-rush="1"] b {
+    color: var(--color-notice);
+  }
+  @keyframes shop-rush {
+    50% {
+      box-shadow: 0 0 0 3px var(--color-notice);
+    }
+  }
+  .shop-banner {
+    pointer-events: none;
+    position: absolute;
+    top: 4rem;
+    left: 50%;
+    z-index: 4;
+    border: 2px solid var(--color-notice);
+    border-radius: var(--shop-radius);
+    background: var(--color-surface);
+    padding: 0.4rem 1rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translate(-50%, -0.5rem);
+    transition:
+      opacity 0.25s,
+      transform 0.25s;
+  }
+  .shop-banner[data-show="1"] {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  /* nhãn đếm to nổi lên ở giỏ (Q3) */
+  .shop-countpop {
+    pointer-events: none;
+    position: absolute;
+    z-index: 3;
+    border-radius: 0.4rem;
+    background: var(--color-primary);
+    padding: 0 0.45rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--color-on-primary);
+    white-space: nowrap;
+    transform: translate(-50%, -100%);
+    animation: shop-countpop 0.9s ease-out forwards;
+  }
+  @keyframes shop-countpop {
+    to {
+      transform: translate(-50%, -220%);
+      opacity: 0;
+    }
+  }
+  .shop-coins {
+    position: relative;
+  }
+  .shop-coins b {
+    display: inline-block;
+    min-width: 4ch;
+    text-align: right;
+  }
+  .shop-hud-btns {
+    display: flex;
+    gap: 0.35rem;
+  }
+  /* điện thoại: HUD gọn để mạng · khách · combo · xu · 2 nút nằm trên một hàng ở 375px */
+  @media (max-width: 29.99rem) {
+    .shop-hud {
+      gap: 0.3rem;
+    }
+    .shop-hud-cluster {
+      gap: 0.4rem;
+      padding: 0 0.45rem;
+    }
+    .shop-hud-cap {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+    .shop-lives {
+      font-size: 0.95rem;
+      letter-spacing: 0;
+    }
+    .shop-coins b {
+      min-width: 3ch;
+    }
+    .shop-hud-btns {
+      gap: 0.25rem;
+    }
+  }
+  .shop-hud-btn {
+    pointer-events: auto;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.6rem;
+    background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+    color: var(--color-ink);
+    box-shadow: var(--shadow-popover);
+  }
+  .shop-hud-btn:hover {
+    border-color: var(--color-primary-line);
+    background: var(--color-primary-soft);
+  }
+  .shop-hud-btn:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+  .shop-hud-btn svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+  }
+  /* kiên nhẫn: thanh mảnh ở mép trên bong bóng thoại (cạnh khách), màu theo tâm trạng */
   .shop-patience {
-    margin-top: 0.4rem;
-    height: 0.4rem;
+    position: absolute;
+    inset: 0 0 auto;
+    height: 0.3rem;
     overflow: hidden;
-    border-radius: 999px;
+    border-radius: var(--shop-radius) var(--shop-radius) 0 0;
     background: var(--color-surface-sunken);
   }
   .shop-patience > div {
@@ -223,23 +648,33 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
     background: var(--color-success);
     transition: width 0.1s linear;
   }
-  .shop-patience > div[data-low="1"] {
+  .shop-bubble[data-mood="neutral"] .shop-patience > div {
+    background: var(--color-notice);
+  }
+  .shop-bubble[data-mood="angry"] .shop-patience > div {
     background: var(--color-danger);
+  }
+  .shop-bubble[data-mood="angry"] {
+    border-color: var(--color-danger);
+  }
+
+  /* khu cảnh: 3D chiếm phần còn lại; bong bóng thoại neo cạnh ngực khách (controller đặt left/top) */
+  .shop-scene {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+  }
+  .shop.is-3d .shop-scene {
+    flex: 1 1 auto;
+    min-height: 14rem;
   }
   .shop-stage {
     position: relative;
-    margin-top: 0.75rem;
-    aspect-ratio: 16 / 10;
+    flex: 1 1 auto;
+    min-height: 14rem;
     overflow: hidden;
-    border: 1px solid var(--color-line);
-    border-radius: var(--shop-radius);
-    background: var(--color-surface-sunken);
     touch-action: manipulation;
-  }
-  @media (max-width: 40rem) {
-    .shop-stage {
-      aspect-ratio: 4 / 3.4;
-    }
   }
   .shop-canvas {
     display: block;
@@ -266,14 +701,50 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
   }
   .shop-bubble {
     position: relative;
-    margin-top: 0.75rem;
+    z-index: 2;
+    margin: 0.6rem auto 0;
+    overflow: visible;
     display: flex;
     align-items: flex-start;
     gap: 0.6rem;
+    width: min(100% - 1rem, 40rem);
     border: 1px solid var(--color-line);
     border-radius: var(--shop-radius);
     background: var(--color-surface);
-    padding: 0.75rem;
+    padding: 0.75rem 0.75rem 0.6rem;
+    box-shadow: var(--shadow-popover);
+  }
+  .shop.is-3d .shop-avatar {
+    display: none;
+  }
+  @media (min-width: 40rem) {
+    .shop.is-3d .shop-bubble {
+      position: absolute;
+      left: var(--bx, 30%);
+      top: var(--by, 25%);
+      margin: 0;
+      width: auto;
+      max-width: min(30rem, 62%);
+    }
+    /* đuôi bong bóng chỉ về phía khách (bên trái) */
+    .shop.is-3d .shop-bubble::before {
+      content: "";
+      position: absolute;
+      left: -0.5rem;
+      top: calc(50% - 0.45rem);
+      width: 0.9rem;
+      height: 0.9rem;
+      border-bottom: 1px solid var(--color-line);
+      border-left: 1px solid var(--color-line);
+      background: var(--color-surface);
+      transform: rotate(45deg);
+    }
+  }
+  @media (max-width: 39.99rem) {
+    /* điện thoại dọc: cảnh không cao quá bề ngang (camera lùi xa quá sẽ thấy vật nhỏ xíu) */
+    .shop.is-3d .shop-stage {
+      max-height: 105vw;
+    }
   }
   .shop-avatar {
     font-size: 2rem;
@@ -294,11 +765,23 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
   }
   .shop-speak {
     font-size: 1.3rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
     border-radius: 0.5rem;
     padding: 0.2rem 0.4rem;
   }
   .shop-speak:hover {
     background: var(--color-primary-soft);
+  }
+
+  /* nội dung đề (kệ 2D, hàng đếm, món, hóa đơn) */
+  .shop-content {
+    width: min(100% - 1rem, 40rem);
+    margin: 0 auto;
+    padding-bottom: 0.6rem;
+  }
+  .shop-content:not(:has(> div:not([hidden]) > :not(:empty))) {
+    padding-bottom: 0;
   }
   .shop-shelf {
     margin-top: 0.75rem;
@@ -324,6 +807,10 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
   .shop-shelf-item:active:not(:disabled) {
     transform: scale(0.96);
   }
+  .shop-shelf-item:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
   .shop-emoji {
     font-size: 2rem;
     line-height: 1.2;
@@ -335,6 +822,13 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
     font-size: 0.75rem;
     color: var(--color-ink-faint);
   }
+  .shop-item-key {
+    position: absolute;
+    top: 0.25rem;
+    left: 0.45rem;
+    font-size: 0.7rem;
+    color: var(--color-ink-faint);
+  }
   .shop-item-n {
     position: absolute;
     top: 0.25rem;
@@ -342,9 +836,20 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
     font-weight: 700;
     color: var(--color-primary);
   }
-  /* 3D: kệ vẽ trong cảnh → nút DOM thu gọn thành hàng chip (vẫn bấm được, đọc được) */
+  /* 3D: kệ vẽ trong cảnh → hàng nút DOM chỉ còn cho trình đọc màn hình / phím Tab; khi có tiêu điểm thì hiện thành hàng chip */
   .shop.is-3d .shop-shelf {
     grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  }
+  .shop.is-3d .shop-shelf:not(:focus-within),
+  .shop.is-3d .shop-shelf-item .shop-item-vi,
+  .shop.is-3d .shop-count .shop-emoji,
+  .shop.is-3d .shop-big .shop-emoji {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
   .shop.is-3d .shop-shelf-item {
     flex-direction: row;
@@ -354,39 +859,9 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
   .shop.is-3d .shop-shelf-item .shop-emoji {
     font-size: 1.1rem;
   }
-  .shop.is-3d .shop-shelf-item .shop-item-vi,
-  .shop.is-3d .shop-count .shop-emoji,
-  .shop.is-3d .shop-big .shop-emoji {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-  }
-  .shop.is-3d .shop-shelf-item .shop-item-n {
+  .shop.is-3d .shop-shelf-item .shop-item-n,
+  .shop.is-3d .shop-shelf-item .shop-item-key {
     position: static;
-  }
-  .shop-basket {
-    margin-top: 0.6rem;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5rem;
-  }
-  .shop-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.25rem;
-    border: 1px solid var(--color-line);
-    border-radius: 999px;
-    background: var(--color-surface);
-    padding: 0.1rem 0.6rem;
-  }
-  .shop-chip .shop-emoji {
-    font-size: 1rem;
-  }
-  .shop-chip:hover:not(:disabled) {
-    border-color: var(--color-danger);
   }
   .shop-count {
     margin-top: 0.75rem;
@@ -411,11 +886,19 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
   .shop-big .shop-item-name {
     font-size: 1.5rem;
   }
+  .shop.is-3d .shop-big {
+    margin-top: 0.4rem;
+  }
   .shop-receipt {
     margin: 0.75rem auto 0;
     min-width: min(100%, 22rem);
     border-collapse: collapse;
+    border-radius: 0.5rem;
+    background: var(--color-surface);
     font-variant-numeric: tabular-nums;
+  }
+  .shop.is-3d .shop-receipt {
+    margin-top: 0.4rem;
   }
   .shop-receipt td {
     border-bottom: 1px dashed var(--color-line);
@@ -432,8 +915,74 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
     font-size: 1.2rem;
     font-weight: 700;
   }
+
+  /* phản hồi: nổi ở đáy khu cảnh, ngay trên khay đáp án (không chèn khối làm khay nhảy chỗ) */
+  .shop-feedback {
+    position: sticky;
+    bottom: 0.5rem;
+    z-index: 2;
+    width: min(100% - 1rem, 40rem);
+    margin: auto auto 0.5rem;
+    border: 1px solid var(--color-danger);
+    border-radius: var(--shop-radius);
+    background: var(--color-danger-soft);
+    padding: 0.6rem 0.75rem;
+    box-shadow: var(--shadow-popover);
+  }
+  .shop.is-3d .shop-feedback {
+    position: absolute;
+    left: 50%;
+    bottom: 0.5rem;
+    margin: 0;
+    transform: translateX(-50%);
+  }
+  .shop-feedback[data-ok="1"] {
+    border-color: var(--color-success);
+    background: var(--color-surface);
+  }
+  .shop-feedback[data-ok="1"] [data-fb-title] {
+    color: var(--color-success);
+  }
+
+  /* khay đáp án ở đáy */
+  .shop-tray {
+    flex: 0 0 auto;
+    border-top: 1px solid var(--color-line);
+    background: var(--color-surface);
+    padding: 0.6rem max(0.6rem, env(safe-area-inset-right)) max(0.6rem, env(safe-area-inset-bottom)) max(0.6rem, env(safe-area-inset-left));
+  }
+  .shop-tray:focus {
+    outline: none;
+  }
+  .shop-tray > * {
+    width: min(100%, 48rem);
+    margin-inline: auto;
+  }
+  .shop-basket {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+  }
+  .shop-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    min-height: 2.25rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+    background: var(--color-surface);
+    padding: 0.1rem 0.6rem;
+  }
+  .shop-chip .shop-emoji {
+    font-size: 1rem;
+  }
+  .shop-chip:hover:not(:disabled) {
+    border-color: var(--color-danger);
+  }
   .shop-options {
-    margin-top: 0.75rem;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 0.5rem;
@@ -454,6 +1003,10 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
     border-color: var(--color-primary);
     background: var(--color-primary-soft);
   }
+  .shop-option:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
   .shop-option small {
     font-size: 0.8rem;
     color: var(--color-ink-muted);
@@ -471,20 +1024,58 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
     border-color: var(--color-danger);
     box-shadow: inset 0 0 0 1px var(--color-danger);
   }
-  .shop-feedback {
-    margin-top: 0.75rem;
-    border: 1px solid var(--color-danger);
+  .shop-keys {
+    margin-top: 0.45rem;
+    font-size: 0.75rem;
+    color: var(--color-ink-faint);
+  }
+  .shop-keys kbd {
+    border: 1px solid var(--color-line);
+    border-radius: 0.25rem;
+    padding: 0 0.3rem;
+    font-family: inherit;
+  }
+  .shop[data-mode="sell"] [data-keys="choice"],
+  .shop:not([data-mode="sell"]) [data-keys="sell"] {
+    display: none;
+  }
+  @media (pointer: coarse), (max-width: 39.99rem) {
+    .shop-keys {
+      display: none;
+    }
+    .shop-item-key {
+      display: none;
+    }
+  }
+
+  /* tạm dừng + cài đặt */
+  .shop-paused:not([hidden]) {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    background: color-mix(in srgb, var(--color-canvas) 70%, transparent);
+    padding: 1rem;
+  }
+  .shop-paused-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: min(100%, 22rem);
+    border: 1px solid var(--color-line);
     border-radius: var(--shop-radius);
-    background: var(--color-danger-soft);
-    padding: 0.75rem;
-  }
-  .shop-feedback[data-ok="1"] {
-    border-color: var(--color-success);
     background: var(--color-surface);
+    padding: 1rem;
+    box-shadow: var(--shadow-popover);
   }
-  .shop-feedback[data-ok="1"] [data-fb-title] {
-    color: var(--color-success);
+  .shop-settings {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    font-size: 0.95rem;
   }
+
   .shop-sum-stars {
     font-size: 2.5rem;
     color: var(--color-notice);
@@ -494,7 +1085,7 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
     pointer-events: none;
     position: absolute;
     right: 0;
-    top: -0.2rem;
+    top: 100%;
     font-weight: 700;
     color: var(--color-success);
     animation: shop-pop 0.9s ease-out forwards;
@@ -516,12 +1107,40 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
       transform: translateX(0.4rem);
     }
   }
+
+  /* ---- toàn trang: khung site thu lại ở styles/game-full.css (html.game-full); phần riêng Cửa hàng (html.shop-full) */
+  .shop-page {
+    transition: max-width 0.4s ease;
+  }
+  html.shop-full .shop-page {
+    max-width: 100vw;
+  }
+  html.shop-full .shop-chrome {
+    display: none;
+  }
+  html.shop-full .shop-arena:not([hidden]) {
+    height: 100dvh;
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+  }
+  html.shop-full [data-screen="summary"]:not([hidden]) {
+    width: min(100% - 1.5rem, 40rem);
+    margin: max(1.5rem, 12dvh) auto 1.5rem;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .shop-pop,
-    .shop.shake .shop-bubble {
+    .shop-countpop,
+    .shop.shake .shop-bubble,
+    .shop-hud-cluster:has(.shop-combo[data-rush="1"]) {
       animation: none;
     }
-    .shop-patience > div {
+    .shop-banner {
+      transition: none;
+    }
+    .shop-patience > div,
+    .shop-page {
       transition: none;
     }
   }

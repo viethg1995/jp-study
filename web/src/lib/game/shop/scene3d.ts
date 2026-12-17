@@ -7,6 +7,7 @@ import { mulberry32 } from "../../quiz/random.ts";
 import { parseRuby } from "../../ruby.ts";
 import { createHost } from "../common/three-host.ts";
 import { BASKET, ITEM_SIZE, SHELF, STOCK_CELL, type Spot, basketSpots, sellSpots, stockSpots } from "./layout.ts";
+import type { Mood } from "./mood.ts";
 import { buildModel, disposeMaterials } from "./models.ts";
 
 export interface ShelfEntry {
@@ -23,6 +24,8 @@ export interface SceneOptions {
   /** WebGL mất context / lỗi → controller chuyển về giao diện 2D. */
   onFail: () => void;
   onPick: (e: PickEvent) => void;
+  /** Khung cảnh đổi kích thước → controller đặt lại bong bóng thoại theo `bubbleAnchor()`. */
+  onLayout?: () => void;
 }
 export interface ShopScene {
   showSell(shelf: ShelfEntry[], basket: ReadonlyMap<string, number>): void;
@@ -34,6 +37,16 @@ export interface ShopScene {
   /** Khách mới bước vào (màu áo theo `variant`). */
   customer(variant: number): void;
   react(ok: boolean): void;
+  /** Chỗ neo bong bóng thoại: cạnh phải ngực khách (chỗ đứng hẳn sau khi đi vào), trước mặt quầy, không che kệ;
+   *  tỉ lệ 0–1 của khung cảnh. */
+  bubbleAnchor(): { x: number; y: number };
+  /** Giữa miệng giỏ trên quầy (nhãn đếm to nổi lên ở đây), tỉ lệ 0–1 của khung cảnh. */
+  basketAnchor(): { x: number; y: number };
+  /** Nét mặt khách theo kiên nhẫn (plan/cua-hang-dem-v2 Q4). */
+  setMood(mood: Mood): void;
+  /** Tạm dừng / tiếp tục vòng vẽ (game tạm dừng). */
+  pause(): void;
+  resume(): void;
   dispose(): void;
 }
 
@@ -73,7 +86,10 @@ export function createShopScene(container: HTMLElement, opts: SceneOptions): Sho
       camera.position.set(0, 2.5 + (dist - 6.4) * 0.25, dist);
       camera.lookAt(target);
       camera.updateProjectionMatrix();
-      if (ready) positionLabels();
+      if (ready) {
+        positionLabels();
+        opts.onLayout?.();
+      }
     },
     onFrame: (now) => frame(now),
   });
@@ -122,7 +138,30 @@ export function createShopScene(container: HTMLElement, opts: SceneOptions): Sho
     e.position.set(x, 1.82, 0.25);
     eyes.add(e);
   }
-  person.add(body, head, hair, eyes);
+  // nét mặt: miệng cười / thẳng / mếu + lông mày khi bực (khối cơ bản, cùng kiểu low-poly)
+  const mFace = std(0x26282b);
+  const smile = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.016, 4, 10, Math.PI), mFace);
+  smile.position.set(0, 1.74, 0.255);
+  smile.rotation.z = Math.PI;
+  const flat = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.022, 0.02), mFace);
+  flat.position.set(0, 1.71, 0.265);
+  const frown = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.016, 4, 10, Math.PI), mFace);
+  frown.position.set(0, 1.67, 0.262);
+  const brows = new THREE.Group();
+  for (const sx of [-1, 1]) {
+    const b = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.022, 0.02), mFace);
+    b.position.set(sx * 0.09, 1.9, 0.245);
+    b.rotation.z = sx * -0.45;
+    brows.add(b);
+  }
+  const faces: Record<Mood, THREE.Object3D[]> = { happy: [smile], neutral: [flat], angry: [frown, brows] };
+  let mood: Mood = "happy";
+  const showMood = (m: Mood): void => {
+    mood = m;
+    for (const [k, objs] of Object.entries(faces)) for (const o of objs) o.visible = k === m;
+  };
+  showMood("happy");
+  person.add(body, head, hair, eyes, smile, flat, frown, brows);
   person.position.set(-4.2, 0, 2.1);
   person.scale.setScalar(0.9);
   person.rotation.y = 0.35;
@@ -231,6 +270,8 @@ export function createShopScene(container: HTMLElement, opts: SceneOptions): Sho
       else person.rotation.y = 0.35 + Math.sin(t * Math.PI * 6) * 0.25 * (1 - t);
     }
     if (!reaction) person.rotation.y = 0.35;
+    // bực: gõ chân / nhún nhanh
+    if (mood === "angry" && !reaction) bob += Math.abs(Math.sin(now / 110)) * 0.035;
     person.position.y = bob;
     if (spin) spin.rotation.y = now / 1500;
     for (let i = tweens.length - 1; i >= 0; i--) {
@@ -306,12 +347,31 @@ export function createShopScene(container: HTMLElement, opts: SceneOptions): Sho
     react(ok) {
       reaction = { ok, t0: performance.now() };
     },
+    bubbleAnchor() {
+      const x = personTween?.to ?? person.position.x;
+      const p = new THREE.Vector3(x + 0.45, 1.0 * person.scale.y, person.position.z).project(camera);
+      return { x: (p.x + 1) / 2, y: (1 - p.y) / 2 };
+    },
+    basketAnchor() {
+      const p = new THREE.Vector3(BASKET.x, BASKET.y + 0.25, BASKET.z).project(camera);
+      return { x: (p.x + 1) / 2, y: (1 - p.y) / 2 };
+    },
+    setMood(m) {
+      if (m !== mood) showMood(m);
+    },
+    pause() {
+      host.pause();
+    },
+    resume() {
+      host.start();
+    },
     dispose() {
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointerup", onUp);
       clear(stage);
       clear(basketGroup);
       for (const m of staticMats) m.dispose();
+      mFace.dispose();
       disposeMaterials();
       host.dispose();
       labels.remove();

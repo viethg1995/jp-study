@@ -5,9 +5,11 @@ import { loadCounters, loadShop } from "../../../test/data.ts";
 import { mulberry32 } from "../../quiz/random.ts";
 import { MODEL_PRICE, buildGameData } from "./data.ts";
 import { LEVELS, MODES, firstLevelOf, levelItems } from "./levels.ts";
-import { type Order, generateOrders, yenDistractors, yenKana } from "./orders.ts";
+import { COUNT_ALOUD_MAX_LEVEL, countLabel, countSequence, countWhilePlaying } from "./count.ts";
+import { moodOf } from "./mood.ts";
+import { type Order, fillVi, generateOrders, yenDistractors, yenKana } from "./orders.ts";
 import { emptyProgress, isUnlocked, parseProgress, recordRound } from "./progress.ts";
-import { ShopSession, summarize } from "./session.ts";
+import { BASE_COINS, COMBO_STEP, MAX_COMBO_BONUS, RUSH_COMBO, ShopSession, summarize } from "./session.ts";
 
 const data = buildGameData(loadShop(), loadCounters());
 
@@ -178,6 +180,85 @@ describe("ca làm", () => {
   });
 });
 
+describe("giờ cao điểm (v2 Q5)", () => {
+  const level = LEVELS[0]!;
+  const items = levelItems(data, level);
+  const answer = (s: ShopSession, right: boolean) => {
+    const o = s.current;
+    if (o.mode === "sell") throw new Error("không dùng bán hàng");
+    const r = s.choose(right ? o.accepted.find((a) => o.options.includes(a))! : o.options.find((x) => !o.accepted.includes(x))!)!;
+    s.next();
+    return r;
+  };
+
+  test("đơn đúng thứ RUSH_COMBO trở đi: xu cơ bản ×2; sai → hết cao điểm; sao không đổi", () => {
+    const orders = generateOrders(data, level, "counter", items, mulberry32(9));
+    assert.ok(orders.length >= RUSH_COMBO + 2);
+    const s = new ShopSession(orders, { patienceMs: null });
+    let total = 0;
+    for (let i = 1; i <= RUSH_COMBO; i++) {
+      const r = answer(s, true);
+      const expect = BASE_COINS * (i >= RUSH_COMBO ? 2 : 1) + Math.min(i - 1, MAX_COMBO_BONUS) * COMBO_STEP;
+      assert.equal(r.rush, i >= RUSH_COMBO);
+      assert.equal(r.coins, expect);
+      total += expect;
+    }
+    assert.ok(s.isRush);
+    assert.equal(answer(s, false).rush, false);
+    assert.ok(!s.isRush);
+    const r = answer(s, true);
+    assert.equal(r.rush, false);
+    assert.equal(r.coins, BASE_COINS);
+    assert.equal(s.coins, total + BASE_COINS);
+  });
+
+  test("sao vẫn tính theo số câu đúng như trước", () => {
+    const orders = generateOrders(data, level, "counter", items, mulberry32(10));
+    const s = new ShopSession(orders, { patienceMs: null });
+    while (s.phase !== "over") answer(s, true);
+    assert.equal(summarize(s).stars, 3);
+  });
+});
+
+describe("đếm to, tâm trạng, câu dịch (v2 Q3, Q4, Q7)", () => {
+  test("countLabel khớp cách đọc trong dữ liệu; chuỗi đếm 1 → n", () => {
+    const counters = loadCounters();
+    for (const item of data.items.filter((i) => ["c-hon", "c-tsu"].includes(i.counter)).slice(0, 4)) {
+      const src = counters.find((c) => c.id === item.counter)!;
+      for (const n of [1, 3, 6, 8, 10]) assert.equal(countLabel(data, item, n), src.readings.find((r) => r.n === n)!.kana);
+      assert.deepEqual(countSequence(data, item, 3), [1, 2, 3].map((n) => countLabel(data, item, n)));
+    }
+    assert.throws(() => countLabel(data, data.items[0]!, 11));
+  });
+
+  test("đếm to khi chơi chỉ ở màn dễ và khi không bật Chỉ nghe", () => {
+    for (const l of LEVELS) {
+      assert.equal(countWhilePlaying(l, false), l.id <= COUNT_ALOUD_MAX_LEVEL);
+      assert.equal(countWhilePlaying(l, true), false);
+    }
+  });
+
+  test("moodOf: mốc 60% / 25%, không giới hạn giờ → vui", () => {
+    assert.equal(moodOf(610, 1000), "happy");
+    assert.equal(moodOf(600, 1000), "neutral");
+    assert.equal(moodOf(250, 1000), "neutral");
+    assert.equal(moodOf(240, 1000), "angry");
+    assert.equal(moodOf(0, 1000), "angry");
+    assert.equal(moodOf(0, null), "happy");
+  });
+
+  test("câu dịch: {item} giữa câu → chữ thường; đầu câu / viết tắt giữ nguyên", () => {
+    assert.equal(fillVi("Cho tôi {n} {item}.", { n: "8", item: "Táo" }), "Cho tôi 8 táo.");
+    assert.equal(fillVi("{item} có mấy cái?", { item: "Táo" }), "Táo có mấy cái?");
+    assert.equal(fillVi("Cho tôi {n} {item}.", { n: "1", item: "TV" }), "Cho tôi 1 TV.");
+    for (const o of generateOrders(data, LEVELS[3]!, "counter", levelItems(data, LEVELS[3]!), mulberry32(2)))
+      if (o.mode === "counter") assert.match(o.vi, /^Đếm \p{Ll}/u);
+    const o = generateOrders(data, LEVELS[0]!, "sell", levelItems(data, LEVELS[0]!), mulberry32(1))[0]!;
+    if (o.mode !== "sell") return assert.fail();
+    assert.ok(!o.vi.includes(o.item.meaning) || o.item.meaning[0] === o.item.meaning[0]!.toLowerCase());
+  });
+});
+
 describe("tiến độ", () => {
   test("dữ liệu hỏng / phiên bản khác → rỗng", () => {
     assert.deepEqual(parseProgress("{"), emptyProgress());
@@ -193,6 +274,13 @@ describe("tiến độ", () => {
     assert.equal(p.coins, 150);
     const back = parseProgress(JSON.stringify({ ...p, stars: { ...p.stars, "x-y": 3, "2-sell": 9 } }));
     assert.deepEqual(back.stars, { "1-sell": 2, "2-sell": 3 });
+  });
+
+  test("nhạc nền: dữ liệu cũ thiếu trường / sai kiểu → bật; false → tắt", () => {
+    assert.equal(emptyProgress().music, true);
+    assert.equal(parseProgress('{"v":1,"stars":{},"best":{},"coins":0,"sound":true,"unlockAll":false}').music, true);
+    assert.equal(parseProgress('{"v":1,"music":"x"}').music, true);
+    assert.equal(parseProgress('{"v":1,"music":false}').music, false);
   });
 
   test("mở màn: màn 2 cần ≥ 1 sao ở màn 1; Mở tất cả", () => {

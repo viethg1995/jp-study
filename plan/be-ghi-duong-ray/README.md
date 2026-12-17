@@ -147,6 +147,8 @@ Rà bằng `threejs-game-ui-designer` + `frontend-design` (máy tính / điện 
 9. Mạng = 5 toa tàu nhỏ thay cho vạch xanh.
 10. Sao ở hàng chọn màn to hơn, sao đạt màu vàng, sao thiếu xám đủ tương phản.
 
+Thử cảnh 3D trên khung điện thoại (2026-12-17): màn dọc ổn. Màn ngang thấp (`orientation: landscape` và cao < 30rem) sửa thêm, chỉ CSS: bảng lời giải thành cột bên phải cao hết khung, hàng biển co sang trái (vẫn thấy ✗ / ✓ và tàu đâm); meme xếp ngang, ảnh theo chiều cao khung. HUD / bảng đề cho màn ngang chưa sắp lại (để sau nếu có phản ánh).
+
 ## Task
 
 | Task | Nội dung | Phụ thuộc | Trạng thái |

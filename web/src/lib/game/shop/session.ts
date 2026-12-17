@@ -9,6 +9,8 @@ export const MAX_PER_ITEM = 10;
 export const BASE_COINS = 10;
 export const COMBO_STEP = 5;
 export const MAX_COMBO_BONUS = 4;
+/** Combo từ mức này trở lên = giờ cao điểm: xu cơ bản ×2 tới khi sai (plan/cua-hang-dem-v2 Q5). Không ảnh hưởng sao. */
+export const RUSH_COMBO = 5;
 
 export type Phase = "serving" | "feedback" | "over";
 
@@ -20,6 +22,8 @@ export interface OrderResult {
   /** Người chơi trả lời gì (lựa chọn / mô tả giỏ hàng); null khi hết giờ. */
   given: string | null;
   coins: number;
+  /** Đơn đúng trong giờ cao điểm (xu cơ bản ×2). */
+  rush: boolean;
 }
 
 export interface SessionOptions {
@@ -57,6 +61,11 @@ export class ShopSession {
   /** Getter (không thu hẹp kiểu như so sánh `phase`) — dùng ngay sau next(). */
   get isOver(): boolean {
     return this.phase === "over";
+  }
+
+  /** Đang giờ cao điểm (combo ≥ RUSH_COMBO). */
+  get isRush(): boolean {
+    return this.combo >= RUSH_COMBO;
   }
 
   get lastResult(): OrderResult | undefined {
@@ -140,17 +149,19 @@ export class ShopSession {
 
   private finish(ok: boolean, timeout: boolean, given: string | null): OrderResult {
     let coins = 0;
+    let rush = false;
     if (ok) {
       this.combo += 1;
       this.bestCombo = Math.max(this.bestCombo, this.combo);
+      rush = this.isRush;
       const timeBonus = this.patienceMs === null ? 0 : Math.floor(this.remainingMs / 1000);
-      coins = BASE_COINS + Math.min(this.combo - 1, MAX_COMBO_BONUS) * COMBO_STEP + timeBonus;
+      coins = BASE_COINS * (rush ? 2 : 1) + Math.min(this.combo - 1, MAX_COMBO_BONUS) * COMBO_STEP + timeBonus;
       this.coins += coins;
     } else {
       this.combo = 0;
       this.lives -= 1;
     }
-    const r: OrderResult = { index: this.index, ok, timeout, quizId: this.current.quizId, given, coins };
+    const r: OrderResult = { index: this.index, ok, timeout, quizId: this.current.quizId, given, coins, rush };
     this.results.push(r);
     this.phase = "feedback";
     return r;

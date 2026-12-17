@@ -1,0 +1,5 @@
+# Chuyển hướng cho Cloudflare Pages (GitHub Pages bỏ qua file này; ở đó có trang meta refresh cùng đường dẫn).
+# Dạng con của thể lịch sự không còn trang riêng → ô trong trang thể ます (PR #30). Test: src/lib/conjugation.test.ts
+/chia-the/the/dong-tu/masen/ /chia-the/the/dong-tu/masu/#dang-masen 301
+/chia-the/the/dong-tu/mashita/ /chia-the/the/dong-tu/masu/#dang-mashita 301
+/chia-the/the/dong-tu/masendeshita/ /chia-the/the/dong-tu/masu/#dang-masendeshita 301
