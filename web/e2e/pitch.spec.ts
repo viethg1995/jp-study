@@ -46,11 +46,12 @@ test("trang giải thích: mở từ /vocabulary/ và từ trang bài, 4 kiểu 
   await Promise.all([page.waitForRequest((r) => /\/audio\/vocab\/[\w-]+-p\.mp3$/.test(r.url())), speak.first().click()]);
   await expectNoHorizontalScroll(page, "/vocabulary/trong-am/");
 
-  // giấy phép nằm ở trang chính sách; link cuối trang và chữ "BSD" ở chân trang đều trỏ tới
-  await expect(page.locator("footer a", { hasText: "BSD" })).toHaveAttribute("href", /chinh-sach-quyen-rieng-tu\/#giay-phep$/);
-  await page.locator('main a[href$="#giay-phep"]', { hasText: "Nguồn dữ liệu" }).click();
+  // giấy phép nằm ở trang chính sách; link cuối bài và link "Nguồn dữ liệu" ở chân trang đều trỏ tới
+  await expect(page.locator("footer [data-credits]")).toHaveAttribute("href", /chinh-sach-quyen-rieng-tu\/#giay-phep$/);
+  await page.locator('main a[href$="#giay-phep"]:not([data-credits])', { hasText: "Nguồn dữ liệu" }).click();
   await expect(page.locator("#giay-phep")).toBeInViewport();
   const policy = page.locator("article");
+  await expect(policy).toContainText("UniDic");
   await expect(policy).toContainText("Kanjium");
   await policy.locator("summary").click();
   await expect(policy.getByText("Copyright (c) 2011-2017, The UniDic Consortium")).toBeVisible();
@@ -88,7 +89,7 @@ test("quiz v-pitch: lựa chọn là hình trọng âm, chấm và hiện lời 
   await expectNoHorizontalScroll(page, "quiz v-pitch");
 });
 
-test("không tràn ngang với cỡ chữ lớn, chế độ tối; chân trang có credit", async ({ page }) => {
+test("không tràn ngang với cỡ chữ lớn, chế độ tối", async ({ page }) => {
   await presetFontScale(page, "l");
   await presetTheme(page, "dark");
   for (const url of ["vocabulary/1/", "vocabulary/33/", "vocabulary/35/", "vocabulary/n3/7/", "vocabulary/trong-am/"]) {
@@ -100,8 +101,6 @@ test("không tràn ngang với cỡ chữ lớn, chế độ tối; chân trang 
     );
     expect(out, url).toEqual([]);
   }
-  await expect(page.locator("footer")).toContainText("UniDic");
-  await expect(page.locator("footer")).toContainText("Kanjium");
 });
 
 for (const theme of ["light", "dark"] as const) {

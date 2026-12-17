@@ -1,3 +1,7 @@
 #!/bin/sh
-# Lớp chặn thứ hai trước khi push: kiểm mọi commit sắp đẩy (kể cả commit tạo bằng --no-verify).
-exec node "$(git rev-parse --show-toplevel)/.githooks/check-copyright.mjs" --pre-push
+# 1. Chặn push thẳng lên main (chỉ qua PR).
+# 2. Lớp chặn bản quyền thứ hai: kiểm mọi commit sắp đẩy (kể cả commit tạo bằng --no-verify).
+hooks="$(git rev-parse --show-toplevel)/.githooks"
+refs="$(cat)" # cả hai bước đều cần đọc danh sách ref từ stdin
+printf '%s\n' "$refs" | node "$hooks/check-main.mjs" --pre-push || exit 1
+printf '%s\n' "$refs" | node "$hooks/check-copyright.mjs" --pre-push

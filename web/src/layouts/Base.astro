@@ -100,22 +100,9 @@ const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION as string | undefined;
               <a href={`${base}/lien-he/`} class="hover:text-primary">Liên hệ</a>
               <a href={`${base}/chinh-sach-quyen-rieng-tu/`} class="hover:text-primary">Chính sách quyền riêng tư</a>
               <a href={`${base}/moi-ca-phe/`} class="hover:text-primary">Mời cà phê</a>
+              <!-- Ghi công bắt buộc theo giấy phép dữ liệu: danh sách đầy đủ ở mục 7 trang chính sách, mọi trang phải có link này -->
+              <a href={`${base}/chinh-sach-quyen-rieng-tu/#giay-phep`} class="hover:text-primary" data-credits>Nguồn dữ liệu</a>
             </nav>
-            <!-- Ghi công bắt buộc theo giấy phép dữ liệu (plan/luyen-viet Q3) -->
-            <p class="mt-2 text-xs text-ink-faint" data-credits>
-              Nguồn dữ liệu:{" "}
-              <a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project" class="underline hover:text-primary" rel="noopener">JMdict</a>,{" "}
-              <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project" class="underline hover:text-primary" rel="noopener">KANJIDIC2</a>{" "}
-              (© EDRDG, <a href="https://www.edrdg.org/edrdg/licence.html" class="underline hover:text-primary" rel="noopener">CC BY-SA 4.0</a>) · nét viết{" "}
-              <a href="https://kanjivg.tagaini.net/" class="underline hover:text-primary" rel="noopener">KanjiVG</a>{" "}
-              (© Ulrich Apel, <a href="https://creativecommons.org/licenses/by-sa/3.0/" class="underline hover:text-primary" rel="noopener">CC BY-SA 3.0</a>) ·{" "}
-              <a href="https://www.unicode.org/charts/unihan.html" class="underline hover:text-primary" rel="noopener">Unihan</a>{" "}
-              (© Unicode, Inc., <a href="https://www.unicode.org/license.txt" class="underline hover:text-primary" rel="noopener">Unicode License</a>) · trọng âm{" "}
-              <a href="https://clrd.ninjal.ac.jp/unidic/" class="underline hover:text-primary" rel="noopener">UniDic</a>{" "}
-              (© The UniDic Consortium, <a href={`${base}/chinh-sach-quyen-rieng-tu/#giay-phep`} class="underline hover:text-primary">BSD</a>),{" "}
-              <a href="https://github.com/mifunetoshiro/kanjium" class="underline hover:text-primary" rel="noopener">Kanjium</a>{" "}
-              (© Uros O., <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="underline hover:text-primary" rel="noopener">CC BY-SA 4.0</a>).
-            </p>
           </footer>
         </div>
       </main>

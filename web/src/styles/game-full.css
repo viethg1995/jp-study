@@ -1,0 +1,44 @@
+/* Chế độ toàn trang dùng chung các game (tách từ ShipGame.astro — plan/be-ghi-duong-ray Q1). html.game-full do
+   lib/game/common/fullscreen.ts gắn khi vào màn chơi, gỡ khi về thiết lập / Back: header trượt lên, menu trái thu về 0,
+   bỏ lề trang. Chỉ import từ component game; khung game tự lo phần của mình. */
+body > header,
+.app-shell > .sidebar,
+.app-shell > main,
+.app-shell > main > div {
+  transition:
+    margin 0.4s ease,
+    padding 0.4s ease,
+    max-width 0.4s ease,
+    width 0.4s ease,
+    transform 0.4s ease;
+}
+html.game-full body > header {
+  position: relative;
+  margin-top: calc(-1 * var(--header-h));
+  transform: translateY(-100%);
+}
+html.game-full .app-shell > .sidebar {
+  width: 0;
+  border-right-width: 0;
+  overflow: hidden;
+  transform: translateX(-100%);
+}
+html.game-full .app-shell > main {
+  padding: 0;
+}
+html.game-full .app-shell > main > div {
+  max-width: 100vw;
+}
+html.game-full .app-shell > main > div > footer,
+html.game-full .corner-dock {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body > header,
+  .app-shell > .sidebar,
+  .app-shell > main,
+  .app-shell > main > div {
+    transition: none;
+  }
+}

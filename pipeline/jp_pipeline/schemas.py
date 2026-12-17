@@ -345,7 +345,8 @@ class StrokeFile(_Strict):
 
 
 # ── Chia thể ──────────────────────────────────────────────────────────────────────────────────────
-CONJ_SCHEMA_VERSION = 3  # v2: aliases (từ trùng ở bài khác → cùng trang chia thể); v3: same_as (từ N3 trùng Minna, Q13)
+CONJ_SCHEMA_VERSION = 4  # v2: aliases (từ trùng ở bài khác → cùng trang chia thể); v3: same_as (từ N3 trùng Minna, Q13);
+#                        v4: ConjFormDef.parent (ません/ました/ませんでした là dạng của thể lịch sự ます)
 
 ConjKind = Literal["V1", "V2", "V3", "Ai", "An", "N"]
 ConjGroup = Literal["verb", "adj-i", "adj-na", "noun"]
@@ -360,6 +361,8 @@ class ConjRule(_Strict):
 class ConjFormDef(_Strict):
     id: str = Field(description="Mã thể, duy nhất trong nhóm (nai, te, past…)")
     group: ConjGroup
+    parent: str | None = Field(default=None, description="Thể cha cùng nhóm (masen → masu): dạng con hiện chung trang thể cha, "
+                               "không có trang / mục lộ trình riêng; quiz vẫn hỏi riêng")
     name_vi: str
     name_ja: str
     lesson: int | None = Field(ge=1, le=50, description="Bài みんなの日本語 học thể này; null = ngoài giáo trình")

@@ -225,7 +225,7 @@ export function conjHref(group: ConjGroupId, id: string): string {
   return `chia-the/${CONJ_GROUP_SLUG[group]}/${id}/`;
 }
 
-/** Thể đã học (Minna: bài ≤ B; thể ngoài giáo trình — bị bắt làm — chỉ khi B = 50). N3: mọi thể. */
+/** Thể đã học (Minna: bài ≤ B; thể ngoài giáo trình — bị sai khiến — chỉ khi B = 50). N3: mọi thể. */
 export function learnedForms(table: ConjTable, opts: Pick<ConjOptions, "book" | "upTo">): ConjTable["forms"] {
   if (opts.book === "n3") return table.forms;
   const b = opts.upTo ?? 50;

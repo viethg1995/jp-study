@@ -1,0 +1,3 @@
+#!/bin/sh
+# Chặn `git merge` tạo commit trên main (chỉ qua PR) — git không chạy pre-commit cho merge tự động.
+exec node "$(git rev-parse --show-toplevel)/.githooks/check-main.mjs" --commit

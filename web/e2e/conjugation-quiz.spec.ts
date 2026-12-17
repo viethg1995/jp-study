@@ -123,6 +123,25 @@ test("nút Luyện tập ở trang thể và bảng chia", async ({ page }) => {
   await startQuiz(page);
 });
 
+test("thể lịch sự: ません/ました/ませんでした nằm trong trang ます (bảng 2×2), nút Luyện tập hỏi 3 dạng đó", async ({ page }) => {
+  await page.goto("chia-the/");
+  await expect(page.locator(".cg-panel-verb .fm-trigger", { hasText: "Lịch sự · phủ định" })).toHaveCount(0);
+  await expect(page.locator("[data-form-kids]")).toContainText("ませんでした");
+  await page.goto("chia-the/the/dong-tu/masu/");
+  const grid = page.locator("[data-form-grid]");
+  for (const id of ["masu", "masen", "mashita", "masendeshita"]) await expect(grid.locator(`#dang-${id}`)).toBeVisible();
+  await expect(grid.locator("#dang-masendeshita rt")).toHaveText("か");
+  await expect(grid.locator("#dang-masendeshita")).toContainText("きませんでした");
+  // bảng chia của một từ: ô ません link về đúng ô trong trang ます
+  await page.goto("chia-the/dong-tu/mn-06-007/");
+  await expect(page.locator('a[href$="/chia-the/the/dong-tu/masu/#dang-masen"]')).toHaveText("Lịch sự · phủ định");
+  await page.goto("chia-the/the/dong-tu/masu/");
+  await page.locator("[data-form-quiz]").click();
+  await expect(page).toHaveURL(/the=masen%2Cmashita%2Cmasendeshita|the=masen,mashita,masendeshita/);
+  await startQuiz(page);
+  await expect(page.locator('[data-q="question"]')).toHaveText(/^Chia sang Lịch sự · /);
+});
+
 test("không cuộn ngang; điều khiển 32px", async ({ page }) => {
   await page.goto("chia-the/quiz/?loai=chia,the,nhom");
   expect(new Set(await optionHeights(page))).toEqual(new Set([32]));

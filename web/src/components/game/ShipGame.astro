@@ -3,6 +3,7 @@
 // (thiết lập → màn chơi → tổng kết), giao diện "buồng lái" không gian (token --color-space-*, như nhau ở chế độ sáng /
 // tối). Hình vẽ: Canvas 2D (render2d.ts) hoặc three (scene3d.ts, tải động); chữ luôn là DOM. Logic ở
 // lib/game/ship/controller.ts; mọi khác biệt giữa hai game nằm trong `source` (lib/game/ship/source.ts).
+import "../../styles/game-full.css";
 import { DEFAULT_SPEED, SPEEDS } from "../../lib/game/ship/levels";
 import { DEFAULT_SHIP, SHIP_MODELS } from "../../lib/game/ship/ships";
 import { rangeOf, type ShipSourceData } from "../../lib/game/ship/source";
@@ -1112,12 +1113,8 @@ const typingKinds = new Set(source.modes.map((m) => m.typing));
     text-decoration: underline;
   }
 
-  /* ---- chế độ toàn trang (html.ship-full do controller gắn khi vào màn chơi, gỡ khi về thiết lập / Back)
-     header trượt lên, menu trái thu về 0, bỏ lề trang → khung game phủ cả màn hình, khung bay co giãn theo chiều cao */
-  body > header,
-  .app-shell > .sidebar,
-  .app-shell > main,
-  .app-shell > main > div,
+  /* ---- chế độ toàn trang: khung site thu lại ở styles/game-full.css (html.game-full); đây là phần riêng của Phi thuyền
+     (html.ship-full, controller gắn kèm) → khung game phủ cả màn hình, khung bay co giãn theo chiều cao */
   .ship-page {
     transition:
       margin 0.4s ease,
@@ -1126,27 +1123,10 @@ const typingKinds = new Set(source.modes.map((m) => m.typing));
       width 0.4s ease,
       transform 0.4s ease;
   }
-  html.ship-full body > header {
-    position: relative;
-    margin-top: calc(-1 * var(--header-h));
-    transform: translateY(-100%);
-  }
-  html.ship-full .app-shell > .sidebar {
-    width: 0;
-    border-right-width: 0;
-    overflow: hidden;
-    transform: translateX(-100%);
-  }
-  html.ship-full .app-shell > main {
-    padding: 0;
-  }
-  html.ship-full .app-shell > main > div,
   html.ship-full .ship-page {
     max-width: 100vw;
   }
-  html.ship-full .ship-chrome,
-  html.ship-full .app-shell > main > div > footer,
-  html.ship-full .corner-dock {
+  html.ship-full .ship-chrome {
     display: none;
   }
   html.ship-full .ship {
@@ -1184,10 +1164,6 @@ const typingKinds = new Set(source.modes.map((m) => m.typing));
   }
 
   @media (prefers-reduced-motion: reduce) {
-    body > header,
-    .app-shell > .sidebar,
-    .app-shell > main,
-    .app-shell > main > div,
     .ship-page {
       transition: none;
     }

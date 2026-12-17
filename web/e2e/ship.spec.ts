@@ -133,8 +133,12 @@ test.describe("gõ (2D)", () => {
   test("hạ trùm → đoạn kết trùm nổ tung (banner, khóa ô gõ) ~2 s rồi mới tổng kết", async ({ page }) => {
     test.setTimeout(120_000);
     await loadDecks(page, ["n5-doc-01.json"]);
-    await page.clock.install();
+    // Dừng hẳn đồng hồ (install để nó chạy theo giờ thật): đoạn kết dài 2 s giờ game, máy bận thì giờ thật trôi hết
+    // 2 s trước khi kịp kiểm "chưa tổng kết" → test chập chờn. Dừng ở màn thiết lập, lúc chưa có hẹn giờ nào của game.
+    const t0 = new Date("2026-12-17T08:00:00");
+    await page.clock.install({ time: t0 });
     await open(page, "cap=n5&bai=1&che-do=doc&tra-loi=go&seed=3&3d=0");
+    await page.clock.pauseAt(new Date(t0.getTime() + 3_600_000));
     await start(page);
     const finale = page.locator(`${root}[data-finale="win"]`);
     while (!(await finale.count())) {

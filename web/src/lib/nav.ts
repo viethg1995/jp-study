@@ -68,6 +68,7 @@ export const NAV: NavItem[] = [
       { label: "Tính từ い", href: "chia-the/tinh-tu-i/" },
       { label: "Tính từ な", href: "chia-the/tinh-tu-na/" },
       { label: "Luyện tập", href: "chia-the/quiz/" },
+      { label: "Bẻ ghi đường ray (game)", href: "chia-the/duong-ray/" },
     ],
   },
   {

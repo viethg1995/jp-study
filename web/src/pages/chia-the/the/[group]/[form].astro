@@ -7,18 +7,22 @@ import FormDetail from "../../../../components/conjugation/FormDetail.astro";
 import type { ConjEntry, ConjFormDef, ConjGroupDef } from "../../../../content.config";
 import Base from "../../../../layouts/Base.astro";
 import { clip } from "../../../../lib/seo";
-import { GROUP_SLUG, LIST_GROUPS, byLesson, formPath } from "../../../../lib/conjugation";
+import { stageOfForm } from "../../../../lib/game/rail/stages";
+import { GROUP_SLUG, LIST_GROUPS, byLesson, childForms, formPath, rootForms } from "../../../../lib/conjugation";
 
 export const getStaticPaths = (async () => {
   const groups = (await getCollection("conjGroups")).map((g) => g.data);
   const forms = (await getCollection("conjForms")).map((f) => f.data).sort((a, b) => a.order - b.order);
   const entries = new Map((await getCollection("conjEntries")).map((e) => [e.data.vocab_id, e.data]));
   return groups.flatMap((g) => {
-    const ordered = byLesson(forms.filter((f) => f.group === g.id)).flatMap((s) => s.forms);
+    const own = forms.filter((f) => f.group === g.id);
+    // dạng con (ません…) không có trang riêng: nằm trong trang thể cha
+    const ordered = byLesson(rootForms(own)).flatMap((s) => s.forms);
     return ordered.map((f, i) => ({
       params: { group: GROUP_SLUG[g.id], form: f.id },
       props: {
         f,
+        kids: childForms(own, f.id),
         group: g,
         examples: f.rules.map((r) => r.examples.flatMap((id) => entries.get(id) ?? [])),
         prev: ordered[i - 1] ?? null,
@@ -30,13 +34,18 @@ export const getStaticPaths = (async () => {
 
 interface Props {
   f: ConjFormDef;
+  kids: ConjFormDef[];
   group: ConjGroupDef;
   examples: ConjEntry[][];
   prev: ConjFormDef | null;
   next: ConjFormDef | null;
 }
-const { f, group, examples, prev, next } = Astro.props;
+const { f, kids, group, examples, prev, next } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+// Thể có dạng con (thể lịch sự): luyện các dạng con — chính thể ます là đề, không hỏi
+const practice = kids.length > 0 ? kids.map((k) => k.id) : [f.id];
+// game Bẻ ghi đường ray: màn có thể này (thể không có màn → không hiện link)
+const railStage = f.group === "noun" ? null : stageOfForm(f.group, practice[0]!);
 const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
 ---
 
@@ -55,13 +64,18 @@ const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
     {
       LIST_GROUPS.includes(f.group) && (
         <p class="mt-2 text-sm">
-          <a href={`${base}/chia-the/quiz/?nhom=${GROUP_SLUG[f.group]}&the=${f.id}`} class="text-primary hover:underline" data-form-quiz>
+          <a href={`${base}/chia-the/quiz/?nhom=${GROUP_SLUG[f.group]}&the=${practice.join(",")}`} class="text-primary hover:underline" data-form-quiz>
             Luyện tập {f.name_vi} →
           </a>
+          {railStage && (
+            <a href={`${base}/chia-the/duong-ray/?nhom=${GROUP_SLUG[f.group]}&che-do=chia&man=${railStage.id}`} class="ml-4 text-primary hover:underline" data-rail-link>
+              🚂 Luyện thể này bằng game →
+            </a>
+          )}
         </p>
       )
     }
-    <div class="mt-2"><FormDetail f={f} examples={examples} base={base} /></div>
+    <div class="mt-2"><FormDetail f={f} kids={kids} examples={examples} base={base} /></div>
 
     <footer class="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5 text-sm">
       {prev ? <a href={`${base}/${formPath(prev)}`} class={navLink}>← {prev.name_vi}</a> : <span />}

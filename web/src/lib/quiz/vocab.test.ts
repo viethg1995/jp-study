@@ -201,9 +201,9 @@ describe("v-cloze (điền từ)", () => {
     const cases: [VocabLevel, string, string, string][] = [
       ["n4", "mn-37-001-e1", "褒められました", "Thể bị động → ました"],
       ["n4", "mn-48-004-e1", "録音させて", "Thể sai khiến → て"],
-      ["n5", "mn-17-004-e1", "払わなければなりません", "Thể ない → なければなりません"],
-      ["n5", "mn-17-006-e1", "出かけなくても", "Thể ない → なくても"],
-      ["n5", "mn-25-004-e1", "足りなかったら", "Quá khứ phủ định thể thường + ら"], // 足ります sửa V1 → V2
+      ["n5", "mn-17-004-e1", "払わなければなりません", "Thể phủ định → なければなりません"],
+      ["n5", "mn-17-006-e1", "出かけなくても", "Thể phủ định → なくても"],
+      ["n5", "mn-25-004-e1", "足りなかったら", "Thể quá khứ phủ định + ら"], // 足ります sửa V1 → V2
       ["n4", "mn-43-005-e1", "切れ", "Thân ます"],
       ["n4", "mn-43-015-e1", "優し", "Gốc tính từ (bỏ い)"],
       ["n3", "n3-575-e1", "与えすぎないで", "Thân ます + すぎないで"],
@@ -259,14 +259,14 @@ describe("v-cloze (điền từ)", () => {
   test("Q13: từ N3 trùng từ Minna (n3-101 倒れる) và alias cùng sách (mn-27-005 できます) có câu điền từ đã chia", () => {
     const n3 = inflected("n3").find((x) => x.id.startsWith("v-cloze:n3-101-"));
     assert.ok(n3, "thiếu câu của n3-101");
-    assert.match(n3.explain!, /^倒れました = Quá khứ lịch sự · 倒れる/);
+    assert.match(n3.explain!, /^倒れました = Lịch sự · quá khứ · 倒れる/);
     assert.ok(inflected("n5").some((x) => x.id.startsWith("v-cloze:mn-27-005-")) || inflected("n4").some((x) => x.id.startsWith("v-cloze:mn-27-005-")), "thiếu câu của mn-27-005");
   });
 
   test("Q4b: 来ました — nhiễu là động từ khác thể ました + dạng chia sai; giải thích ghi tên thể", () => {
     const q = inflected("n5").find((x) => text(x.answer) === "来ました")!;
     assert.ok(q, "thiếu câu 来ました");
-    assert.match(q.explain!, /^来ました = Quá khứ lịch sự · 来ます/);
+    assert.match(q.explain!, /^来ました = Lịch sự · quá khứ · 来ます/);
     assert.ok(q.pool.slice(0, 6).filter((p) => /^[行帰起寝働]/.test(text(p))).length >= 2, q.pool.join(","));
   });
 });

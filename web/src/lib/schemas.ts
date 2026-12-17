@@ -190,7 +190,7 @@ export const strokeFile = z.object({
 });
 
 // Chia thể — data/conjugation.json (gốc thể ます; quy tắc enrichment/conjugation/forms.json)
-export const CONJ_SCHEMA_VERSION = 3; // v2: aliases; v3: same_as (từ N3 trùng Minna, Q13)
+export const CONJ_SCHEMA_VERSION = 4; // v2: aliases; v3: same_as (từ N3 trùng Minna, Q13); v4: parent (dạng con của thể)
 export const conjKind = z.enum(["V1", "V2", "V3", "Ai", "An", "N"]);
 export const conjGroup = z.enum(["verb", "adj-i", "adj-na", "noun"]);
 export const conjRule = z.object({
@@ -201,6 +201,8 @@ export const conjRule = z.object({
 export const conjFormDef = z.object({
   id: z.string(),
   group: conjGroup,
+  /** Thể cha cùng nhóm (masen → masu): hiện chung trang thể cha, không có trang / mục lộ trình riêng; quiz vẫn hỏi riêng. */
+  parent: z.string().nullable().default(null),
   name_vi: z.string(),
   name_ja: z.string(),
   lesson: z.number().int().min(1).max(50).nullable(),
