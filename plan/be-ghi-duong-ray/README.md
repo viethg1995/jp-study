@@ -49,7 +49,7 @@ Quy trình mỗi task: spec → **user duyệt** → làm → test → gate pass
 - **Mỗi ngã rẽ 3 nhánh:** trái / giữa / phải, vị trí trộn ngẫu nhiên, đúng một nhánh đúng.
 - **Bẻ ghi:** ← → chuyển nhánh, 1 / 2 / 3 chọn thẳng, hoặc chạm vào biển. Đổi ý được tới **điểm chốt** (ngay trước ghi). Enter / chạm lại nhánh đang chọn = chốt sớm, tàu tăng tốc; chưa chọn nhánh nào thì Enter không có tác dụng.
 - **Đúng:** 10 điểm + 2 cho mỗi bậc combo (tối đa 10 bậc, như Phi thuyền), tàu chạy tiếp, đọc to dạng đã chia. Có 0,7 giây chuyển cảnh không tính giờ trước ngã rẽ kế.
-- **Sai, hoặc tới ghi mà chưa chọn:** tàu vào đường cụt, mất 1 mạng (có **5**), mất combo. Game **dừng thời gian**, hiện đáp án đúng + quy tắc (`explain`), bấm "Tiếp tục" mới chạy.
+- **Sai, hoặc tới ghi mà chưa chọn:** tàu vào đường cụt, mất 1 mạng (có **5**), mất combo. Game **dừng thời gian**, hiện đáp án đúng + quy tắc (`explain`), bấm "Tiếp tục" mới chạy. Chọn sai (không tính trường hợp chưa bẻ ghi) → giữa khung hiện meme ảnh Shiba (dùng chung với luyện viết Kanji) + "Đường cụt chứ phải đường vào tim crush đâu mà đâm vào" 2,5 giây rồi mờ dần 1 giây (user thêm 2026-12-17); không chặn thao tác, "Tiếp tục" tắt luôn.
 - **Câu sai quay lại** sau 3 ngã rẽ (hết ngã rẽ thì ngay cuối màn), câu sai trước ra trước. Mỗi câu quay lại tối đa 1 lần. Câu quay lại: sai vẫn mất mạng, đúng không cộng điểm và không đổi combo, không tính vào số ngã rẽ (HUD hiện "Ôn lại" thay cho "7/15"). Kết quả chấm sao và `jp:quiz:wrong` tính theo **lần đầu**.
 - **Kết màn:** tàu vào ga (thắng) / dừng ở đường cụt (hết mạng). Sao dùng `starsOf`: qua màn 1★, đúng ≥ 80 % 2★, đúng hết 3★. Phải có 5 mạng thì mới đạt được 1★: sai 3 câu còn 80 % (2★), sai 4 câu còn 73 % (1★); với 3 mạng, cứ qua màn là đúng ≥ 87 %. Tốc độ chậm hơn "Vừa" tối đa 2★, như Phi thuyền.
 
@@ -131,6 +131,21 @@ Không gọi thẳng `makeOptions`: hàm này trộn đều các nhiễu gần n
 - **ら抜き** (食べれる, 来れる) không dùng làm nhánh sai (user chốt 2026-11-17 ở quiz chia thể).
 - **Quy tắc chia** (`enrichment/conjugation/forms.json`) do AI soạn, đang chờ duyệt theo STATUS. Game dùng như trang quiz hiện nay; sửa quy tắc thì game tự theo.
 - **Từ N3** làm đề bằng thể từ điển, nên màn `tu-dien-ta` với từ N3 chỉ hỏi thể た.
+
+## Rà giao diện theo skill (2026-12-17)
+
+Rà bằng `threejs-game-ui-designer` + `frontend-design` (máy tính / điện thoại, sáng / tối, cỡ chữ Đại), user duyệt sửa cả 10 mục:
+
+1. Biển chọn sai: dấu ✗ đỏ + nền đỏ nhạt thay cho ✓ (✓ dễ đọc thành "đúng").
+2. Chữ Nhật không bị bẻ giữa từ: danh sách "Cần ôn" (`white-space: nowrap` từng từ), tên màn (`word-break: keep-all`).
+3. Tổng kết không có "Màn tiếp" → "Chơi lại" là nút nền đặc.
+4. Điện thoại: "Khởi hành" + "Câu hay sai" ghim ở đáy màn thiết lập (chừa chỗ cho nút nổi CornerDock).
+5. Cảnh 2D màn dọc: lúc trật ray tàu đẩy lên cao hơn (`DERAIL_Y_PORTRAIT`) để bảng lời giải không che cú đâm. Cảnh 3D chưa chỉnh.
+6. Gợi ý phím / chạm nằm ngay dưới hàng biển, không đè đuôi tàu.
+7. Tạm dừng: nền đường ray che kín cảnh, khung giữa kiểu biển tên ga, nút chính trước, công tắc âm thanh sau.
+8. Tiêu đề "Vào đường cụt!" to hơn một bậc.
+9. Mạng = 5 toa tàu nhỏ thay cho vạch xanh.
+10. Sao ở hàng chọn màn to hơn, sao đạt màu vàng, sao thiếu xám đủ tương phản.
 
 ## Task
 

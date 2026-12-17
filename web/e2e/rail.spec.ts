@@ -146,6 +146,8 @@ test.describe("Bẻ ghi đường ray", () => {
     await expect(stars(page)).toHaveText("★★★");
     await expect(page.locator("[data-sum-text]")).toContainText("đúng 15/15");
     expect((await saved(page, "jp:game:rail")).stars).toEqual({ "dong-tu-te-chia": 3 });
+    // có "Màn tiếp" → đó là nút chính, "Chơi lại" là nút viền
+    await expect(page.locator('[data-act="again"]')).toHaveClass(/rail-btn/);
     await page.locator('[data-act="next"]').click();
     await waitPlay(page);
     await expect(page).toHaveURL(/man=nai/);
@@ -189,6 +191,21 @@ test.describe("Bẻ ghi đường ray", () => {
     await answer(page, wrongOf(first, ans));
     await until(page, "derail");
     await expect(page.locator("[data-derail-title]")).toHaveText("Vào đường cụt!");
+    // biển đã chọn (sai) đổi dấu ✓ thành ✗
+    const mark = await page
+      .locator(`[data-sign="${wrongOf(first, ans)}"]`)
+      .evaluate((e) => getComputedStyle(e, "::after").content);
+    expect(mark).toBe('"✗"');
+    // meme giữa khung 2,5 giây rồi mờ dần 1 giây (until() có thể đã chạy quá derail tới 200 ms)
+    const meme = page.locator("[data-meme]");
+    await expect(meme).toBeVisible();
+    await expect(meme).toContainText("Đường cụt chứ phải đường vào tim crush đâu mà đâm vào");
+    await page.clock.runFor(2200);
+    await expect(meme).not.toHaveClass(/is-fading/);
+    await page.clock.runFor(400);
+    await expect(meme).toHaveClass(/is-fading/);
+    await page.clock.runFor(1000);
+    await expect(meme).toBeHidden();
     await expect(page.locator('[data-hud="lives"]')).toHaveAttribute("aria-label", "Còn 4/5 mạng");
     const shownAnswer = await page.locator("[data-derail-answer]").evaluate((e) => {
       const c = e.cloneNode(true) as HTMLElement;
@@ -220,11 +237,13 @@ test.describe("Bẻ ghi đường ray", () => {
     await until(page, "derail");
     await expect(page.locator("[data-derail-title]")).toHaveText("Chưa bẻ ghi!");
     await expect(page.locator("[data-derail-chosen-box]")).toBeHidden();
+    await expect(page.locator("[data-meme]")).toBeHidden(); // chưa bẻ ghi → không có meme "đâm vào"
     const more = await playRound(page, (v) => answer(page, wrongOf(v, ans)));
     expect(more).toBe(4);
     await expect(stars(page)).toHaveText("☆☆☆");
     await expect(page.locator("[data-sum-title]")).toHaveText("Tàu dừng giữa đường");
     await expect(page.locator('[data-act="next"]')).toBeHidden();
+    await expect(page.locator('[data-act="again"]')).toHaveClass(/rail-go/); // không có Màn tiếp → Chơi lại nền đặc
   });
 
   test("sai 4 câu mà vẫn vào ga: 1★; câu sai hiện ở Câu hay sai của quiz và của game", async ({ page }) => {
