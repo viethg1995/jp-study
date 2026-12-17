@@ -23,6 +23,9 @@ import { clampLesson, MAX_LESSON, modesOf, RAIL_GROUPS, RAIL_MODES, type RailBoo
 const MAX_STEP_MS = 100;
 /** "Tiếp tục" chỉ nhận sau bấy nhiêu ms — Enter bấm đúng lúc trật ray không tắt mất lời giải thích. */
 const RESUME_GUARD_MS = 400;
+/** Meme đường cụt: giữ nguyên bấy nhiêu ms rồi mờ dần MEME_FADE_MS (= transition của .rail-meme). */
+const MEME_HOLD_MS = 2500;
+const MEME_FADE_MS = 1000;
 const FULL_CLASS = "rail-full";
 /** Giá trị `man` trên URL của màn "Câu hay sai". */
 const REVIEW_SLUG = "hay-sai";
@@ -56,6 +59,7 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
   const signsEl = el(root, "[data-signs]");
   const signs = [...signsEl.querySelectorAll<HTMLButtonElement>("[data-sign]")];
   const derailEl = el(root, "[data-derail]");
+  const memeEl = el(root, "[data-meme]");
   const resumeBtn = el<HTMLButtonElement>(root, '[data-act="resume"]');
   const pausedEl = el(root, "[data-paused]");
   const timeEl = el(root, "[data-time]");
@@ -142,7 +146,11 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
         const stars = document.createElement("span");
         stars.className = "rail-stars";
         const n = starsAt(progress, g, s.id, m);
-        stars.textContent = open(s) ? "★".repeat(n) + "☆".repeat(3 - n) : "🔒";
+        if (open(s)) {
+          const got = document.createElement("b");
+          got.textContent = "★".repeat(n);
+          stars.append(got, "☆".repeat(3 - n));
+        } else stars.textContent = "🔒";
         stars.setAttribute("aria-label", open(s) ? `${n} sao` : `khóa, cần ≥ 1 sao ở màn ${list[i - 1]?.label ?? ""}`);
         if (!open(s)) label.title = `Cần ≥ 1★ ở màn ${list[i - 1]?.label ?? ""}`;
         const dot = document.createElement("span");
@@ -224,6 +232,7 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
   let raf = 0;
   let last = 0;
   let derailedAt = 0;
+  let memeTimer = 0;
   /** Chặng đang chạy — đổi chặng thì còi tàu + nhạc nhanh hơn. */
   let leg = -1;
   const tables = new Map<string, Promise<ConjTable>>();
@@ -381,6 +390,7 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
       case "junction":
         scene?.junction(e.junction.leg !== leg);
         derailEl.hidden = true;
+        hideMeme();
         if (e.junction.leg !== leg) {
           leg = e.junction.leg;
           setMusicIntensity(leg, false);
@@ -406,6 +416,7 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
         scene?.derail(e.selected, e.junction.options.correct as Branch);
         signsEl.dataset.state = "derail";
         renderDerail(e.junction, e.selected);
+        if (e.selected !== null) showMeme(); // chưa bẻ ghi thì không "đâm vào" đường nào
         playSfx("derail");
         if (progress.speakHit) say(e.junction.q);
         break;
@@ -530,9 +541,25 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
     for (const e of session.resume()) handle(e);
   }
 
+  /** Hẹn giờ bằng setTimeout (không theo giờ game): tạm dừng vẫn tắt, e2e điều khiển được bằng đồng hồ giả. */
+  function showMeme(): void {
+    hideMeme();
+    memeEl.hidden = false;
+    memeTimer = window.setTimeout(() => {
+      memeEl.classList.add("is-fading");
+      memeTimer = window.setTimeout(hideMeme, MEME_FADE_MS);
+    }, MEME_HOLD_MS);
+  }
+  function hideMeme(): void {
+    clearTimeout(memeTimer);
+    memeEl.hidden = true;
+    memeEl.classList.remove("is-fading");
+  }
+
   function finish(): void {
     cancelAnimationFrame(raf);
     raf = 0;
+    hideMeme();
     if (!session || !playing || quitting) return;
     const sum = summarize(session);
     silence();
@@ -581,6 +608,7 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
         const ja = (ruby: string): HTMLElement => {
           const x = document.createElement("span");
           x.lang = "ja";
+          x.className = "rail-nowrap"; // màn hẹp: không bẻ "疲れ / て"
           x.append(...rubyNodes(ruby));
           return x;
         };
@@ -593,7 +621,12 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
     const n3 = s.missed.some((q) => q.tags.book === "n3") && !s.missed.some((q) => q.tags.book === "minna");
     el<HTMLAnchorElement>(root, "[data-sum-quiz]").href =
       `${base}/chia-the/quiz/?nhom=${CONJ_GROUP_SLUG[p.group]}&sach=${n3 ? "n3" : "minna"}&loai=${quizSlug}&on=sai`;
-    el(root, '[data-act="next"]').hidden = !s.won || nextStage() === null;
+    const noNext = !s.won || nextStage() === null;
+    el(root, '[data-act="next"]').hidden = noNext;
+    // không có "Màn tiếp" thì "Chơi lại" là nút chính (nền đặc)
+    const again = el(root, '[data-act="again"]');
+    again.classList.toggle("rail-go", noNext);
+    again.classList.toggle("rail-btn", !noNext);
   }
 
   function backToSetup(viaHistory: boolean): void {
@@ -606,6 +639,7 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
       quitting = false;
     }
     session = null;
+    hideMeme();
     silence();
     scene?.pause();
     full.leave(viaHistory);

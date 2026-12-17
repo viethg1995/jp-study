@@ -39,8 +39,10 @@ const CARS = 3;
 const DERAIL_MS = 450;
 const ARRIVE_LEN = 0.9;
 const CELL = 0.17;
-/** Trật ray: khung nhìn lùi xuống để bảng lời giải không che tàu. */
+/** Trật ray: khung nhìn lùi xuống để bảng lời giải không che tàu. Màn dọc (điện thoại) bảng cao hơn
+ *  so với khung → đẩy tàu lên cao hơn nữa. */
 const DERAIL_Y = 0.45;
+const DERAIL_Y_PORTRAIT = 0.28;
 
 const hash = (i: number, j: number): number => {
   const s = Math.sin(i * 127.1 + j * 311.7) * 43758.5453;
@@ -146,7 +148,8 @@ export function createRail2D(container: HTMLElement, opts: SceneOptions): RailSc
     if (st.selected !== null && motion.kind === "run") glowBranch = st.selected;
     const want = st.selected !== null && motion.kind === "run" ? 1 : 0;
     glow += (want - glow) * Math.min(1, dt * 12);
-    anchor += ((motion.kind === "derail" ? DERAIL_Y : TRAIN_Y) - anchor) * Math.min(1, dt * 5);
+    const derailY = H > W ? DERAIL_Y_PORTRAIT : DERAIL_Y;
+    anchor += ((motion.kind === "derail" ? derailY : TRAIN_Y) - anchor) * Math.min(1, dt * 5);
     shake = Math.max(0, shake - dt * 3);
 
     const moving = motion.kind !== "derail" && !(motion.kind === "arrive" && motion.t > 0.8);
