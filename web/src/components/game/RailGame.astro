@@ -802,6 +802,40 @@ const MODE_HINT: Record<RailMode, string> = { chia: "書きます → 書いて"
       transition: none;
     }
   }
+  /* Màn ngang thấp (điện thoại xoay ngang): khung game chỉ còn ~260px chiều cao.
+     - Bảng lời giải thành cột bên phải, hàng biển co sang trái (fitSigns tự thu chữ qua ResizeObserver)
+       → vẫn thấy biển ✗ / ✓ và cảnh tàu đâm.
+     - Meme xếp ngang: ảnh tính theo chiều cao khung, chữ bên phải — xếp dọc thì tràn, mất nửa câu. */
+  @media (orientation: landscape) and (max-height: 30rem) {
+    .rail-sheet {
+      top: 0;
+      left: auto;
+      width: min(21rem, 42%);
+      max-width: none;
+      margin: 0;
+      border-radius: 0.75rem 0 0 0;
+    }
+    .rail-field:has(> .rail-sheet:not([hidden])) .rail-signs {
+      max-width: none;
+      margin: 0 min(21rem, 42%) 0 0;
+    }
+    .rail-field:has(> .rail-sheet:not([hidden])) :is(.rail-keys, .rail-keys-touch) {
+      display: none;
+    }
+    .rail-meme {
+      flex-direction: row;
+      gap: 1.25rem;
+    }
+    .rail-meme-img {
+      width: auto;
+      height: min(70%, 14rem);
+    }
+    .rail-meme-msg {
+      max-width: 20rem;
+      text-align: left;
+      font-size: 1.25rem;
+    }
+  }
   .rail-nowrap {
     white-space: nowrap;
   }

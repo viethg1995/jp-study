@@ -292,6 +292,25 @@ test.describe("Bẻ ghi đường ray", () => {
     await expect(sign(1)).toHaveAttribute("aria-pressed", "true");
   });
 
+  test("màn ngang thấp: bảng lời giải thành cột phải, không che biển; meme không tràn khung", async ({ page }) => {
+    await page.setViewportSize({ width: 844, height: 390 });
+    const ans = await loadAnswers(page, "verb", "chia");
+    await open(page, "man=te&seed=4&toc-do=nhanh&3d=0");
+    await start(page);
+    await answer(page, wrongOf(await view(page), ans));
+    await until(page, "derail");
+    const box = async (sel: string) => (await page.locator(sel).first().boundingBox())!;
+    const field = await box("[data-field]");
+    const sheet = await box("[data-derail]");
+    const signs = await box("[data-signs]");
+    expect(sheet.y).toBeLessThanOrEqual(field.y + 1); // cao hết khung, không chồng lên hàng biển
+    expect(signs.x + signs.width).toBeLessThanOrEqual(sheet.x + 1);
+    for (const b of [await box("[data-meme] img"), await box("[data-meme] p")]) {
+      expect(b.y).toBeGreaterThanOrEqual(field.y - 1);
+      expect(b.y + b.height).toBeLessThanOrEqual(field.y + field.height + 1);
+    }
+  });
+
   test("giữ Enter lúc trật ray: lời giải thích không tắt; thả ra bấm lại mới chạy tiếp", async ({ page }) => {
     const ans = await loadAnswers(page, "verb", "chia");
     await open(page, "man=te&seed=8&toc-do=nhanh&3d=0");
