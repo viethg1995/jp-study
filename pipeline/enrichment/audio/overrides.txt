@@ -3,3 +3,6 @@
 #   - văn bản thường: engine tự chọn ngữ điệu, vd  mn-05-035|ついたち|１日 bị đọc いちにち
 #   - 'aq:' + ký hiệu AquesTalk (katakana, ' sau mora hạ giọng, / ngắt cụm): vd  mn-07-011|aq:ハ'シ|箸
 # Sửa xong chạy lại: python -m jp_pipeline build-audio (chỉ mục đổi được sinh lại).
+n3-206|acc:0:積極的|engine [4], Kanjium [0]
+n3-207|acc:0:消極的|engine [4], Kanjium [0]
+n3-456|acc:0:基本的|engine [3], Kanjium [0]

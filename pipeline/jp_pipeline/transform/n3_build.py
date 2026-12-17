@@ -125,6 +125,15 @@ def guess_pos(word: str) -> str:
     return "N"
 
 
+def strip_na_tail(word: str, reading: str) -> tuple[str, str]:
+    """Tính từ な: sách ghi kèm đuôi な/だ (得意な, 当然だ) → bỏ đuôi ở cả từ lẫn cách đọc,
+    để dạng lưu giống Minna (きれい, 大変) — audio, trọng âm, same_word đều theo dạng gốc."""
+    for tail in ("な", "だ"):
+        if word.endswith(tail) and reading.endswith(tail) and len(word) > 1 and len(reading) > 1:
+            return word[: -len(tail)], reading[: -len(tail)]
+    return word, reading
+
+
 RELIABLE_HV = ("minna", "n3book", "user")
 
 
@@ -199,6 +208,8 @@ def build_n3_vocab(
         pos_src = changed_src("pos") if "pos" in fx else "jmdict"
         if pos_code is None:
             pos_code, pos_src = guess_pos(word), "ai-draft"
+        if pos_code == "An":
+            word, reading = strip_na_tail(word, reading)
         kanji = normalize_slots(word) if KANJI.search(word) else None
         han_viet, hv_prov = derive_han_viet(word, char_hv) if kanji else (None, None)
         tr = next((t.strip("()（）") for t in r.tags), None)

@@ -1,7 +1,7 @@
 import pytest
 
 from jp_pipeline.extract.layout import Span
-from jp_pipeline.transform.n3_build import derive_han_viet, guess_pos, parse_fixes
+from jp_pipeline.transform.n3_build import derive_han_viet, guess_pos, parse_fixes, strip_na_tail
 from jp_pipeline.transform.n3_kanji import _kun_list
 from jp_pipeline.transform.n3_vocab import _reading, parse_lesson
 from jp_pipeline.transform.vocab_auto import normalize_han_viet
@@ -147,3 +147,11 @@ def test_kanji_order_from_summary_and_merge_split_card() -> None:
     assert [(k.char, k.order) for k in out] == [("逆", 1), ("迎", 2)]
     assert out[0].han_viet == "NGHỊCH" and out[0].on == ["ギャク"] and out[0].kun == ["さか"]
     assert "merged_split_card" in out[0].flags
+
+
+def test_strip_na_tail() -> None:
+    assert strip_na_tail("得意な", "とくいな") == ("得意", "とくい")
+    assert strip_na_tail("けちな", "けちな") == ("けち", "けち")
+    assert strip_na_tail("当然だ", "とうぜんだ") == ("当然", "とうぜん")
+    assert strip_na_tail("重要", "じゅうよう") == ("重要", "じゅうよう")
+    assert strip_na_tail("な", "な") == ("な", "な")
