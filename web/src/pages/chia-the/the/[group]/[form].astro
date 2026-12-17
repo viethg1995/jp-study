@@ -1,6 +1,8 @@
 ---
 // Một thể: cách dùng · quy tắc từng nhóm (khung nổi bật) · bảng ví dụ (gốc → kết quả, cách chia áp dụng).
 // Thể trước/sau theo thứ tự bài học trong cùng nhóm.
+// Dạng con (ません, ました, ませんでした) không có trang riêng: đường dẫn cũ của chúng chỉ còn trang chuyển hướng
+// (meta refresh, cho GitHub Pages) tới ô trong trang thể cha; Cloudflare trả 301 trước đó (public/_redirects).
 import type { GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
 import FormDetail from "../../../../components/conjugation/FormDetail.astro";
@@ -18,7 +20,10 @@ export const getStaticPaths = (async () => {
     const own = forms.filter((f) => f.group === g.id);
     // dạng con (ません…) không có trang riêng: nằm trong trang thể cha
     const ordered = byLesson(rootForms(own)).flatMap((s) => s.forms);
-    return ordered.map((f, i) => ({
+    const moved = own
+      .filter((f) => f.parent !== null)
+      .map((f) => ({ params: { group: GROUP_SLUG[g.id], form: f.id }, props: { redirect: formPath(f) } }));
+    const pages = ordered.map((f, i) => ({
       params: { group: GROUP_SLUG[g.id], form: f.id },
       props: {
         f,
@@ -29,10 +34,12 @@ export const getStaticPaths = (async () => {
         next: ordered[i + 1] ?? null,
       },
     }));
+    return [...pages, ...moved];
   });
 }) satisfies GetStaticPaths;
 
-interface Props {
+type Props = FormProps | { redirect: string };
+interface FormProps {
   f: ConjFormDef;
   kids: ConjFormDef[];
   group: ConjGroupDef;
@@ -40,15 +47,32 @@ interface Props {
   prev: ConjFormDef | null;
   next: ConjFormDef | null;
 }
-const { f, kids, group, examples, prev, next } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const moved = "redirect" in Astro.props ? `${base}/${Astro.props.redirect}` : null;
+// trang chuyển hướng không dùng các biến dưới (template chỉ đọc chúng ở nhánh không chuyển hướng)
+const { f, kids, group, examples, prev, next } = ("redirect" in Astro.props ? {} : Astro.props) as FormProps;
 // Thể có dạng con (thể lịch sự): luyện các dạng con — chính thể ます là đề, không hỏi
-const practice = kids.length > 0 ? kids.map((k) => k.id) : [f.id];
+const practice = moved ? [] : kids.length > 0 ? kids.map((k) => k.id) : [f.id];
 // game Bẻ ghi đường ray: màn có thể này (thể không có màn → không hiện link)
-const railStage = f.group === "noun" ? null : stageOfForm(f.group, practice[0]!);
+const railStage = moved || f.group === "noun" ? null : stageOfForm(f.group, practice[0]!);
 const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
 ---
 
+{
+  moved ? (
+    <html lang="vi">
+      <head>
+        <meta charset="utf-8" />
+        <title>Đã chuyển trang</title>
+        <meta name="robots" content="noindex" />
+        <link rel="canonical" href={new URL(moved.split("#")[0]!, Astro.site).href} />
+        <meta http-equiv="refresh" content={`0; url=${moved}`} />
+      </head>
+      <body>
+        <a href={moved}>Trang này đã chuyển tới đây</a>
+      </body>
+    </html>
+  ) : (
 <Base title={`${f.name_vi} · ${group.name_vi}`} description={clip(`${f.name_vi} (${f.name_ja}) — ${group.name_vi.toLowerCase()}: ${f.use_vi} Quy tắc chia từng nhóm và ví dụ.`)}>
   <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
     {prev && <a href={`${base}/${formPath(prev)}`} class={navLink}>← {prev.name_vi}</a>}
@@ -90,3 +114,5 @@ const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
     </footer>
   </article>
 </Base>
+  )
+}

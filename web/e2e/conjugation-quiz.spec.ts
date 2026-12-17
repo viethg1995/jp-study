@@ -132,6 +132,10 @@ test("thể lịch sự: ません/ました/ませんでした nằm trong tran
   for (const id of ["masu", "masen", "mashita", "masendeshita"]) await expect(grid.locator(`#dang-${id}`)).toBeVisible();
   await expect(grid.locator("#dang-masendeshita rt")).toHaveText("か");
   await expect(grid.locator("#dang-masendeshita")).toContainText("きませんでした");
+  // đường dẫn cũ của dạng con → chuyển tới ô trong trang ます (Cloudflare: 301 ở public/_redirects; ở đây: meta refresh)
+  await page.goto("chia-the/the/dong-tu/mashita/");
+  await expect(page).toHaveURL(/\/chia-the\/the\/dong-tu\/masu\/#dang-mashita$/);
+  await expect(page.locator("#dang-mashita")).toBeInViewport();
   // bảng chia của một từ: ô ません link về đúng ô trong trang ます
   await page.goto("chia-the/dong-tu/mn-06-007/");
   await expect(page.locator('a[href$="/chia-the/the/dong-tu/masu/#dang-masen"]')).toHaveText("Lịch sự · phủ định");

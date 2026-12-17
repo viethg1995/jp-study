@@ -10,9 +10,14 @@ import tailwindcss from "@tailwindcss/vite";
 const SITE = process.env.SITE_URL ?? "http://localhost:4321";
 const BASE = process.env.BASE_PATH ?? "/";
 
+/** Trang HTML chỉ để chuyển hướng (meta refresh). */
+function isRedirect(/** @type {URL} */ file) {
+  return existsSync(file) && readFileSync(file, "utf-8").includes('http-equiv="refresh"');
+}
+
 /**
  * Ghi dist/sitemap.xml từ danh sách trang HTML đã build (không cần thêm dependency).
- * Bỏ trang 404 và endpoint có đuôi file (.json, .txt).
+ * Bỏ trang 404, endpoint có đuôi file (.json, .txt) và trang chuyển hướng (meta refresh, vd đường dẫn cũ của thể ません).
  * @returns {import("astro").AstroIntegration}
  */
 function sitemap() {
@@ -25,6 +30,7 @@ function sitemap() {
         const urls = pages
           .map((p) => p.pathname.replace(/^\//, ""))
           .filter((p) => !/^404\/?$/.test(p) && !/\.[a-z0-9]+\/?$/i.test(p))
+          .filter((p) => !isRedirect(new URL(`${p}${p === "" || p.endsWith("/") ? "" : "/"}index.html`, dir)))
           .map((p) => new URL(p === "" || p.endsWith("/") ? p : `${p}/`, root).href)
           .sort();
         const xml =
