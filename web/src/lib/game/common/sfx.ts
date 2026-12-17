@@ -86,18 +86,30 @@ export function onVoicesChanged(cb: () => void): void {
   synth()?.addEventListener?.("voiceschanged", cb);
 }
 
-/** Đọc câu (kana) bằng giọng ja của máy; không có giọng / tắt âm thanh → không làm gì. */
-export function speakJa(text: string, rate = 0.9): void {
+/** Đọc câu (kana) bằng giọng ja của máy; không có giọng / tắt âm thanh → không làm gì (cũng không gọi `onEnd`).
+ *  `onEnd`: đọc xong / lỗi / bị ngắt (vd hạ nhạc nền trong lúc đọc). Trả về true khi đã bắt đầu đọc. */
+export function speakJa(text: string, rate = 0.9, onEnd?: () => void): boolean {
   const s = synth();
-  if (!enabled || !s || !text) return;
+  if (!enabled || !s || !text) return false;
   const voice = pickJaVoice(s.getVoices());
-  if (!voice) return;
+  if (!voice) return false;
   s.cancel();
   const u = new SpeechSynthesisUtterance(text);
   u.voice = voice;
   u.lang = voice.lang;
   u.rate = rate;
+  if (onEnd) {
+    let done = false;
+    const end = (): void => {
+      if (done) return;
+      done = true;
+      onEnd();
+    };
+    u.addEventListener("end", end);
+    u.addEventListener("error", end);
+  }
   s.speak(u);
+  return true;
 }
 
 export function stopVoice(): void {

@@ -21,13 +21,13 @@ const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
     <a href={`${base}/dem-so/quiz/`} class={navLink}>Luyện tập</a>
   </nav>
 
-  <div class="mx-auto max-w-3xl">
-    <h1 class="text-2xl font-bold">🏪 Cửa hàng 数え</h1>
-    <p class="mt-1 mb-4 text-sm text-ink-muted">
+  <div class="shop-page mx-auto max-w-3xl">
+    <h1 class="shop-chrome text-2xl font-bold">🏪 Cửa hàng 数え</h1>
+    <p class="shop-chrome mt-1 mb-4 text-sm text-ink-muted">
       Bạn là nhân viên cửa hàng tạp hóa. Nghe khách gọi món, đếm hàng trên kệ, chọn đúng trợ số từ (<span lang="ja">本・枚・台・匹…</span>) và đọc đúng biến âm. Sai 3 lần là đóng cửa!
     </p>
     <ShopGame data={data} />
-    <p class="mt-6 text-xs text-ink-faint">
+    <p class="shop-chrome mt-6 text-xs text-ink-faint">
       Cảnh 3D dựng bằng <a href="https://threejs.org/" class="underline hover:text-primary" rel="noopener">three.js</a> (MIT). Giọng khách: giọng đọc tiếng Nhật có sẵn trên máy (nếu có). Giá tiền ở quầy thu ngân là giá giả lập của game.
     </p>
   </div>

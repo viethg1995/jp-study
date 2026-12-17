@@ -14,11 +14,13 @@ export interface ShopProgress {
   /** Tổng xu kiếm được. */
   coins: number;
   sound: boolean;
+  /** Nhạc nền khi chơi (plan/cua-hang-dem-v2 Q1). Thiếu trường (dữ liệu cũ) → bật. */
+  music: boolean;
   /** Người chơi bấm "Mở tất cả màn". */
   unlockAll: boolean;
 }
 
-export const emptyProgress = (): ShopProgress => ({ v: PROGRESS_VERSION, stars: {}, best: {}, coins: 0, sound: true, unlockAll: false });
+export const emptyProgress = (): ShopProgress => ({ v: PROGRESS_VERSION, stars: {}, best: {}, coins: 0, sound: true, music: true, unlockAll: false });
 
 export const slotKey = (level: number, mode: ShopModeId): string => `${level}-${mode}`;
 
@@ -42,6 +44,7 @@ export function parseProgress(raw: string | null): ShopProgress {
       best: numMap(d.best, 0, Number.MAX_SAFE_INTEGER),
       coins: typeof d.coins === "number" && Number.isFinite(d.coins) && d.coins > 0 ? Math.floor(d.coins) : 0,
       sound: d.sound !== false,
+      music: d.music !== false,
       unlockAll: d.unlockAll === true,
     };
   } catch {
