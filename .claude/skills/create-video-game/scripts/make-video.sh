@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Quay game Phi thuyền → MP4 30 fps → gate chống giật → chỉ khi pass mới ghi vào thư mục đích.
+# Quay game (Phi thuyền chữ / Kanji, Bẻ ghi đường ray, Cửa hàng 数え) → MP4 30 fps → gate chống giật → chỉ khi pass mới ghi vào thư mục đích.
 #
 #   bash .claude/skills/create-video-game/scripts/make-video.sh [reels|wide|all] [tùy chọn]
-#     --game chu|kanji    game cần quay (mặc định chu)
-#     --query "…"         tham số URL: cấp, bài, chế độ, seed (phải có tra-loi=go)
+#     --game chu|kanji|rail|shop   game cần quay (mặc định chu)
+#     --query "…"         tham số URL: màn, chế độ, seed (Phi thuyền: phải có tra-loi=go)
 #     --out DIR           thư mục đích, phải nằm ngoài repo (mặc định $HOME)
 #     --preview [N]       quay thử N khung (mặc định và tối thiểu 600), không đòi thắng màn
 #     --check-env         chỉ kiểm tra môi trường
@@ -31,12 +31,15 @@ while [ $# -gt 0 ]; do
   shift
 done
 
+SPEC=record.spec.ts
 case $GAME in
   chu)   PAGE=vocabulary/phi-thuyen NAME=phi-thuyen       QUERY=${QUERY:-"cap=n5&bai=1&che-do=doc&tra-loi=go&seed=3"} ;;
   kanji) PAGE=kanji/phi-thuyen      NAME=phi-thuyen-kanji QUERY=${QUERY:-"cap=n5&xep=gt&bai=1&che-do=hv&tra-loi=go&seed=3"} ;;
-  *) die "--game chỉ nhận chu hoặc kanji" ;;
+  rail)  PAGE=chia-the/duong-ray    NAME=be-ghi-duong-ray QUERY=${QUERY:-"man=te&seed=4"} SPEC=record-rail.spec.ts ;;
+  shop)  PAGE=dem-so/cua-hang       NAME=cua-hang         QUERY=${QUERY:-"che-do=ban-hang&man=1&seed=3"} SPEC=record-shop.spec.ts ;;
+  *) die "--game chỉ nhận chu, kanji, rail hoặc shop" ;;
 esac
-[[ $QUERY == *tra-loi=go* ]] || die "bộ quay chỉ biết chơi bằng cách gõ: --query phải có tra-loi=go"
+case $GAME in chu|kanji) [[ $QUERY == *tra-loi=go* ]] || die "bộ quay Phi thuyền chỉ biết chơi bằng cách gõ: --query phải có tra-loi=go" ;; esac
 
 # Ngắn hơn 600 khung thì phần menu đứng yên chiếm quá nhiều, gate chống giật báo sai.
 [ "$MAX" -ge 600 ] || die "--preview cần ít nhất 600 khung"
@@ -71,8 +74,8 @@ make_one() { # định-dạng rộng cao dsf kích-thước-ra
   local fmt=$1 size=$5 dir=$WORK/frames-$1 log=$WORK/log-$1.txt mp4=$WORK/$1.mp4 dst n min=15
   dst=$OUT/$NAME; [ "$fmt" = wide ] || dst+=-$fmt; [ $PREVIEW = 0 ] || { dst+=-preview; min=5; }
   dst+=.mp4
-  # --- Gate 2: có 3D, thắng màn, không lỗi JS (record.spec.ts)
-  (cd "$WEB" && REC_DIR=$dir REC_URL="$PAGE/?$QUERY" REC_W=$2 REC_H=$3 REC_DSF=$4 REC_MAX=$MAX REC_PREVIEW=$PREVIEW \
+  # --- Gate 2: có 3D, thắng màn, không lỗi JS (record*.spec.ts; Bẻ ghi / Cửa hàng: có cảnh chọn sai)
+  (cd "$WEB" && REC_SPEC=$SPEC REC_DIR=$dir REC_URL="$PAGE/?$QUERY" REC_W=$2 REC_H=$3 REC_DSF=$4 REC_MAX=$MAX REC_PREVIEW=$PREVIEW \
     npx playwright test --config "$HERE/record.config.ts" --output "$WORK/out-$fmt") >"$log" 2>&1 \
     || { echo "$fmt: quay THẤT BẠI, log: $log"; tail -25 "$log"; return 1; }
   n=$(find "$dir" -name '*.jpg' | wc -l)

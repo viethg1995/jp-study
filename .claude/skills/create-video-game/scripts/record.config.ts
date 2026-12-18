@@ -3,7 +3,8 @@ import { defineConfig } from "../../../../web/node_modules/@playwright/test/inde
 
 export default defineConfig({
   testDir: ".",
-  testMatch: "record.spec.ts",
+  // make-video.sh chọn bộ quay theo game: record.spec.ts (Phi thuyền), record-rail.spec.ts, record-shop.spec.ts
+  testMatch: process.env.REC_SPEC || "record.spec.ts",
   workers: 1,
   retries: 0,
   reporter: [["list"]],
