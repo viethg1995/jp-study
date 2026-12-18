@@ -1,6 +1,6 @@
 ---
 name: create-video-game
-description: "Quay video màn hình game Phi thuyền (chữ / Kanji) của site thành MP4 mượt 30 fps để đăng Facebook: bản dọc 9:16 cho Reels, bản ngang 16:9, kèm gate chống giật và caption. Dùng khi user muốn quay / quay lại video game, làm clip PR tính năng game, kiểm tra hay sửa video bị giật, viết caption đăng kèm. Không dùng để thiết kế hay sửa game."
+description: "Quay video màn hình game của site (Phi thuyền chữ / Kanji, Bẻ ghi đường ray, Cửa hàng 数え) thành MP4 mượt 30 fps để đăng Facebook: bản dọc 9:16 cho Reels, bản ngang 16:9, kèm gate chống giật và caption. Dùng khi user muốn quay / quay lại video game, làm clip PR tính năng game, kiểm tra hay sửa video bị giật, viết caption đăng kèm. Không dùng để thiết kế hay sửa game."
 ---
 
 # Quay video game để đăng Facebook
@@ -17,16 +17,22 @@ Chạy từ thư mục gốc dự án. Đặt `S=.claude/skills/create-video-gam
 2. **Quay thử** khi game hoặc bộ quay vừa đổi: `bash $S/make-video.sh reels --preview`. Khoảng 20 s video, ra file `-preview.mp4`.
 3. **Quay thật:** `bash $S/make-video.sh all`
    - Một màn dài khoảng 47 s video. Quay hai bản song song mất khoảng 15–30 phút tùy máy đang tải nhiều hay ít, nên chạy nền.
-   - Chọn nội dung: `--game kanji`, `--query "cap=n5&bai=2&che-do=doc&tra-loi=go&seed=3"`. Giữ `tra-loi=go` (bộ quay chơi bằng cách gõ) và `seed` (để quay lại ra đúng màn cũ).
+   - Chọn game: `--game chu|kanji|rail|shop` (mặc định `chu`). Chọn nội dung: `--query "…"` (mặc định của từng game ở `make-video.sh`). Giữ `seed` để quay lại ra đúng màn cũ; Phi thuyền phải có `tra-loi=go` (bộ quay chơi bằng cách gõ).
 4. **Xem bằng mắt:** mở `sheet-<bản>.jpg` mà script in ra (11 khung trải đều và khung cuối). Gate không biết bố cục có đẹp hay không: kiểm tra có tàu 3D, chữ không bị cắt, có cảnh trùm và màn kết quả.
 5. **Báo user:** đường dẫn file, thời lượng, dung lượng, kết quả gate. Nói rõ video **không có tiếng**, cần chèn nhạc khi đăng.
 
 | Bản | File ra (`$HOME`) | Kích thước |
 |---|---|---|
-| `reels` | `phi-thuyen-reels.mp4` | 1080×1920 |
-| `wide` | `phi-thuyen.mp4` | 1920×1080 |
+| `reels` | `<tên>-reels.mp4` | 1080×1920 |
+| `wide` | `<tên>.mp4` | 1920×1080 |
 
-Game Kanji dùng tên `phi-thuyen-kanji…`. Quay thật **ghi đè** file cùng tên khi gate pass; muốn giữ bản cũ thì dùng `--out`.
+| `--game` | Bộ quay | `<tên>` | Kịch bản |
+|---|---|---|---|
+| `chu` / `kanji` | `record.spec.ts` | `phi-thuyen` / `phi-thuyen-kanji` | Gõ đáp án đúng mọi thiên thạch + trùm, thắng màn |
+| `rail` | `record-rail.spec.ts` | `be-ghi-duong-ray` | Bẻ ghi đúng; **cố ý sai** ở ngã rẽ 3/15 và 9/15 → tàu đâm đường cụt + meme + bảng lời giải; Ôn lại trả lời đúng; vào ga 2★ |
+| `shop` | `record-shop.spec.ts` | `cua-hang` | Quầy Bán hàng màn 1: lấy đúng số món rồi Giao hàng; **cố ý giao sai** khách 3/8 (game này không có meme, chỉ bảng báo sai); thắng màn |
+
+Phần quay từng khung dùng chung ở `record-common.ts` (đồng hồ giả, `step`, cuộn êm, `advanceUntil` chờ tải không chụp). Đáp án tra lại từ dữ liệu như e2e của từng game, không đọc từ game. Quay thật **ghi đè** file cùng tên khi gate pass; muốn giữ bản cũ thì dùng `--out`.
 
 ## Gate (không được bỏ qua)
 
@@ -55,7 +61,9 @@ Gate fail thì file đích không bị đụng tới, bản lỗi nằm trong th
 |---|---|---|
 | Video giật | Quay theo thời gian thực trên máy vẽ 3D bằng CPU | Quay từng khung. Tăng fps khi convert không cứu được |
 | Phi thuyền bị hạ, 0/20 | Chỉ gọi `clock.install()`, giờ giả vẫn trôi theo giờ thật | Phải gọi thêm `clock.pauseAt()` rồi chỉ tiến bằng `runFor` |
-| Nửa đầu video không có 3D | Bắt đầu quay trước khi cảnh 3D tải xong | Chờ `[data-ship].is-3d` |
+| Nửa đầu video không có 3D | Bắt đầu quay trước khi cảnh 3D tải xong | Chờ `.is-3d` (`[data-ship]`, `[data-screen="play"]` của Bẻ ghi, `[data-shop]`) |
+| Kẹt ở "Đang chuẩn bị…" (Bẻ ghi) | `start()` chờ `setTimeout` mà đồng hồ giả đang dừng | `advanceUntil()`: cho đồng hồ chạy, không chụp, tới khi vào màn chơi |
+| `import.meta` lỗi khi chạy bộ quay | Playwright nạp spec dạng CommonJS | Dùng `__dirname` |
 | Hiệu ứng CSS nhảy cóc | CSS animation không theo đồng hồ giả | Bật / tắt qua CDP `Animation.setPlaybackRate` |
 | Cuộn trang giật | Smooth scroll của trình duyệt chạy theo giờ thật | Tự cuộn từng khung với `behavior: "instant"` |
 | `serve-dist` báo chưa có `web/dist` | Session khác đang build | Chờ build xong rồi chạy lại |

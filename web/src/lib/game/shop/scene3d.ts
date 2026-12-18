@@ -5,6 +5,7 @@ import * as THREE from "three";
 import type { ShopModel } from "../../schemas.ts";
 import { mulberry32 } from "../../quiz/random.ts";
 import { parseRuby } from "../../ruby.ts";
+import { reducedMotion } from "../common/env.ts";
 import { createHost } from "../common/three-host.ts";
 import { BASKET, ITEM_SIZE, SHELF, STOCK_CELL, type Spot, basketSpots, sellSpots, stockSpots } from "./layout.ts";
 import type { Mood } from "./mood.ts";
@@ -68,6 +69,10 @@ interface Tween {
 export function createShopScene(container: HTMLElement, opts: SceneOptions): ShopScene {
   const camera = new THREE.PerspectiveCamera(38, 16 / 10, 0.1, 50);
   const target = new THREE.Vector3(0, 1.4, 0);
+  /** Vị trí camera theo khung (onResize); khung hình nào cũng "thở" nhẹ quanh điểm này để cảnh không đứng im
+   *  (người xem thấy cửa hàng đang sống; video quay từng khung cũng không bị gate coi là khựng). Tắt khi giảm chuyển động. */
+  const camBase = new THREE.Vector3(0, 2.5, 6.4);
+  const calm = reducedMotion();
   const hemi = new THREE.HemisphereLight(0xffffff, 0x8a7a66, 1.6);
   const sun = new THREE.DirectionalLight(0xffffff, 1.6);
   sun.position.set(3, 6, 5);
@@ -83,7 +88,8 @@ export function createShopScene(container: HTMLElement, opts: SceneOptions): Sho
       camera.aspect = w / h;
       // màn hẹp: lùi camera để thấy đủ bề ngang kệ + quầy
       const dist = 6.4 * Math.max(1, 1.55 / camera.aspect);
-      camera.position.set(0, 2.5 + (dist - 6.4) * 0.25, dist);
+      camBase.set(0, 2.5 + (dist - 6.4) * 0.25, dist);
+      camera.position.copy(camBase);
       camera.lookAt(target);
       camera.updateProjectionMatrix();
       if (ready) {
@@ -256,13 +262,21 @@ export function createShopScene(container: HTMLElement, opts: SceneOptions): Sho
   // --- vòng vẽ (host lo dừng khi ẩn tab / ra khỏi màn hình)
   const ease = (t: number): number => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
   function frame(now: number): void {
+    // camera trôi vòng tròn chậm (chu kỳ ~8 s, tốc độ đều) cho cảnh có sức sống; nhãn tên món bám theo.
+    // Dời cả điểm nhìn: chỉ dời camera mà nhìn cố định thì kệ hàng gần như đứng yên trên màn hình.
+    if (!calm && ready) {
+      const dx = Math.sin(now / 1300) * 0.22, dy = Math.cos(now / 1300) * 0.22;
+      camera.position.set(camBase.x + dx, camBase.y + dy, camBase.z);
+      camera.lookAt(target.x + dx, target.y + dy, target.z);
+      positionLabels();
+    }
     // khách đi vào + nhún nhẹ
     if (personTween) {
       const t = Math.min(1, (now - personTween.t0) / 700);
       person.position.x = personTween.from + (personTween.to - personTween.from) * ease(t);
       if (t >= 1) personTween = null;
     }
-    let bob = Math.sin(now / 400) * 0.02;
+    let bob = Math.sin(now / 400) * 0.05;
     if (reaction) {
       const t = (now - reaction.t0) / 600;
       if (t >= 1) reaction = null;
