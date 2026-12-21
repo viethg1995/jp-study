@@ -26,6 +26,7 @@ function sitemap() {
     hooks: {
       "astro:build:done": ({ dir, pages, logger }) => {
         const root = new URL(BASE.replace(/\/?$/, "/"), SITE);
+        const lastmod = new Date().toISOString().slice(0, 10); // ngày build
         const esc = (/** @type {string} */ s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
         const urls = pages
           .map((p) => p.pathname.replace(/^\//, ""))
@@ -35,7 +36,7 @@ function sitemap() {
           .sort();
         const xml =
           '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-          urls.map((u) => `  <url><loc>${esc(u)}</loc></url>`).join("\n") +
+          urls.map((u) => `  <url><loc>${esc(u)}</loc><lastmod>${lastmod}</lastmod></url>`).join("\n") +
           "\n</urlset>\n";
         writeFileSync(new URL("sitemap.xml", dir), xml, "utf-8");
         logger.info(`sitemap.xml: ${urls.length} URL`);
