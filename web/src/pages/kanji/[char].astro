@@ -32,10 +32,16 @@ export const getStaticPaths = (async () => {
     }),
   );
   const navs = kanjiNavs(kanji, n3VocabLessonMap(kanji, (await getCollection("vocabularyN3")).map((l) => l.data)));
+  // Chữ cùng âm On (dễ nhầm khi đọc/ghi nhớ): gom theo từng âm On, tối đa 12 chữ mỗi âm
+  const byOn = new Map<string, string[]>();
+  for (const x of kanji) for (const o of x.on) byOn.set(o, [...(byOn.get(o) ?? []), x.char]);
   return kanji.map((k) => ({
     params: { char: k.char },
     props: {
       k,
+      sameOn: k.on
+        .map((o) => ({ on: o, chars: (byOn.get(o) ?? []).filter((c) => c !== k.char).slice(0, 12) }))
+        .filter((g) => g.chars.length > 0),
       strokes: strokes.get(k.char)?.strokes ?? [],
       components: strokes.get(k.char)?.components ?? [],
       pictures: picturesFor(k.char, strokes.get(k.char)?.components ?? [], pictures),
@@ -52,6 +58,7 @@ export const getStaticPaths = (async () => {
 
 interface Props {
   k: KanjiEntry;
+  sameOn: { on: string; chars: string[] }[]; // chữ khác cùng âm On, theo từng âm
   radical: Radical | null;
   parts: Radical[]; // bộ thủ khác có trong chữ (radical_parts trừ bộ chính, chỉ bộ có trang)
   strokes: KanjiStroke[];
@@ -60,7 +67,7 @@ interface Props {
   words: VocabEntry[];
   navs: KanjiNav[]; // ngữ cảnh danh sách chứa chữ; [0] mặc định, script chọn theo ?ds=
 }
-const { k, radical, parts, strokes, components, pictures, words, navs } = Astro.props;
+const { k, sameOn, radical, parts, strokes, components, pictures, words, navs } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const nav = navs[0] ?? null;
 const navHref = (l: KanjiNavLink): string => `${base}/kanji/${l.char}/?ds=${l.key}`;
@@ -88,6 +95,23 @@ const rows: { label: string; value: string; jp?: boolean }[] = [
   { label: "Số nét", value: k.strokes !== null ? String(k.strokes) : "—" },
   ...(lessons.length ? [{ label: "Xuất hiện", value: lessons.join(" · ") }] : []),
 ];
+// Tóm tắt: đoạn văn + danh sách bài + từ thường gặp — chỉ ghép từ trường dữ liệu có sẵn (không thêm thông tin mới)
+const summaryIntro = [
+  `Chữ Hán ${k.char}${k.han_viet.length ? ` có âm Hán-Việt là ${k.han_viet.join(", ")}` : ""}${
+    k.meaning_vi ? `${k.han_viet.length ? ", nghĩa là" : " có nghĩa là"} “${k.meaning_vi}”` : ""
+  }.`,
+  k.on.length || k.kun.length
+    ? `Chữ có ${[k.on.length ? `âm On ${k.on.join("、")}` : "", k.kun.length ? `âm Kun ${kunReadings(k.kun).join("、")}` : ""].filter(Boolean).join(" và ")}.`
+    : "",
+  k.strokes !== null ? `Chữ viết bằng ${k.strokes} nét${radical ? `, thuộc bộ ${radical.char} (${radical.name_vi})` : ""}.` : "",
+]
+  .filter(Boolean)
+  .join(" ");
+const summaryWords = exampleRows.slice(0, 3).map((x) => ({
+  word: x.word,
+  kana: x.kana,
+  meaning: x.meaning_vi ?? x.meaning_en ?? null,
+}));
 const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
 const description = clip(
   [
@@ -100,7 +124,11 @@ const description = clip(
 );
 ---
 
-<Base title={`${k.char} ${k.han_viet[0] ?? ""} · Kanji`.replace(/ +/g, " ")} description={description}>
+<Base
+  title={`Kanji ${k.char}${k.han_viet[0] ? ` (${k.han_viet[0]})` : ""}: cách đọc, nghĩa, thứ tự nét`}
+  description={description}
+  breadcrumb={[{ name: "Kanji", path: "/kanji/" }, { name: k.char, path: `/kanji/${k.char}/` }]}
+>
   <!-- Trước/sau theo danh sách đang xem: mặc định navs[0]; script đổi theo ?ds= (link từ trang danh sách) -->
   <nav
     slot="header"
@@ -198,6 +226,50 @@ const description = clip(
       <div class="mt-8">
         <KanjiExamples char={k.char} on={k.on} kun={k.kun} rows={exampleRows} />
       </div>
+    )}
+
+    <section class="mt-8 rounded-lg border border-line bg-surface p-6">
+      <h2 class="text-lg font-bold text-ink">Tóm tắt về chữ <span class="jp" lang="ja">{k.char}</span></h2>
+      <p class="mt-2 leading-relaxed text-ink">{summaryIntro}</p>
+      {lessons.length > 0 && (
+        <>
+          <p class="mt-3 text-ink">Chữ xuất hiện trong:</p>
+          <ul class="mt-1 list-disc pl-6 text-ink">
+            {lessons.map((l) => <li>{l}</li>)}
+          </ul>
+        </>
+      )}
+      {summaryWords.length > 0 && (
+        <>
+          <p class="mt-3 text-ink">Từ thường gặp:</p>
+          <ul class="mt-1 list-disc pl-6 text-ink">
+            {summaryWords.map((w) => (
+              <li>
+                <span class="jp" lang="ja">{w.word}</span> (<span class="jp" lang="ja">{w.kana}</span>){w.meaning && ` – ${w.meaning}`}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </section>
+
+    {sameOn.length > 0 && (
+      <section class="mt-6 rounded-lg border border-line bg-surface p-6">
+        <h2 class="text-lg font-bold text-ink">Chữ Hán cùng âm On</h2>
+        <p class="mt-1 text-sm text-ink-faint">Các chữ khác đọc giống nhau theo âm On — dễ nhầm khi nghe và gõ.</p>
+        <dl class="mt-3 flex flex-col gap-2">
+          {sameOn.map((g) => (
+            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <dt class="jp text-sm text-ink-faint" lang="ja">{g.on}</dt>
+              <dd class="flex flex-wrap gap-2">
+                {g.chars.map((c) => (
+                  <a href={`${base}/kanji/${c}/`} class="jp rounded border border-line px-2 py-0.5 text-lg text-primary hover:bg-primary-soft" lang="ja">{c}</a>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
     )}
   </article>
   {strokes.length > 0 && <WritingModal char={k.char} strokes={strokes} hanViet={k.han_viet} meaning={k.meaning_vi} />}
