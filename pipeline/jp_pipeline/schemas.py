@@ -887,7 +887,7 @@ WORD_PAIR_GROUPS: dict[str, tuple[str, str]] = {
     "time": ("antonym", "Thời gian"),
     "adjective": ("antonym", "Tính từ"),
     "action": ("antonym", "Động từ"),
-    "noun": ("antonym", "Danh từ khác"),
+    "noun": ("antonym", "Từ khác"),
     "verb-pair": ("transitivity", "Tự động từ – tha động từ"),
 }
 

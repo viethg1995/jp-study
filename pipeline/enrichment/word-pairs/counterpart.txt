@@ -1,3 +1,33 @@
 # Cặp đối ứng (tôi – bạn, vợ – chồng…). Định dạng: đầu file pipeline/jp_pipeline/transform/word_pairs.py
 # by: ai
+
+# ── Đại từ ──
+wp-watashi-anata|pronoun|mn-01-001|tôi|mn-01-002|bạn, anh, chị|Người Nhật thường gọi tên + さん thay cho あなた.
+wp-kare-kanojo|pronoun|mn-05-018|anh ấy, bạn trai|mn-05-019|cô ấy, bạn gái|
+wp-boku-kimi|pronoun|mn-20-004|tớ (nam nói)|mn-20-005|cậu|Cách nói thân mật; 君 dùng với người ngang hàng hoặc ít tuổi hơn.
+
+# ── Gia đình mình (nói với người ngoài) ──
 wp-otto-tsuma|family-own|mn-09-033=夫/おっと|chồng (mình)|mn-09-035=妻/つま|vợ (mình)|Nói về chồng / vợ của người khác: ご主人 / 奥さん.
+wp-chichi-haha|family-own|mn-07-032|bố (mình)|mn-07-033|mẹ (mình)|
+wp-ani-ane|family-own|mn-11-032|anh trai (mình)|mn-11-034|chị gái (mình)|
+wp-otouto-imouto|family-own|mn-11-036|em trai (mình)|mn-11-038|em gái (mình)|
+wp-ani-otouto|family-own|mn-11-032|anh trai (mình)|mn-11-036|em trai (mình)|
+wp-ane-imouto|family-own|mn-11-034|chị gái (mình)|mn-11-038|em gái (mình)|
+wp-musuko-musume|family-own|mn-28-033|con trai (mình)|mn-28-035|con gái (mình)|
+wp-sofu-sobo|family-own|mn-41-029|ông (mình)|mn-41-030|bà (mình)|
+wp-oji-oba|family-own|mn-41-033|chú, bác, cậu (mình)|mn-41-035|cô, dì, bác (mình)|
+
+# ── Gia đình người khác ──
+wp-goshujin-okusan|family-other|mn-09-032|chồng (người khác)|mn-09-034|vợ (người khác)|Nói về chồng / vợ mình: 夫 / 妻.
+wp-otousan-okaasan|family-other|mn-07-034|bố (người khác)|mn-07-035|mẹ (người khác)|Trong nhà cũng dùng để gọi bố, mẹ mình.
+wp-oniisan-oneesan|family-other|mn-11-033|anh trai (người khác)|mn-11-035|chị gái (người khác)|
+wp-otoutosan-imoutosan|family-other|mn-11-037|em trai (người khác)|mn-11-039|em gái (người khác)|
+wp-musukosan-musumesan|family-other|mn-28-034|con trai (người khác)|mn-28-036|con gái (người khác)|
+wp-ojiisan-obaasan|family-other|mn-24-009=おじいさん/おじいさん|ông|mn-24-010=おばあさん/おばあさん|bà|
+wp-ojisan-obasan|family-other|mn-41-034|chú, bác, cậu (người khác)|mn-41-036|cô, dì, bác (người khác)|
+
+# ── Người ──
+wp-otokonohito-onnanohito|people|mn-10-004|người đàn ông|mn-10-005|người phụ nữ|
+wp-otokonoko-onnanoko|people|mn-10-006|bé trai|mn-10-007|bé gái|
+wp-sensei-gakusei|people|mn-01-008|thầy, cô giáo|mn-01-010|học sinh, sinh viên|
+wp-senpai-kouhai|people|n3-003|tiền bối, đàn anh|n3-004|hậu bối, đàn em|

@@ -67,3 +67,24 @@ Phần chung: [README.md](README.md). Phụ thuộc: [Q1](q01-schema-build.md).
 ## Xong khi
 
 User duyệt đủ 3 loại, `build` pass, không còn cặp tự / tha lệch JMdict mà chưa có ghi chú.
+
+## Kết quả (2026-12-24): soạn xong, chờ user duyệt
+
+| File | Số cặp | N5 | N4 | N3 |
+|---|---|---|---|---|
+| `counterpart.txt` | 23 | 17 | 5 | 1 |
+| `antonym.txt` | 113 | 57 | 44 | 12 |
+| `transitivity.txt` | 87 (174 câu) | 2 | 29 | 56 |
+
+Tất cả là `# by: ai`. Duyệt: sửa thẳng trong 3 file `.txt`, đổi dòng đầu thành `# by: user` (hoặc chèn `# by: user` phía trên nhóm dòng đã duyệt, `# by: ai` phía trên phần còn lại), rồi chạy `build-word-pairs`.
+
+Kiểm tra máy: 0 lỗi, 6 cảnh báo (ボタン, ひげ chưa có trong từ vựng). Cả 87 cặp tự / tha khớp nhãn JMdict; 16 vế JMdict ghi cả tự lẫn tha.
+
+## Sai khác so với spec
+
+- Lệnh là `check-word-pairs` (kiểm câu + so tự / tha với JMdict), thêm `--suggest` để in cặp còn thiếu, thay cho `suggest-word-pairs`. Đã thêm vào danh sách chỉ đọc của `approval-gate.mjs`.
+- Thẻ trái nghĩa JMdict nằm ở cache riêng `jmdict-antonyms-v1.json`, không phải dựng lại index cũ.
+- Nhiều cặp N3 hơn danh sách khởi đầu, vì N3 có nhiều động từ đủ hai vế mà cột `transitivity` để trống.
+- Chỉ hai cặp không hỏi được が / を: 渡る / 渡す, 降りる / 降ろす. 入る và 出る dùng câu có đồ vật (かばんに本が入っています, 水が出ます) nên vẫn hỏi được; ghi chú nêu cách dùng khi chỉ người.
+- Bỏ: 売れる / 売る, 過ぎる / 過ごす, 見える / 見る, 聞こえる / 聞く, 積もる / 積む (hay được xếp thành cặp nhưng câu không nói về cùng một vật).
+- Chữ của mỗi vế theo cách viết của giáo trình; riêng cặp tự / tha có 付けます, 取れます, 濡れます ghi kanji để hai vế thấy chung gốc.

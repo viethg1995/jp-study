@@ -21,6 +21,7 @@ from typing import get_args
 
 from pydantic import ValidationError
 
+from jp_pipeline.dictionaries import JmEntry
 from jp_pipeline.schemas import (
     CJK,
     WORD_PAIR_GROUPS,
@@ -289,3 +290,57 @@ def build_word_pairs(
     pairs.sort(key=lambda p: (KINDS.index(p.kind), order.index(p.group), _LEVELS.index(p.level), p.lesson))
     groups = [WordPairGroupDef(id=g, kind=k, name_vi=name) for g, (k, name) in WORD_PAIR_GROUPS.items()]  # type: ignore[arg-type]
     return WordPairFile(groups=groups, pairs=pairs), rep
+
+
+# ---------------------------------------------------------------- đối chiếu / gợi ý từ JMdict (lệnh check-word-pairs)
+
+
+def jm_transitivity(word: str, kana: str, jmdict: Mapping[str, Sequence[JmEntry]]) -> set[str]:
+    """{'自', '他'} JMdict ghi cho động từ (thể từ điển); ∅ = không có mục."""
+    pos = {p for e in jmdict.get(kana, []) if word in e.kanji or word == kana for p in e.pos}
+    return {t for t, tag in (("自", "intransitive verb"), ("他", "transitive verb")) if tag in pos}
+
+
+def check_transitivity(doc: WordPairFile, jmdict: Mapping[str, Sequence[JmEntry]]) -> list[str]:
+    """Cặp tự / tha trái với JMdict (hoặc JMdict không ghi)."""
+    out: list[str] = []
+    for p in doc.pairs:
+        if p.kind != "transitivity":
+            continue
+        for m, want in ((p.a, "自"), (p.b, "他")):
+            assert m.dict_form
+            have = jm_transitivity(m.dict_form.word, m.dict_form.kana, jmdict)
+            if want not in have:
+                out.append(f"{p.id}: {m.dict_form.word} — JMdict ghi {'/'.join(sorted(have)) or 'không có'}, cặp ghi {want}")
+    return out
+
+
+def suggest_pairs(
+    doc: WordPairFile, vocab: Sequence[VocabEntry], conj: Sequence[ConjEntry],
+    jmdict: Mapping[str, Sequence[JmEntry]], antonyms: Mapping[str, Sequence[str]],
+) -> tuple[list[str], list[str]]:
+    """Cặp đủ hai vế trong từ vựng mà chưa có: (trái nghĩa theo thẻ <ant>, tự / tha chung chữ Hán đầu). Chỉ để người chọn."""
+    b = _Builder(vocab, conj)
+    words: dict[str, tuple[str, str]] = {}  # chữ (động từ: thể từ điển) → (kana, id)
+    verbs: list[tuple[str, str, str]] = []
+    for e in vocab:
+        for w, k in word_options(e):
+            m = b.member(RawMember(e.id, (), w, k, "-"), None)
+            form = m.dict_form or m
+            if form.word not in words and m.dict_form:
+                verbs.append((form.word, form.kana, e.id))
+            words.setdefault(form.word, (form.kana, e.id))
+    done = {frozenset({x, y}) for p in doc.pairs for x in (p.a.vocab_id, *p.a.also) for y in (p.b.vocab_id, *p.b.also)}
+    ants: dict[frozenset[str], str] = {}
+    for w, (_, vid) in words.items():
+        for a in antonyms.get(w, []):
+            if a in words and a != w and frozenset({vid, words[a][1]}) not in done:
+                ants.setdefault(frozenset({w, a}), f"{w} ({vid}) – {a} ({words[a][1]})")
+    trans: list[str] = []
+    kinds = {w: jm_transitivity(w, k, jmdict) for w, k, _ in verbs}
+    for w, k, vid in verbs:
+        for w2, k2, vid2 in verbs:
+            if (kinds[w], kinds[w2]) == ({"自"}, {"他"}) and CJK.match(w) and w[0] == w2[0] and k[0] == k2[0] \
+                    and frozenset({vid, vid2}) not in done:
+                trans.append(f"{w} ({vid}) – {w2} ({vid2})")
+    return list(ants.values()), trans

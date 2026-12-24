@@ -1,3 +1,125 @@
 # Cặp trái nghĩa (to – nhỏ, đóng – mở…). Định dạng: đầu file pipeline/jp_pipeline/transform/word_pairs.py
 # by: ai
+
+# ── Vị trí ──
+wp-ue-shita|position|mn-10-032|trên|mn-10-033|dưới|
+wp-mae-ushiro|position|mn-10-034|trước|mn-10-035|sau|
+wp-migi-hidari|position|mn-10-036|phải|mn-10-037|trái|
+wp-naka-soto|position|mn-10-038|trong|mn-10-039|ngoài|
+wp-higashi-nishi|position|mn-32-027|đông|mn-32-028|tây|
+wp-minami-kita|position|mn-32-029|nam|mn-32-030|bắc|
+wp-iriguchi-deguchi|position|mn-33-026|lối vào|mn-33-027|lối ra|
+wp-omote-ura|position|mn-40-020|mặt trước|mn-40-021|mặt sau|
+
+# ── Thời gian ──
+wp-gozen-gogo|time|mn-04-018|buổi sáng (trước 12 giờ)|mn-04-019|buổi chiều (sau 12 giờ)|
+wp-asa-ban|time|mn-04-020|buổi sáng|mn-04-022|buổi tối|
+wp-kinou-ashita|time|mn-04-024|hôm qua|mn-04-026|ngày mai|
+wp-senshuu-raishuu|time|mn-05-022|tuần trước|mn-05-024|tuần sau|
+wp-sengetsu-raigetsu|time|mn-05-025|tháng trước|mn-05-027|tháng sau|
+wp-kyonen-rainen|time|mn-05-028|năm ngoái|mn-05-030|năm sau|
+wp-natsu-fuyu|time|mn-12-017|mùa hè|mn-12-019|mùa đông|
+wp-haru-aki|time|mn-12-016|mùa xuân|mn-12-018|mùa thu|
+wp-hajime-owari|time|mn-20-012|ban đầu, phần đầu|mn-20-013|kết thúc, phần cuối|
+wp-saisho-saigo|time|n3-085|đầu tiên|n3-086|cuối cùng|
+
+# ── Tính từ ──
 wp-ookii-chiisai|adjective|mn-08-011|to, lớn|mn-08-012|nhỏ, bé|
+wp-atarashii-furui|adjective|mn-08-013|mới|mn-08-014|cũ|
+wp-ii-warui|adjective|mn-08-015|tốt|mn-08-016|xấu|
+wp-atsui-samui|adjective|mn-08-017=暑い/あつい|nóng (thời tiết)|mn-08-018|lạnh, rét (thời tiết)|
+wp-atsui-tsumetai|adjective|mn-08-017=熱い/あつい|nóng (chạm vào)|mn-08-019|lạnh (chạm vào)|
+wp-muzukashii-yasashii|adjective|mn-08-020|khó|mn-08-021|dễ|
+wp-takai-yasui|adjective|mn-08-022|đắt|mn-08-023|rẻ|
+wp-takai-hikui|adjective|mn-08-022|cao|mn-08-024|thấp|
+wp-shiroi-kuroi|adjective|mn-08-029|trắng|mn-08-030|đen|
+wp-shizuka-nigiyaka|adjective|mn-08-003|yên tĩnh|mn-08-004|náo nhiệt|
+wp-isogashii-hima|adjective|mn-08-027|bận|mn-08-008|rảnh rỗi|
+wp-suki-kirai|adjective|mn-09-003|thích|mn-09-004|ghét, không thích|
+wp-jouzu-heta|adjective|mn-09-005|giỏi|mn-09-006|kém|
+wp-chikai-tooi|adjective|mn-12-002|gần|mn-12-003|xa|
+wp-hayai-osoi|adjective|mn-12-004=速い/はやい|nhanh|mn-12-005|chậm|
+wp-hayai-osoi-jikan|adjective|mn-12-004=早い/はやい|sớm|mn-12-005|muộn|
+wp-ooi-sukunai|adjective|mn-12-006|nhiều|mn-12-007|ít|
+wp-atatakai-suzushii|adjective|mn-12-008=暖かい/あたたかい|ấm (thời tiết)|mn-12-009|mát (thời tiết)|
+wp-omoi-karui|adjective|mn-12-012|nặng|mn-12-013|nhẹ|
+wp-hiroi-semai|adjective|mn-13-011|rộng|mn-13-012|chật, hẹp|
+wp-nagai-mijikai|adjective|mn-16-016|dài|mn-16-017|ngắn|
+wp-akarui-kurai|adjective|mn-16-018|sáng|mn-16-019|tối|
+wp-tsuyoi-yowai|adjective|mn-19-007|mạnh|mn-19-008|yếu|
+wp-benri-fuben|adjective|mn-08-009|tiện lợi|mn-21-012|bất tiện|
+wp-kirei-kitanai|adjective|mn-08-002|sạch|mn-39-016|bẩn|
+wp-kantan-fukuzatsu|adjective|mn-12-001|đơn giản|mn-39-012|phức tạp|
+wp-katai-yawarakai|adjective|mn-39-014|cứng|mn-39-015|mềm|
+wp-ureshii-kanashii|adjective|mn-39-017|vui mừng|mn-39-018|buồn|
+wp-oishii-mazui|adjective|mn-08-026|ngon|mn-43-013|dở|
+wp-omoshiroi-tsumaranai|adjective|mn-08-025|thú vị|mn-43-014|tẻ nhạt|
+wp-anzen-kiken|adjective|mn-44-009|an toàn|mn-44-010|nguy hiểm|
+wp-koi-usui|adjective|mn-44-011+n3-424|đậm|mn-44-012|nhạt|
+wp-futoi-hosoi|adjective|mn-44-014|to, béo|mn-44-015|mảnh, gầy|
+wp-yasashii-kibishii|adjective|mn-43-015|hiền, dịu dàng|mn-47-007|nghiêm khắc|
+wp-atsui-usui|adjective|mn-44-013|dày|n3-425|mỏng|
+wp-kibun-ii-warui|adjective|mn-26-008|(người) thấy khỏe, dễ chịu|mn-26-009|(người) thấy mệt, khó ở|
+wp-kimochi-ii-warui|adjective|mn-38-010|dễ chịu, sảng khoái|mn-38-011|khó chịu, ghê|
+wp-tokui-nigate|adjective|n3-193|giỏi, sở trường|n3-194|kém, sở đoản|
+wp-sekkyokuteki-shoukyokuteki|adjective|n3-206|tích cực, chủ động|n3-207|tiêu cực, thụ động|
+wp-manzoku-fuman|adjective|n3-208|hài lòng|n3-209|bất mãn|
+wp-hade-jimi|adjective|n3-219|sặc sỡ|n3-220|giản dị, trầm|
+
+# ── Động từ ──
+wp-okiru-neru|action|mn-04-001+n3-103|thức dậy|mn-04-002|ngủ|
+wp-hataraku-yasumu|action|mn-04-003|làm việc|mn-04-004|nghỉ|
+wp-iku-kuru|action|mn-05-001|đi|mn-05-002|đến|
+wp-kasu-kariru|action|mn-07-005|cho mượn|mn-07-006|mượn|
+wp-oshieru-narau|action|mn-07-007|dạy|mn-07-008|học (từ ai)|
+wp-ageru-morau|action|mn-07-003|cho, tặng|mn-07-004|nhận|
+wp-akeru-shimeru|action|mn-14-003|mở (cửa)|mn-14-004|đóng (cửa)|
+wp-tsukeru-kesu|action|mn-14-001|bật (đèn, máy)|mn-14-002|tắt (đèn, máy)|
+wp-tatsu-suwaru|action|mn-14-017|đứng|mn-14-016|ngồi|
+wp-hairu-deru|action|mn-14-018|vào|mn-14-019|ra|
+wp-kau-uru|action|mn-06-008|mua|mn-15-003|bán|
+wp-noru-oriru|action|mn-16-001|lên (tàu, xe)|mn-16-002+n3-126|xuống (tàu, xe)|
+wp-ireru-dasu|action|mn-16-005|cho vào|mn-16-006|lấy ra|
+wp-oboeru-wasureru|action|mn-17-001|nhớ, thuộc|mn-17-002|quên|
+wp-katsu-makeru|action|mn-21-003|thắng|mn-21-004|thua|
+wp-kiru-nugu|action|mn-22-001|mặc (áo)|mn-17-007|cởi|
+wp-haku-nugu|action|mn-22-002|đi (giày), mặc (quần)|mn-17-007|cởi|
+wp-osu-hiku|action|mn-16-010|đẩy, ấn|mn-23-003|kéo|
+wp-hirou-suteru|action|mn-26-006|nhặt|mn-18-006|vứt|
+wp-aku-shimaru|action|mn-29-001|(cửa) mở ra|mn-29-002|(cửa) đóng lại|
+wp-tsuku-kieru|action|mn-29-003|(đèn) sáng lên|mn-29-004|(đèn) tắt đi|
+wp-seikou-shippai|action|mn-32-002|thành công|mn-32-003|thất bại|
+wp-hareru-kumoru|action|mn-32-006|trời nắng, quang|mn-32-007|trời nhiều mây|
+wp-hajimaru-owaru|action|mn-33-006|bắt đầu|mn-04-006|kết thúc|
+wp-homeru-shikaru|action|mn-37-001|khen|mn-37-002|mắng|
+wp-yushutsu-yunyuu|action|mn-37-012|xuất khẩu|mn-37-013|nhập khẩu|
+wp-nyuuin-taiin|action|mn-38-004|nhập viện|mn-38-005|xuất viện|
+wp-ireru-kiru|action|mn-38-006|bật (nguồn, công tắc)|mn-38-007|tắt (nguồn, công tắc)|
+wp-umareru-shinu|action|mn-22-006+n3-134|sinh ra|mn-39-004|chết|
+wp-shinpai-anshin|action|mn-17-010|lo lắng|mn-39-007|yên tâm|
+wp-shitsumon-kotaeru|action|mn-34-007|hỏi|mn-39-001|trả lời|
+wp-kekkon-rikon|action|mn-13-005|kết hôn|mn-39-009|ly hôn|
+wp-futoru-yaseru|action|mn-39-010|béo lên|mn-39-011|gầy đi|
+wp-shuppatsu-touchaku|action|mn-40-005|xuất phát|mn-40-006|đến nơi|
+wp-ageru-sageru|action|mn-41-004|nâng, tăng|mn-41-005|hạ, giảm|
+wp-agaru-sagaru|action|mn-43-003|tăng lên|mn-43-004+n3-170|giảm xuống|
+wp-fueru-heru|action|mn-43-001+n3-333|tăng lên (số lượng)|mn-43-002+n3-334|giảm đi (số lượng)|
+wp-naku-warau|action|mn-44-001|khóc|mn-44-002|cười|
+wp-nureru-kawaku|action|mn-44-005+n3-387=濡れます/ぬれます|ướt|mn-44-004+n3-109|khô|
+wp-nyuugaku-sotsugyou|action|mn-46-005|nhập học|mn-46-006|tốt nghiệp|
+wp-au-wakareru|action|mn-06-011|gặp|mn-47-005|chia tay|
+wp-mamoru-yaburu|action|mn-33-005+n3-579|giữ (lời hứa), tuân thủ|n3-380|phá (lời hứa), vi phạm|
+
+# ── Từ khác ──
+wp-takusan-sukoshi|noun|mn-09-039|nhiều|mn-09-040|một ít|
+wp-hontou-uso|noun|mn-21-014|sự thật|mn-21-015|nói dối|
+wp-ijou-ika|noun|mn-40-037|từ … trở lên|mn-40-038|từ … trở xuống|
+wp-danbou-reibou|noun|mn-41-026+n3-069|máy sưởi|mn-41-027|máy lạnh|
+wp-sensou-heiwa|noun|mn-42-017|chiến tranh|mn-42-018+n3-567|hòa bình|
+wp-washoku-youshoku|noun|mn-44-018|món Nhật|mn-44-019|món Tây|
+wp-sansei-hantai|noun|mn-47-019+n3-058|tán thành|mn-47-020+n3-059|phản đối|
+wp-shusseki-kesseki|noun|n3-030|có mặt, tham dự|n3-031|vắng mặt|
+wp-shuushoku-taishoku|noun|n3-015|đi làm, xin việc|n3-016|nghỉ việc|
+wp-genin-kekka|noun|mn-46-011+n3-280|nguyên nhân|n3-281|kết quả|
+wp-appu-daun|noun|n3-632|tăng|n3-633|giảm|
+wp-seisan-shouhi|noun|n3-560|sản xuất|n3-561|tiêu dùng|

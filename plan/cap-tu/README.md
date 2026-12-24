@@ -52,7 +52,7 @@ Thêm cách học từ vựng theo cặp:
 | Task | Nội dung | Phụ thuộc | Trạng thái |
 |---|---|---|---|
 | [Q1](q01-schema-build.md) | Schema, build `data/word-pairs.json`, zod | | ✅ 2026-12-24 |
-| [Q2](q02-soan-duyet-cap.md) | Soạn cặp, câu が / を, user duyệt | Q1 | ⬜ |
+| [Q2](q02-soan-duyet-cap.md) | Soạn cặp, câu が / を, user duyệt | Q1 | 🔶 soạn xong 2026-12-24, chờ user duyệt |
 | [Q3](q03-trang-cap-tu.md) | Trang `/vocabulary/cap-tu/` | Q2 | ⬜ |
 | [Q4](q04-the-tu-vung.md) | Link cặp trên thẻ từ, bỏ dòng "Trái nghĩa" bị rác | Q2 | ⬜ |
 | [Q5](q05-quiz.md) | Quiz cặp từ | Q2 | ⬜ |

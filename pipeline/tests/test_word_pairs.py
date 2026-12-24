@@ -4,8 +4,16 @@ from typing import Any
 
 import pytest
 
+from jp_pipeline.dictionaries import JmEntry
 from jp_pipeline.schemas import ConjEntry, VocabEntry, WordPairFile
-from jp_pipeline.transform.word_pairs import build_word_pairs, parse_word_pairs, swap_ending, to_ruby
+from jp_pipeline.transform.word_pairs import (
+    build_word_pairs,
+    check_transitivity,
+    parse_word_pairs,
+    suggest_pairs,
+    swap_ending,
+    to_ruby,
+)
 
 
 def _v(vid: str, kana: str, kanji: str | None, pos: str, lesson: int, trans: str | None = None, display: str = "kanji") -> VocabEntry:
@@ -155,3 +163,18 @@ def test_motion_verb_with_note_has_no_contrast() -> None:
 def test_parse_errors(text: str) -> None:
     with pytest.raises(ValueError):
         parse_word_pairs("transitivity", text)
+
+
+def _jm(kanji: str, tag: str) -> list[JmEntry]:
+    return [JmEntry(seq=1, kanji=[kanji], common=True, uk=False, pos=["Godan verb", tag], gloss=[])]
+
+
+def test_check_and_suggest_from_jmdict() -> None:
+    jm = {"しまる": _jm("閉まる", "intransitive verb"), "しめる": _jm("閉める", "transitive verb"),
+          "さがる": _jm("下がる", "intransitive verb"), "さげる": _jm("下げる", "transitive verb")}
+    doc, _ = _build("transitivity", DOOR, DOOR_A, DOOR_B)
+    assert check_transitivity(doc, jm) == []
+    assert check_transitivity(doc, {**jm, "しまる": jm["しめる"]}) == ["wp-shimaru-shimeru: 閉まる — JMdict ghi không có, cặp ghi 自"]
+    ants, trans = suggest_pairs(doc, VOCAB, CONJ, jm, {"大きい": ["小さい", "細かい"], "小さい": ["大きい"]})
+    assert ants == ["大きい (mn-08-011) – 小さい (mn-08-012)"]  # 細かい không có trong từ vựng; không lặp hai chiều
+    assert trans == ["下がる (n3-170) – 下げる (n3-171)"]  # cặp đã có không gợi ý lại

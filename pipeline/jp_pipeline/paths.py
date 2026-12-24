@@ -26,6 +26,7 @@ DICT_KANJIVG = SRC_DICT / "kanjivg"  # kanjivg-YYYYMMDD-main.zip (CC BY-SA 3.0) 
 DICT_UNIDIC = SRC_DICT / "unidic" / "unidic-lite-1.0.8.tar.gz"  # trọng âm, nguồn chính (BSD)
 DICT_KANJIUM = SRC_DICT / "kanjium" / "accents.txt"  # trọng âm, đối chiếu (CC BY-SA 4.0)
 DICT_INDEX = SRC_DICT / "_index"
+JMDICT_ANTONYMS_INDEX = DICT_INDEX / "jmdict-antonyms-v1.json"
 JMDICT_INDEX = DICT_INDEX / "jmdict-v3.json"  # v3: thêm JmEntry.common_reading (đổi cấu trúc → đổi tên để build lại cache)
 DICT_TESSDATA = SRC_DICT / "tessdata"  # jpn.traineddata (tessdata_best) cho OCR
 TESSERACT_DIR = Path(r"C:\Program Files\Tesseract-OCR")  # cài qua winget UB-Mannheim.TesseractOCR

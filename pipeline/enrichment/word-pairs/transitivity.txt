@@ -1,5 +1,268 @@
 # Cặp tự động từ (vế a) – tha động từ (vế b). Định dạng: đầu file pipeline/jp_pipeline/transform/word_pairs.py
+# Đã bỏ (nghĩa lệch hoặc dễ nhầm với thể khả năng): 売れる/売る, 過ぎる/過ごす, 見える/見る, 聞こえる/聞く, 積もる/積む
 # by: ai
+
+# ── Minna ──
+wp-aku-akeru|verb-pair|mn-29-001|(cửa, cửa sổ) mở ra|mn-14-003|mở (cửa, cửa sổ)|
+  a: {窓|まど}が[[{開|あ}きます]]。|Cửa sổ mở ra.
+  b: {窓|まど}を[[{開|あ}けます]]。|Tôi mở cửa sổ.
 wp-shimaru-shimeru|verb-pair|mn-29-002|cửa đóng (lại)|mn-14-004|đóng cửa|
   a: ドアが[[{閉|し}まります]]。|Cửa đóng lại.
   b: ドアを[[{閉|し}めます]]。|Tôi đóng cửa.
+wp-tsuku-tsukeru-denki|verb-pair|mn-29-003|(đèn) sáng lên|mn-14-001|bật (đèn, máy)|
+  a: {電気|でんき}が[[つきます]]。|Đèn sáng lên.
+  b: {電気|でんき}を[[つけます]]。|Tôi bật đèn.
+wp-kieru-kesu|verb-pair|mn-29-004|(đèn) tắt đi|mn-14-002|tắt (đèn, máy)|
+  a: {電気|でんき}が[[{消|き}えます]]。|Đèn tắt đi.
+  b: {電気|でんき}を[[{消|け}します]]。|Tôi tắt đèn.
+wp-tomaru-tomeru|verb-pair|mn-29-012|(xe) dừng lại|mn-14-013|dừng, đỗ (xe)|
+  a: {車|くるま}が[[{止|と}まります]]。|Xe dừng lại.
+  b: {車|くるま}を[[{止|と}めます]]。|Tôi dừng xe.
+wp-hairu-ireru|verb-pair|mn-14-018|vào, (có) ở trong|mn-16-005|cho vào, bỏ vào|Người vào nơi nào đó dùng に: 部屋に入ります.
+  a: {鞄|かばん}に{本|ほん}が[[{入|はい}って]]います。|Trong cặp có sách.
+  b: {鞄|かばん}に{本|ほん}を[[{入|い}れます]]。|Tôi cho sách vào cặp.
+wp-deru-dasu|verb-pair|mn-14-019|ra, chảy ra|mn-16-006|lấy ra, đưa ra|Người ra khỏi nơi nào đó dùng を: 部屋を出ます.
+  a: {水|みず}が[[{出|で}ます]]。|Nước chảy ra.
+  b: {水|みず}を[[{出|だ}します]]。|Tôi cho nước chảy ra.
+wp-hajimaru-hajimeru|verb-pair|mn-33-006|(cuộc họp) bắt đầu|mn-16-012|bắt đầu (việc gì)|
+  a: {会議|かいぎ}が[[{始|はじ}まります]]。|Cuộc họp bắt đầu.
+  b: {会議|かいぎ}を[[{始|はじ}めます]]。|Chúng tôi bắt đầu cuộc họp.
+wp-atsumaru-atsumeru|verb-pair|mn-47-004|(người) tập trung lại|mn-18-005|tập hợp, sưu tầm|
+  a: {人|ひと}が[[{集|あつ}まります]]。|Mọi người tập trung lại.
+  b: {人|ひと}を[[{集|あつ}めます]]。|Tôi tập hợp mọi người.
+wp-kawaru-kaeru|verb-pair|mn-35-002+n3-335|thay đổi|mn-23-004+n3-336|đổi, làm thay đổi|
+  a: {色|いろ}が[[{変|か}わります]]。|Màu thay đổi.
+  b: {色|いろ}を[[{変|か}えます]]。|Tôi đổi màu.
+wp-kowareru-kowasu|verb-pair|mn-29-005+n3-373|hỏng|mn-37-009+n3-374|làm hỏng, phá|
+  a: {椅子|いす}が[[{壊|こわ}れました]]。|Cái ghế hỏng rồi.
+  b: {椅子|いす}を[[{壊|こわ}しました]]。|Tôi đã làm hỏng cái ghế.
+wp-oreru-oru|verb-pair|mn-29-007+n3-377|gãy|mn-34-003+n3-378|bẻ gãy, gấp|
+  a: {枝|えだ}が[[{折|お}れました]]。|Cành cây gãy rồi.
+  b: {枝|えだ}を[[{折|お}りました]]。|Tôi đã bẻ gãy cành cây.
+wp-yogoreru-yogosu|verb-pair|mn-29-009+n3-371|bẩn|mn-37-010+n3-372|làm bẩn|
+  a: {服|ふく}が[[{汚|よご}れました]]。|Quần áo bẩn rồi.
+  b: {服|ふく}を[[{汚|よご}しました]]。|Tôi đã làm bẩn quần áo.
+wp-tsuku-tsukeru|verb-pair|mn-29-010|có gắn, có dính|mn-34-005+mn-35-004=付けます/つけます|chấm, gắn vào|
+  a: {肉|にく}にソースが[[{付|つ}いて]]います。|Thịt có dính nước sốt.
+  b: {肉|にく}にソースを[[{付|つ}けます]]。|Tôi chấm thịt vào nước sốt.
+wp-hazureru-hazusu|verb-pair|mn-29-011+n3-382|tuột, bung ra|mn-33-010+n3-383|tháo ra|
+  a: ボタンが[[{外|はず}れました]]。|Cúc áo tuột ra rồi.
+  b: ボタンを[[{外|はず}しました]]。|Tôi đã cởi cúc áo.
+wp-ochiru-otosu|verb-pair|mn-43-007|rơi|mn-29-014|đánh rơi, làm rơi|
+  a: {財布|さいふ}が[[{落|お}ちました]]。|Cái ví rơi xuống.
+  b: {財布|さいふ}を[[{落|お}としました]]。|Tôi đã đánh rơi ví.
+wp-kakaru-kakeru|verb-pair|mn-29-015+n3-145|(khóa) đã khóa|mn-38-008+n3-146|khóa lại|Hai từ này còn nhiều nghĩa khác (treo, tốn, rưới…).
+  a: {鍵|かぎ}が[[{掛|か}かって]]います。|Khóa đang khóa.
+  b: {鍵|かぎ}を[[{掛|か}けます]]。|Tôi khóa lại.
+wp-narabu-naraberu|verb-pair|mn-42-005|xếp hàng, được xếp|mn-30-004|xếp thành hàng|
+  a: {椅子|いす}が[[{並|なら}んで]]います。|Ghế được xếp thành hàng.
+  b: {椅子|いす}を[[{並|なら}べます]]。|Tôi xếp ghế thành hàng.
+wp-modoru-modosu|verb-pair|mn-33-011|trở lại|mn-30-006|trả về chỗ cũ|
+  a: {元|もと}の{所|ところ}に{本|ほん}が[[{戻|もど}りました]]。|Quyển sách đã trở lại chỗ cũ.
+  b: {元|もと}の{所|ところ}に{本|ほん}を[[{戻|もど}しました]]。|Tôi đã trả quyển sách về chỗ cũ.
+wp-tsuzuku-tsuzukeru|verb-pair|mn-32-008+n3-595|tiếp diễn|mn-31-001+n3-596|tiếp tục (việc gì)|
+  a: {話|はなし}が[[{続|つづ}きます]]。|Câu chuyện còn tiếp.
+  b: {話|はなし}を[[{続|つづ}けます]]。|Tôi tiếp tục câu chuyện.
+wp-mitsukaru-mitsukeru|verb-pair|mn-34-006|được tìm thấy|mn-31-002|tìm thấy|
+  a: {鍵|かぎ}が[[{見|み}つかりました]]。|Chìa khóa đã được tìm thấy.
+  b: {鍵|かぎ}を[[{見|み}つけました]]。|Tôi đã tìm thấy chìa khóa.
+wp-agaru-ageru|verb-pair|mn-43-003|tăng lên|mn-41-004|nâng, tăng (cái gì)|
+  a: {値段|ねだん}が[[{上|あ}がります]]。|Giá tăng lên.
+  b: {値段|ねだん}を[[{上|あ}げます]]。|Chúng tôi tăng giá.
+wp-sagaru-sageru|verb-pair|mn-43-004+n3-170|giảm xuống|mn-41-005+n3-171|hạ, giảm (cái gì)|
+  a: {温度|おんど}が[[{下|さ}がります]]。|Nhiệt độ giảm xuống.
+  b: {温度|おんど}を[[{下|さ}げます]]。|Tôi hạ nhiệt độ.
+wp-kireru-kiru|verb-pair|mn-43-005+n3-592|đứt|mn-07-001|cắt|
+  a: {紐|ひも}が[[{切|き}れました]]。|Sợi dây đứt rồi.
+  b: {紐|ひも}を[[{切|き}りました]]。|Tôi đã cắt sợi dây.
+wp-toreru-toru|verb-pair|mn-43-006=取れます/とれます|tuột ra, rời ra|mn-14-008|lấy, gỡ ra|
+  a: ボタンが[[{取|と}れました]]。|Cúc áo tuột mất rồi.
+  b: ボタンを[[{取|と}りました]]。|Tôi đã gỡ cúc áo ra.
+wp-todoku-todokeru|verb-pair|mn-46-004+n3-317|được gửi đến|mn-48-002+n3-318|gửi đến, giao đến|
+  a: {荷物|にもつ}が[[{届|とど}きました]]。|Hành lý đã đến nơi.
+  b: {荷物|にもつ}を[[{届|とど}けました]]。|Tôi đã giao hành lý đến nơi.
+wp-yakeru-yaku|verb-pair|mn-46-008+n3-656|chín, được nướng|mn-46-007+n3-657|nướng, rán|
+  a: {肉|にく}が[[{焼|や}けました]]。|Thịt chín rồi.
+  b: {肉|にく}を[[{焼|や}きました]]。|Tôi đã nướng thịt.
+wp-wataru-watasu|verb-pair|mn-23-008|đi qua (cầu, đường)|mn-46-001|đưa cho|渡ります là tự động từ chỉ di chuyển, nơi đi qua vẫn dùng を: 橋を渡ります.
+  a: {橋|はし}を[[{渡|わた}ります]]。|Tôi đi qua cầu.
+  b: {資料|しりょう}を[[{渡|わた}します]]。|Tôi đưa tài liệu cho người khác.
+wp-oriru-orosu|verb-pair|mn-16-002+n3-126|xuống (tàu, xe)|mn-48-001+n3-127=降ろします/おろします|cho xuống, dỡ xuống|降ります là tự động từ chỉ di chuyển, tàu xe vẫn dùng を: 電車を降ります.
+  a: {電車|でんしゃ}を[[{降|お}ります]]。|Tôi xuống tàu.
+  b: {荷物|にもつ}を[[{降|お}ろします]]。|Tôi dỡ hành lý xuống.
+wp-nakunaru-nakusu|verb-pair|mn-43-008|mất, hết|mn-17-003|làm mất|Viết 亡くなる / 亡くす khi nói về người mất.
+  a: {鍵|かぎ}が[[なくなりました]]。|Chìa khóa mất rồi.
+  b: {鍵|かぎ}を[[なくしました]]。|Tôi đã làm mất chìa khóa.
+
+# ── Có vế N3 ──
+wp-naoru-naosu|verb-pair|mn-35-005+n3-128=直ります/なおります|được sửa xong|mn-24-002+n3-129|sửa|Viết 治る / 治す khi nói về bệnh.
+  a: {自転車|じてんしゃ}が[[{直|なお}りました]]。|Xe đạp sửa xong rồi.
+  b: {自転車|じてんしゃ}を[[{直|なお}しました]]。|Tôi đã sửa xe đạp.
+wp-naoru-naosu-byouki|verb-pair|mn-35-005+n3-130=治ります/なおります|khỏi (bệnh)|n3-131|chữa (bệnh)|Viết 直る / 直す khi nói về đồ vật, lỗi sai.
+  a: {病気|びょうき}が[[{治|なお}りました]]。|Bệnh khỏi rồi.
+  b: {病気|びょうき}を[[{治|なお}しました]]。|Tôi đã chữa khỏi bệnh.
+wp-nakunaru-nakusu-hito|verb-pair|mn-47-003+n3-132|qua đời|n3-133|mất (người thân)|
+  a: {祖父|そふ}が[[{亡|な}くなりました]]。|Ông tôi đã qua đời.
+  b: {祖父|そふ}を[[{亡|な}くしました]]。|Tôi mất ông.
+wp-umareru-umu|verb-pair|mn-22-006+n3-134|được sinh ra|n3-135|sinh, đẻ|
+  a: {子|こ}どもが[[{生|う}まれました]]。|Đứa bé đã chào đời.
+  b: {子|こ}どもを[[{産|う}みました]]。|Chị ấy đã sinh con.
+wp-hanareru-hanasu|verb-pair|n3-148|rời ra, xa ra|n3-149|buông, tách ra|
+  a: {手|て}が[[{離|はな}れました]]。|Tay rời ra.
+  b: {手|て}を[[{離|はな}しました]]。|Tôi đã buông tay.
+wp-butsukaru-butsukeru|verb-pair|n3-150|va vào, đâm vào|n3-151|làm va, đâm (xe) vào|
+  a: {車|くるま}が[[ぶつかりました]]。|Xe đã bị va chạm.
+  b: {車|くるま}を[[ぶつけました]]。|Tôi đã làm xe va chạm.
+wp-koboreru-kobosu|verb-pair|n3-152|đổ, tràn ra|n3-153|làm đổ|
+  a: {水|みず}が[[こぼれました]]。|Nước đổ ra rồi.
+  b: {水|みず}を[[こぼしました]]。|Tôi đã làm đổ nước.
+wp-katazuku-katazukeru|verb-pair|n3-155|gọn gàng, dọn xong|mn-29-018+n3-156|dọn dẹp|
+  a: {部屋|へや}が[[{片付|かたづ}きました]]。|Căn phòng đã gọn gàng.
+  b: {部屋|へや}を[[{片|かた}づけました]]。|Tôi đã dọn phòng.
+wp-mukeru-muku|verb-pair|n3-163|bong, tróc ra|n3-164|gọt, bóc|
+  a: {皮|かわ}が[[むけました]]。|Vỏ bong ra rồi.
+  b: {皮|かわ}を[[むきました]]。|Tôi đã gọt vỏ.
+wp-aku-akeru-ana|verb-pair|n3-168|thủng, trống ra|n3-169|đục (lỗ), để trống|Viết 開く / 開ける khi nói về cửa.
+  a: {穴|あな}が[[{空|あ}きました]]。|Bị thủng một lỗ.
+  b: {穴|あな}を[[{空|あ}けました]]。|Tôi đã đục một lỗ.
+wp-hieru-hiyasu|verb-pair|n3-172|lạnh đi|mn-32-010+n3-173|làm lạnh, ướp lạnh|
+  a: ビールが[[{冷|ひ}えました]]。|Bia lạnh rồi.
+  b: ビールを[[{冷|ひ}やしました]]。|Tôi đã ướp lạnh bia.
+wp-sameru-samasu|verb-pair|n3-174|nguội đi|n3-175|làm nguội|
+  a: お{茶|ちゃ}が[[{冷|さ}めました]]。|Trà nguội rồi.
+  b: お{茶|ちゃ}を[[{冷|さ}まします]]。|Tôi để trà nguội bớt.
+wp-ugoku-ugokasu|verb-pair|mn-21-007|chuyển động, (máy) chạy|n3-147|làm chuyển động, di chuyển|
+  a: {机|つくえ}が[[{動|うご}きました]]。|Cái bàn đã xê dịch.
+  b: {机|つくえ}を[[{動|うご}かしました]]。|Tôi đã xê dịch cái bàn.
+wp-waku-wakasu|verb-pair|n3-178|(nước) sôi|mn-42-002|đun sôi|
+  a: お{湯|ゆ}が[[{沸|わ}きました]]。|Nước sôi rồi.
+  b: お{湯|ゆ}を[[{沸|わ}かしました]]。|Tôi đã đun nước sôi.
+wp-taoreru-taosu|verb-pair|mn-39-002+n3-101|đổ, ngã xuống|n3-102|làm đổ, đốn|
+  a: {木|き}が[[{倒|たお}れました]]。|Cái cây đổ rồi.
+  b: {木|き}を[[{倒|たお}しました]]。|Tôi đã đốn cái cây.
+wp-okiru-okosu|verb-pair|mn-04-001+n3-103|thức dậy|n3-104|đánh thức|
+  a: {子|こ}どもが[[{起|お}きました]]。|Đứa bé dậy rồi.
+  b: {子|こ}どもを[[{起|お}こしました]]。|Tôi đã đánh thức đứa bé.
+wp-kawaku-kawakasu|verb-pair|mn-44-004+n3-109|khô|n3-110|làm khô, sấy, phơi|
+  a: {髪|かみ}が[[{乾|かわ}きました]]。|Tóc khô rồi.
+  b: {髪|かみ}を[[{乾|かわ}かしました]]。|Tôi đã sấy khô tóc.
+wp-kimaru-kimeru|verb-pair|n3-116|được quyết định|mn-30-009+n3-117|quyết định|
+  a: {予定|よてい}が[[{決|き}まりました]]。|Lịch đã được chốt.
+  b: {予定|よてい}を[[{決|き}めました]]。|Tôi đã chốt lịch.
+wp-utsuru-utsusu-shashin|verb-pair|n3-118|có trong ảnh|n3-119|chụp, chép lại|Viết 移る / 移す khi nghĩa là chuyển, dời.
+  a: {写真|しゃしん}に{山|やま}が[[{写|うつ}って]]います。|Trong ảnh có ngọn núi.
+  b: {写真|しゃしん}に{山|やま}を[[{写|うつ}しました]]。|Tôi đã chụp ngọn núi vào ảnh.
+wp-tsukamaru-tsukamaeru|verb-pair|n3-124|bị bắt|n3-125|bắt|
+  a: {泥棒|どろぼう}が[[{捕|つか}まりました]]。|Tên trộm bị bắt rồi.
+  b: {泥棒|どろぼう}を[[{捕|つか}まえました]]。|Tôi đã bắt được tên trộm.
+wp-nokoru-nokosu|verb-pair|n3-160|còn lại, thừa|n3-161|để lại, chừa lại|
+  a: ご{飯|はん}が[[{残|のこ}りました]]。|Cơm còn thừa.
+  b: ご{飯|はん}を[[{残|のこ}しました]]。|Tôi đã để thừa cơm.
+wp-moeru-moyasu|verb-pair|mn-47-002+n3-176|cháy|n3-177|đốt|
+  a: {紙|かみ}が[[{燃|も}えて]]います。|Giấy đang cháy.
+  b: {紙|かみ}を[[{燃|も}やしました]]。|Tôi đã đốt giấy.
+wp-chikazuku-chikazukeru|verb-pair|n3-323|đến gần|n3-324|đưa lại gần|
+  a: {船|ふね}が[[{近|ちか}づきました]]。|Con thuyền đã đến gần.
+  b: {船|ふね}を[[{近|ちか}づけました]]。|Tôi đã cho thuyền lại gần.
+wp-ataru-ateru|verb-pair|n3-326|trúng, chạm vào|n3-327|ném trúng, áp vào|
+  a: ボールが[[{当|あ}たりました]]。|Quả bóng trúng rồi.
+  b: ボールを[[{当|あ}てました]]。|Tôi đã ném trúng bóng.
+wp-wakareru-wakeru|verb-pair|n3-331|được chia ra|n3-332|chia ra|
+  a: クラスが[[{分|わ}かれました]]。|Lớp được chia ra.
+  b: クラスを[[{分|わ}けました]]。|Tôi đã chia lớp ra.
+wp-kaeru-kaesu|verb-pair|n3-339|được trả lại|mn-17-005+n3-340|trả lại|Viết 帰る khi người về nhà.
+  a: お{金|かね}が[[{返|かえ}りました]]。|Tiền đã được trả lại.
+  b: お{金|かね}を[[{返|かえ}しました]]。|Tôi đã trả lại tiền.
+wp-tasukaru-tasukeru|verb-pair|n3-342|được cứu, thoát nạn|n3-343|cứu, giúp|
+  a: {子|こ}どもが[[{助|たす}かりました]]。|Đứa bé đã thoát nạn.
+  b: {子|こ}どもを[[{助|たす}けました]]。|Tôi đã cứu đứa bé.
+wp-kakureru-kakusu|verb-pair|n3-346|trốn, khuất|n3-347|giấu|
+  a: {猫|ねこ}が[[{隠|かく}れました]]。|Con mèo trốn mất rồi.
+  b: {猫|ねこ}を[[{隠|かく}しました]]。|Tôi đã giấu con mèo.
+wp-umaru-umeru|verb-pair|n3-348|được lấp, kín chỗ|n3-349|lấp, chôn|
+  a: {穴|あな}が[[{埋|う}まりました]]。|Cái hố đã được lấp.
+  b: {穴|あな}を[[{埋|う}めました]]。|Tôi đã lấp cái hố.
+wp-tsumaru-tsumeru|verb-pair|n3-351|đầy chặt, tắc|n3-352|nhét, nhồi|
+  a: {箱|はこ}に{本|ほん}が[[{詰|つ}まって]]います。|Trong hộp chật kín sách.
+  b: {箱|はこ}に{本|ほん}を[[つめました]]。|Tôi đã xếp chặt sách vào hộp.
+wp-sodatsu-sodateru|verb-pair|n3-367|lớn lên|mn-38-002+n3-368|nuôi, trồng|
+  a: {野菜|やさい}が[[{育|そだ}ちました]]。|Rau đã lớn.
+  b: {野菜|やさい}を[[{育|そだ}てました]]。|Tôi đã trồng rau.
+wp-tatsu-tateru|verb-pair|mn-14-017|đứng|n3-366|dựng lên|
+  a: {棚|たな}に{本|ほん}が[[{立|た}って]]います。|Sách dựng đứng trên giá.
+  b: {棚|たな}に{本|ほん}を[[{立|た}てました]]。|Tôi đã dựng sách lên giá.
+wp-haeru-hayasu|verb-pair|n3-369|mọc|n3-370|để mọc, nuôi (râu, tóc)|
+  a: ひげが[[{生|は}えました]]。|Râu mọc rồi.
+  b: ひげを[[{生|は}やして]]います。|Anh ấy để râu.
+wp-wareru-waru|verb-pair|mn-29-006+n3-375|vỡ|n3-376|làm vỡ|
+  a: お{皿|さら}が[[{割|わ}れました]]。|Cái đĩa vỡ rồi.
+  b: お{皿|さら}を[[{割|わ}りました]]。|Tôi đã làm vỡ cái đĩa.
+wp-yabureru-yaburu|verb-pair|mn-29-008+n3-379|rách|n3-380|xé rách, phá (lời hứa)|
+  a: {紙|かみ}が[[{破|やぶ}れました]]。|Tờ giấy rách rồi.
+  b: {紙|かみ}を[[{破|やぶ}りました]]。|Tôi đã xé rách tờ giấy.
+wp-magaru-mageru|verb-pair|mn-23-009|cong, rẽ|n3-381|bẻ cong|Nghĩa "rẽ" là động từ di chuyển, dùng に / を: 右に曲がります, 角を曲がります.
+  a: {枝|えだ}が[[{曲|ま}がって]]います。|Cành cây bị cong.
+  b: {枝|えだ}を[[{曲|ま}げました]]。|Tôi đã bẻ cong cành cây.
+wp-nagareru-nagasu|verb-pair|n3-385|chảy|n3-386|cho chảy, xả|
+  a: {水|みず}が[[{流|なが}れて]]います。|Nước đang chảy.
+  b: {水|みず}を[[{流|なが}しました]]。|Tôi đã xả nước.
+wp-nureru-nurasu|verb-pair|mn-44-005+n3-387=濡れます/ぬれます|ướt|n3-388|làm ướt|
+  a: {髪|かみ}が[[{濡|ぬ}れました]]。|Tóc ướt rồi.
+  b: {髪|かみ}を[[{濡|ぬ}らしました]]。|Tôi đã làm ướt tóc.
+wp-sameru-samasu-me|verb-pair|n3-392|tỉnh giấc|n3-393|làm tỉnh giấc|Hay đi với 目. Viết 冷める / 冷ます khi nghĩa là nguội.
+  a: {目|め}が[[{覚|さ}めました]]。|Tôi tỉnh giấc.
+  b: {目|め}を[[{覚|さ}ましました]]。|Tôi mở mắt tỉnh dậy.
+wp-utsuru-utsusu|verb-pair|n3-570|chuyển sang|n3-571|chuyển, dời|Viết 写る / 写す khi nói về ảnh, chép lại.
+  a: {本社|ほんしゃ}が[[{移|うつ}りました]]。|Trụ sở chính đã chuyển đi.
+  b: {本社|ほんしゃ}を[[{移|うつ}しました]]。|Công ty đã dời trụ sở chính.
+wp-yoru-yoseru|verb-pair|n3-573|dịch lại gần, ghé vào|n3-574|đưa lại gần, dồn về|
+  a: {右|みぎ}に{車|くるま}が[[{寄|よ}りました]]。|Xe đã tấp sang phải.
+  b: {右|みぎ}に{車|くるま}を[[{寄|よ}せました]]。|Tôi đã tấp xe sang phải.
+wp-muku-mukeru|verb-pair|n3-576|hướng về|n3-577|hướng (cái gì) về|
+  a: {右|みぎ}に{顔|かお}が[[{向|む}いて]]います。|Mặt đang hướng sang phải.
+  b: {右|みぎ}に{顔|かお}を[[{向|む}けました]]。|Tôi đã quay mặt sang phải.
+wp-sumu-sumaseru|verb-pair|n3-590|xong|n3-591|làm cho xong|
+  a: {仕事|しごと}が[[{済|す}みました]]。|Công việc xong rồi.
+  b: {仕事|しごと}を[[{済|す}ませました]]。|Tôi đã làm xong việc.
+wp-tsutawaru-tsutaeru|verb-pair|n3-593|được truyền đạt|mn-33-008+n3-594|truyền đạt, nói lại|
+  a: {意味|いみ}が[[{伝|つた}わりました]]。|Ý nghĩa đã được truyền đạt.
+  b: {意味|いみ}を[[{伝|つた}えました]]。|Tôi đã truyền đạt ý nghĩa.
+wp-tsunagaru-tsunagu|verb-pair|n3-597|được nối, kết nối|n3-598|nối, buộc|
+  a: {電話|でんわ}が[[つながりました]]。|Điện thoại đã kết nối.
+  b: {電話|でんわ}を[[つなぎます]]。|Tôi nối máy điện thoại.
+wp-tsunagaru-tsunageru|verb-pair|n3-597|được nối, kết nối|n3-599|nối (thành một)|
+  a: {線|せん}が[[つながりました]]。|Các đường đã nối với nhau.
+  b: {線|せん}を[[つなげました]]。|Tôi đã nối các đường lại.
+wp-nobiru-nobasu|verb-pair|n3-600|dài ra|n3-601|kéo dài, để dài|Viết 延びる / 延ばす khi nói về thời gian, lịch hẹn.
+  a: {髪|かみ}が[[{伸|の}びました]]。|Tóc dài ra rồi.
+  b: {髪|かみ}を[[{伸|の}ばして]]います。|Tôi đang để tóc dài.
+wp-nobiru-nobasu-jikan|verb-pair|n3-602|bị hoãn, kéo dài|n3-603|hoãn, kéo dài|Viết 伸びる / 伸ばす khi nói về độ dài của vật.
+  a: {会議|かいぎ}が[[{延|の}びました]]。|Cuộc họp bị hoãn.
+  b: {会議|かいぎ}を[[{延|の}ばしました]]。|Tôi đã hoãn cuộc họp.
+wp-kasanaru-kasaneru|verb-pair|n3-604|chồng lên nhau, trùng|n3-605|chồng lên|
+  a: {紙|かみ}が[[{重|かさ}なって]]います。|Các tờ giấy chồng lên nhau.
+  b: {紙|かみ}を[[{重|かさ}ねました]]。|Tôi đã chồng các tờ giấy lên nhau.
+wp-noru-noseru|verb-pair|n3-606|được đăng|n3-607|đăng lên|Viết 乗る khi nghĩa là lên tàu xe.
+  a: {新聞|しんぶん}に{写真|しゃしん}が[[{載|の}りました]]。|Bức ảnh được đăng trên báo.
+  b: {新聞|しんぶん}に{写真|しゃしん}を[[{載|の}せました]]。|Tôi đã đăng bức ảnh lên báo.
+wp-tamaru-tameru|verb-pair|n3-610|dồn lại, tích lại|n3-611|để dành, tích|
+  a: お{金|かね}が[[{溜|た}まりました]]。|Tiền đã tích lại được.
+  b: お{金|かね}を[[{溜|た}めました]]。|Tôi đã để dành tiền.
+wp-mazaru-mazeru|verb-pair|n3-613|lẫn vào nhau|mn-42-003+n3-614|trộn|
+  a: {色|いろ}が[[まざりました]]。|Các màu đã lẫn vào nhau.
+  b: {色|いろ}を[[{混|ま}ぜました]]。|Tôi đã trộn các màu.
+wp-tokeru-tokasu|verb-pair|n3-615=とける/とける|tan ra|n3-616|làm tan|Nghĩa "tan" viết 溶ける; 解ける dùng khi vấn đề được giải.
+  a: {雪|ゆき}が[[{溶|と}けました]]。|Tuyết tan rồi.
+  b: {雪|ゆき}を[[{溶|と}かしました]]。|Tôi đã làm tan tuyết.
+wp-chiru-chirasu|verb-pair|n3-621|rụng, rơi lả tả|n3-622|làm rơi lả tả, vãi|
+  a: {花|はな}が[[{散|ち}りました]]。|Hoa rụng rồi.
+  b: {風|かぜ}が{花|はな}を[[{散|ち}らしました]]。|Gió làm hoa rụng.
+wp-takeru-taku|verb-pair|n3-652|(cơm) chín|n3-653|nấu (cơm)|
+  a: ご{飯|はん}が[[{炊|た}けました]]。|Cơm chín rồi.
+  b: ご{飯|はん}を[[{炊|た}きました]]。|Tôi đã nấu cơm.
+wp-nieru-niru|verb-pair|n3-654|chín, nhừ|n3-655|nấu, ninh|
+  a: {野菜|やさい}が[[{煮|に}えました]]。|Rau chín rồi.
+  b: {野菜|やさい}を[[{煮|に}ました]]。|Tôi đã ninh rau.
+wp-au-awaseru|verb-pair|mn-40-004|khớp, đúng|n3-325|chỉnh cho khớp|Viết 会う khi nghĩa là gặp người.
+  a: {時計|とけい}が[[{合|あ}って]]います。|Đồng hồ chạy đúng giờ.
+  b: {時計|とけい}を[[{合|あ}わせました]]。|Tôi đã chỉnh đồng hồ cho đúng.

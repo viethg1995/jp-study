@@ -1775,6 +1775,51 @@ def cmd_check_connectives(_: argparse.Namespace) -> int:
     return 1 if n_err else 0
 
 
+def cmd_check_word_pairs(args: argparse.Namespace) -> int:
+    """Kiểm data/word-pairs.json (chỉ đọc): câu が / を (furigana, từ có kanji viết kana, phạm vi bài), tự / tha khác JMdict.
+    --suggest: in cặp JMdict gợi ý mà chưa có."""
+    from jp_pipeline.dictionaries import load_jmdict, load_jmdict_antonyms
+    from jp_pipeline.schemas import ConjugationFile, VocabLesson, WordPairFile
+    from jp_pipeline.transform.examples import check_text, kana_to_kanji_map, parse_ruby, vocab_readings, word_forms
+    from jp_pipeline.transform.word_pairs import check_transitivity, suggest_pairs
+
+    doc = WordPairFile.model_validate(_read_json(paths.OUT_WORD_PAIRS))
+    vocab = [e for d in (paths.OUT_VOCABULARY, paths.OUT_VOCAB_N3) for f in sorted(d.glob("lesson-*.json"))
+             for e in VocabLesson.model_validate(_read_json(f)).entries]
+    jmdict = load_jmdict(paths.DICT_JMDICT, paths.JMDICT_INDEX)
+    if args.suggest:
+        conj = ConjugationFile.model_validate(_read_json(paths.OUT_CONJUGATION)).entries
+        antonyms = load_jmdict_antonyms(paths.DICT_JMDICT, paths.JMDICT_ANTONYMS_INDEX)
+        ants, trans = suggest_pairs(doc, vocab, conj, jmdict, antonyms)
+        for title, rows in (("Trái nghĩa", ants), ("Tự / tha", trans)):
+            print(f"{title} — {len(rows)} gợi ý:")
+            for r in rows:
+                print(f"  {r}")
+        return 0
+
+    minna = [e for e in vocab if e.book == "minna"]
+    readings = vocab_readings([(e.kana, e.kanji) for e in vocab])
+    k2k = kana_to_kanji_map([(e.kana, e.kanji, e.pos.code) for e in vocab])
+    n_ex = n_err = n_warn = 0
+    for p in doc.pairs:
+        scope = vocab if p.level == "n3" else [e for e in minna if e.lesson <= p.lesson]
+        known = {f for e in scope for f in word_forms(e.kana, e.kanji, e.pos.code)} if p.kind == "transitivity" else set()
+        for m in (p.a, p.b):
+            if not m.example:
+                continue
+            n_ex += 1
+            segs = parse_ruby(m.example.ruby)
+            for issue in check_text(segs, known, readings, k2k, "".join(s.text for s in segs if s.target)):
+                n_err += issue.level == "E"
+                n_warn += issue.level == "W"
+                print(f"{issue.level} {p.id} [{m.word}]: {issue.msg}")
+    diffs = check_transitivity(doc, jmdict)
+    for d in diffs:
+        print(f"W {d}")
+    print(f"\n{len(doc.pairs)} cặp, {n_ex} câu — {n_err} lỗi, {n_warn + len(diffs)} cảnh báo")
+    return 1 if n_err else 0
+
+
 def cmd_check_passages(args: argparse.Namespace) -> int:
     """Kiểm đoạn văn luyện dịch (data/translation.json): furigana khác Sudachi, từ có kanji viết kana,
     từ ngoài phạm vi cấp. Chỉ cảnh báo (W) — lỗi cú pháp ruby đã chặn ở build-translation."""
@@ -2111,6 +2156,9 @@ def main() -> int:
         func=cmd_build_connectives)
     sub.add_parser("build-word-pairs", help="Chỉ dựng data/word-pairs.json (cặp từ)").set_defaults(
         func=cmd_build_word_pairs)
+    wp = sub.add_parser("check-word-pairs", help="Kiểm cặp từ: câu が / を, tự / tha so với JMdict")
+    wp.add_argument("--suggest", action="store_true", help="In cặp JMdict gợi ý mà chưa có")
+    wp.set_defaults(func=cmd_check_word_pairs)
     sub.add_parser("check-connectives", help="Kiểm câu ví dụ từ nối: furigana, kanji viết kana, phạm vi cấp").set_defaults(
         func=cmd_check_connectives)
     cp = sub.add_parser("check-passages", help="Kiểm đoạn văn luyện dịch: furigana, từ viết kana, từ vượt cấp")
