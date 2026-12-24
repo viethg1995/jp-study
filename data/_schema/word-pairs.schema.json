@@ -1,0 +1,305 @@
+{
+  "$defs": {
+    "WordForm": {
+      "additionalProperties": false,
+      "properties": {
+        "kana": {
+          "minLength": 1,
+          "title": "Kana",
+          "type": "string"
+        },
+        "ruby": {
+          "description": "Cú pháp {漢字|かな}; từ viết kana thì giống kana",
+          "title": "Ruby",
+          "type": "string"
+        },
+        "word": {
+          "minLength": 1,
+          "title": "Word",
+          "type": "string"
+        }
+      },
+      "required": [
+        "word",
+        "kana",
+        "ruby"
+      ],
+      "title": "WordForm",
+      "type": "object"
+    },
+    "WordPair": {
+      "additionalProperties": false,
+      "properties": {
+        "a": {
+          "$ref": "#/$defs/WordPairMember",
+          "description": "transitivity: tự động từ"
+        },
+        "b": {
+          "$ref": "#/$defs/WordPairMember",
+          "description": "transitivity: tha động từ"
+        },
+        "group": {
+          "enum": [
+            "pronoun",
+            "family-own",
+            "family-other",
+            "people",
+            "position",
+            "time",
+            "adjective",
+            "action",
+            "noun",
+            "verb-pair"
+          ],
+          "title": "Group",
+          "type": "string"
+        },
+        "id": {
+          "description": "wp-{slug}",
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "counterpart",
+            "antonym",
+            "transitivity"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "lesson": {
+          "description": "Bài lớn hơn trong hai vế (có vế N3 → bài sách N3)",
+          "maximum": 50,
+          "minimum": 1,
+          "title": "Lesson",
+          "type": "integer"
+        },
+        "level": {
+          "description": "Theo bài lớn hơn trong hai vế; có vế N3 → n3",
+          "enum": [
+            "n5",
+            "n4",
+            "n3"
+          ],
+          "title": "Level",
+          "type": "string"
+        },
+        "note_vi": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Note Vi"
+        },
+        "particle_contrast": {
+          "description": "Hai câu đúng mẫu …が[[a]] / …を[[b]] → hỏi được trợ từ; false: động từ di chuyển (橋を渡る) hoặc loại khác",
+          "title": "Particle Contrast",
+          "type": "boolean"
+        },
+        "review": {
+          "enum": [
+            "auto",
+            "ai",
+            "user"
+          ],
+          "title": "Review",
+          "type": "string"
+        },
+        "source": {
+          "enum": [
+            "ai-draft",
+            "user"
+          ],
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "group",
+        "level",
+        "lesson",
+        "a",
+        "b",
+        "particle_contrast",
+        "note_vi",
+        "source",
+        "review"
+      ],
+      "title": "WordPair",
+      "type": "object"
+    },
+    "WordPairExample": {
+      "additionalProperties": false,
+      "properties": {
+        "ruby": {
+          "description": "Câu ngắn, [[…]] bao từ của vế này",
+          "title": "Ruby",
+          "type": "string"
+        },
+        "vi": {
+          "minLength": 1,
+          "title": "Vi",
+          "type": "string"
+        }
+      },
+      "required": [
+        "ruby",
+        "vi"
+      ],
+      "title": "WordPairExample",
+      "type": "object"
+    },
+    "WordPairGroupDef": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "enum": [
+            "pronoun",
+            "family-own",
+            "family-other",
+            "people",
+            "position",
+            "time",
+            "adjective",
+            "action",
+            "noun",
+            "verb-pair"
+          ],
+          "title": "Id",
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "counterpart",
+            "antonym",
+            "transitivity"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "name_vi": {
+          "title": "Name Vi",
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "name_vi"
+      ],
+      "title": "WordPairGroupDef",
+      "type": "object"
+    },
+    "WordPairMember": {
+      "additionalProperties": false,
+      "description": "word / kana / ruby: chữ hiện của riêng vế này (động từ: thể ます).",
+      "properties": {
+        "also": {
+          "description": "ID mục khác cùng từ (bài khác / sách khác) — thẻ đó cũng link về cặp",
+          "items": {
+            "type": "string"
+          },
+          "title": "Also",
+          "type": "array"
+        },
+        "dict_form": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WordForm"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Động từ: thể từ điển; từ loại khác null"
+        },
+        "example": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/WordPairExample"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Câu が / を của cặp tự / tha; loại khác null (web lấy câu của từ)"
+        },
+        "gloss_vi": {
+          "description": "Nghĩa ngắn trong cặp, vd 'cửa đóng (lại)' / 'đóng cửa'",
+          "minLength": 1,
+          "title": "Gloss Vi",
+          "type": "string"
+        },
+        "kana": {
+          "minLength": 1,
+          "title": "Kana",
+          "type": "string"
+        },
+        "ruby": {
+          "description": "Cú pháp {漢字|かな}; từ viết kana thì giống kana",
+          "title": "Ruby",
+          "type": "string"
+        },
+        "vocab_id": {
+          "description": "ID từ vựng chính (mn-LL-NNN | n3-NNN)",
+          "title": "Vocab Id",
+          "type": "string"
+        },
+        "word": {
+          "minLength": 1,
+          "title": "Word",
+          "type": "string"
+        }
+      },
+      "required": [
+        "word",
+        "kana",
+        "ruby",
+        "vocab_id",
+        "also",
+        "dict_form",
+        "gloss_vi",
+        "example"
+      ],
+      "title": "WordPairMember",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "groups": {
+      "description": "Theo thứ tự hiển thị",
+      "items": {
+        "$ref": "#/$defs/WordPairGroupDef"
+      },
+      "title": "Groups",
+      "type": "array"
+    },
+    "pairs": {
+      "description": "Xếp theo loại, nhóm, cấp, bài",
+      "items": {
+        "$ref": "#/$defs/WordPair"
+      },
+      "title": "Pairs",
+      "type": "array"
+    },
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "groups",
+    "pairs"
+  ],
+  "title": "WordPairFile",
+  "type": "object"
+}

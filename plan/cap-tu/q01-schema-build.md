@@ -52,3 +52,15 @@ Dữ liệu thử: 3 cặp, mỗi loại một cặp.
 ## Xong khi
 
 `pytest`, `build`, `npm run check:schema` pass; chạy build hai lần cho file giống hệt.
+
+## Kết quả (2026-12-24) và sai khác so với spec
+
+Gate pass: `pytest` 380, `build` đầy đủ (dữ liệu khác trong `data/` không đổi, `word-pairs.json` giống hệt khi build lại), `npm run build` (13 schema khớp, 617 test). Thử hàm dựng vế trên cả 2.273 mục từ vựng: không mục nào lỗi.
+
+- Thêm `ruby` cho mỗi vế và thể từ điển, để web không phải ghép furigana. Động từ N3 (sách ghi thể từ điển) cũng đổi về thể ます.
+- Thêm `particle_contrast`: `true` khi hai câu đúng mẫu …が`[[a]]` / …を`[[b]]`. Q5 dùng trường này để chọn câu hỏi trợ từ. `false` thì bắt buộc có ghi chú (động từ di chuyển: 橋を渡る).
+- Thêm `groups` (nhãn 10 nhóm) vào file, web không ghi cứng nhãn.
+- Kiểm thêm: `also` phải cùng cách đọc với từ chính; `[[…]]` trong câu phải là một thể của từ đó.
+- Hai cặp cùng loại trùng nhau khi trùng cả **chữ và kana**, nên 治る / 治す và 直る / 直す là hai cặp riêng.
+- File nguồn là `.txt`, định dạng ghi ở đầu `transform/word_pairs.py`: 7 cột, `+ID` = mục khác cùng từ, `=chữ/kana` = chọn từ trong mục gộp, câu ví dụ ở hai dòng `a:` / `b:`.
+- `# by: ai` → `source: ai-draft`, `review: auto`; `# by: user` → cả hai là `user`.

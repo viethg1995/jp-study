@@ -1,0 +1,164 @@
+{
+  "groups": [
+    {
+      "id": "pronoun",
+      "kind": "counterpart",
+      "name_vi": "Đại từ"
+    },
+    {
+      "id": "family-own",
+      "kind": "counterpart",
+      "name_vi": "Gia đình mình"
+    },
+    {
+      "id": "family-other",
+      "kind": "counterpart",
+      "name_vi": "Gia đình người khác"
+    },
+    {
+      "id": "people",
+      "kind": "counterpart",
+      "name_vi": "Người"
+    },
+    {
+      "id": "position",
+      "kind": "antonym",
+      "name_vi": "Vị trí, phương hướng"
+    },
+    {
+      "id": "time",
+      "kind": "antonym",
+      "name_vi": "Thời gian"
+    },
+    {
+      "id": "adjective",
+      "kind": "antonym",
+      "name_vi": "Tính từ"
+    },
+    {
+      "id": "action",
+      "kind": "antonym",
+      "name_vi": "Động từ"
+    },
+    {
+      "id": "noun",
+      "kind": "antonym",
+      "name_vi": "Danh từ khác"
+    },
+    {
+      "id": "verb-pair",
+      "kind": "transitivity",
+      "name_vi": "Tự động từ – tha động từ"
+    }
+  ],
+  "pairs": [
+    {
+      "a": {
+        "also": [],
+        "dict_form": null,
+        "example": null,
+        "gloss_vi": "chồng (mình)",
+        "kana": "おっと",
+        "ruby": "{夫|おっと}",
+        "vocab_id": "mn-09-033",
+        "word": "夫"
+      },
+      "b": {
+        "also": [],
+        "dict_form": null,
+        "example": null,
+        "gloss_vi": "vợ (mình)",
+        "kana": "つま",
+        "ruby": "{妻|つま}",
+        "vocab_id": "mn-09-035",
+        "word": "妻"
+      },
+      "group": "family-own",
+      "id": "wp-otto-tsuma",
+      "kind": "counterpart",
+      "lesson": 9,
+      "level": "n5",
+      "note_vi": "Nói về chồng / vợ của người khác: ご主人 / 奥さん.",
+      "particle_contrast": false,
+      "review": "auto",
+      "source": "ai-draft"
+    },
+    {
+      "a": {
+        "also": [],
+        "dict_form": null,
+        "example": null,
+        "gloss_vi": "to, lớn",
+        "kana": "おおきい",
+        "ruby": "{大|おお}きい",
+        "vocab_id": "mn-08-011",
+        "word": "大きい"
+      },
+      "b": {
+        "also": [],
+        "dict_form": null,
+        "example": null,
+        "gloss_vi": "nhỏ, bé",
+        "kana": "ちいさい",
+        "ruby": "{小|ちい}さい",
+        "vocab_id": "mn-08-012",
+        "word": "小さい"
+      },
+      "group": "adjective",
+      "id": "wp-ookii-chiisai",
+      "kind": "antonym",
+      "lesson": 8,
+      "level": "n5",
+      "note_vi": null,
+      "particle_contrast": false,
+      "review": "auto",
+      "source": "ai-draft"
+    },
+    {
+      "a": {
+        "also": [],
+        "dict_form": {
+          "kana": "しまる",
+          "ruby": "{閉|し}まる",
+          "word": "閉まる"
+        },
+        "example": {
+          "ruby": "ドアが[[{閉|し}まります]]。",
+          "vi": "Cửa đóng lại."
+        },
+        "gloss_vi": "cửa đóng (lại)",
+        "kana": "しまります",
+        "ruby": "{閉|し}まります",
+        "vocab_id": "mn-29-002",
+        "word": "閉まります"
+      },
+      "b": {
+        "also": [],
+        "dict_form": {
+          "kana": "しめる",
+          "ruby": "{閉|し}める",
+          "word": "閉める"
+        },
+        "example": {
+          "ruby": "ドアを[[{閉|し}めます]]。",
+          "vi": "Tôi đóng cửa."
+        },
+        "gloss_vi": "đóng cửa",
+        "kana": "しめます",
+        "ruby": "{閉|し}めます",
+        "vocab_id": "mn-14-004",
+        "word": "閉めます"
+      },
+      "group": "verb-pair",
+      "id": "wp-shimaru-shimeru",
+      "kind": "transitivity",
+      "lesson": 29,
+      "level": "n4",
+      "note_vi": null,
+      "particle_contrast": true,
+      "review": "auto",
+      "source": "ai-draft"
+    }
+  ],
+  "schema_version": 1
+}

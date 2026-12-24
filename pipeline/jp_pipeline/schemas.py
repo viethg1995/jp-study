@@ -869,6 +869,84 @@ class PitchPairFile(_Strict):
     pairs: list[PitchPair]
 
 
+# ---------------------------------------------------------------- cặp từ (plan/cap-tu)
+
+WORD_PAIR_SCHEMA_VERSION = 1
+WORD_PAIR_ID = re.compile(r"^wp-[a-z0-9]+(-[a-z0-9]+)*$")  # wp-{slug} — khóa localStorage (quiz), KHÔNG được đổi
+WordPairKind = Literal["counterpart", "antonym", "transitivity"]  # đối ứng · trái nghĩa · tự / tha động từ
+WordPairGroup = Literal[
+    "pronoun", "family-own", "family-other", "people", "position", "time", "adjective", "action", "noun", "verb-pair"
+]
+# Nhóm hiển thị theo thứ tự trên trang → (loại cặp, nhãn). Thêm nhóm: thêm ở đây, WordPairGroup và zod (web/src/lib/schemas.ts).
+WORD_PAIR_GROUPS: dict[str, tuple[str, str]] = {
+    "pronoun": ("counterpart", "Đại từ"),
+    "family-own": ("counterpart", "Gia đình mình"),
+    "family-other": ("counterpart", "Gia đình người khác"),
+    "people": ("counterpart", "Người"),
+    "position": ("antonym", "Vị trí, phương hướng"),
+    "time": ("antonym", "Thời gian"),
+    "adjective": ("antonym", "Tính từ"),
+    "action": ("antonym", "Động từ"),
+    "noun": ("antonym", "Danh từ khác"),
+    "verb-pair": ("transitivity", "Tự động từ – tha động từ"),
+}
+
+
+class WordForm(_Strict):
+    word: str = Field(min_length=1)
+    kana: str = Field(min_length=1)
+    ruby: str = Field(description="Cú pháp {漢字|かな}; từ viết kana thì giống kana")
+
+
+class WordPairExample(_Strict):
+    ruby: str = Field(description="Câu ngắn, [[…]] bao từ của vế này")
+    vi: str = Field(min_length=1)
+
+
+class WordPairMember(WordForm):
+    """word / kana / ruby: chữ hiện của riêng vế này (động từ: thể ます)."""
+
+    vocab_id: str = Field(description="ID từ vựng chính (mn-LL-NNN | n3-NNN)")
+    also: list[str] = Field(description="ID mục khác cùng từ (bài khác / sách khác) — thẻ đó cũng link về cặp")
+    dict_form: WordForm | None = Field(description="Động từ: thể từ điển; từ loại khác null")
+    gloss_vi: str = Field(min_length=1, description="Nghĩa ngắn trong cặp, vd 'cửa đóng (lại)' / 'đóng cửa'")
+    example: WordPairExample | None = Field(description="Câu が / を của cặp tự / tha; loại khác null (web lấy câu của từ)")
+
+
+class WordPair(_Strict):
+    id: str = Field(description="wp-{slug}")
+    kind: WordPairKind
+    group: WordPairGroup
+    level: Literal["n5", "n4", "n3"] = Field(description="Theo bài lớn hơn trong hai vế; có vế N3 → n3")
+    lesson: int = Field(ge=1, le=50, description="Bài lớn hơn trong hai vế (có vế N3 → bài sách N3)")
+    a: WordPairMember = Field(description="transitivity: tự động từ")
+    b: WordPairMember = Field(description="transitivity: tha động từ")
+    particle_contrast: bool = Field(
+        description="Hai câu đúng mẫu …が[[a]] / …を[[b]] → hỏi được trợ từ; false: động từ di chuyển (橋を渡る) hoặc loại khác")
+    note_vi: str | None
+    source: Literal["ai-draft", "user"]
+    review: ReviewStatus
+
+    @field_validator("id")
+    @classmethod
+    def _wid(cls, v: str) -> str:
+        if not WORD_PAIR_ID.match(v):
+            raise ValueError(f"id không đúng dạng wp-{{slug}}: {v!r}")
+        return v
+
+
+class WordPairGroupDef(_Strict):
+    id: WordPairGroup
+    kind: WordPairKind
+    name_vi: str
+
+
+class WordPairFile(_Strict):
+    schema_version: int = WORD_PAIR_SCHEMA_VERSION
+    groups: list[WordPairGroupDef] = Field(description="Theo thứ tự hiển thị")
+    pairs: list[WordPair] = Field(description="Xếp theo loại, nhóm, cấp, bài")
+
+
 # ---------------------------------------------------------------- game Cửa hàng 数え (plan/cua-hang-dem)
 
 SHOP_SCHEMA_VERSION = 1

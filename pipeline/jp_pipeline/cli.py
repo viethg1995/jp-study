@@ -161,6 +161,7 @@ def cmd_build(_: argparse.Namespace) -> int:
     rc = rc or _build_counters(entries)
     rc = rc or _build_shop(entries)
     rc = rc or _build_connectives(entries + n3_entries)
+    rc = rc or _build_word_pairs(entries + n3_entries)
     return rc or _build_translation()
 
 
@@ -311,6 +312,40 @@ def cmd_build_connectives(_: argparse.Namespace) -> int:
     vocab = [e for d in (paths.OUT_VOCABULARY, paths.OUT_VOCAB_N3) for f in sorted(d.glob("lesson-*.json"))
              for e in VocabLesson.model_validate(_read_json(f)).entries]
     return _build_connectives(vocab)
+
+
+def _build_word_pairs(vocab: list) -> int:  # type: ignore[type-arg]
+    """enrichment/word-pairs/*.txt + từ vựng + data/conjugation.json (thể từ điển) → data/word-pairs.json."""
+    from jp_pipeline.schemas import ConjugationFile, WordPairFile
+    from jp_pipeline.transform.word_pairs import KINDS, build_word_pairs, parse_word_pairs
+
+    conj = ConjugationFile.model_validate(_read_json(paths.OUT_CONJUGATION)).entries
+    try:
+        raws = [r for k in KINDS
+                for r in parse_word_pairs(k, (paths.ENRICH_WORD_PAIRS / f"{k}.txt").read_text(encoding="utf-8"))]
+    except (OSError, ValueError) as ex:
+        print(f"CẶP TỪ FAIL — {ex}")
+        return 1
+    doc, rep = build_word_pairs(raws, vocab, conj)
+    if rep.errors:
+        print(f"CẶP TỪ FAIL — {len(rep.errors)} lỗi (không ghi {paths.OUT_WORD_PAIRS.name}):")
+        for e in rep.errors[:40]:
+            print(f"  - {e}")
+        return 1
+    _write_json(paths.OUT_WORD_PAIRS, doc.model_dump(mode="json"))
+    _write_json(paths.DATA_SCHEMA / "word-pairs.schema.json", WordPairFile.model_json_schema())
+    counts = ", ".join(f"{k} {sum(p.kind == k for p in doc.pairs)}" for k in KINDS)
+    print(f"  cặp từ    : {len(doc.pairs)} cặp ({counts}) | chờ duyệt {sum(p.review != 'user' for p in doc.pairs)}")
+    return 0
+
+
+def cmd_build_word_pairs(_: argparse.Namespace) -> int:
+    """Chỉ dựng data/word-pairs.json từ data/vocabulary/ + data/conjugation.json đã có (không cần từ điển)."""
+    from jp_pipeline.schemas import VocabLesson
+
+    vocab = [e for d in (paths.OUT_VOCABULARY, paths.OUT_VOCAB_N3) for f in sorted(d.glob("lesson-*.json"))
+             for e in VocabLesson.model_validate(_read_json(f)).entries]
+    return _build_word_pairs(vocab)
 
 
 def cmd_build_translation(_: argparse.Namespace) -> int:
@@ -2074,6 +2109,8 @@ def main() -> int:
         func=cmd_build_translation)
     sub.add_parser("build-connectives", help="Chỉ dựng data/connectives.json (từ nối)").set_defaults(
         func=cmd_build_connectives)
+    sub.add_parser("build-word-pairs", help="Chỉ dựng data/word-pairs.json (cặp từ)").set_defaults(
+        func=cmd_build_word_pairs)
     sub.add_parser("check-connectives", help="Kiểm câu ví dụ từ nối: furigana, kanji viết kana, phạm vi cấp").set_defaults(
         func=cmd_check_connectives)
     cp = sub.add_parser("check-passages", help="Kiểm đoạn văn luyện dịch: furigana, từ viết kana, từ vượt cấp")
