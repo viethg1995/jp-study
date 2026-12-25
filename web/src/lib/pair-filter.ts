@@ -1,4 +1,4 @@
-// Bộ lọc trang /vocabulary/cap-tu/ ↔ query (?loai=tu-tha&cap=n4&che=phai&duoi=aru-eru&nho=chua) và link sang quiz cùng loại, cùng cấp.
+// Bộ lọc trang /vocabulary/cap-tu/ ↔ query (?loai=tu-tha&cap=n4&che=phai&duoi=aru-eru&nho=chua&xem=the) và link sang quiz cùng loại, cùng cấp.
 // Mặc định không ghi lên URL. Hàm thuần, chạy trên trình duyệt → chỉ import type từ các module nặng.
 import { type ParamDef, readFilter, writeFilter } from "./quiz/params";
 import type { WordPairKindSlug } from "./quiz/word-pairs";
@@ -14,8 +14,10 @@ export interface PairFilter {
   ending: WordPairEnding | "all";
   /** todo = chỉ hiện cặp chưa đánh dấu "Đã nhớ". */
   learned: "all" | "todo";
+  /** single = Từng thẻ: mỗi lần một cặp, không lật. */
+  view: "list" | "single";
 }
-export const PAIR_FILTER_DEFAULT: PairFilter = { kind: "counterpart", level: "all", mask: "none", ending: "all", learned: "all" };
+export const PAIR_FILTER_DEFAULT: PairFilter = { kind: "counterpart", level: "all", mask: "none", ending: "all", learned: "all", view: "list" };
 
 const PARAMS: readonly ParamDef[] = [
   { param: "loai", tag: "kind", type: "enum", options: { "di-cap": "counterpart", "trai-nghia": "antonym", "tu-tha": "transitivity" } },
@@ -23,13 +25,14 @@ const PARAMS: readonly ParamDef[] = [
   { param: "che", tag: "mask", type: "enum", options: { phai: "b", nhat: "ja", nghia: "vi" } },
   { param: "duoi", tag: "ending", type: "enum", options: { su: "su", "aru-eru": "aru-eru", "u-eru": "u-eru", "eru-u": "eru-u", khac: "other" } },
   { param: "nho", tag: "learned", type: "enum", options: { chua: "todo" } },
+  { param: "xem", tag: "view", type: "enum", options: { the: "single" } },
 ];
 
 /** Tham số thiếu / lạ → mặc định. */
 export function readPairFilter(search: string): PairFilter {
   const f = readFilter(search, PARAMS);
   const pick = (tag: string): object => (Array.isArray(f[tag]) ? { [tag]: f[tag][0] } : {});
-  const out: PairFilter = { ...PAIR_FILTER_DEFAULT, ...pick("kind"), ...pick("level"), ...pick("mask"), ...pick("ending"), ...pick("learned") };
+  const out: PairFilter = { ...PAIR_FILTER_DEFAULT, ...pick("kind"), ...pick("level"), ...pick("mask"), ...pick("ending"), ...pick("learned"), ...pick("view") };
   return out.kind === "transitivity" ? out : { ...out, ending: "all" };
 }
 

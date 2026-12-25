@@ -65,3 +65,9 @@ Phần chung: [README.md](README.md). Phụ thuộc: [Q2](q02-soan-duyet-cap.md)
 
 - Loại cặp là hàng tab gạch chân trên cùng, tách khỏi Cấp / Chưa nhớ / Che (áp cho tab đang mở). Vẫn là radio trong `.wp-bar` nên lọc bằng CSS như cũ; phím mũi tên đổi tab.
 - Số trên tab là số cặp sẽ hiện khi chuyển sang tab đó, theo cấp, kiểu đuôi và "Chưa nhớ". Màn dưới 360px hoặc chữ Trung / Đại dưới 64rem thì ẩn số để ba tab nằm một dòng.
+
+## Từng thẻ (2026-12-25)
+
+- "Xem: Danh sách / Từng thẻ" (`?xem=the#wp-…`): mỗi lần một cặp, chữ to, hai vế luôn cạnh nhau, **không lật** (user yêu cầu). Dùng lại `PairCard`, phóng to bằng CSS `.wp-list[data-view="single"]`; không dùng `ui/card-deck.ts` vì script đó gắn với thẻ lật và "Đã thuộc" tạm.
+- Trước / Sau quay vòng, phím ← →, vuốt ngang, thứ tự Tuần tự / Ngẫu nhiên, nút Đã nhớ. Chỉ gồm các cặp hợp tab, cấp, kiểu đuôi, "Chưa nhớ". Mục lục nhóm mở cặp đầu của nhóm.
+- Che dùng như ở Danh sách: chạm để mở tại chỗ, sang cặp khác thì che lại. Phần giải thích tự / tha nằm dưới thẻ.

@@ -1,6 +1,7 @@
 ---
 // Cặp từ (plan/cap-tu Q3): đi cặp · trái nghĩa · tự / tha động từ. Lọc loại / cấp và che để tự nhớ bằng CSS :has().
-// Script lo: số cặp + ẩn nhóm trống + nhóm đang xem trên mục lục, cặp đã nhớ (lib/pair-learned.ts), bộ lọc ↔ URL (lib/pair-filter.ts) và link sang quiz, mở đúng bộ lọc khi vào bằng #wp-…, che lại các cặp đã mở.
+// Hai cách xem: Danh sách, hoặc Từng thẻ (mỗi lần một cặp, chữ to, hai vế luôn cạnh nhau, không lật).
+// Script lo: Từng thẻ, số cặp + ẩn nhóm trống + nhóm đang xem trên mục lục, cặp đã nhớ (lib/pair-learned.ts), bộ lọc ↔ URL (lib/pair-filter.ts) và link sang quiz, mở đúng bộ lọc khi vào bằng #wp-…, che lại các cặp đã mở.
 import { getCollection } from "astro:content";
 import rawPairs from "../../../../../data/word-pairs.json";
 import Segmented from "../../../components/ui/Segmented.astro";
@@ -50,7 +51,13 @@ const link = "text-primary hover:underline";
   <div class="wp mx-auto max-w-4xl">
     <h1 class="text-2xl font-bold">Cặp từ</h1>
     <p class="mt-1 text-ink-muted">Học hai từ đi với nhau để nhớ lâu hơn. Muốn tự kiểm tra thì chọn phần cần che, chạm vào cặp để mở, chạm lại để che.</p>
-    <a href={`${baseUrl}vocabulary/cap-tu/quiz/?${pairQuizQuery(PAIR_FILTER_DEFAULT)}`} class="mt-3 inline-block rounded-md border border-primary px-3 py-1 text-sm font-semibold text-primary hover:bg-primary-soft" data-pair-quiz>Luyện tập cặp từ →</a>
+    <div class="wp-views mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
+      <a href={`${baseUrl}vocabulary/cap-tu/quiz/?${pairQuizQuery(PAIR_FILTER_DEFAULT)}`} class="inline-block rounded-md border border-primary px-3 py-1 font-semibold text-primary hover:bg-primary-soft" data-pair-quiz>Luyện tập cặp từ →</a>
+      <Segmented name="wp-view" label="Xem" checked="wp-v-list" options={[{ id: "wp-v-list", label: "Danh sách" }, { id: "wp-v-single", label: "Từng thẻ" }]} />
+      <div data-wp-order hidden>
+        <Segmented name="wp-order" label="Thứ tự" checked="wp-o-seq" options={[{ id: "wp-o-seq", label: "Tuần tự" }, { id: "wp-o-random", label: "Ngẫu nhiên" }]} />
+      </div>
+    </div>
 
     <!-- Dính dưới header (h-14). Điện thoại: tab Loại và dòng Cấp trượt khuất, chỉ dòng Che và mục lục nhóm ở lại -->
     <div class="wp-bar z-20 mt-3 flex flex-wrap gap-x-5 gap-y-2 max-md:gap-x-2 border-b border-line bg-canvas/95 py-2 text-sm backdrop-blur max-md:-mx-4 max-md:px-4">
@@ -137,6 +144,15 @@ const link = "text-primary hover:underline";
         ))
       }
 
+      <nav class="wp-nav mt-4 items-center justify-between gap-2" aria-label="Chuyển cặp từ" hidden>
+        <button type="button" class="wp-step border-line text-primary hover:bg-primary-soft" data-wp-step="-1">← Trước</button>
+        <div class="flex min-w-0 flex-col items-center gap-1">
+          <button type="button" class="wp-learned rounded-full border border-line px-3 py-1 text-xs font-medium whitespace-nowrap text-ink-muted hover:border-primary hover:text-primary" aria-pressed="false" data-wp-deck-learned>Đã nhớ</button>
+          <span class="wp-pos whitespace-nowrap text-xs text-ink-faint tabular-nums" aria-live="polite"></span>
+        </div>
+        <button type="button" class="wp-step border-primary bg-primary text-on-primary hover:bg-primary-strong" data-wp-step="1">Sau →</button>
+      </nav>
+
       <p class="wp-empty mt-8 text-ink-muted" hidden>
         <span data-wp-empty-text></span>
         <button type="button" class="ml-1 text-primary underline" data-wp-reset>Hiện mọi cặp</button>
@@ -179,6 +195,93 @@ const link = "text-primary hover:underline";
   .wp-say {
     margin-block: -0.5rem;
     vertical-align: middle;
+  }
+  /* Từng thẻ: chỉ hiện nhóm + cặp đang xem; phần giải thích tự / tha xuống dưới thẻ */
+  .wp-nav:not([hidden]) {
+    display: flex;
+  }
+  .wp-step {
+    display: inline-flex;
+    min-width: 6rem;
+    min-height: 2.5rem;
+    align-items: center;
+    justify-content: center;
+    border-width: 1px;
+    border-radius: 0.375rem;
+    padding-inline: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+  /* Điện thoại + chữ Trung / Đại: "Đã nhớ · 3 / 87" lên hàng riêng, Trước / Sau chia đôi hàng dưới (như .card-nav) */
+  @media (max-width: 39.99rem) {
+    html[data-fs] .wp-nav {
+      flex-wrap: wrap;
+    }
+    html[data-fs] .wp-nav > div {
+      order: -1;
+      flex: 1 0 100%;
+      flex-direction: row;
+      justify-content: center;
+      gap: 0.75rem;
+    }
+    html[data-fs] .wp-step {
+      flex: 1 1 0;
+    }
+  }
+  .wp-list[data-view="single"] {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 48rem;
+    margin-inline: auto;
+  }
+  .wp-list[data-view="single"] .wp-intro {
+    order: 1;
+    margin-top: 2rem;
+  }
+  .wp-list[data-view="single"] :is(.wp-group, .wp-card):not(.is-current),
+  .wp-list[data-view="single"] .wp-group .wp-n,
+  .wp-list[data-view="single"] .wp-card .wp-learned {
+    display: none;
+  }
+  .wp-list[data-view="single"] .wp-group {
+    margin-top: 1rem;
+  }
+  .wp-list[data-view="single"] .wp-group h2 {
+    text-align: center;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-ink-muted);
+  }
+  .wp-list[data-view="single"] .wp-group > div {
+    margin-top: 0.5rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Cao tối thiểu như nhau → nút Trước / Sau gần như đứng yên khi chuyển cặp */
+  .wp-list[data-view="single"] .wp-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 20rem;
+    touch-action: pan-y;
+  }
+  .wp-list[data-view="single"] .wp-sides {
+    flex: 1;
+  }
+  .wp-list[data-view="single"] .wp-body {
+    justify-content: center;
+    text-align: center;
+  }
+  .wp-list[data-view="single"] .wp-body :is(p, div).flex {
+    justify-content: center;
+  }
+  .wp-list[data-view="single"] .wp-ja > p:first-child {
+    font-size: clamp(1.375rem, 6cqi, 2.5rem);
+  }
+  .wp-list[data-view="single"] .wp-ja > p.text-sm {
+    font-size: clamp(0.875rem, 3cqi, 1.25rem);
+  }
+  .wp-list[data-view="single"] :is(.sentence, .wp-gloss) {
+    font-size: clamp(1rem, 2.75cqi, 1.25rem);
   }
   /* Trợ từ trong câu tự / tha: nền đặc để tách khỏi động từ (chữ xanh) */
   .wp-card .particle {
@@ -313,7 +416,9 @@ const link = "text-primary hover:underline";
 
 <script>
   import { type PairFilter, pairQuizQuery, readPairFilter, writePairFilter } from "../../../lib/pair-filter";
+  import { nextAfterRemoval } from "../../../lib/known";
   import { getLearned, setLearned } from "../../../lib/pair-learned";
+  import { shuffle } from "../../../lib/quiz/random";
 
   const root = document.querySelector<HTMLElement>(".wp")!;
 
@@ -336,7 +441,7 @@ const link = "text-primary hover:underline";
   const radio = (id: string): HTMLInputElement => root.querySelector<HTMLInputElement>(`#${id}`)!;
   const value = (name: string): string => root.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)!.id.slice("wp-k-".length);
   const todo = radio("wp-todo");
-  const current = (): PairFilter => ({ kind: value("wp-kind"), level: value("wp-level"), mask: value("wp-mask"), ending: value("wp-ending"), learned: todo.checked ? "todo" : "all" }) as PairFilter;
+  const current = (): PairFilter => ({ kind: value("wp-kind"), level: value("wp-level"), mask: value("wp-mask"), ending: value("wp-ending"), learned: todo.checked ? "todo" : "all", view: value("wp-view") }) as PairFilter;
   const quizLink = root.querySelector<HTMLAnchorElement>("[data-pair-quiz]")!;
   const syncQuiz = (): void => {
     quizLink.search = pairQuizQuery(current());
@@ -370,16 +475,99 @@ const link = "text-primary hover:underline";
     }
     empty.hidden = total > 0;
     empty.querySelector("[data-wp-empty-text]")!.textContent = f.learned === "todo" ? "Bạn đã nhớ hết các cặp ở đây." : "Không có cặp nào thuộc kiểu đuôi này ở cấp đang chọn.";
+    syncDeck(cards.filter((c) => scope.has(c) && !(f.learned === "todo" && "learned" in c.dataset)));
     markCurrent();
   };
 
-  // Tô nhóm đang xem trên mục lục: nhóm cuối cùng có đầu nằm trên mép dưới thanh lọc.
+  // Từng thẻ: `order` = ID các cặp hợp bộ lọc theo thứ tự đang chọn, `cur` = cặp đang xem (class .is-current).
+  const single = radio("wp-v-single");
+  const random = radio("wp-o-random");
+  const nav = root.querySelector<HTMLElement>(".wp-nav")!;
+  const deckLearned = nav.querySelector<HTMLElement>("[data-wp-deck-learned]")!;
+  let order: string[] = [];
+  let orderKey = "";
+  let cur: string | null = null;
+  const cardOf = (id: string): HTMLElement => document.getElementById(id)!;
+  const paintDeck = (): void => {
+    for (const el of list.querySelectorAll(".is-current")) el.classList.remove("is-current");
+    if (cur === null) return;
+    const card = cardOf(cur);
+    card.classList.add("is-current");
+    card.closest(".wp-group")!.classList.add("is-current");
+    nav.querySelector(".wp-pos")!.textContent = `${order.indexOf(cur) + 1} / ${order.length}`;
+    deckLearned.setAttribute("aria-pressed", String("learned" in card.dataset));
+  };
+  const syncDeck = (shown: HTMLElement[]): void => {
+    const on = single.checked;
+    list.dataset.view = on ? "single" : "list";
+    root.querySelector<HTMLElement>("[data-wp-order]")!.hidden = !on;
+    nav.hidden = !on || shown.length === 0;
+    if (!on) return;
+    const ids = shown.map((c) => c.id);
+    const f = current();
+    const key = [f.kind, f.level, f.ending, random.checked].join();
+    const before = order;
+    // Đổi bộ lọc / thứ tự → xếp lại; chỉ thêm bớt cặp đã nhớ → giữ thứ tự đang học
+    if (key !== orderKey) order = random.checked ? shuffle(ids, Math.random) : ids;
+    else if (random.checked) order = [...before.filter((id) => ids.includes(id)), ...ids.filter((id) => !before.includes(id))];
+    else order = ids;
+    orderKey = key;
+    if (cur === null || !order.includes(cur)) cur = cur === null ? (order[0] ?? null) : nextAfterRemoval(before, order, cur);
+    paintDeck();
+  };
+  const go = (id: string, dir = 0): void => {
+    if (id === cur) return;
+    const hadFocus = cur !== null && cardOf(cur).contains(document.activeElement);
+    coverAll();
+    cur = id;
+    paintDeck();
+    markCurrent();
+    writeUrl();
+    const card = cardOf(id);
+    // Focus đang ở trong thẻ vừa ẩn → chuyển sang thẻ mới, để Space vẫn mở được phần bị che
+    if (hadFocus) card.querySelector<HTMLElement>(radio("wp-m-none").checked ? ".speak-btn" : ".wp-reveal")?.focus({ preventScroll: true });
+    // 12px: nằm trong lề trang (16px) nên không làm trang tràn ngang
+    if (dir && !matchMedia("(prefers-reduced-motion: reduce)").matches) card.animate([{ transform: `translateX(${dir * 12}px)`, opacity: 0.3 }, { transform: "none", opacity: 1 }], { duration: 160, easing: "ease-out" });
+  };
+  const step = (d: number): void => {
+    if (cur !== null && order.length > 1) go(order[(order.indexOf(cur) + d + order.length) % order.length]!, d);
+  };
+  for (const b of nav.querySelectorAll<HTMLElement>("[data-wp-step]")) b.addEventListener("click", () => step(Number(b.dataset.wpStep)));
+  deckLearned.addEventListener("click", () => {
+    if (cur !== null) learn(cardOf(cur), deckLearned.getAttribute("aria-pressed") !== "true");
+  });
+  addEventListener("keydown", (e) => {
+    if (!single.checked || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey || (e.key !== "ArrowLeft" && e.key !== "ArrowRight")) return;
+    // Mũi tên trên nhóm nút lọc là để đổi lựa chọn
+    if ((e.target as HTMLElement).closest?.('input:not([type="checkbox"]), textarea, select, dialog, [role="radiogroup"]')) return;
+    e.preventDefault();
+    step(e.key === "ArrowRight" ? 1 : -1);
+  });
+  // Vuốt ngang trên thẻ: trái → cặp sau, phải → cặp trước. Kéo dọc để trình duyệt cuộn (touch-action: pan-y).
+  let touch: { x: number; y: number } | null = null;
+  list.addEventListener("touchstart", (e) => {
+    const p = e.touches[0]!;
+    touch = single.checked && e.touches.length === 1 && (e.target as HTMLElement).closest(".wp-card") ? { x: p.clientX, y: p.clientY } : null;
+  }, { passive: true });
+  list.addEventListener("touchend", (e) => {
+    const p = e.changedTouches[0]!;
+    if (!touch) return;
+    const dx = p.clientX - touch.x;
+    const dy = p.clientY - touch.y;
+    touch = null;
+    if (Math.abs(dx) >= 50 && Math.abs(dx) > Math.abs(dy) * 1.5) step(dx < 0 ? 1 : -1);
+  }, { passive: true });
+  list.addEventListener("touchcancel", () => {
+    touch = null;
+  });
+
+  // Tô nhóm đang xem trên mục lục: nhóm cuối cùng có đầu nằm trên mép dưới thanh lọc (Từng thẻ: nhóm của cặp đang xem).
   const index = root.querySelector<HTMLElement>(".wp-index")!;
   let active: HTMLElement | null = null;
   const markCurrent = (): void => {
     const line = parseFloat(getComputedStyle(list).scrollMarginTop) + 24;
     const open = groups.filter((g) => !g.el.hidden);
-    const now = open.filter((g) => g.el.querySelector("h2")!.getBoundingClientRect().top <= line).at(-1)?.chip ?? null;
+    const now = (single.checked ? open.find((g) => g.cards.some((c) => c.id === cur)) : open.filter((g) => g.el.querySelector("h2")!.getBoundingClientRect().top <= line).at(-1))?.chip ?? null;
     if (now === active) return;
     active?.removeAttribute("aria-current");
     now?.setAttribute("aria-current", "true");
@@ -387,6 +575,15 @@ const link = "text-primary hover:underline";
     // Chỉ cuộn ngang trong mục lục, không dùng scrollIntoView (kéo theo cả trang)
     if (now) index.scrollTo({ left: now.offsetLeft - index.offsetLeft - 16 });
   };
+  // Từng thẻ: bấm mục lục → cặp đầu tiên của nhóm theo thứ tự đang chọn
+  index.addEventListener("click", (e) => {
+    const chip = (e.target as HTMLElement).closest(".wp-chip");
+    if (!single.checked || !chip) return;
+    e.preventDefault();
+    const ids = new Set(groups.find((g) => g.chip === chip)!.cards.map((c) => c.id));
+    const first = order.find((id) => ids.has(id));
+    if (first) go(first);
+  });
   let queued = false;
   addEventListener("scroll", () => {
     if (queued) return;
@@ -407,6 +604,17 @@ const link = "text-primary hover:underline";
       }
     }
   };
+  const learn = (card: HTMLElement, on: boolean): void => {
+    setLearned(card.id, on);
+    card.toggleAttribute("data-learned", on);
+    card.querySelector("[data-wp-learned]")!.setAttribute("aria-pressed", String(on));
+    const was = cur;
+    refresh();
+    if (single.checked && cur !== was) {
+      coverAll();
+      writeUrl();
+    }
+  };
   list.addEventListener("click", (e) => {
     const btn = (e.target as HTMLElement).closest<HTMLElement>("[data-wp-learned]");
     const card = btn?.closest<HTMLElement>(".wp-card");
@@ -415,10 +623,7 @@ const link = "text-primary hover:underline";
     // Đang lọc "Chưa nhớ" thì thẻ sắp ẩn → chuyển focus sang cặp kế tiếp để người dùng bàn phím không bị mất chỗ
     const visible = [...list.querySelectorAll<HTMLElement>(".wp-card")].filter((c) => c.offsetParent);
     const next = visible[visible.indexOf(card) + 1] ?? visible[visible.indexOf(card) - 1];
-    setLearned(card.id, on);
-    card.toggleAttribute("data-learned", on);
-    btn.setAttribute("aria-pressed", String(on));
-    refresh();
+    learn(card, on);
     if (on && todo.checked) next?.querySelector<HTMLElement>("[data-wp-learned]")?.focus({ preventScroll: true });
   });
   addEventListener("storage", () => {
@@ -426,12 +631,15 @@ const link = "text-primary hover:underline";
     refresh();
   });
 
-  const syncUrl = (): void => {
+  // Danh sách: bỏ #wp-… (giữ lại thì tải lại trang sẽ nhảy về loại của cặp đó). Từng thẻ: ghi cặp đang xem để tải lại vẫn ở đó.
+  const writeUrl = (): void => {
     const qs = writePairFilter(current());
-    // Bỏ #wp-… : giữ lại thì tải lại trang sẽ nhảy về loại của cặp đó
-    history.replaceState(null, "", location.pathname + (qs && `?${qs}`));
+    history.replaceState(null, "", location.pathname + (qs && `?${qs}`) + (single.checked && cur !== null ? `#${cur}` : ""));
+  };
+  const syncUrl = (): void => {
     syncQuiz();
     refresh();
+    writeUrl();
   };
   root.querySelector("[data-wp-reset]")!.addEventListener("click", () => {
     todo.checked = false;
@@ -439,10 +647,17 @@ const link = "text-primary hover:underline";
     syncUrl();
   });
   root.addEventListener("change", (e) => {
+    const { name } = e.target as HTMLInputElement;
     if ((e.target as HTMLElement).matches(".wp-reveal")) return;
+    if (["wp-kind", "wp-level", "wp-ending", "wp-view", "wp-order"].includes(name)) {
+      cur = null; // bắt đầu từ cặp đầu của danh sách mới
+      coverAll();
+    }
     syncUrl();
+    // Sang Từng thẻ mà thẻ chưa lọt màn hình → cuộn tới
+    if (name === "wp-view" && single.checked && nav.getBoundingClientRect().bottom > innerHeight) list.scrollIntoView();
     // Đổi loại / cấp giữa danh sách → về đầu danh sách mới; đổi kiểu che thì đứng yên
-    if (["wp-kind", "wp-level"].includes((e.target as HTMLInputElement).name) && list.getBoundingClientRect().top < 0) list.scrollIntoView();
+    if (["wp-kind", "wp-level"].includes(name) && list.getBoundingClientRect().top < 0) list.scrollIntoView();
   });
   const start = readPairFilter(location.search);
   radio(`wp-k-${start.kind}`).checked = true;
@@ -450,6 +665,7 @@ const link = "text-primary hover:underline";
   radio(`wp-m-${start.mask}`).checked = true;
   radio(`wp-e-${start.ending}`).checked = true;
   todo.checked = start.learned === "todo";
+  radio(`wp-v-${start.view}`).checked = true;
   root.querySelector<HTMLDetailsElement>(".wp-endings")!.open = start.ending !== "all";
   // Quay lại bằng Back: trình duyệt có thể tự khôi phục nút sau khi script chạy
   addEventListener("pageshow", () => {
@@ -465,8 +681,9 @@ const link = "text-primary hover:underline";
     root.querySelector<HTMLInputElement>(`#wp-k-${card.dataset.kind}`)!.checked = true;
     const level = root.querySelector<HTMLInputElement>('input[name="wp-level"]:checked');
     if (level?.id !== "wp-l-all" && level?.id !== `wp-l-${card.dataset.level}`) root.querySelector<HTMLInputElement>("#wp-l-all")!.checked = true;
-    radio("wp-e-all").checked = true;
+    if (card.dataset.ending !== value("wp-ending")) radio("wp-e-all").checked = true;
     if ("learned" in card.dataset) todo.checked = false;
+    cur = card.id;
     syncQuiz();
     refresh();
     card.scrollIntoView();
