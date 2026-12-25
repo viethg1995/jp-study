@@ -41,7 +41,7 @@ const chip =
 const kindLabels = Object.fromEntries(slugs.map((s) => [KANJI_KINDS[s], KANJI_KIND_LABEL[s]]));
 ---
 
-<Base title="Luyện tập Kanji" description="Luyện Kanji N5–N3: âm Hán-Việt, nghĩa, nhận mặt chữ, cách đọc trong từ — chọn theo bài giáo trình Kanji hoặc bài từ vựng.">
+<Base title="Luyện tập Kanji N5, N4, N3: âm Hán-Việt, cách đọc, nghĩa" breadcrumb={[{ name: "Kanji", path: "/kanji/" }, { name: "Luyện tập", path: "/kanji/quiz/" }]} description="Luyện Kanji N5–N3: âm Hán-Việt, nghĩa, nhận mặt chữ, cách đọc trong từ — chọn theo bài giáo trình Kanji hoặc bài từ vựng.">
   <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
     <a href={`${base}/kanji/`} class={navLink}>Kanji</a>
     <a href={`${base}/kanji/bo-thu/quiz/`} class={navLink}>Luyện bộ thủ</a>

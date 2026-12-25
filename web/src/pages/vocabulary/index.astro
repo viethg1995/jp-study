@@ -21,10 +21,10 @@ const cards: { level: Level; title: string; subtitle: string; lessons: number; w
 const total = cards.reduce((n, c) => n + c.words, 0);
 ---
 
-<Base title="Từ vựng" description="Từ vựng tiếng Nhật theo bài みんなの日本語 (50 bài N5–N4) và N3: nghĩa tiếng Việt, âm Hán-Việt, furigana, câu ví dụ, chế độ thẻ ghi nhớ.">
+<Base title="Từ vựng tiếng Nhật N5, N4, N3 theo bài Minna no Nihongo" breadcrumb={[{ name: "Từ vựng", path: "/vocabulary/" }]} description="Từ vựng tiếng Nhật theo Minna no Nihongo (50 bài N5–N4) và N3: nghĩa tiếng Việt, âm Hán-Việt, furigana, câu ví dụ, chế độ thẻ ghi nhớ.">
   <LevelTabs label="Cấp độ" tabs={levelTabs(base, "vocabulary", null)} />
 
-  <h1 class="text-2xl font-bold">Từ vựng</h1>
+  <h1 class="text-2xl font-bold">Từ vựng tiếng Nhật N5–N3</h1>
   <p class="mt-1 text-sm text-ink-muted">N5 – N3 · {total} từ</p>
 
   <ul class="mt-6 grid gap-3 sm:grid-cols-3">

@@ -3,6 +3,7 @@
 import Base from "../../layouts/Base.astro";
 import LevelTabs from "../ui/LevelTabs.astro";
 import { LEVEL_LABEL, levelTabs, type Level } from "../../lib/levels";
+import { MINNA } from "../../lib/seo";
 
 interface Props {
   level: Level;
@@ -13,12 +14,14 @@ interface Props {
 const { level, subtitle, route, lessons } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const total = lessons.reduce((n, l) => n + l.count, 0);
+const heading = `Từ vựng ${LEVEL_LABEL[level]}${level === "n3" ? "" : ` ${MINNA}`}`;
+const range = `Bài ${lessons[0]?.lesson}–${lessons.at(-1)?.lesson}`;
 ---
 
-<Base title={`Từ vựng ${LEVEL_LABEL[level]}`} description={`Từ vựng tiếng Nhật ${LEVEL_LABEL[level]} (${subtitle}): ${lessons.length} bài, ${total} từ có nghĩa tiếng Việt, âm Hán-Việt, furigana và câu ví dụ.`}>
+<Base title={`${heading}: ${total} từ, ${range}`} breadcrumb={[{ name: "Từ vựng", path: "/vocabulary/" }, { name: `Từ vựng ${LEVEL_LABEL[level]}`, path: `/vocabulary/${level}/` }]} description={`Từ vựng tiếng Nhật ${LEVEL_LABEL[level]}${level === "n3" ? "" : ` theo ${MINNA}`} (${subtitle}): ${lessons.length} bài, ${total} từ có nghĩa tiếng Việt, âm Hán-Việt, furigana và câu ví dụ.`}>
   <LevelTabs label="Cấp độ" tabs={levelTabs(base, "vocabulary", level)} />
 
-  <h1 class="text-2xl font-bold">Từ vựng {LEVEL_LABEL[level]}</h1>
+  <h1 class="text-2xl font-bold">{heading}</h1>
   <p class="mt-1 text-sm text-ink-muted">{subtitle} · {lessons.length} bài · {total} từ</p>
 
   <ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">

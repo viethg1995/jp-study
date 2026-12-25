@@ -49,7 +49,7 @@ const smallBtn = "rounded px-1.5 text-xs text-primary hover:bg-primary-soft";
 const kindLabels = Object.fromEntries(kindSlugs.map((s) => [CONJ_KINDS[s], CONJ_KIND_LABEL[s]]));
 ---
 
-<Base title="Luyện tập chia thể" description="Luyện chia động từ, tính từ い/な: chia sang thể て, ない, た, khả năng, bị động…, nhận ra thể, phân nhóm động từ — theo bài Minna đã học hoặc N3.">
+<Base title="Luyện tập chia thể động từ, tính từ tiếng Nhật" breadcrumb={[{ name: "Chia thể", path: "/chia-the/" }, { name: "Luyện tập", path: "/chia-the/quiz/" }]} description="Luyện chia động từ, tính từ い/な: chia sang thể て, ない, た, khả năng, bị động…, nhận ra thể, phân nhóm động từ — theo bài Minna đã học hoặc N3.">
   <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
     <a href={`${base}/chia-the/`} class={navLink}>Chia thể</a>
     <a href={`${base}/chia-the/duong-ray/`} class={navLink} data-rail-entry>🚂 Game</a>

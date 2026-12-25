@@ -22,10 +22,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const card = "flex h-full flex-col gap-1 rounded-lg border border-line bg-surface p-4 transition hover:border-primary";
 ---
 
-<Base title="Kanji" description="Kanji N5, N4, N3 cho người Việt: âm Hán-Việt, nghĩa, âm On/Kun, số nét, bộ thủ, thứ tự nét viết và từ vựng ví dụ theo giáo trình.">
+<Base title="Kanji N5, N4, N3: âm Hán-Việt, cách đọc, thứ tự nét" breadcrumb={[{ name: "Kanji", path: "/kanji/" }]} description="Kanji N5, N4, N3 cho người Việt: âm Hán-Việt, nghĩa, âm On/Kun, số nét, bộ thủ, thứ tự nét viết và từ vựng ví dụ theo giáo trình.">
   <LevelTabs label="Cấp độ" tabs={[...levelTabs(base, "kanji", null), { label: "Bộ thủ", href: `${base}/kanji/bo-thu/`, active: false }]} />
 
-  <h1 class="text-2xl font-bold">Kanji</h1>
+  <h1 class="text-2xl font-bold">Kanji N5, N4, N3</h1>
   <p class="mt-1 text-sm text-ink-muted">{all.length} chữ Hán · N5 – N3</p>
 
   <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">

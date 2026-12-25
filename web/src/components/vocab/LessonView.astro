@@ -4,7 +4,7 @@
 import type { VocabEntry } from "../../content.config";
 import Base from "../../layouts/Base.astro";
 import { audioCredit } from "../../lib/audio-index";
-import { clip } from "../../lib/seo";
+import { MINNA, clip } from "../../lib/seo";
 import { partNumbers } from "../../lib/vocab-parts";
 import Segmented from "../ui/Segmented.astro";
 import type { NavLink } from "../ui/CardNav.astro";
@@ -61,16 +61,25 @@ const toggles: { id: string; label: string; on?: boolean }[] = [
   { id: "toggle-autoplay", label: "Tự đọc khi sang thẻ (Từng thẻ)" }, // lưu jp:audio:auto (lib/audio-auto.ts)
 ];
 const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
-const book = route === "vocabulary" ? "みんなの日本語" : "N3";
+const isMinna = route === "vocabulary";
+// Tiêu đề SEO: người Việt tìm bằng tên Latin "Minna no Nihongo bài 1", không gõ みんなの日本語
+const heading = isMinna ? `Từ vựng ${MINNA} Bài ${n}` : `Từ vựng N3 Bài ${n}`;
+const levelLabel = quizLevel.toUpperCase();
+const pageTitle = isMinna ? `${heading} (${levelLabel}): ${entries.length} từ` : `${heading}: ${entries.length} từ có ví dụ`;
+const breadcrumb = [
+  { name: "Từ vựng", path: "/vocabulary/" },
+  { name: `Từ vựng ${levelLabel}`, path: `/vocabulary/${quizLevel}/` },
+  { name: `Bài ${n}`, path: `/${route}/${n}/` },
+];
 const description = clip(
-  `Từ vựng ${book} ${label.replace(/^N3 · /, "")} ${n}: ${entries.length} từ có nghĩa tiếng Việt, furigana, câu ví dụ — ${entries
+  `${heading}: ${entries.length} từ có nghĩa tiếng Việt, furigana, câu ví dụ — ${entries
     .slice(0, 8)
     .map((e) => `${e.kanji ?? e.kana} (${e.meaning_vi})`)
     .join(", ")}.`,
 );
 ---
 
-<Base title={`Từ vựng ${label} ${n}`} description={description}>
+<Base title={pageTitle} description={description} breadcrumb={breadcrumb}>
   <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
     {n > 1 && <a href={lessonHref(n - 1)} class={navLink}>← Bài {n - 1}</a>}
     <a href={listHref} class={navLink} title="Danh sách bài cùng cấp">{label} {n}</a>
@@ -79,7 +88,7 @@ const description = clip(
 
   <div class="flex flex-wrap items-baseline justify-between gap-2">
     <h1 class="text-2xl font-bold">
-      {label} {n} <span class="text-base font-normal text-ink-faint">· {entries.length} từ</span>
+      {heading} <span class="text-base font-normal text-ink-faint">· {entries.length} từ</span>
     </h1>
     <a href={quizHref} class="rounded-md border border-primary px-3 py-1 text-sm font-semibold text-primary hover:bg-primary-soft" data-lesson-quiz data-part-quiz>
       Luyện tập bài này →

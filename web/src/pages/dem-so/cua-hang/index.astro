@@ -15,7 +15,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
 ---
 
-<Base title="Cửa hàng 数え — game đếm đồ vật" description="Game luyện trợ số từ tiếng Nhật: bán hàng theo đơn của khách, kiểm kho, chọn trợ số từ, thu ngân — có cảnh 3D, biến âm いっぽん・さんぼん・ろっぴき.">
+<Base title="Cửa hàng 数え — game đếm đồ vật" breadcrumb={[{ name: "Đếm số", path: "/dem-so/" }, { name: "Cửa hàng 数え", path: "/dem-so/cua-hang/" }]} description="Game luyện trợ số từ tiếng Nhật: bán hàng theo đơn của khách, kiểm kho, chọn trợ số từ, thu ngân — có cảnh 3D, biến âm いっぽん・さんぼん・ろっぴき.">
   <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
     <a href={`${base}/dem-so/`} class={navLink}>Đếm số</a>
     <a href={`${base}/dem-so/quiz/`} class={navLink}>Luyện tập</a>

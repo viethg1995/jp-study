@@ -31,15 +31,18 @@ const data = items.map((it) => ({
   m: it.meaning ?? "",
 }));
 const navLink = "rounded px-2 py-1 whitespace-nowrap text-primary hover:bg-primary-soft";
+// "Từ vựng N5 · Bài 1" đứng một mình dễ nhầm với trang từ vựng → nói rõ đây là Kanji
+const seoTitle = p.view === "gt" ? p.title : `Kanji theo từ vựng ${p.level.toUpperCase()} · Bài ${p.lesson}`;
+const breadcrumb = [{ name: "Kanji", path: "/kanji/" }, { name: `Kanji ${p.level.toUpperCase()}`, path: `/kanji/${p.level}/` }, { name: p.title, path: `/${kanjiDeckHref(p.level, p.slug)}` }, { name: "Luyện viết", path: `/${kanjiWritingHref(p.level, p.slug)}` }];
 const description = clip(
-  `Luyện viết ${p.title} (${p.viewLabel}): ${items.length} chữ Hán — ${items
+  `Luyện viết ${seoTitle}: ${items.length} chữ Hán — ${items
     .slice(0, 10)
     .map((k) => `${k.char}${k.hanViet[0] ? ` ${k.hanViet[0]}` : ""}`)
     .join(", ")}. Viết từng nét theo trí nhớ, chấm ngay thứ tự và hướng nét; in giấy luyện cả bài.`,
 );
 ---
 
-<Base title={`Luyện viết ${p.title}`} description={description}>
+<Base title={`Luyện viết ${seoTitle}`} description={description} breadcrumb={breadcrumb}>
   <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
     {p.prev && <a href={`${base}/${kanjiWritingHref(p.level, p.prev)}`} class={navLink}>← Bài {p.prev.split("-")[1]}</a>}
     <a href={`${base}/${p.listHref}`} class={navLink} title="Về danh sách Kanji">Danh sách</a>

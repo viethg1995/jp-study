@@ -41,6 +41,13 @@ interface Props {
 }
 const { e, defs, prev, next, n3 } = Astro.props;
 const group = GROUP_OF_KIND[e.kind];
+const groupName = (await getCollection("conjGroups")).find((g) => g.data.id === group)!.data.name_vi;
+const breadcrumb = [
+  { name: "Chia thể", path: "/chia-the/" },
+  // Nhóm không có bảng chia riêng (danh từ) → bỏ cấp giữa, không trỏ tới trang không tồn tại
+  ...(LIST_GROUPS.includes(group) ? [{ name: groupName, path: `/chia-the/${GROUP_SLUG[group]}/` }] : []),
+  { name: plain(e.ruby), path: `/${entryPath(e)}` },
+];
 const values = new Map(e.forms.map((v) => [v.form, v]));
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
@@ -49,7 +56,7 @@ const SECTIONS: { title: string; ids: string[] }[] =
   group === "verb" ? VERB_FORM_SECTIONS : [{ title: "Các thể", ids: defs.map((d) => d.id) }];
 ---
 
-<Base title={entryTitle(e)} description={entryDescription(e)}>
+<Base title={entryTitle(e)} description={entryDescription(e)} breadcrumb={breadcrumb}>
   <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
     {prev && <a href={`${base}/${entryPath(prev)}`} class={navLink}>← <RubyText ruby={plain(prev.ruby)} /></a>}
     {LIST_GROUPS.includes(group) && <a href={`${base}/chia-the/${GROUP_SLUG[group]}/`} class={navLink}>Bảng chia</a>}

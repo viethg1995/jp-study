@@ -6,13 +6,14 @@
   "scripts": {
     "prepare": "git config core.hooksPath .githooks || true",
     "dev": "astro dev",
-    "build": "npm run check:gates && npm run test && astro check && astro build",
+    "build": "npm run check:gates && npm run test && astro check && astro build && npm run check:seo",
     "preview": "astro preview",
     "check": "astro check",
     "test": "node --import ./scripts/register-ts.mjs --test \"src/**/*.test.ts\"",
     "test:e2e": "playwright test",
     "check:schema": "node scripts/check-schema-sync.ts",
     "check:storage": "node scripts/check-storage-keys.ts",
+    "check:seo": "node --import ./scripts/register-ts.mjs scripts/check-seo.ts",
     "check:tokens": "node scripts/check-design-tokens.ts",
     "check:gates": "npm run check:schema && npm run check:storage && npm run check:tokens"
   },
