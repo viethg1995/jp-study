@@ -39,3 +39,10 @@ Phần chung: [README.md](README.md). Phụ thuộc: [Q2](q02-soan-duyet-cap.md)
 - Mỗi vế có link "Bài 14 →" / "N3 bài 3 →" về thẻ từ, thay cho số bài ở đầu thẻ.
 - Logic thuần ở `lib/word-pairs.ts` + test trên dữ liệu thật; e2e của trang viết luôn ở `e2e/word-pairs.spec.ts` (Q6 bổ sung phần thẻ từ và quiz).
 - Thêm thẻ "Cặp từ" ở trang `/vocabulary/`.
+
+## Cải tiến UI đợt 1 (2026-12-25)
+
+- Thanh lọc dính dưới header; đổi loại / cấp giữa danh sách thì về đầu danh sách, đổi kiểu che thì đứng yên. Không dính khi màn thấp dưới 35rem hoặc chữ Trung / Đại trên điện thoại (thanh quá cao).
+- Câu tự / tha: trợ từ が / を ngay trước động từ có nền đặc (`splitParticle` ở `lib/ruby.ts`, prop `particles` của `Furigana`).
+- Bộ lọc ghi lên URL `?loai=tu-tha&cap=n4&che=phai` (`lib/pair-filter.ts`), mặc định không ghi; đổi bộ lọc thì bỏ neo `#wp-…`. Nút Luyện tập mở quiz đúng loại và cấp đang xem.
+- Chưa làm: chia nhỏ 87 cặp tự / tha, mục lục nhóm, che tiếng Nhật, chạm lại để che, đổi nhãn, nút cao hơn trên điện thoại.

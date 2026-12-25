@@ -1,18 +1,20 @@
 ---
 // Hiển thị câu có furigana. Từ đang học: gạch chân; furigana của nó có class riêng để ẩn/hiện.
-import { groupByTarget, parseRuby } from "../../lib/ruby";
+import { groupByTarget, parseRuby, splitParticle } from "../../lib/ruby";
 
 interface Props {
   ruby: string;
+  /** Trợ từ cần làm nổi khi đứng ngay trước từ đang học, vd ["が", "を"]. */
+  particles?: readonly string[];
 }
-const { ruby } = Astro.props;
-const groups = groupByTarget(parseRuby(ruby));
+const { ruby, particles = [] } = Astro.props;
+const groups = splitParticle(groupByTarget(parseRuby(ruby)), particles);
 ---
 
 <span class="jp sentence" lang="ja">
   {
     groups.map((g) => (
-      <span class={g.target ? "target" : undefined}>
+      <span class={g.target ? "target" : g.particle && "particle"}>
         {g.segs.map((s) =>
           s.reading ? (
             <ruby>

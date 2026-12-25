@@ -68,6 +68,56 @@ test("neo #wp-… của loại khác: tự chọn loại, bỏ lọc cấp, cu�
   await expect(page.locator("#wp-sekkyokuteki-shoukyokuteki")).toBeInViewport();
 });
 
+test("bộ lọc ghi lên URL, giữ sau khi tải lại; đổi lọc thì bỏ neo cũ", async ({ page }) => {
+  await page.goto(`${URL}#wp-otto-tsuma`);
+  await page.locator("label:has(#wp-k-transitivity)").click();
+  await page.locator("label:has(#wp-l-n4)").click();
+  await page.locator("label:has(#wp-m-b)").click();
+  await expect(page).toHaveURL(/cap-tu\/\?loai=tu-tha&cap=n4&che=phai$/);
+  await page.reload();
+  for (const id of ["wp-k-transitivity", "wp-l-n4", "wp-m-b"]) await expect(page.locator(`#${id}`)).toBeChecked();
+  await expect(page.locator('#wp-shimaru-shimeru [data-side="b"] .wp-body')).toBeHidden();
+  await page.locator("label:has(#wp-k-counterpart)").click();
+  await page.locator("label:has(#wp-l-all)").click();
+  await page.locator("label:has(#wp-m-none)").click();
+  await expect(page).toHaveURL(/cap-tu\/$/);
+});
+
+test("thanh lọc dính khi cuộn: không đè thẻ mở bằng neo; đổi che đứng yên, đổi cấp về đầu danh sách", async ({ page }) => {
+  await page.goto(`${URL}#wp-yabureru-yaburu`);
+  const bar = page.locator(".wp-bar");
+  const card = page.locator("#wp-yabureru-yaburu");
+  await expect(bar).toBeInViewport({ ratio: 1 });
+  const barBox = (await bar.boundingBox())!;
+  await expect.poll(async () => (await card.boundingBox())!.y).toBeGreaterThanOrEqual(barBox.y + barBox.height);
+  const y = await page.evaluate(() => scrollY);
+  await page.locator("label:has(#wp-m-vi)").click();
+  expect(Math.abs((await page.evaluate(() => scrollY)) - y)).toBeLessThan(5);
+  await page.locator("label:has(#wp-l-n4)").click();
+  await expect(page.locator(".wp-intro")).toBeInViewport();
+});
+
+test("chữ Đại: thanh lọc không đè thẻ mở bằng neo", async ({ page }, info) => {
+  await presetFontScale(page, "l");
+  await page.goto(`${URL}#wp-yabureru-yaburu`);
+  const bar = page.locator(".wp-bar");
+  const card = page.locator("#wp-yabureru-yaburu");
+  await expect(card).toBeInViewport();
+  if (info.project.name === "mobile") await expect(bar).not.toBeInViewport();
+  else {
+    const box = (await bar.boundingBox())!;
+    await expect.poll(async () => (await card.boundingBox())!.y).toBeGreaterThanOrEqual(box.y + box.height);
+  }
+});
+
+test("câu tự / tha làm nổi trợ từ; cặp khác không có", async ({ page }) => {
+  await page.goto(`${URL}?loai=tu-tha`);
+  const card = page.locator("#wp-shimaru-shimeru");
+  await expect(card.locator('[data-side="a"] .particle')).toHaveText("が");
+  await expect(card.locator('[data-side="b"] .particle')).toHaveText("を");
+  await expect(page.locator('.wp-card:not([data-kind="transitivity"]) .particle')).toHaveCount(0);
+});
+
 test("nút nghe phát đúng file; link mở thẻ từ", async ({ page }) => {
   await page.goto(`${URL}#wp-ugoku-ugokasu`);
   const card = page.locator("#wp-ugoku-ugokasu");

@@ -16,13 +16,12 @@ interface Item {
 const deck = async (page: Page): Promise<Item[]> => ((await (await page.request.get("vocabulary/cap-tu/quiz.json")).json()) as { items: Item[] }).items;
 const wrongStore = (page: Page): Promise<string> => page.evaluate(() => localStorage.getItem("jp:quiz:wrong") ?? "");
 
-test("mở từ trang Cặp từ; mặc định mọi cấp, đủ 4 loại; bấm Bắt đầu mới tải; trộn đều", async ({ page }) => {
+test("mở thẳng: mặc định mọi cấp, đủ 4 loại; bấm Bắt đầu mới tải; trộn đều", async ({ page }) => {
   const loaded: string[] = [];
   page.on("request", (r) => {
     if (r.url().endsWith(".json")) loaded.push(r.url());
   });
-  await page.goto("vocabulary/cap-tu/");
-  await page.locator("[data-pair-quiz]").click();
+  await page.goto(URL);
   await expect(page.locator("h1")).toHaveText("Luyện tập cặp từ");
   await expect(page).toHaveURL(/cap-tu\/quiz\/$/);
   await expect(page.locator("#q-from")).toBeHidden();
@@ -40,6 +39,23 @@ test("mở từ trang Cặp từ; mặc định mọi cấp, đủ 4 loại; b�
   }
   expect(counts).toEqual({ "Trái nghĩa": 5, "Đi cặp": 5, "が / を": 5, "Tự / tha": 5 });
   await expect(page.locator(q("summary"))).toBeVisible();
+});
+
+test("mở từ trang Cặp từ: quiz nhận đúng loại và cấp đang xem", async ({ page }) => {
+  await page.goto("vocabulary/cap-tu/");
+  const kinds = page.locator('input[name="q-kind"]:checked');
+  await page.locator("[data-pair-quiz]").click();
+  await expect(page.locator("h1")).toHaveText("Luyện tập cặp từ");
+  await expect(kinds).toHaveCount(1);
+  await expect(page.locator("#loai-di-cap")).toBeChecked();
+  await expect(page.locator("#cap-all")).toBeChecked();
+
+  await page.goto("vocabulary/cap-tu/?loai=tu-tha&cap=n4");
+  await page.locator("[data-pair-quiz]").click();
+  await expect(kinds).toHaveCount(2);
+  await expect(page.locator("#loai-tro-tu")).toBeChecked();
+  await expect(page.locator("#loai-dong-tu")).toBeChecked();
+  await expect(page.locator("#cap-n4")).toBeChecked();
 });
 
 test("chọn cấp → hiện khoảng bài; URL ghi bộ lọc và mở lại đúng", async ({ page }) => {
@@ -85,7 +101,8 @@ test("tự / tha: có câu dịch, vế kia luôn trong lựa chọn; trả lờ
       }),
     );
   const [prompt] = await visible(q("prompt"));
-  const item = (await deck(page)).find((x) => x.kind === "v-trans-verb" && x.tags.lesson === 29 && plain(x.prompt) === prompt && x.hint)!;
+  const [hint] = await visible(q("hint")); // cùng đề 電気が＿＿＿ có hai câu, chỉ khác câu dịch
+  const item = (await deck(page)).find((x) => x.kind === "v-trans-verb" && x.tags.lesson === 29 && plain(x.prompt) === prompt && x.hint && hint!.includes(x.hint))!;
   const options = await visible(".q-opt");
   expect(options).toContain(plain(item.answer));
   await page.locator(".q-opt").nth(options.indexOf(plain(item.pin!))).click();

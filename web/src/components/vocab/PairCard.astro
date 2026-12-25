@@ -28,7 +28,7 @@ const sides = [
 ];
 ---
 
-<article id={pair.id} class="wp-card @container scroll-mt-20 rounded-lg border border-line bg-surface" data-kind={pair.kind} data-level={pair.level}>
+<article id={pair.id} class="wp-card @container rounded-lg border border-line bg-surface" data-kind={pair.kind} data-level={pair.level}>
   <div class="grid divide-line max-@xs:divide-y @xs:grid-cols-2 @xs:divide-x">
     {
       sides.map((s) => {
@@ -48,7 +48,7 @@ const sides = [
                   {s.audio.dict && speak}
                 </p>
               )}
-              {s.m.example && <p class="mt-2 text-ink"><Furigana ruby={s.m.example.ruby} /></p>}
+              {s.m.example && <p class="mt-2 text-ink"><Furigana ruby={s.m.example.ruby} particles={trans ? ["が", "を"] : []} /></p>}
               <div class="wp-vi relative mt-1">
                 <div class="wp-vi-text">
                   <p class="wp-gloss text-ink-muted">{s.m.gloss_vi}</p>
