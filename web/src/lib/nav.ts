@@ -33,6 +33,7 @@ export const NAV: NavItem[] = [
       { label: "N5 · Bài 1–25", href: "vocabulary/n5/" },
       { label: "N4 · Bài 26–50", href: "vocabulary/n4/" },
       { label: "N3 · Bài 1–14", href: "vocabulary/n3/" },
+      { label: "Cặp từ", href: "vocabulary/cap-tu/" },
       { label: "Trọng âm", href: "vocabulary/trong-am/" },
       { label: "Luyện tập", href: "vocabulary/quiz/" },
       { label: "Phi thuyền chữ (game)", href: "vocabulary/phi-thuyen/" },

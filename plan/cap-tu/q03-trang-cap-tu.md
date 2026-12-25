@@ -30,3 +30,12 @@ Phần chung: [README.md](README.md). Phụ thuộc: [Q2](q02-soan-duyet-cap.md)
 ## Xong khi
 
 375px không tràn ngang (cỡ chữ Đại, hai vế xếp dọc khi hẹp); dùng được bằng bàn phím; `npm run build` pass.
+
+## Sai khác so với spec
+
+- Hai vế xếp dọc theo container query `@xs` (20rem): cỡ chữ Tiểu trên máy 375px vẫn hai cột, cỡ Trung / Đại thì xếp dọc.
+- Thêm nút "Che lại" để đóng mọi vế đã mở; đổi chế độ che cũng đóng lại. Đang che vế phải thì ghi chú cũng ẩn, vì ghi chú hay nhắc tới từ đó.
+- Nút nghe: từ N3 chỉ có file đọc thể từ điển nên nút đặt cạnh thể từ điển (nghe đúng chữ đang đứng cạnh). Chỉ 夫, 妻, おじいさん, おばあさん không có file riêng → dùng Web Speech; máy không có giọng Nhật thì ẩn nút.
+- Mỗi vế có link "Bài 14 →" / "N3 bài 3 →" về thẻ từ, thay cho số bài ở đầu thẻ.
+- Logic thuần ở `lib/word-pairs.ts` + test trên dữ liệu thật; e2e của trang viết luôn ở `e2e/word-pairs.spec.ts` (Q6 bổ sung phần thẻ từ và quiz).
+- Thêm thẻ "Cặp từ" ở trang `/vocabulary/`.

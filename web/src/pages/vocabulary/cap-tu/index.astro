@@ -1,0 +1,142 @@
+---
+// Cặp từ (plan/cap-tu Q3): đối ứng · trái nghĩa · tự / tha động từ. Lọc loại / cấp và che để tự nhớ bằng CSS :has().
+// Script chỉ lo: mở đúng bộ lọc khi vào bằng #wp-…, che lại các vế đã mở.
+import { getCollection } from "astro:content";
+import rawPairs from "../../../../../data/word-pairs.json";
+import Segmented from "../../../components/ui/Segmented.astro";
+import PairCard from "../../../components/vocab/PairCard.astro";
+import Base from "../../../layouts/Base.astro";
+import { hasAudio } from "../../../lib/audio-index";
+import { LEVEL_LABEL, LEVELS } from "../../../lib/levels";
+import { wordPairFile, type WordPairMember } from "../../../lib/schemas";
+import { groupPairs, memberAudio, memberCard, PAIR_KIND_LABEL, PAIR_KINDS } from "../../../lib/word-pairs";
+
+const file = wordPairFile.parse(rawPairs);
+const n3 = (await getCollection("vocabularyN3")).flatMap((l) => l.data.entries);
+const minna = (await getCollection("vocabulary")).flatMap((l) => l.data.entries);
+const n3Lesson = new Map(n3.map((e) => [e.id, e.lesson] as const));
+const kanaOf = new Map([...minna, ...n3].map((e) => [e.id, e.kana] as const));
+const side = (m: WordPairMember) => ({ card: memberCard(m, n3Lesson), audio: memberAudio(m, kanaOf, hasAudio) });
+const groups = groupPairs(file);
+const levelsIn = (g: (typeof groups)[number]): string => [...new Set(g.pairs.map((p) => p.level))].join(" ");
+
+const css = [
+  ...PAIR_KINDS.map((k) => `.wp:has(#wp-k-${k}:checked) :is(.wp-group, .wp-intro):not([data-kind="${k}"])`),
+  ...LEVELS.map((l) => `.wp:has(#wp-l-${l}:checked) .wp-card:not([data-level="${l}"])`),
+  ...LEVELS.map((l) => `.wp:has(#wp-l-${l}:checked) .wp-group:not([data-levels~="${l}"])`),
+].join(",\n") + " { display: none; }";
+const baseUrl = import.meta.env.BASE_URL;
+const link = "text-primary hover:underline";
+---
+
+<Base
+  title="Cặp từ vựng"
+  description={`${file.pairs.length} cặp từ vựng tiếng Nhật N5–N3: cặp đối ứng (夫 – 妻), trái nghĩa (開ける – 閉める), tự động từ và tha động từ (閉まる – 閉める), có câu ví dụ và phát âm.`}
+>
+  <div class="wp mx-auto max-w-4xl">
+    <h1 class="text-2xl font-bold">Cặp từ</h1>
+    <p class="mt-1 text-ink-muted">Học hai từ đi với nhau để nhớ lâu hơn. Che một vế hoặc che nghĩa để tự kiểm tra.</p>
+
+    <div class="mt-5 flex flex-col gap-2 text-sm">
+      <Segmented name="wp-kind" label="Loại" checked="wp-k-counterpart" options={PAIR_KINDS.map((k) => ({ id: `wp-k-${k}`, label: PAIR_KIND_LABEL[k] }))} />
+      <Segmented name="wp-level" label="Cấp" checked="wp-l-all" options={[{ id: "wp-l-all", label: "Tất cả" }, ...LEVELS.map((l) => ({ id: `wp-l-${l}`, label: LEVEL_LABEL[l] }))]} />
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+        <Segmented name="wp-mask" label="Che" checked="wp-m-none" options={[{ id: "wp-m-none", label: "Không" }, { id: "wp-m-b", label: "Vế phải" }, { id: "wp-m-vi", label: "Nghĩa" }]} />
+        <button type="button" class="wp-again rounded-md border border-line px-3 py-1 text-primary hover:border-primary" data-wp-again>Che lại</button>
+      </div>
+    </div>
+
+    <section class="wp-intro mt-5 rounded-lg border border-line bg-surface px-4 py-3 text-sm text-ink-muted" data-kind="transitivity">
+      <h2 class="font-semibold text-ink">Tự động từ và tha động từ</h2>
+      <ul class="mt-1.5 list-disc space-y-1 pl-5">
+        <li><b class="text-ink">Tự động từ:</b> sự việc tự xảy ra, không nói ai làm. Vật đứng trước <span class="jp" lang="ja">が</span>.</li>
+        <li><b class="text-ink">Tha động từ:</b> có người làm việc đó. Vật đứng trước <span class="jp" lang="ja">を</span>.</li>
+        <li>
+          Tự động từ không phải thể bị động: <span class="jp" lang="ja">閉まる</span> là cửa đóng lại, còn <span class="jp" lang="ja">閉められる</span> là
+          bị ai đó đóng. Xem thêm <a href={`${baseUrl}chia-the/dong-tu/`} class={link}>chia thể động từ</a>.
+        </li>
+      </ul>
+    </section>
+
+    {
+      groups.map((g) => (
+        <section class="wp-group mt-8" aria-labelledby={`wpg-${g.id}`} data-kind={g.kind} data-levels={levelsIn(g)}>
+          <h2 id={`wpg-${g.id}`} class="text-lg font-bold">{g.name_vi}</h2>
+          <div class="mt-3 grid items-start gap-3 md:grid-cols-2">
+            {g.pairs.map((p) => (
+              <PairCard pair={p} a={side(p.a)} b={side(p.b)} />
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</Base>
+
+<style set:html={css} is:global></style>
+<style is:global>
+  .wp-card:target {
+    border-color: var(--color-primary);
+  }
+  .wp-reveal,
+  .wp-cover,
+  .wp:has(#wp-m-none:checked) .wp-again {
+    display: none;
+  }
+  .wp-cover {
+    position: absolute;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 0.375rem;
+    background: var(--color-surface-sunken);
+    color: var(--color-primary);
+    font-size: 0.875rem;
+  }
+  .wp-cover-b {
+    inset: 0.375rem;
+  }
+  /* visibility (không phải display): giữ chỗ → mở ra thẻ không nhảy; phần bị che cũng ẩn với trình đọc màn hình.
+     Ghi chú ẩn cùng vế phải vì hay nhắc tới từ đó */
+  .wp:has(#wp-m-b:checked) .wp-side[data-side="b"]:not(:has(.wp-reveal:checked)) .wp-body,
+  .wp:has(#wp-m-b:checked) .wp-card:not(:has(.wp-side[data-side="b"] .wp-reveal:checked)) .wp-note,
+  .wp:has(#wp-m-vi:checked) .wp-side:not(:has(.wp-reveal:checked)) .wp-vi-text {
+    visibility: hidden;
+  }
+  .wp:has(#wp-m-b:checked) .wp-side[data-side="b"] .wp-reveal,
+  .wp:has(#wp-m-vi:checked) .wp-reveal {
+    display: block;
+  }
+  .wp:has(#wp-m-b:checked) .wp-side:not(:has(.wp-reveal:checked)) > .wp-cover-b,
+  .wp:has(#wp-m-vi:checked) .wp-side:not(:has(.wp-reveal:checked)) .wp-cover-vi {
+    display: flex;
+  }
+  .wp-side:has(.wp-reveal:focus-visible) {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>(".wp")!;
+
+  // Đổi chế độ che / bấm "Che lại" → đóng các vế đã mở.
+  const coverAll = (): void => {
+    for (const box of root.querySelectorAll<HTMLInputElement>(".wp-reveal:checked")) box.checked = false;
+  };
+  for (const r of root.querySelectorAll<HTMLInputElement>('input[name="wp-mask"]')) r.addEventListener("change", coverAll);
+  root.querySelector("[data-wp-again]")!.addEventListener("click", coverAll);
+
+  // Vào bằng #wp-… (thẻ từ, quiz): thẻ có thể đang bị bộ lọc ẩn → chọn đúng loại, bỏ lọc cấp rồi cuộn tới.
+  const openTarget = (): void => {
+    const card = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (!card?.matches(".wp-card")) return;
+    root.querySelector<HTMLInputElement>(`#wp-k-${card.dataset.kind}`)!.checked = true;
+    const level = root.querySelector<HTMLInputElement>('input[name="wp-level"]:checked');
+    if (level?.id !== "wp-l-all" && level?.id !== `wp-l-${card.dataset.level}`) root.querySelector<HTMLInputElement>("#wp-l-all")!.checked = true;
+    card.scrollIntoView();
+  };
+  addEventListener("hashchange", openTarget);
+  openTarget();
+</script>

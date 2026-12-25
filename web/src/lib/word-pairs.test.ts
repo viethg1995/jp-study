@@ -1,0 +1,55 @@
+// Cặp từ (plan/cap-tu Q3) trên dữ liệu thật: mọi cặp hiện được, mọi tổ hợp lọc có cặp, file audio đọc đúng chữ.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { describe, test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { loadVocab, loadWordPairs } from "../test/data.ts";
+import { audioManifest } from "./schemas.ts";
+import { groupPairs, memberAudio, memberCard, PAIR_KINDS } from "./word-pairs.ts";
+
+const file = loadWordPairs();
+const vocab = loadVocab();
+const n3Lesson = new Map(vocab.filter((e) => e.book === "n3").map((e) => [e.id, e.lesson] as const));
+const kanaOf = new Map(vocab.map((e) => [e.id, e.kana] as const));
+const manifest = audioManifest.parse(JSON.parse(readFileSync(fileURLToPath(new URL("../../../data/audio/manifest.json", import.meta.url)), "utf-8")));
+const files = new Set(manifest.items.map((i) => i.id));
+const members = file.pairs.flatMap((p) => [p.a, p.b]);
+
+describe("cặp từ", () => {
+  test("mỗi cặp nằm đúng một nhóm cùng loại", () => {
+    const groups = groupPairs(file);
+    assert.equal(groups.reduce((n, g) => n + g.pairs.length, 0), file.pairs.length);
+    for (const g of groups) for (const p of g.pairs) assert.equal(p.kind, g.kind, p.id);
+  });
+
+  test("tổ hợp loại × cấp nào cũng có cặp → bộ lọc không ra trang trống", () => {
+    for (const k of PAIR_KINDS) for (const l of ["n5", "n4", "n3"]) assert.ok(file.pairs.some((p) => p.kind === k && p.level === l), `${k} ${l}`);
+  });
+
+  test("link thẻ từ trỏ đúng bài của từ", () => {
+    const lessonOf = new Map(vocab.map((e) => [e.id, e.lesson] as const));
+    for (const m of members) {
+      const { href, label } = memberCard(m, n3Lesson);
+      const lesson = lessonOf.get(m.vocab_id)!;
+      const n3 = m.vocab_id.startsWith("n3-");
+      assert.equal(href, `vocabulary/${n3 ? "n3/" : ""}${lesson}/#${m.vocab_id}`);
+      assert.equal(label, `${n3 ? "N3 bài" : "Bài"} ${lesson}`);
+    }
+    assert.throws(() => memberCard({ vocab_id: "n3-999" }, n3Lesson));
+  });
+
+  test("audio đọc đúng chữ đang hiện; chỉ mục gộp nhiều từ phải dùng Web Speech", () => {
+    const speech: string[] = [];
+    for (const m of members) {
+      const a = memberAudio(m, kanaOf, (id) => files.has(id));
+      if (a.id) assert.equal(kanaOf.get(a.id), a.dict ? m.dict_form!.kana : m.kana, m.vocab_id);
+      else speech.push(m.word);
+    }
+    assert.deepEqual([...new Set(speech)].sort(), ["おじいさん", "おばあさん", "夫", "妻"].sort());
+  });
+
+  test("từ N3 ghi thể từ điển → nút nghe đi với thể từ điển", () => {
+    const m = file.pairs.find((p) => p.id === "wp-ugoku-ugokasu")!.b;
+    assert.deepEqual(memberAudio(m, kanaOf, () => true), { id: "n3-147", say: "うごかす", dict: true });
+  });
+});
