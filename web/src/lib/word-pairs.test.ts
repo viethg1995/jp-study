@@ -5,7 +5,7 @@ import { describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { loadVocab, loadWordPairs } from "../test/data.ts";
 import { audioManifest } from "./schemas.ts";
-import { groupPairs, memberAudio, memberCard, PAIR_KINDS, pairLines } from "./word-pairs.ts";
+import { groupPairs, LESSON_GROUP_MAX, memberAudio, memberCard, PAIR_KINDS, pairLines, splitByLesson } from "./word-pairs.ts";
 
 const file = loadWordPairs();
 const vocab = loadVocab();
@@ -48,6 +48,24 @@ describe("cặp từ", () => {
     const groups = groupPairs(file);
     assert.equal(groups.reduce((n, g) => n + g.pairs.length, 0), file.pairs.length);
     for (const g of groups) for (const p of g.pairs) assert.equal(p.kind, g.kind, p.id);
+  });
+
+  test("tự / tha tách theo bài: đủ cặp, đúng thứ tự, mỗi nhóm một cấp, nhóm gộp không quá dài, id không trùng", () => {
+    const groups = splitByLesson(groupPairs(file));
+    const ids = (gs: { pairs: { id: string }[] }[]): string[] => gs.flatMap((g) => g.pairs.map((p) => p.id));
+    assert.deepEqual(ids(groups), ids(groupPairs(file)));
+    assert.equal(new Set(groups.map((g) => g.id)).size, groups.length);
+    const trans = groups.filter((g) => g.kind === "transitivity");
+    assert.ok(trans.length > 1);
+    const seen = new Set<string>();
+    for (const g of trans) {
+      const level = g.pairs[0]!.level;
+      assert.ok(g.pairs.every((p) => p.level === level), g.id);
+      const lessons = new Set(g.pairs.map((p) => p.lesson));
+      assert.ok(lessons.size === 1 || g.pairs.length <= LESSON_GROUP_MAX, g.id);
+      assert.equal(g.short === undefined, !seen.has(level), g.id); // nhóm đầu của cấp ghi đủ "N4 bài …"
+      seen.add(level);
+    }
   });
 
   test("tổ hợp loại × cấp nào cũng có cặp → bộ lọc không ra trang trống", () => {

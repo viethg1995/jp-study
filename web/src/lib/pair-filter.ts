@@ -5,7 +5,7 @@ import type { WordPairKindSlug } from "./quiz/word-pairs";
 import type { Level } from "./levels";
 import type { WordPairKind } from "./schemas";
 
-export type PairMask = "none" | "b" | "vi";
+export type PairMask = "none" | "b" | "ja" | "vi";
 export interface PairFilter {
   kind: WordPairKind;
   level: Level | "all";
@@ -16,7 +16,7 @@ export const PAIR_FILTER_DEFAULT: PairFilter = { kind: "counterpart", level: "al
 const PARAMS: readonly ParamDef[] = [
   { param: "loai", tag: "kind", type: "enum", options: { "di-cap": "counterpart", "trai-nghia": "antonym", "tu-tha": "transitivity" } },
   { param: "cap", tag: "level", type: "enum", options: { n5: "n5", n4: "n4", n3: "n3" } },
-  { param: "che", tag: "mask", type: "enum", options: { phai: "b", nghia: "vi" } },
+  { param: "che", tag: "mask", type: "enum", options: { phai: "b", nhat: "ja", nghia: "vi" } },
 ];
 
 /** Tham số thiếu / lạ → mặc định. */

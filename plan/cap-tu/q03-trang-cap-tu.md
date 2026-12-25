@@ -45,4 +45,11 @@ Phần chung: [README.md](README.md). Phụ thuộc: [Q2](q02-soan-duyet-cap.md)
 - Thanh lọc dính dưới header; đổi loại / cấp giữa danh sách thì về đầu danh sách, đổi kiểu che thì đứng yên. Không dính khi màn thấp dưới 35rem hoặc chữ Trung / Đại trên điện thoại (thanh quá cao).
 - Câu tự / tha: trợ từ が / を ngay trước động từ có nền đặc (`splitParticle` ở `lib/ruby.ts`, prop `particles` của `Furigana`).
 - Bộ lọc ghi lên URL `?loai=tu-tha&cap=n4&che=phai` (`lib/pair-filter.ts`), mặc định không ghi; đổi bộ lọc thì bỏ neo `#wp-…`. Nút Luyện tập mở quiz đúng loại và cấp đang xem.
-- Chưa làm: chia nhỏ 87 cặp tự / tha, mục lục nhóm, che tiếng Nhật, chạm lại để che, đổi nhãn, nút cao hơn trên điện thoại.
+
+## Cải tiến UI đợt 2 (2026-12-25)
+
+- 87 cặp tự / tha chia theo cấp và bài, gộp các bài liền nhau tới 11 cặp (`splitByLesson` ở `lib/word-pairs.ts`) → 10 nhóm.
+- Mục lục nhóm kèm số cặp trong thanh lọc (một dòng, cuộn ngang khi không vừa), số cặp theo cấp đang lọc.
+- Thêm "Che: Tiếng Nhật" (`?che=nhat`). Mỗi cặp một checkbox: chạm mở cả hai vế (thay cho mở từng vế), chạm lại để che riêng cặp đó. Ghi chú bị ẩn thì hiện dòng "Ghi chú hiện khi mở cặp này".
+- Nhãn: Đi cặp · Trái nghĩa · Tự / tha động từ; "Vế phải" → "Bên phải".
+- Điện thoại: nút lọc cao 40px; khi cuộn chỉ dòng Che và mục lục ở lại, Loại / Cấp nằm ở đầu trang. Chữ Trung / Đại dưới 64rem thì thanh lọc không dính.

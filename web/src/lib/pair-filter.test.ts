@@ -17,7 +17,7 @@ describe("bộ lọc ↔ URL", () => {
   test("ghi rồi đọc lại ra đúng bộ lọc, mọi tổ hợp", () => {
     for (const kind of PAIR_KINDS)
       for (const level of ["all", "n5", "n4", "n3"] as const)
-        for (const mask of ["none", "b", "vi"] as const) {
+        for (const mask of ["none", "b", "ja", "vi"] as const) {
           const f: PairFilter = { kind, level, mask };
           assert.deepEqual(readPairFilter(writePairFilter(f)), f);
         }

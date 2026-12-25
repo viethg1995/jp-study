@@ -18,7 +18,7 @@ test("mở từ /vocabulary/; đổi loại và cấp chỉ còn cặp khớp", 
   await page.locator("label:has(#wp-l-n4)").click();
   await expect(page.locator("#wp-shimaru-shimeru")).toBeVisible();
   await expect(page.locator(`${shown}:not([data-kind="transitivity"][data-level="n4"])`)).toHaveCount(0);
-  await expect(page.locator(".wp-group:visible h2")).toHaveCount(1);
+  await expect(page.locator(".wp-group:visible h2").first()).toContainText("N4 bài");
 });
 
 test("che vế phải: chạm mở riêng thẻ đó, Che lại đóng hết", async ({ page }) => {
@@ -34,8 +34,9 @@ test("che vế phải: chạm mở riêng thẻ đó, Che lại đóng hết", a
   await card.locator(".wp-cover-b").click();
   await expect(right).toBeVisible();
   await expect(other).toBeHidden();
-  await expect(card.locator(".wp-note")).toBeVisible();
-  await expect(page.locator("#wp-boku-kimi .wp-note")).toBeHidden(); // ghi chú nhắc tới 君 → không lộ khi đang che
+  await expect(card.locator(".wp-note-text")).toBeVisible();
+  await expect(page.locator("#wp-boku-kimi .wp-note-text")).toBeHidden(); // ghi chú nhắc tới 君 → không lộ khi đang che
+  await expect(page.locator("#wp-boku-kimi .wp-note-hint")).toBeVisible();
   expect((await card.boundingBox())!.height).toBe(before!.height);
   await page.locator("[data-wp-again]").click();
   await expect(right).toBeHidden();
@@ -43,16 +44,57 @@ test("che vế phải: chạm mở riêng thẻ đó, Che lại đóng hết", a
   await expect(right).toBeVisible();
 });
 
-test("che nghĩa: hai vế vẫn hiện chữ, mở bằng bàn phím", async ({ page }) => {
+test("che nghĩa: hai vế vẫn hiện chữ, mở cả cặp bằng bàn phím", async ({ page }) => {
   await page.goto(URL);
   await page.locator("label:has(#wp-m-vi)").click();
   const left = page.locator('#wp-otto-tsuma [data-side="a"]');
   await expect(left.locator(".wp-vi-text")).toBeHidden();
   await expect(left.locator(".jp").first()).toBeVisible();
-  await left.locator(".wp-reveal").focus();
+  await page.locator("#wp-otto-tsuma .wp-reveal").focus();
   await page.keyboard.press("Space");
   await expect(left.locator(".wp-gloss")).toBeVisible();
-  await expect(page.locator('#wp-otto-tsuma [data-side="b"] .wp-vi-text')).toBeHidden();
+  await expect(page.locator('#wp-otto-tsuma [data-side="b"] .wp-vi-text')).toBeVisible();
+  await expect(page.locator('#wp-chichi-haha [data-side="a"] .wp-vi-text')).toBeHidden();
+  await page.keyboard.press("Space");
+  await expect(left.locator(".wp-gloss")).toBeHidden();
+});
+
+test("che tiếng Nhật: chỉ còn nghĩa; chạm mở cả cặp, chạm lại che riêng cặp đó, nút nghe không che lại", async ({ page }) => {
+  await page.goto(`${URL}?loai=tu-tha&che=nhat`);
+  const card = page.locator("#wp-shimaru-shimeru");
+  const other = page.locator("#wp-aku-akeru");
+  await expect(card.locator(".wp-ja").first()).toBeHidden();
+  await expect(card.locator(".wp-gloss").first()).toBeVisible();
+  for (const c of [card, other]) await c.locator(".wp-cover-ja").first().click();
+  for (const side of ["a", "b"]) await expect(card.locator(`[data-side="${side}"] .wp-ja`)).toBeVisible();
+  await card.locator(".speak-btn").first().click();
+  await expect(card.locator(".wp-ja").first()).toBeVisible();
+  await card.locator(".wp-gloss").first().click();
+  await expect(card.locator(".wp-ja").first()).toBeHidden();
+  await expect(other.locator(".wp-ja").first()).toBeVisible();
+});
+
+test("mục lục nhóm: số cặp khớp thẻ đang hiện theo loại và cấp; bấm thì tới đúng nhóm", async ({ page }) => {
+  await page.goto(URL);
+  const chips = page.locator(".wp-chip:visible");
+  for (const [k, l] of [["transitivity", "all"], ["antonym", "n4"], ["counterpart", "n3"]] as const) {
+    await page.goto("about:blank");
+    const slug = { transitivity: "tu-tha", antonym: "trai-nghia", counterpart: "di-cap" }[k];
+    await page.goto(`${URL}?loai=${slug}${l === "all" ? "" : `&cap=${l}`}`);
+    const n = await chips.count();
+    expect(n).toBe(await page.locator(".wp-group:visible").count());
+    for (let i = 0; i < n; i++) {
+      const chip = chips.nth(i);
+      const group = page.locator(".wp-group", { has: page.locator((await chip.getAttribute("href"))!) });
+      await expect(chip.locator(".wp-n:visible")).toHaveText(`${await group.locator(shown).count()} cặp`);
+    }
+  }
+  await page.goto(`${URL}?loai=tu-tha`);
+  await chips.last().click();
+  const h2 = page.locator(".wp-group:visible h2").last();
+  await expect(h2).toBeInViewport();
+  const bar = (await page.locator(".wp-bar").boundingBox())!;
+  await expect.poll(async () => (await h2.boundingBox())!.y).toBeGreaterThanOrEqual(bar.y + bar.height);
 });
 
 test("neo #wp-… của loại khác: tự chọn loại, bỏ lọc cấp, cuộn tới thẻ", async ({ page }) => {
@@ -60,6 +102,7 @@ test("neo #wp-… của loại khác: tự chọn loại, bỏ lọc cấp, cu�
   const card = page.locator("#wp-yabureru-yaburu");
   await expect(page.locator("#wp-k-transitivity")).toBeChecked();
   await expect(card).toBeInViewport();
+  await page.evaluate(() => scrollTo(0, 0)); // điện thoại: dòng Cấp chỉ hiện ở đầu trang
   await page.locator("label:has(#wp-l-n5)").click();
   await expect(card).toBeHidden();
   await page.evaluate(() => (location.hash = "#wp-sekkyokuteki-shoukyokuteki"));
@@ -83,16 +126,17 @@ test("bộ lọc ghi lên URL, giữ sau khi tải lại; đổi lọc thì bỏ
   await expect(page).toHaveURL(/cap-tu\/$/);
 });
 
-test("thanh lọc dính khi cuộn: không đè thẻ mở bằng neo; đổi che đứng yên, đổi cấp về đầu danh sách", async ({ page }) => {
+test("thanh lọc dính khi cuộn: không đè thẻ mở bằng neo; đổi che đứng yên, đổi cấp về đầu danh sách", async ({ page }, info) => {
   await page.goto(`${URL}#wp-yabureru-yaburu`);
   const bar = page.locator(".wp-bar");
   const card = page.locator("#wp-yabureru-yaburu");
-  await expect(bar).toBeInViewport({ ratio: 1 });
+  await expect(page.locator("label:has(#wp-m-b)")).toBeInViewport({ ratio: 1 });
   const barBox = (await bar.boundingBox())!;
   await expect.poll(async () => (await card.boundingBox())!.y).toBeGreaterThanOrEqual(barBox.y + barBox.height);
   const y = await page.evaluate(() => scrollY);
   await page.locator("label:has(#wp-m-vi)").click();
   expect(Math.abs((await page.evaluate(() => scrollY)) - y)).toBeLessThan(5);
+  if (info.project.name === "mobile") return; // điện thoại: dòng Loại, Cấp nằm khuất trên header
   await page.locator("label:has(#wp-l-n4)").click();
   await expect(page.locator(".wp-intro")).toBeInViewport();
 });

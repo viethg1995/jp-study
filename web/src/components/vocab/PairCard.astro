@@ -1,7 +1,7 @@
 ---
 // Một cặp từ (plan/cap-tu Q3): hai vế cạnh nhau, khung hẹp / chữ to thì xếp dọc (container query theo rem).
-// Tự nhớ: thanh "Che" của trang (#wp-m-b, #wp-m-vi) che vế phải hoặc nghĩa; chạm vào phần bị che → checkbox .wp-reveal mở
-// riêng vế đó. Thuần CSS (style ở trang cap-tu/index.astro). Neo id = wp-….
+// Tự nhớ: thanh "Che" của trang (#wp-m-b, #wp-m-ja, #wp-m-vi) che vế phải, tiếng Nhật hoặc nghĩa; chạm vào phần bị che →
+// checkbox .wp-reveal mở cả cặp. CSS + script (chạm lại để che) ở trang cap-tu/index.astro. Neo id = wp-….
 import { audioUrl } from "../../lib/audio";
 import type { WordPair } from "../../lib/schemas";
 import type { MemberAudio } from "../../lib/word-pairs";
@@ -28,41 +28,51 @@ const sides = [
 ];
 ---
 
-<article id={pair.id} class="wp-card @container rounded-lg border border-line bg-surface" data-kind={pair.kind} data-level={pair.level}>
-  <div class="grid divide-line max-@xs:divide-y @xs:grid-cols-2 @xs:divide-x">
+<article id={pair.id} class="wp-card relative @container rounded-lg border border-line bg-surface" data-kind={pair.kind} data-level={pair.level}>
+  <input type="checkbox" id={`${pair.id}-open`} class="wp-reveal sr-only" aria-label="Hiện phần bị che của cặp này" />
+  <div class="wp-sides grid divide-line max-@xs:divide-y @xs:grid-cols-2 @xs:divide-x">
     {
       sides.map((s) => {
         const speak = <SpeakButton say={s.audio.say} src={s.audio.id && audioUrl(baseUrl, s.audio.id)} label={`Nghe ${s.audio.dict ? s.m.dict_form!.word : s.m.word}`} />;
         return (
           <div class="wp-side relative min-w-0" data-side={s.key}>
-            <input type="checkbox" id={`${pair.id}-${s.key}`} class="wp-reveal sr-only" aria-label={`Hiện phần bị che, vế ${s.key === "a" ? "trái" : "phải"}`} />
             <div class="wp-body flex h-full flex-col px-3 py-3 sm:px-4">
               {s.role && <p class="text-xs text-ink-faint">{s.role}</p>}
-              <p class="mt-1 flex flex-wrap items-center gap-x-1.5 text-xl font-semibold text-ink">
-                <RubyText ruby={s.m.ruby} />
-                {!s.audio.dict && speak}
-              </p>
-              {s.m.dict_form && (
-                <p class="flex flex-wrap items-center gap-x-1.5 text-sm text-ink-muted">
-                  <RubyText ruby={s.m.dict_form.ruby} />
-                  {s.audio.dict && speak}
-                </p>
-              )}
-              {s.m.example && <p class="mt-2 text-ink"><Furigana ruby={s.m.example.ruby} particles={trans ? ["が", "を"] : []} /></p>}
+              <div class="relative mt-1">
+                <div class="wp-ja">
+                  <p class="flex flex-wrap items-center gap-x-1.5 text-xl font-semibold text-ink">
+                    <RubyText ruby={s.m.ruby} />
+                    {!s.audio.dict && speak}
+                  </p>
+                  {s.m.dict_form && (
+                    <p class="flex flex-wrap items-center gap-x-1.5 text-sm text-ink-muted">
+                      <RubyText ruby={s.m.dict_form.ruby} />
+                      {s.audio.dict && speak}
+                    </p>
+                  )}
+                  {s.m.example && <p class="mt-2 text-ink"><Furigana ruby={s.m.example.ruby} particles={trans ? ["が", "を"] : []} /></p>}
+                </div>
+                <label for={`${pair.id}-open`} class="wp-cover wp-cover-ja">Xem tiếng Nhật</label>
+              </div>
               <div class="wp-vi relative mt-1">
                 <div class="wp-vi-text">
                   <p class="wp-gloss text-ink-muted">{s.m.gloss_vi}</p>
                   {s.m.example && <p class="text-sm text-ink-faint">{s.m.example.vi}</p>}
                 </div>
-                <label for={`${pair.id}-${s.key}`} class="wp-cover wp-cover-vi">Xem nghĩa</label>
+                <label for={`${pair.id}-open`} class="wp-cover wp-cover-vi">Xem nghĩa</label>
               </div>
-              <a href={`${base}/${s.card.href}`} class="mt-auto w-fit pt-2 text-xs text-primary hover:underline" aria-label={`Thẻ từ ${s.m.word}, ${s.card.label}`}>{s.card.label} →</a>
+              <a href={`${base}/${s.card.href}`} class="wp-link mt-auto w-fit pt-2 text-xs text-primary hover:underline" aria-label={`Thẻ từ ${s.m.word}, ${s.card.label}`}>{s.card.label} →</a>
             </div>
-            {s.key === "b" && <label for={`${pair.id}-${s.key}`} class="wp-cover wp-cover-b">Chạm để xem</label>}
+            {s.key === "b" && <label for={`${pair.id}-open`} class="wp-cover wp-cover-b">Chạm để xem</label>}
           </div>
         );
       })
     }
   </div>
-  {pair.note_vi && <p class="wp-note border-t border-line px-3 py-2 text-sm text-ink-muted sm:px-4">{pair.note_vi}</p>}
+  {pair.note_vi && (
+    <div class="wp-note relative border-t border-line px-3 py-2 text-sm text-ink-muted sm:px-4">
+      <p class="wp-note-text">{pair.note_vi}</p>
+      <p class="wp-note-hint absolute top-2 text-ink-faint">Ghi chú hiện khi mở cặp này</p>
+    </div>
+  )}
 </article>
