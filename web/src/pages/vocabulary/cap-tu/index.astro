@@ -52,9 +52,21 @@ const link = "text-primary hover:underline";
     <p class="mt-1 text-ink-muted">Học hai từ đi với nhau để nhớ lâu hơn. Muốn tự kiểm tra thì chọn phần cần che, chạm vào cặp để mở, chạm lại để che.</p>
     <a href={`${baseUrl}vocabulary/cap-tu/quiz/?${pairQuizQuery(PAIR_FILTER_DEFAULT)}`} class="mt-3 inline-block rounded-md border border-primary px-3 py-1 text-sm font-semibold text-primary hover:bg-primary-soft" data-pair-quiz>Luyện tập cặp từ →</a>
 
-    <!-- Dính dưới header (h-14). Điện thoại: hai dòng Loại, Cấp trượt khuất, chỉ dòng Che và mục lục nhóm ở lại -->
+    <!-- Dính dưới header (h-14). Điện thoại: tab Loại và dòng Cấp trượt khuất, chỉ dòng Che và mục lục nhóm ở lại -->
     <div class="wp-bar z-20 mt-3 flex flex-wrap gap-x-5 gap-y-2 max-md:gap-x-2 border-b border-line bg-canvas/95 py-2 text-sm backdrop-blur max-md:-mx-4 max-md:px-4">
-      <Segmented name="wp-kind" label="Loại" checked="wp-k-counterpart" options={PAIR_KINDS.map((k) => ({ id: `wp-k-${k}`, label: PAIR_KIND_LABEL[k] }))} />
+      {/* Tab chính: chọn loại cặp. Vẫn là radio nằm trong .wp-bar để lọc bằng CSS; Cấp và Che ở dưới áp cho loại đang chọn */}
+      <div class="wp-tabs flex w-full border-b border-line" role="radiogroup" aria-label="Loại cặp từ">
+        {
+          PAIR_KINDS.map((k) => (
+            <label class="wp-tab relative -mb-px flex min-h-10 cursor-pointer items-center gap-1.5 border-b-2 border-transparent px-4 text-base font-semibold whitespace-nowrap text-ink-muted hover:text-primary has-checked:border-primary has-checked:text-primary has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-primary max-md:grow max-md:justify-center max-md:px-1.5 max-md:text-sm">
+              <input type="radio" name="wp-kind" id={`wp-k-${k}`} class="sr-only" checked={k === PAIR_FILTER_DEFAULT.kind} />
+              {PAIR_KIND_LABEL[k]}
+              <span class="wp-tab-n text-xs font-normal" data-kind={k}>{file.pairs.filter((p) => p.kind === k).length}</span>
+              <span class="sr-only"> cặp</span>
+            </label>
+          ))
+        }
+      </div>
       <Segmented name="wp-level" label="Cấp" checked="wp-l-all" options={[{ id: "wp-l-all", label: "Tất cả" }, ...LEVELS.map((l) => ({ id: `wp-l-${l}`, label: LEVEL_LABEL[l] }))]} />
       <label class="wp-todo group relative inline-flex cursor-pointer items-center gap-1 rounded-full border border-line bg-surface px-3 py-1 whitespace-nowrap text-ink hover:border-primary-line has-checked:border-primary has-checked:bg-primary-soft has-checked:font-semibold has-checked:text-primary has-focus-visible:outline-2 has-focus-visible:outline-primary">
         <input type="checkbox" id="wp-todo" class="sr-only" />
@@ -198,20 +210,20 @@ const link = "text-primary hover:underline";
       --wp-top: 12.25rem;
     }
   }
-  /* Điện thoại: nút cao 2.5rem dễ chạm; ẩn nhãn "Loại:", "Cấp:" (nút tự nói rõ, nhóm vẫn có aria-label) */
+  /* Điện thoại: nút cao 2.5rem dễ chạm; ẩn nhãn "Cấp:" (nút tự nói rõ, nhóm vẫn có aria-label) */
   @media (max-width: 47.99rem) {
-    .wp-bar [role="radiogroup"] {
+    .wp-bar [role="radiogroup"]:not(.wp-tabs) {
       flex-wrap: wrap;
     }
     .wp-bar [role="radiogroup"]:not([aria-label="Che"]) .seg-label {
       display: none;
     }
-    .wp-bar :is([role="radiogroup"] label, .wp-chip, .wp-again, .wp-todo) {
+    .wp-bar :is([role="radiogroup"]:not(.wp-tabs) label, .wp-chip, .wp-again, .wp-todo) {
       display: inline-flex;
       align-items: center;
       min-height: 2.375rem;
     }
-    .wp-bar [role="radiogroup"] label {
+    .wp-bar [role="radiogroup"]:not(.wp-tabs) label {
       padding-inline: 0.5rem;
     }
     .wp-bar:has(#wp-m-none:checked) .wp-again {
@@ -225,8 +237,25 @@ const link = "text-primary hover:underline";
       padding: 0.375rem 0.625rem;
     }
   }
+  /* Máy rất hẹp hoặc chữ Trung / Đại: ba tab phải nằm một dòng → bỏ số, thiếu chỗ nữa thì chữ trong tab xuống dòng */
+  @media (max-width: 22.49rem) {
+    .wp-tab-n {
+      display: none;
+    }
+  }
+  @media (max-width: 63.99rem) {
+    html[data-fs] .wp-tab-n {
+      display: none;
+    }
+    html[data-fs] .wp-tab {
+      min-width: 0;
+      padding-inline: 0.5rem;
+      text-align: center;
+      white-space: normal;
+    }
+  }
   @media (min-height: 35rem) and (max-width: 47.99rem) {
-    /* Trừ phần Loại + Cấp (đệm 0.5 + 2 dòng 2.5 + khe 0.5 = 6rem); khe thứ hai còn lại làm khoảng hở dưới header */
+    /* Trừ phần tab Loại + Cấp (đệm 0.5 + 2 dòng 2.5 + khe 0.5 = 6rem); khe thứ hai còn lại làm khoảng hở dưới header */
     .wp-bar {
       top: -2.5rem;
     }
@@ -321,11 +350,16 @@ const link = "text-primary hover:underline";
     chip: root.querySelector<HTMLElement>(`.wp-chip[href="#${el.getAttribute("aria-labelledby")}"]`)!,
   }));
   const empty = root.querySelector<HTMLElement>(".wp-empty")!;
+  // Số trên tab: cặp đang hiện nếu chuyển sang loại đó (theo cấp, kiểu đuôi và "Chưa nhớ")
+  const tabCounts = [...root.querySelectorAll<HTMLElement>(".wp-tab-n")];
   const refresh = (): void => {
     const f = current();
     let total = 0;
+    const cards = groups.flatMap((g) => g.cards).filter(({ dataset: d }) => (f.level === "all" || d.level === f.level) && (f.ending === "all" || !d.ending || d.ending === f.ending));
+    const scope = new Set(cards.filter((c) => c.dataset.kind === f.kind));
+    for (const n of tabCounts) n.textContent = String(cards.filter(({ dataset: d }) => d.kind === n.dataset.kind && !(f.learned === "todo" && "learned" in d)).length);
     for (const g of groups) {
-      const inScope = g.cards.filter(({ dataset: d }) => d.kind === f.kind && (f.level === "all" || d.level === f.level) && (f.ending === "all" || !d.ending || d.ending === f.ending));
+      const inScope = g.cards.filter((c) => scope.has(c));
       const learned = inScope.filter((c) => "learned" in c.dataset).length;
       const shown = f.learned === "todo" ? inScope.length - learned : inScope.length;
       total += shown;

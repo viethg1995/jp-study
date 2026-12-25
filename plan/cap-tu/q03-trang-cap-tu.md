@@ -60,3 +60,8 @@ Phần chung: [README.md](README.md). Phụ thuộc: [Q2](q02-soan-duyet-cap.md)
 - **Đã nhớ:** nút trên mỗi cặp, lưu `jp:pairs:learned` (`lib/pair-learned.ts`); công tắc "Chưa nhớ" (`?nho=chua`); mục lục ghi `đã nhớ/tổng`. Số cặp và ẩn nhóm trống do script tính.
 - **Nghe câu ví dụ:** `build-audio` sinh thêm `wp-…-a.mp3` / `-b.mp3` cho 174 câu tự / tha (khi không giới hạn `--lesson`); `audio-review` có liệt kê.
 - Mục lục tô nhóm đang xem. Nghĩa うそ sửa thành "lời nói dối".
+
+## Tab Loại (2026-12-25)
+
+- Loại cặp là hàng tab gạch chân trên cùng, tách khỏi Cấp / Chưa nhớ / Che (áp cho tab đang mở). Vẫn là radio trong `.wp-bar` nên lọc bằng CSS như cũ; phím mũi tên đổi tab.
+- Số trên tab là số cặp sẽ hiện khi chuyển sang tab đó, theo cấp, kiểu đuôi và "Chưa nhớ". Màn dưới 360px hoặc chữ Trung / Đại dưới 64rem thì ẩn số để ba tab nằm một dòng.

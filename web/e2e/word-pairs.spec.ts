@@ -98,6 +98,47 @@ test("mục lục nhóm: số cặp khớp thẻ đang hiện theo loại và c�
   await expect.poll(async () => (await h2.boundingBox())!.y).toBeGreaterThanOrEqual(bar.y + bar.height);
 });
 
+test("tab Loại: một dòng, tách khỏi Cấp / Che, có số cặp; đổi bằng phím mũi tên", async ({ page }) => {
+  await page.goto(URL);
+  const tabs = page.locator(".wp-tab");
+  const count = (k: string) => page.locator(`.wp-tab-n[data-kind="${k}"]`);
+  const boxes = await tabs.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().toJSON() as DOMRect));
+  expect(new Set(boxes.map((b) => Math.round(b.y))).size).toBe(1);
+  expect((await page.locator("label:has(#wp-l-all)").boundingBox())!.y).toBeGreaterThanOrEqual(boxes[0]!.bottom);
+  for (const [k, n] of [["counterpart", "23"], ["antonym", "113"], ["transitivity", "87"]] as const) await expect(count(k)).toHaveText(n);
+
+  await page.locator("#wp-k-counterpart").focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator("#wp-k-antonym")).toBeChecked();
+  await expect(page).toHaveURL(/\?loai=trai-nghia$/);
+});
+
+test("số trên tab Loại đúng bằng số thẻ hiện khi chuyển sang tab đó, trừ cặp đã nhớ khi lọc Chưa nhớ", async ({ page }) => {
+  await page.goto(`${URL}?cap=n4`);
+  const count = (k: string) => page.locator(`.wp-tab-n[data-kind="${k}"]`);
+  const before = await page.locator(".wp-tab-n").allTextContents();
+  for (const [i, k] of ["counterpart", "antonym", "transitivity"].entries()) {
+    await page.locator(`label:has(#wp-k-${k})`).click();
+    await expect(page.locator(shown)).toHaveCount(Number(before[i]));
+  }
+  await page.locator("#wp-shimaru-shimeru [data-wp-learned]").click();
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.locator("label:has(#wp-todo)").click();
+  await expect(count("transitivity")).toHaveText(String(Number(before[2]) - 1));
+});
+
+for (const [width, fs] of [[320, null], [360, null], [375, "l"], [768, "l"]] as const) {
+  test(`tab Loại ở ${width}px${fs ? ", chữ Đại" : ""}: nằm một dòng, không tràn ngang`, async ({ page }) => {
+    if (fs) await presetFontScale(page, fs);
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(URL);
+    const [tops, clipped] = await page.locator(".wp-tab").evaluateAll((els) => [new Set(els.map((e) => Math.round(e.getBoundingClientRect().top))).size, els.filter((e) => e.scrollWidth > e.clientWidth + 1 || e.getBoundingClientRect().right > innerWidth).length]);
+    expect(tops).toBe(1);
+    expect(clipped).toBe(0);
+    await expectNoHorizontalScroll(page, `${width}px`);
+  });
+}
+
 test("neo #wp-… của loại khác: tự chọn loại, bỏ lọc cấp, cuộn tới thẻ", async ({ page }) => {
   await page.goto(`${URL}#wp-yabureru-yaburu`);
   const card = page.locator("#wp-yabureru-yaburu");
