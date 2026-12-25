@@ -3,6 +3,9 @@ paths:
   - "pipeline/enrichment/vocabulary/**"
   - "pipeline/jp_pipeline/transform/vocab_*.py"
   - "pipeline/jp_pipeline/dictionaries.py"
+  - "pipeline/enrichment/word-pairs/**"
+  - "pipeline/jp_pipeline/transform/word_pairs.py"
+  - "web/src/lib/quiz/word-pairs.ts"
   - "data/vocabulary/**"
   - "sources/vocabulary/**"
 ---
@@ -71,3 +74,17 @@ python -m jp_pipeline accent-audio-check     # cần VOICEVOX: audio nhấn lệ
 - Từ `by: ai` hiện trên thẻ nhưng không ra đề quiz.
 - `enrichment/audio/accent-auto.txt` do lệnh sinh, không sửa tay; muốn khác thì ghi id đó vào `audio/overrides.txt`.
 - Đổi trọng âm xong: `build` rồi `build-audio --book all`.
+
+## Cặp từ (`data/word-pairs.json`, plan/cap-tu)
+
+```bash
+python -m jp_pipeline build-word-pairs             # chỉ dựng data/word-pairs.json (lệnh build đã gồm)
+python -m jp_pipeline check-word-pairs [--suggest] # kiểm câu が / を, đối chiếu tự / tha với JMdict; --suggest: gợi ý cặp còn thiếu
+```
+
+- Soạn ở `enrichment/word-pairs/{counterpart,antonym,transitivity}.txt`. Mỗi cặp 7 cột: `wp-slug|nhóm|từ a|nghĩa a|từ b|nghĩa b|ghi chú`; `+ID` = mục cùng từ ở bài khác, `=chữ/kana` = ghi rõ cách viết. Cú pháp đầy đủ: đầu file `transform/word_pairs.py`.
+- Hai vế phải có trong từ vựng của site. Nghĩa trong cặp là nghĩa ngắn riêng, để phân biệt hai vế ("cửa đóng" / "đóng cửa").
+- `# by: ai` = chờ duyệt; user duyệt xong đổi thành `# by: user` rồi chạy `build-word-pairs`.
+- **Tự / tha động từ:** vế a luôn là tự động từ, vế b là tha động từ, kèm câu ngắn ở dòng `a:` / `b:`, động từ trong `[[…]]` đứng ngay sau が / を. Tự động từ không phải thể bị động: không dùng "bị" làm nhãn. Tự động từ chỉ di chuyển (橋を渡る, 電車を降りる) đi với を → không ra câu điền が / を.
+- ID `wp-…` là neo trên trang `/vocabulary/cap-tu/` và khóa lưu câu sai (`v-anto:wp-…:a`) → không đổi.
+- Thêm cặp mới: rà bảng `SAME_SENSE` ở `web/src/lib/quiz/word-pairs.ts` (từ gần nghĩa không được làm đáp án nhiễu của nhau).

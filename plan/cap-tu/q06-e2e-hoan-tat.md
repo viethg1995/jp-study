@@ -19,3 +19,9 @@ Phần chung: [README.md](README.md). Phụ thuộc: Q3–Q5.
 ## Xong khi
 
 `pytest`, `npm run build`, `npm run test:e2e` pass; thử thêm với `BASE_PATH=/jp-study/`.
+
+## Ghi chú khi làm
+
+- E2e chia hai file: `word-pairs.spec.ts` (trang, thẻ từ) và `word-pairs-quiz.spec.ts` (quiz).
+- Sửa thêm: nút "Chia thể" / "Cách đếm" ở chế độ Từng thẻ bị kéo hết chiều ngang → ôm chữ, canh giữa.
+- `theme.spec.ts` đo thời gian animation: chạy chung khi máy tải nặng có thể fail, chạy riêng để kiểm lại.

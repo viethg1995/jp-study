@@ -56,7 +56,7 @@ Thêm cách học từ vựng theo cặp:
 | [Q3](q03-trang-cap-tu.md) | Trang `/vocabulary/cap-tu/` | Q2 | ✅ 2026-12-24 |
 | [Q4](q04-the-tu-vung.md) | Link cặp trên thẻ từ, bỏ dòng "Trái nghĩa" bị rác | Q2 | ✅ 2026-12-25 |
 | [Q5](q05-quiz.md) | Quiz cặp từ | Q2 | ✅ 2026-12-25 |
-| [Q6](q06-e2e-hoan-tat.md) | e2e, mobile, chế độ tối, tài liệu | Q3–Q5 | ⬜ |
+| [Q6](q06-e2e-hoan-tat.md) | e2e, mobile, chế độ tối, tài liệu | Q3–Q5 | ✅ 2026-12-25 |
 
 Ưu tiên Q1 → Q2 → Q3 để có trang học sớm.
 

@@ -125,3 +125,22 @@ test("thẻ từ: bỏ dòng trái nghĩa của sách N3; từ có hai cặp hi�
   await expect(page.locator("#mn-11-032 .back-pairs a")).toHaveCount(2);
   await expectNoHorizontalScroll(page, "bài 11");
 });
+
+test("thẻ từ ở chế độ Từng thẻ: nút Chia thể ôm chữ và canh giữa, dòng cặp canh giữa", async ({ page }) => {
+  await page.goto("vocabulary/14/#mn-14-004");
+  await openDisplayOptions(page);
+  await page.locator("label:has(#view-single)").click();
+  const card = page.locator("#mn-14-004");
+  await card.locator("label.card-faces").click({ position: { x: 20, y: 20 } });
+  await expect(card.locator(".back-pairs")).toBeVisible();
+  await page.waitForTimeout(600); // hết hiệu ứng lật 0,45s mới đo được đúng
+  const [btn, back] = await Promise.all([card.locator(".back-conj").boundingBox(), card.locator(".card-back").boundingBox()]);
+  expect(btn!.width).toBeLessThan(back!.width / 2);
+  expect(Math.abs(btn!.x + btn!.width / 2 - (back!.x + back!.width / 2))).toBeLessThan(2);
+});
+
+test("thẻ từ N3 có link cặp, mở đúng cặp", async ({ page }) => {
+  await page.goto("vocabulary/n3/3/#n3-147");
+  await page.locator('#n3-147 .back-pairs a[href$="vocabulary/cap-tu/#wp-ugoku-ugokasu"]').click();
+  await expect(page.locator("#wp-ugoku-ugokasu")).toBeInViewport();
+});

@@ -1,6 +1,6 @@
 // E2E quiz cặp từ (plan/cap-tu Q5): /vocabulary/cap-tu/quiz/ — bộ lọc + URL, 4 loại câu, câu sai, bố cục.
 import type { Page } from "@playwright/test";
-import { backToSetup, expect, expectNoHorizontalScroll, finishRound, optionHeights, presetFontScale, startQuiz, test } from "./fixtures";
+import { backToSetup, expect, expectNoHorizontalScroll, finishRound, optionHeights, presetFontScale, presetTheme, startQuiz, test } from "./fixtures";
 
 const URL = "vocabulary/cap-tu/quiz/";
 const q = (name: string): string => `[data-q="${name}"]`;
@@ -39,6 +39,7 @@ test("mở từ trang Cặp từ; mặc định mọi cấp, đủ 4 loại; b�
     await page.keyboard.press("Enter");
   }
   expect(counts).toEqual({ "Trái nghĩa": 5, "Đi cặp": 5, "が / を": 5, "Tự / tha": 5 });
+  await expect(page.locator(q("summary"))).toBeVisible();
 });
 
 test("chọn cấp → hiện khoảng bài; URL ghi bộ lọc và mở lại đúng", async ({ page }) => {
@@ -108,11 +109,13 @@ test("câu sai: trang chủ có lối vào 'Cặp từ', mở đúng loại câu
   await finishRound(page);
 });
 
-test("bố cục: không cuộn ngang ở cỡ chữ Đại, điều khiển cao bằng nhau", async ({ page }) => {
+test("bố cục: không cuộn ngang ở cỡ chữ Đại + chế độ tối, điều khiển cao bằng nhau", async ({ page }) => {
   await page.goto(`${URL}?cap=n5`);
   expect(new Set(await optionHeights(page))).toEqual(new Set([32]));
   await presetFontScale(page, "l");
+  await presetTheme(page, "dark");
   await page.goto(URL);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expectNoHorizontalScroll(page, "tùy chọn");
   await startQuiz(page);
   for (let i = 0; i < 4; i++) {
