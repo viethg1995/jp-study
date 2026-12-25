@@ -47,6 +47,12 @@ describe("summarizeWrong", () => {
     assert.deepEqual(summarizeWrong(store("v-pair:mn-07-011")), [{ label: "Nghe trọng âm", href: "vocabulary/trong-am/?on=sai", count: 1 }]);
   });
 
+  test("cặp từ → trang /vocabulary/cap-tu/quiz/, không kèm cấp (trang mặc định mọi cấp)", () => {
+    assert.deepEqual(summarizeWrong(store("v-trans-verb:wp-aku-akeru:b", "v-anto:wp-ii-warui:a")), [
+      { label: "Cặp từ", href: "vocabulary/cap-tu/quiz/?loai=trai-nghia,dong-tu&on=sai", count: 2 },
+    ]);
+  });
+
   test("loại câu lạ / ID từ vựng không nhận ra → bỏ qua", () => {
     assert.deepEqual(summarizeWrong(store("x-foo:1", "v-mean:abc")), []);
   });

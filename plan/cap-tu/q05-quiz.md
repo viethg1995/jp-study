@@ -25,3 +25,13 @@ Phần chung: [README.md](README.md). Phụ thuộc: [Q2](q02-soan-duyet-cap.md)
 ## Xong khi
 
 Unit test chạy trên toàn bộ dữ liệu + `checkDeck` không lỗi; e2e có file spec riêng.
+
+## Ghi chú khi làm
+
+- 616 câu: 226 trái nghĩa, 46 đi cặp, 170 が / を, 174 điền động từ. ID: `v-anto:wp-…:a` (chữ cuối = vế được hỏi, hoặc vế có câu ví dụ).
+- Trang mặc định mọi cấp (N5 chỉ có 2 cặp tự / tha); chọn cấp mới hiện khoảng bài. File `vocabulary/cap-tu/quiz.json` ~33KB gzip.
+- Nhiễu chỉ lấy từ các từ trong cặp đã soạn. Từ gần nghĩa bị loại theo: nghĩa ngắn trùng ý, cùng cách đọc, nối nhau qua cặp khác, và bảng `SAME_SENSE` ở `lib/quiz/word-pairs.ts` (do AI soạn; thêm cặp mới thì rà lại bảng này).
+- `QuizItem.pin`: nhiễu luôn có mặt (閉まります khi đáp án là 閉めます; 妻 khi đáp án là 奥さん).
+- `v-trans-verb` hỏi cả 渡る, 降りる (có câu dịch); chỉ `v-trans` bỏ các cặp này.
+- `/luyen-tap/`: 4 loại câu cặp từ tính chung một nhóm khi chia đều (`subPartOf`), để không lấn câu đọc / nghĩa / điền từ. Chỉ lấy cặp Minna.
+- Trang chủ, "Câu hay sai": thêm nhóm "Cặp từ".

@@ -26,6 +26,8 @@ export interface QuizItem {
   accepted: string[];
   /** Đáp án nhiễu, "giống thật nhất" xếp trước; không chứa answer/accepted (checkDeck). */
   pool: string[];
+  /** Nhiễu luôn có mặt trong các lựa chọn (phải nằm trong pool): 閉まります khi đáp án là 閉めます. */
+  pin?: string;
   /** Giải thích hiện sau khi trả lời; "\n" = xuống dòng. */
   explain: string | null;
   /** Trang chi tiết, tương đối với BASE_URL, không có "/" đầu. */

@@ -36,6 +36,7 @@ const link = "text-primary hover:underline";
   <div class="wp mx-auto max-w-4xl">
     <h1 class="text-2xl font-bold">Cặp từ</h1>
     <p class="mt-1 text-ink-muted">Học hai từ đi với nhau để nhớ lâu hơn. Che một vế hoặc che nghĩa để tự kiểm tra.</p>
+    <a href={`${baseUrl}vocabulary/cap-tu/quiz/`} class="mt-3 inline-block rounded-md border border-primary px-3 py-1 text-sm font-semibold text-primary hover:bg-primary-soft" data-pair-quiz>Luyện tập cặp từ →</a>
 
     <div class="mt-5 flex flex-col gap-2 text-sm">
       <Segmented name="wp-kind" label="Loại" checked="wp-k-counterpart" options={PAIR_KINDS.map((k) => ({ id: `wp-k-${k}`, label: PAIR_KIND_LABEL[k] }))} />

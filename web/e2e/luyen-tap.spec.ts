@@ -22,8 +22,8 @@ test("mặc định: bài 1–25, đủ 4 phần; bấm Bắt đầu mới tải
   for (const p of ["tu-vung", "kanji", "chia-the", "dem-so"]) await expect(page.locator(`#phan-${p}`)).toBeChecked();
   expect(loaded).toEqual([]);
   await startQuiz(page);
-  // (3 từ vựng + 3 Kanji) × 5 chunk bài (Q12) + 3 bảng chia Minna + đếm số
-  expect(loaded).toHaveLength(34);
+  // (3 từ vựng + 3 Kanji) × 5 chunk bài (Q12) + 3 bảng chia Minna + đếm số + cặp từ
+  expect(loaded).toHaveLength(35);
   expect(loaded.filter((f) => /n4|-n3\./.test(f))).toEqual([]);
   expect(loaded).toContain("luyen-tap/dem-so.json");
   await expect(page.locator(".q-opt")).toHaveCount(4);
@@ -36,7 +36,7 @@ test("lượt 20 câu: mỗi phần 5 câu; nhãn góc thẻ ghi phần · loạ
   const parts: Record<string, number> = {};
   for (let i = 0; i < 20; i++) {
     const label = (await page.locator(kind).textContent()) ?? "";
-    expect(label).toMatch(/^(Từ vựng · (Đọc|Nghĩa|Điền từ)|Kanji · (Hán-Việt|Nghĩa|Cách đọc)|Chia thể · (Chia|Nhận thể)|Đếm số · (Đồ vật|Số))$/);
+    expect(label).toMatch(/^(Từ vựng · (Đọc|Nghĩa|Điền từ|Trái nghĩa|Đi cặp|が \/ を|Tự \/ tha)|Kanji · (Hán-Việt|Nghĩa|Cách đọc)|Chia thể · (Chia|Nhận thể)|Đếm số · (Đồ vật|Số))$/);
     const part = label.split(" · ")[0]!;
     parts[part] = (parts[part] ?? 0) + 1;
     await page.keyboard.press("1");
