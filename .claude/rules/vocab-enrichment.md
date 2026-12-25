@@ -86,5 +86,6 @@ python -m jp_pipeline check-word-pairs [--suggest] # kiểm câu が / を, đ�
 - Hai vế phải có trong từ vựng của site. Nghĩa trong cặp là nghĩa ngắn riêng, để phân biệt hai vế ("cửa đóng" / "đóng cửa").
 - `# by: ai` = chờ duyệt; user duyệt xong đổi thành `# by: user` rồi chạy `build-word-pairs`.
 - **Tự / tha động từ:** vế a luôn là tự động từ, vế b là tha động từ, kèm câu ngắn ở dòng `a:` / `b:`, động từ trong `[[…]]` đứng ngay sau が / を. Tự động từ không phải thể bị động: không dùng "bị" làm nhãn. Tự động từ chỉ di chuyển (橋を渡る, 電車を降りる) đi với を → không ra câu điền が / を.
-- ID `wp-…` là neo trên trang `/vocabulary/cap-tu/` và khóa lưu câu sai (`v-anto:wp-…:a`) → không đổi.
+- ID `wp-…` là neo trên trang `/vocabulary/cap-tu/`, khóa lưu câu sai (`v-anto:wp-…:a`), khóa cặp đã nhớ (`jp:pairs:learned`) và tên file audio câu (`wp-…-a.mp3`) → không đổi.
+- Thêm / sửa câu tự / tha → chạy lại `build-audio --book all` (cần VOICEVOX) để có file đọc câu.
 - Thêm cặp mới: rà bảng `SAME_SENSE` ở `web/src/lib/quiz/word-pairs.ts` (từ gần nghĩa không được làm đáp án nhiễu của nhau).

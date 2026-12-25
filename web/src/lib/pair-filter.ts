@@ -1,34 +1,42 @@
-// Bộ lọc trang /vocabulary/cap-tu/ ↔ query (?loai=tu-tha&cap=n4&che=phai) và link sang quiz cùng loại, cùng cấp.
+// Bộ lọc trang /vocabulary/cap-tu/ ↔ query (?loai=tu-tha&cap=n4&che=phai&duoi=aru-eru&nho=chua) và link sang quiz cùng loại, cùng cấp.
 // Mặc định không ghi lên URL. Hàm thuần, chạy trên trình duyệt → chỉ import type từ các module nặng.
 import { type ParamDef, readFilter, writeFilter } from "./quiz/params";
 import type { WordPairKindSlug } from "./quiz/word-pairs";
 import type { Level } from "./levels";
-import type { WordPairKind } from "./schemas";
+import type { WordPairEnding, WordPairKind } from "./schemas";
 
 export type PairMask = "none" | "b" | "ja" | "vi";
 export interface PairFilter {
   kind: WordPairKind;
   level: Level | "all";
   mask: PairMask;
+  /** Kiểu đuôi, chỉ có nghĩa với tự / tha động từ. */
+  ending: WordPairEnding | "all";
+  /** todo = chỉ hiện cặp chưa đánh dấu "Đã nhớ". */
+  learned: "all" | "todo";
 }
-export const PAIR_FILTER_DEFAULT: PairFilter = { kind: "counterpart", level: "all", mask: "none" };
+export const PAIR_FILTER_DEFAULT: PairFilter = { kind: "counterpart", level: "all", mask: "none", ending: "all", learned: "all" };
 
 const PARAMS: readonly ParamDef[] = [
   { param: "loai", tag: "kind", type: "enum", options: { "di-cap": "counterpart", "trai-nghia": "antonym", "tu-tha": "transitivity" } },
   { param: "cap", tag: "level", type: "enum", options: { n5: "n5", n4: "n4", n3: "n3" } },
   { param: "che", tag: "mask", type: "enum", options: { phai: "b", nhat: "ja", nghia: "vi" } },
+  { param: "duoi", tag: "ending", type: "enum", options: { su: "su", "aru-eru": "aru-eru", "u-eru": "u-eru", "eru-u": "eru-u", khac: "other" } },
+  { param: "nho", tag: "learned", type: "enum", options: { chua: "todo" } },
 ];
 
 /** Tham số thiếu / lạ → mặc định. */
 export function readPairFilter(search: string): PairFilter {
   const f = readFilter(search, PARAMS);
   const pick = (tag: string): object => (Array.isArray(f[tag]) ? { [tag]: f[tag][0] } : {});
-  return { ...PAIR_FILTER_DEFAULT, ...pick("kind"), ...pick("level"), ...pick("mask") };
+  const out: PairFilter = { ...PAIR_FILTER_DEFAULT, ...pick("kind"), ...pick("level"), ...pick("mask"), ...pick("ending"), ...pick("learned") };
+  return out.kind === "transitivity" ? out : { ...out, ending: "all" };
 }
 
-/** Query không có "?"; mọi thứ mặc định → chuỗi rỗng. */
+/** Query không có "?"; mọi thứ mặc định → chuỗi rỗng. Kiểu đuôi bỏ khi không xem tự / tha. */
 export function writePairFilter(f: PairFilter): string {
-  const changed = Object.entries(f).filter(([tag, v]) => v !== PAIR_FILTER_DEFAULT[tag as keyof PairFilter]);
+  const own: PairFilter = f.kind === "transitivity" ? f : { ...f, ending: "all" };
+  const changed = Object.entries(own).filter(([tag, v]) => v !== PAIR_FILTER_DEFAULT[tag as keyof PairFilter]);
   return writeFilter(Object.fromEntries(changed.map(([tag, v]) => [tag, [v]])), PARAMS);
 }
 

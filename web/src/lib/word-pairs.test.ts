@@ -5,7 +5,7 @@ import { describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { loadVocab, loadWordPairs } from "../test/data.ts";
 import { audioManifest } from "./schemas.ts";
-import { groupPairs, LESSON_GROUP_MAX, memberAudio, memberCard, PAIR_KINDS, pairLines, splitByLesson } from "./word-pairs.ts";
+import { groupPairs, LESSON_GROUP_MAX, memberAudio, memberCard, PAIR_ENDINGS, PAIR_KINDS, pairLines, splitByLesson } from "./word-pairs.ts";
 
 const file = loadWordPairs();
 const vocab = loadVocab();
@@ -66,6 +66,21 @@ describe("cặp từ", () => {
       assert.equal(g.short === undefined, !seen.has(level), g.id); // nhóm đầu của cấp ghi đủ "N4 bài …"
       seen.add(level);
     }
+  });
+
+  test("kiểu đuôi: mọi cặp tự / tha có, loại khác không; nhãn phủ đủ và cặp mẫu đúng kiểu; đuôi す chỉ ở vế tha động từ", () => {
+    const trans = file.pairs.filter((p) => p.kind === "transitivity");
+    for (const p of file.pairs) assert.equal(p.ending !== null, p.kind === "transitivity", p.id);
+    assert.deepEqual(new Set(trans.map((p) => p.ending)), new Set(PAIR_ENDINGS.map((e) => e.id)));
+    for (const e of PAIR_ENDINGS.filter((x) => x.sample)) {
+      assert.ok(trans.some((p) => p.ending === e.id && `${p.a.dict_form!.word} – ${p.b.dict_form!.word}` === e.sample), e.id);
+    }
+    // Câu mẹo trên trang: "đuôi す luôn là tha động từ"
+    for (const p of trans) assert.ok(!p.a.dict_form!.kana.endsWith("す"), p.id);
+  });
+
+  test("mọi câu tự / tha có file đọc", () => {
+    for (const p of file.pairs) for (const [s, m] of [["a", p.a], ["b", p.b]] as const) if (m.example) assert.ok(files.has(`${p.id}-${s}`), `${p.id}-${s}`);
   });
 
   test("tổ hợp loại × cấp nào cũng có cặp → bộ lọc không ra trang trống", () => {

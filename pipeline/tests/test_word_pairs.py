@@ -9,6 +9,7 @@ from jp_pipeline.schemas import ConjEntry, VocabEntry, WordPairFile
 from jp_pipeline.transform.word_pairs import (
     build_word_pairs,
     check_transitivity,
+    pair_ending,
     parse_word_pairs,
     suggest_pairs,
     swap_ending,
@@ -178,3 +179,19 @@ def test_check_and_suggest_from_jmdict() -> None:
     ants, trans = suggest_pairs(doc, VOCAB, CONJ, jm, {"大きい": ["小さい", "細かい"], "小さい": ["大きい"]})
     assert ants == ["大きい (mn-08-011) – 小さい (mn-08-012)"]  # 細かい không có trong từ vựng; không lặp hai chiều
     assert trans == ["下がる (n3-170) – 下げる (n3-171)"]  # cặp đã có không gợi ý lại
+
+
+@pytest.mark.parametrize(("a", "b", "want"), [
+    ("しまる", "しめる", "aru-eru"), ("かわる", "かえる", "aru-eru"), ("あく", "あける", "u-eru"), ("たつ", "たてる", "u-eru"),
+    ("やける", "やく", "eru-u"), ("われる", "わる", "eru-u"), ("なおる", "なおす", "su"), ("きえる", "けす", "su"),
+    ("はいる", "いれる", "other"), ("つかまる", "つかまえる", "other"), ("うまれる", "うむ", "other"), ("にえる", "にる", "other"),
+])
+def test_pair_ending(a: str, b: str, want: str) -> None:
+    assert pair_ending(a, b) == want
+
+
+def test_ending_only_for_transitivity() -> None:
+    doc, _ = _build("transitivity", DOOR, DOOR_A, DOOR_B)
+    assert doc.pairs[0].ending == "aru-eru"
+    doc, errors = _build("antonym", "wp-ookii-chiisai|adjective|mn-08-011|to|mn-08-012|nhỏ|")
+    assert errors == [] and doc.pairs[0].ending is None

@@ -2,7 +2,7 @@
 // Một cặp từ (plan/cap-tu Q3): hai vế cạnh nhau, khung hẹp / chữ to thì xếp dọc (container query theo rem).
 // Tự nhớ: thanh "Che" của trang (#wp-m-b, #wp-m-ja, #wp-m-vi) che vế phải, tiếng Nhật hoặc nghĩa; chạm vào phần bị che →
 // checkbox .wp-reveal mở cả cặp. CSS + script (chạm lại để che) ở trang cap-tu/index.astro. Neo id = wp-….
-import { audioUrl } from "../../lib/audio";
+import { audioUrl, speechFromRuby } from "../../lib/audio";
 import type { WordPair } from "../../lib/schemas";
 import type { MemberAudio } from "../../lib/word-pairs";
 import Furigana from "../jp/Furigana.astro";
@@ -12,6 +12,8 @@ import SpeakButton from "../ui/SpeakButton.astro";
 interface Side {
   card: { href: string; label: string };
   audio: MemberAudio;
+  /** ID file đọc câu ví dụ; null → Web Speech. */
+  sentence: string | null;
 }
 interface Props {
   pair: WordPair;
@@ -28,7 +30,7 @@ const sides = [
 ];
 ---
 
-<article id={pair.id} class="wp-card relative @container rounded-lg border border-line bg-surface" data-kind={pair.kind} data-level={pair.level}>
+<article id={pair.id} class="wp-card relative @container rounded-lg border border-line bg-surface" data-kind={pair.kind} data-level={pair.level} data-ending={pair.ending ?? undefined}>
   <input type="checkbox" id={`${pair.id}-open`} class="wp-reveal sr-only" aria-label="Hiện phần bị che của cặp này" />
   <div class="wp-sides grid divide-line max-@xs:divide-y @xs:grid-cols-2 @xs:divide-x">
     {
@@ -50,7 +52,9 @@ const sides = [
                       {s.audio.dict && speak}
                     </p>
                   )}
-                  {s.m.example && <p class="mt-2 text-ink"><Furigana ruby={s.m.example.ruby} particles={trans ? ["が", "を"] : []} /></p>}
+                  {s.m.example && <p class="mt-2 text-ink"><Furigana ruby={s.m.example.ruby} particles={trans ? ["が", "を"] : []} />
+                    <SpeakButton say={speechFromRuby(s.m.example.ruby)} src={s.sentence && audioUrl(baseUrl, s.sentence)} label="Nghe câu ví dụ" class="wp-say" />
+                  </p>}
                 </div>
                 <label for={`${pair.id}-open`} class="wp-cover wp-cover-ja">Xem tiếng Nhật</label>
               </div>
@@ -61,7 +65,10 @@ const sides = [
                 </div>
                 <label for={`${pair.id}-open`} class="wp-cover wp-cover-vi">Xem nghĩa</label>
               </div>
-              <a href={`${base}/${s.card.href}`} class="wp-link mt-auto w-fit pt-2 text-xs text-primary hover:underline" aria-label={`Thẻ từ ${s.m.word}, ${s.card.label}`}>{s.card.label} →</a>
+              <div class="mt-auto flex flex-wrap items-end justify-between gap-x-2 pt-2 text-xs">
+                <a href={`${base}/${s.card.href}`} class="wp-link text-primary hover:underline" aria-label={`Thẻ từ ${s.m.word}, ${s.card.label}`}>{s.card.label} →</a>
+                {s.key === "b" && <button type="button" class="wp-learned rounded-full border border-line px-2 py-0.5 text-ink-muted hover:border-primary hover:text-primary" aria-pressed="false" data-wp-learned>Đã nhớ</button>}
+              </div>
             </div>
             {s.key === "b" && <label for={`${pair.id}-open`} class="wp-cover wp-cover-b">Chạm để xem</label>}
           </div>

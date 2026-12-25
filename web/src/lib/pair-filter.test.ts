@@ -5,7 +5,7 @@ import { loadWordPairs } from "../test/data.ts";
 import { PAIR_FILTER_DEFAULT, type PairFilter, pairQuizQuery, readPairFilter, writePairFilter } from "./pair-filter.ts";
 import { WORD_PAIR_KINDS } from "./quiz/word-pairs.ts";
 import { groupByTarget, parseRuby, splitParticle } from "./ruby.ts";
-import { PAIR_KINDS } from "./word-pairs.ts";
+import { PAIR_ENDINGS, PAIR_KINDS } from "./word-pairs.ts";
 
 describe("bộ lọc ↔ URL", () => {
   test("mặc định → URL trống; thiếu / lạ → mặc định", () => {
@@ -17,11 +17,15 @@ describe("bộ lọc ↔ URL", () => {
   test("ghi rồi đọc lại ra đúng bộ lọc, mọi tổ hợp", () => {
     for (const kind of PAIR_KINDS)
       for (const level of ["all", "n5", "n4", "n3"] as const)
-        for (const mask of ["none", "b", "ja", "vi"] as const) {
-          const f: PairFilter = { kind, level, mask };
-          assert.deepEqual(readPairFilter(writePairFilter(f)), f);
-        }
-    assert.equal(writePairFilter({ kind: "transitivity", level: "n4", mask: "b" }), "loai=tu-tha&cap=n4&che=phai");
+        for (const mask of ["none", "b", "ja", "vi"] as const)
+          for (const learned of ["all", "todo"] as const)
+            for (const ending of ["all", ...PAIR_ENDINGS.map((e) => e.id)] as const) {
+              const f: PairFilter = { kind, level, mask, ending, learned };
+              const want = kind === "transitivity" ? f : { ...f, ending: "all" }; // kiểu đuôi chỉ của tự / tha
+              assert.deepEqual(readPairFilter(writePairFilter(f)), want);
+            }
+    const f: PairFilter = { kind: "transitivity", level: "n4", mask: "b", ending: "other", learned: "todo" };
+    assert.equal(writePairFilter(f), "loai=tu-tha&cap=n4&che=phai&duoi=khac&nho=chua");
   });
 
   test("link quiz: chỉ dùng loại câu quiz có thật, ba loại cặp phủ đủ mọi loại câu", () => {

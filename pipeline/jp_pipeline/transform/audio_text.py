@@ -11,7 +11,7 @@ import hashlib
 import re
 from dataclasses import dataclass
 
-from jp_pipeline.schemas import AudioMode, PitchPairMember, VocabEntry, VocabExample
+from jp_pipeline.schemas import AudioMode, PitchPairMember, VocabEntry, VocabExample, WordPair
 from jp_pipeline.transform.examples import parse_ruby, reading_of, surface
 
 # Mora âm vị: (phụ âm, nguyên âm) — engine trả về mỗi mora; nguyên âm vô thanh viết hoa (I, U).
@@ -57,12 +57,22 @@ def word_text(entry: VocabEntry, overrides: dict[str, str]) -> TtsText:
     return TtsText(entry.id, text, kana, "text" if checkable(kana) else "text-unchecked")
 
 
-def example_text(example: VocabExample, overrides: dict[str, str]) -> TtsText:
-    segs = parse_ruby(example.ruby)
+def _sentence(item_id: str, ruby: str, overrides: dict[str, str]) -> TtsText:
+    segs = parse_ruby(ruby)
     text, kana = surface(segs), reading_of(segs)
-    if example.id in overrides:
-        return TtsText(example.id, overrides[example.id], kana, "override")
-    return TtsText(example.id, text, kana, "text" if checkable(kana) else "text-unchecked")
+    if item_id in overrides:
+        return TtsText(item_id, overrides[item_id], kana, "override")
+    return TtsText(item_id, text, kana, "text" if checkable(kana) else "text-unchecked")
+
+
+def example_text(example: VocabExample, overrides: dict[str, str]) -> TtsText:
+    return _sentence(example.id, example.ruby, overrides)
+
+
+def word_pair_texts(pair: WordPair, overrides: dict[str, str]) -> list[TtsText]:
+    """Câu ví dụ của cặp tự / tha (plan/cap-tu): <id cặp>-a / -b. Loại cặp khác không có câu → rỗng."""
+    return [_sentence(f"{pair.id}-{side}", m.example.ruby, overrides)
+            for side, m in (("a", pair.a), ("b", pair.b)) if m.example]
 
 
 def pair_text(member: PitchPairMember, particle: str | None) -> TtsText:

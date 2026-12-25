@@ -53,3 +53,10 @@ Phần chung: [README.md](README.md). Phụ thuộc: [Q2](q02-soan-duyet-cap.md)
 - Thêm "Che: Tiếng Nhật" (`?che=nhat`). Mỗi cặp một checkbox: chạm mở cả hai vế (thay cho mở từng vế), chạm lại để che riêng cặp đó. Ghi chú bị ẩn thì hiện dòng "Ghi chú hiện khi mở cặp này".
 - Nhãn: Đi cặp · Trái nghĩa · Tự / tha động từ; "Vế phải" → "Bên phải".
 - Điện thoại: nút lọc cao 40px; khi cuộn chỉ dòng Che và mục lục ở lại, Loại / Cấp nằm ở đầu trang. Chữ Trung / Đại dưới 64rem thì thanh lọc không dính.
+
+## Đợt 3 (2026-12-25)
+
+- **Kiểu đuôi:** trường `ending` trong `data/word-pairs.json` (`pair_ending` ở `transform/word_pairs.py`, suy từ kana thể từ điển): `su` 36 · `aru-eru` 21 · `u-eru` 12 · `eru-u` 8 · `other` 10. Trang: khối "Xem theo kiểu đuôi" trong phần giải thích, `?duoi=`.
+- **Đã nhớ:** nút trên mỗi cặp, lưu `jp:pairs:learned` (`lib/pair-learned.ts`); công tắc "Chưa nhớ" (`?nho=chua`); mục lục ghi `đã nhớ/tổng`. Số cặp và ẩn nhóm trống do script tính.
+- **Nghe câu ví dụ:** `build-audio` sinh thêm `wp-…-a.mp3` / `-b.mp3` cho 174 câu tự / tha (khi không giới hạn `--lesson`); `audio-review` có liệt kê.
+- Mục lục tô nhóm đang xem. Nghĩa うそ sửa thành "lời nói dối".

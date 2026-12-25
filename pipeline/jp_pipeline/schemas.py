@@ -802,7 +802,8 @@ class ConnectiveFile(_Strict):
 # ---------------------------------------------------------------- audio TTS (plan/audio-tu-vung)
 
 AUDIO_SCHEMA_VERSION = 1
-AUDIO_ID = re.compile(r"^(mn-\d{2}-\d{3}|n3-\d{3})(-e\d+|-p)?$")  # id từ vựng, câu ví dụ, -p: cặp trọng âm (pitch-pairs)
+# id từ vựng, câu ví dụ, -p: cặp trọng âm (pitch-pairs) · wp-…-a / -b: câu của cặp tự / tha (word-pairs)
+AUDIO_ID = re.compile(r"^((mn-\d{2}-\d{3}|n3-\d{3})(-e\d+|-p)?|wp-[a-z0-9]+(-[a-z0-9]+)*-[ab])$")
 # text = gửi chữ như data (đã đối chiếu cách đọc với kana) · text-unchecked = không đối chiếu được
 # (kana có số/chữ Latin) · kana = từ không có kanji · kana-fallback = engine đọc chữ sai → đọc theo kana
 # override = văn bản ép trong enrichment/audio/overrides.txt, accent-auto.txt hoặc mục cặp trọng âm (-p)
@@ -810,7 +811,7 @@ AudioMode = Literal["text", "text-unchecked", "kana", "kana-fallback", "override
 
 
 class AudioItem(_Strict):
-    id: str = Field(description="ID từ vựng (mn-LL-NNN) hoặc câu ví dụ (mn-LL-NNN-eK) — trùng ID trong data/vocabulary")
+    id: str = Field(description="ID từ vựng (mn-LL-NNN) hoặc câu ví dụ (mn-LL-NNN-eK) — trùng ID trong data/vocabulary; câu cặp tự / tha: {id cặp}-a / -b")
     file: str = Field(description="Đường dẫn tương đối trong data/audio/, vd 'vocab/mn-01-001.mp3'")
     text: str = Field(description="Văn bản thực sự gửi engine TTS")
     kana: str = Field(description="Cách đọc kỳ vọng (kana trong data, câu ví dụ ghép từ furigana)")
@@ -877,6 +878,9 @@ WordPairKind = Literal["counterpart", "antonym", "transitivity"]  # đối ứng
 WordPairGroup = Literal[
     "pronoun", "family-own", "family-other", "people", "position", "time", "adjective", "action", "noun", "verb-pair"
 ]
+# Kiểu đuôi của cặp tự / tha (thể từ điển), máy suy từ kana: su = tha động từ đuôi す (直る/直す) · aru-eru (閉まる/閉める)
+# · u-eru (開く/開ける) · eru-u (焼ける/焼く) · other
+WordPairEnding = Literal["su", "aru-eru", "u-eru", "eru-u", "other"]
 # Nhóm hiển thị theo thứ tự trên trang → (loại cặp, nhãn). Thêm nhóm: thêm ở đây, WordPairGroup và zod (web/src/lib/schemas.ts).
 WORD_PAIR_GROUPS: dict[str, tuple[str, str]] = {
     "pronoun": ("counterpart", "Đại từ"),
@@ -923,6 +927,7 @@ class WordPair(_Strict):
     b: WordPairMember = Field(description="transitivity: tha động từ")
     particle_contrast: bool = Field(
         description="Hai câu đúng mẫu …が[[a]] / …を[[b]] → hỏi được trợ từ; false: động từ di chuyển (橋を渡る) hoặc loại khác")
+    ending: WordPairEnding | None = Field(description="Kiểu đuôi của cặp tự / tha; loại khác null")
     note_vi: str | None
     source: Literal["ai-draft", "user"]
     review: ReviewStatus

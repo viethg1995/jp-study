@@ -1876,7 +1876,7 @@ def cmd_check_passages(args: argparse.Namespace) -> int:
 def cmd_build_audio(args: argparse.Namespace) -> int:
     """data/vocabulary → data/audio/vocab/<id>.mp3 + manifest.json (VOICEVOX local, chỉ sinh mục đổi hash)."""
     from jp_pipeline.enrich.tts import TtsError, Voicevox, wav_to_mp3
-    from jp_pipeline.schemas import AudioItem, AudioManifest, PitchPairFile, VocabLesson
+    from jp_pipeline.schemas import AudioItem, AudioManifest, PitchPairFile, VocabLesson, WordPairFile
     from jp_pipeline.transform.audio_text import (
         TtsText,
         example_text,
@@ -1885,6 +1885,7 @@ def cmd_build_audio(args: argparse.Namespace) -> int:
         parse_reviewed,
         same_reading,
         source_hash,
+        word_pair_texts,
         word_text,
     )
 
@@ -1895,6 +1896,9 @@ def cmd_build_audio(args: argparse.Namespace) -> int:
                       for d in dirs["all"]}
     valid_ids = {x for es in entries_by_dir.values() for e in es
                  for x in [e.id, *(ex.id for ex in e.examples)]}
+    word_pairs = (WordPairFile.model_validate(_read_json(paths.OUT_WORD_PAIRS)).pairs
+                  if paths.OUT_WORD_PAIRS.exists() else [])
+    valid_ids |= {t.id for p in word_pairs for t in word_pair_texts(p, {})}
 
     overrides = (parse_overrides(paths.ENRICH_AUDIO_OVERRIDES.read_text(encoding="utf-8"))
                  if paths.ENRICH_AUDIO_OVERRIDES.exists() else {})
@@ -1914,6 +1918,8 @@ def cmd_build_audio(args: argparse.Namespace) -> int:
                 if paths.ENRICH_AUDIO_REVIEWED.exists() else {})
 
     targets: list[TtsText] = [] if args.lesson else list(pair_targets)
+    if not args.lesson and not args.no_examples:
+        targets.extend(t for p in word_pairs for t in word_pair_texts(p, overrides))
     for d in dirs[args.book]:
         for e in entries_by_dir[d]:
             if args.lesson and e.lesson != args.lesson:
@@ -2026,7 +2032,7 @@ def cmd_build_audio(args: argparse.Namespace) -> int:
 
 def cmd_audio_review(args: argparse.Namespace) -> int:
     """Danh sách + trang HTML nghe duyệt audio (Q5): mode đáng ngờ chưa duyệt + mẫu ngẫu nhiên mỗi bài."""
-    from jp_pipeline.schemas import AudioManifest, VocabLesson
+    from jp_pipeline.schemas import AudioManifest, VocabLesson, WordPairFile
     from jp_pipeline.transform.audio_text import ReviewRow, parse_reviewed, pick_review, review_html
 
     if not paths.OUT_AUDIO_MANIFEST.exists():
@@ -2048,6 +2054,13 @@ def cmd_audio_review(args: argparse.Namespace) -> int:
                 info[f"{e.id}-p"] = (label, e.lesson, f"{e.meaning_vi} (cặp trọng âm)")
                 for x in e.examples:
                     info[x.id] = (label, e.lesson, x.vi)
+    if paths.OUT_WORD_PAIRS.exists():  # câu của cặp tự / tha
+        for p in WordPairFile.model_validate(_read_json(paths.OUT_WORD_PAIRS)).pairs:
+            in_book = args.book == "all" or (args.book == "n3") == (p.level == "n3")
+            if in_book and args.lesson in (None, p.lesson):
+                for side, m in (("a", p.a), ("b", p.b)):
+                    if m.example:
+                        info[f"{p.id}-{side}"] = (f"{'N3' if p.level == 'n3' else 'Minna'} {p.lesson}", p.lesson, m.example.vi)
     rows = [ReviewRow(i.id, info[i.id][0], i.mode, i.text, i.kana, info[i.id][2], i.file, i.hash)
             for i in manifest.items if i.id in info]
     rows.sort(key=lambda r: (r.lesson.split()[0], info[r.id][1], r.id))

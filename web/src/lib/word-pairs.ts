@@ -1,10 +1,19 @@
 // Cặp từ (plan/cap-tu): nhãn, nhóm, link thẻ từ, chọn file audio cho trang /vocabulary/cap-tu/. Hàm thuần.
 import { vocabHref } from "./connectives";
-import type { WordPair, WordPairFile, WordPairKind, WordPairMember } from "./schemas";
+import type { WordPair, WordPairEnding, WordPairFile, WordPairKind, WordPairMember } from "./schemas";
 
 export const PAIR_KINDS: readonly WordPairKind[] = ["counterpart", "antonym", "transitivity"];
 /** Nhãn ngắn trên nút lọc. */
 export const PAIR_KIND_LABEL: Record<WordPairKind, string> = { counterpart: "Đi cặp", antonym: "Trái nghĩa", transitivity: "Tự / tha động từ" };
+
+/** Kiểu đuôi cặp tự / tha, theo thứ tự trên trang: nhãn + cặp mẫu (thể từ điển, có trong dữ liệu). */
+export const PAIR_ENDINGS: readonly { id: WordPairEnding; label: string; sample: string | null }[] = [
+  { id: "su", label: "Tha động từ đuôi す", sample: "直る – 直す" },
+  { id: "aru-eru", label: "-aru / -eru", sample: "閉まる – 閉める" },
+  { id: "u-eru", label: "-u / -eru", sample: "開く – 開ける" },
+  { id: "eru-u", label: "-eru / -u", sample: "焼ける – 焼く" },
+  { id: "other", label: "Kiểu khác", sample: null },
+];
 
 export interface PairGroup {
   id: string;

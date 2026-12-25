@@ -474,6 +474,7 @@ export type PitchPair = z.infer<typeof pitchPair>;
 // ---------------------------------------------------------------- cặp từ (plan/cap-tu) — khớp WordPairFile (schemas.py)
 export const WORD_PAIR_SCHEMA_VERSION = 1;
 export const wordPairKind = z.enum(["counterpart", "antonym", "transitivity"]);
+export const wordPairEnding = z.enum(["su", "aru-eru", "u-eru", "eru-u", "other"]); // kiểu đuôi cặp tự / tha
 export const wordPairGroup = z.enum([
   "pronoun", "family-own", "family-other", "people", "position", "time", "adjective", "action", "noun", "verb-pair",
 ]);
@@ -494,6 +495,7 @@ export const wordPair = z.object({
   a: wordPairMember, // transitivity: tự động từ
   b: wordPairMember, // transitivity: tha động từ
   particle_contrast: z.boolean(), // …が[[a]] / …を[[b]] → quiz hỏi trợ từ được
+  ending: wordPairEnding.nullable(), // chỉ cặp tự / tha
   note_vi: z.string().nullable(),
   source: z.enum(["ai-draft", "user"]),
   review: reviewStatus,
@@ -504,6 +506,7 @@ export const wordPairFile = z.object({
   pairs: z.array(wordPair),
 });
 export type WordPairKind = z.infer<typeof wordPairKind>;
+export type WordPairEnding = z.infer<typeof wordPairEnding>;
 export type WordPairMember = z.infer<typeof wordPairMember>;
 export type WordPair = z.infer<typeof wordPair>;
 export type WordPairFile = z.infer<typeof wordPairFile>;
@@ -512,7 +515,7 @@ export type WordPairFile = z.infer<typeof wordPairFile>;
 export const AUDIO_SCHEMA_VERSION = 1;
 export const audioMode = z.enum(["text", "text-unchecked", "kana", "kana-fallback", "override"]);
 export const audioItem = z.object({
-  id: z.string(), // id từ vựng mn-LL-NNN / n3-NNN hoặc id câu ví dụ …-eK
+  id: z.string(), // id từ vựng mn-LL-NNN / n3-NNN, id câu ví dụ …-eK, câu cặp tự / tha wp-…-a / -b
   file: z.string(), // tương đối trong data/audio/, vd "vocab/mn-01-001.mp3"
   text: z.string(),
   kana: z.string(),

@@ -38,6 +38,25 @@
           "$ref": "#/$defs/WordPairMember",
           "description": "transitivity: tha động từ"
         },
+        "ending": {
+          "anyOf": [
+            {
+              "enum": [
+                "su",
+                "aru-eru",
+                "u-eru",
+                "eru-u",
+                "other"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Kiểu đuôi của cặp tự / tha; loại khác null",
+          "title": "Ending"
+        },
         "group": {
           "enum": [
             "pronoun",
@@ -128,6 +147,7 @@
         "a",
         "b",
         "particle_contrast",
+        "ending",
         "note_vi",
         "source",
         "review"

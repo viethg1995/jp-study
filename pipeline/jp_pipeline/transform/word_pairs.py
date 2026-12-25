@@ -29,6 +29,7 @@ from jp_pipeline.schemas import (
     VocabEntry,
     WordForm,
     WordPair,
+    WordPairEnding,
     WordPairExample,
     WordPairFile,
     WordPairGroupDef,
@@ -150,6 +151,30 @@ def word_options(e: VocabEntry) -> list[tuple[str, str]]:
     return [(w, k) for w in words for k in kanas]
 
 
+_KANA_ROWS = ("わいうえお", "かきくけこ", "がぎぐげご", "さしすせそ", "たちつてと", "なにぬねの", "ばびぶべぼ", "まみむめも", "らりるれろ")
+# kana → (hàng, cột a i u e o); ざ・だ… cùng cách
+_KANA = {c: (r, "aiueo"[i]) for r, row in enumerate([*_KANA_ROWS, "ざじずぜぞ", "だぢづでど"]) for i, c in enumerate(row)}
+
+
+def pair_ending(intransitive: str, transitive: str) -> WordPairEnding:
+    """Kiểu đuôi của cặp từ kana thể từ điển: しまる, しめる → aru-eru. Phần trước đuôi phải giống nhau, trừ kiểu su."""
+    a, b = intransitive, transitive
+    if b.endswith("す"):
+        return "su"
+    if a.endswith("る") and b.endswith("る") and a[:-2] == b[:-2]:
+        (ra, va), (rb, vb) = _KANA.get(a[-2], (-1, "")), _KANA.get(b[-2], (-2, ""))
+        if ra == rb and (va, vb) == ("a", "e"):
+            return "aru-eru"
+
+    def stretched(short: str, long: str) -> bool:  # あく → あける: chữ cuối đổi u → e rồi thêm る
+        row, col = _KANA.get(short[-1], (-1, ""))
+        return col == "u" and long[:-2] == short[:-1] and long.endswith("る") and _KANA.get(long[-2]) == (row, "e")
+
+    if stretched(a, b):
+        return "u-eru"
+    return "eru-u" if stretched(b, a) else "other"
+
+
 def _form(row: ConjEntry, form: str) -> str | None:
     return next((f.kana for f in row.forms if f.form == form), None)
 
@@ -254,7 +279,9 @@ class _Builder:
         lesson = max(e.lesson for e in (n3 or entries))
         return WordPair(
             id=r.id, kind=r.kind, group=r.group, level="n3" if n3 else "n5" if lesson <= 25 else "n4", lesson=lesson,  # type: ignore[arg-type]
-            a=a, b=b, particle_contrast=contrast, note_vi=r.note,
+            a=a, b=b, particle_contrast=contrast,
+            ending=pair_ending(a.dict_form.kana, b.dict_form.kana) if trans and a.dict_form and b.dict_form else None,
+            note_vi=r.note,
             source="user" if r.by == "user" else "ai-draft", review="user" if r.by == "user" else "auto",
         )
 

@@ -33,6 +33,7 @@ Mọi truy cập `localStorage`/`sessionStorage` đi qua `src/lib/storage.ts`. M
 | `jp:pitch:show` | Công tắc "Trọng âm" ở flashcard từ vựng ([plan/trong-am](../../plan/trong-am/README.md) Q3): `"1"` hiện · `"0"` ẩn; thiếu/lạ → hiện. Công tắc `#toggle-pitch` (LessonView), đọc/ghi qua `lib/pitch-toggle.ts` |
 | `jp:audio:auto` | "Tự đọc khi sang thẻ" ở flashcard từ vựng ([plan/audio-tu-vung](../../plan/audio-tu-vung/README.md) Q4): `"1"` bật · `"0"` tắt; thiếu/lạ → tắt. Công tắc `#toggle-autoplay` (LessonView), đọc/ghi qua `lib/audio-auto.ts`; chỉ đọc ở chế độ Từng thẻ, sau khi người dùng đã tương tác (sự kiện `deck:show` từ `card-deck.ts`) |
 | `jp:last-lesson` | Bài từ vựng mở gần nhất, cho nút "Học tiếp" ở trang chủ: `"vocabulary/12"` (Minna) / `"vocabulary/n3/3"` (N3); thiếu / hỏng / bài không tồn tại → "Bắt đầu từ Bài 1". Ghi khi mở trang bài (LessonView), đọc/ghi qua `lib/last-lesson.ts` |
+| `jp:pairs:learned` | Cặp từ đã nhớ ở `/vocabulary/cap-tu/` ([plan/cap-tu](../../plan/cap-tu/README.md) đợt 3): `{"v":1,"items":["wp-otto-tsuma",…]}`; hỏng / sai phiên bản → rỗng (`lib/pair-learned.ts`) |
 | `jp:probe` | Khóa tạm để thử localStorage có dùng được không (`storageAvailable`, ghi rồi xóa ngay) |
 
 ## Lệnh

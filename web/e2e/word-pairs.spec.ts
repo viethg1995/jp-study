@@ -77,19 +77,20 @@ test("che tiếng Nhật: chỉ còn nghĩa; chạm mở cả cặp, chạm lạ
 test("mục lục nhóm: số cặp khớp thẻ đang hiện theo loại và cấp; bấm thì tới đúng nhóm", async ({ page }) => {
   await page.goto(URL);
   const chips = page.locator(".wp-chip:visible");
-  for (const [k, l] of [["transitivity", "all"], ["antonym", "n4"], ["counterpart", "n3"]] as const) {
-    await page.goto("about:blank");
-    const slug = { transitivity: "tu-tha", antonym: "trai-nghia", counterpart: "di-cap" }[k];
-    await page.goto(`${URL}?loai=${slug}${l === "all" ? "" : `&cap=${l}`}`);
-    const n = await chips.count();
-    expect(n).toBe(await page.locator(".wp-group:visible").count());
-    for (let i = 0; i < n; i++) {
-      const chip = chips.nth(i);
-      const group = page.locator(".wp-group", { has: page.locator((await chip.getAttribute("href"))!) });
-      await expect(chip.locator(".wp-n:visible")).toHaveText(`${await group.locator(shown).count()} cặp`);
-    }
+  // Trang nặng (223 thẻ) → chỉ mở một lần, so số liệu trong một lượt evaluate
+  for (const [k, l] of [["antonym", "n4"], ["counterpart", "n3"], ["transitivity", "all"]] as const) {
+    await page.locator(`label:has(#wp-k-${k})`).click();
+    await page.locator(`label:has(#wp-l-${l})`).click();
+    const [index, groups] = await page.evaluate(() => {
+      const visible = (sel: string, root: ParentNode = document) => [...root.querySelectorAll<HTMLElement>(sel)].filter((e) => e.offsetParent);
+      return [
+        visible(".wp-chip").map((c) => [c.getAttribute("href"), c.querySelector(".wp-n")!.textContent]),
+        visible(".wp-group").map((g) => [`#${g.querySelector("h2")!.id}`, String(visible(".wp-card", g).length)]),
+      ];
+    });
+    expect(index, `${k} ${l}`).toEqual(groups);
+    expect(index.length).toBeGreaterThan(0);
   }
-  await page.goto(`${URL}?loai=tu-tha`);
   await chips.last().click();
   const h2 = page.locator(".wp-group:visible h2").last();
   await expect(h2).toBeInViewport();
@@ -162,12 +163,77 @@ test("câu tự / tha làm nổi trợ từ; cặp khác không có", async ({ p
   await expect(page.locator('.wp-card:not([data-kind="transitivity"]) .particle')).toHaveCount(0);
 });
 
+test("kiểu đuôi: chỉ còn cặp đúng kiểu, nhóm trống ẩn, ghi URL; đổi sang loại khác thì không ảnh hưởng", async ({ page }) => {
+  await page.goto(`${URL}?loai=tu-tha`);
+  await page.locator(".wp-endings summary").click();
+  await page.locator("label:has(#wp-e-eru-u)").click();
+  await expect(page).toHaveURL(/\?loai=tu-tha&duoi=eru-u$/);
+  await expect(page.locator(shown)).toHaveCount(8);
+  await expect(page.locator(`${shown}:not([data-ending="eru-u"])`)).toHaveCount(0);
+  const n = (await page.locator(".wp-chip:visible .wp-n").allTextContents()).map(Number);
+  expect(n.reduce((a, b) => a + b, 0)).toBe(8);
+  expect(n).not.toContain(0);
+  await page.reload();
+  await expect(page.locator(shown)).toHaveCount(8);
+  await expect(page.locator(".wp-endings")).toHaveAttribute("open", "");
+  // cấp N5 không có kiểu này → báo trống, bấm để hiện lại
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.locator("label:has(#wp-l-n5)").click();
+  await expect(page.locator(".wp-empty")).toBeVisible();
+  await page.locator("[data-wp-reset]").click();
+  await expect(page.locator(shown)).toHaveCount(2);
+  // loại khác không có kiểu đuôi: lọc không ảnh hưởng, URL không ghi
+  await page.locator("label:has(#wp-e-eru-u)").click();
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.locator("label:has(#wp-l-all)").click();
+  await page.locator("label:has(#wp-k-counterpart)").click();
+  await expect(page.locator(shown)).toHaveCount(23);
+  await expect(page).toHaveURL(/cap-tu\/$/);
+});
+
+test("đã nhớ: lưu qua tải lại, số trên mục lục, lọc Chưa nhớ ẩn cặp; mở bằng neo thì vẫn thấy", async ({ page }) => {
+  await page.goto(URL);
+  const card = page.locator("#wp-kare-kanojo");
+  const btn = card.locator("[data-wp-learned]");
+  const chip = page.locator('.wp-chip[href="#wpg-pronoun"] .wp-n');
+  await expect(chip).toHaveText("3");
+  await btn.click();
+  await expect(btn).toHaveAttribute("aria-pressed", "true");
+  await expect(chip).toHaveText("1/3");
+  await page.reload();
+  await expect(btn).toHaveAttribute("aria-pressed", "true");
+  await page.locator("label:has(#wp-todo)").click();
+  await expect(card).toBeHidden();
+  await expect(chip).toHaveText("2");
+  await expect(page).toHaveURL(/\?nho=chua$/);
+  // bấm Đã nhớ khi đang lọc: thẻ ẩn, focus sang cặp kế
+  await page.locator("#wp-watashi-anata [data-wp-learned]").click();
+  await expect(page.locator("#wp-watashi-anata")).toBeHidden();
+  await expect(page.locator("#wp-boku-kimi [data-wp-learned]")).toBeFocused();
+  await page.evaluate(() => (location.hash = "#wp-kare-kanojo"));
+  await expect(card).toBeInViewport();
+  await btn.click();
+  expect(await page.evaluate(() => localStorage.getItem("jp:pairs:learned"))).toBe('{"v":1,"items":["wp-watashi-anata"]}');
+});
+
+test("mục lục tô nhóm đang xem khi cuộn", async ({ page }) => {
+  await page.goto(`${URL}?loai=tu-tha`);
+  await expect(page.locator(".wp-chip[aria-current]")).toHaveCount(0);
+  const chip = page.locator('.wp-chip[href="#wpg-verb-pair-n3-7"]');
+  await chip.click();
+  await expect(chip).toHaveAttribute("aria-current", "true");
+  await expect(page.locator(".wp-chip[aria-current]")).toHaveCount(1);
+  await expect(chip).toBeInViewport();
+});
+
 test("nút nghe phát đúng file; link mở thẻ từ", async ({ page }) => {
   await page.goto(`${URL}#wp-ugoku-ugokasu`);
   const card = page.locator("#wp-ugoku-ugokasu");
-  const speak = card.locator('[data-side="b"] .speak-btn');
+  const speak = card.locator('[data-side="b"] .speak-btn').first();
   await expect(speak).toHaveAttribute("aria-label", "Nghe 動かす");
   await Promise.all([page.waitForRequest((r) => r.url().endsWith("/audio/vocab/n3-147.mp3")), speak.click()]);
+  const sentence = card.locator('[data-side="b"] .wp-say');
+  await Promise.all([page.waitForRequest((r) => r.url().endsWith("/audio/vocab/wp-ugoku-ugokasu-b.mp3")), sentence.click()]);
   await card.locator('[data-side="a"] a').click();
   await expect(page).toHaveURL(/vocabulary\/21\/#mn-21-007$/);
   await expect(page.locator("#mn-21-007")).toBeVisible();
