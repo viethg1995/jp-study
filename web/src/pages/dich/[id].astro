@@ -30,7 +30,8 @@ const payload = { id: ex.id, graderUrl, references: ex.sentences.map((s) => s.re
 
 <Base
   title={`Luyện dịch: ${ex.title_vi}`}
-  description={clip(`Bài ${ex.lesson} みんなの日本語 — dịch sang tiếng Nhật: ${ex.sentences.map((s) => s.prompt).join(" ")}`)}
+  breadcrumb={[{ name: "Luyện dịch", path: "/dich/" }, { name: ex.title_vi, path: `/dich/${ex.id}/` }]}
+  description={clip(`Minna no Nihongo Bài ${ex.lesson} — dịch sang tiếng Nhật: ${ex.sentences.map((s) => s.prompt).join(" ")}`)}
 >
   <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
     <a href={`${base}/dich/`} class={navLink}>Tất cả đề</a>

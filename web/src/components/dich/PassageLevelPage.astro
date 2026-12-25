@@ -19,7 +19,8 @@ const label = LEVEL_LABELS[level];
 ---
 
 <Base
-  title={`Luyện dịch đoạn văn ${label}`}
+  title={`Luyện dịch đoạn văn tiếng Nhật ${label}`}
+  breadcrumb={[{ name: "Luyện dịch", path: "/dich/" }, { name: "Đoạn văn", path: "/dich/doan/" }, { name: label, path: `/dich/doan/${level}/` }]}
   description={`Luyện dịch đoạn văn tiếng Nhật ↔ tiếng Việt cấp JLPT ${label} như bài đọc hiểu: ${passages.length} đoạn thư, nhật ký, thông báo, email, hội thoại — có AI chấm từng câu.`}
 >
   <LevelTabs label="Cấp độ" tabs={levelTabs(base, "dich/doan", level)} />

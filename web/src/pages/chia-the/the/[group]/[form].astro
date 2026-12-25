@@ -73,7 +73,7 @@ const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
       </body>
     </html>
   ) : (
-<Base title={`${f.name_vi} · ${group.name_vi}`} description={clip(`${f.name_vi} (${f.name_ja}) — ${group.name_vi.toLowerCase()}: ${f.use_vi} Quy tắc chia từng nhóm và ví dụ.`)}>
+<Base title={`${f.name_vi}: cách chia ${group.name_vi.toLowerCase()} tiếng Nhật`} breadcrumb={[{ name: "Chia thể", path: "/chia-the/" }, { name: `${f.name_vi} · ${group.name_vi}`, path: `/${formPath(f)}` }]} description={clip(`${f.name_vi} (${f.name_ja}) — ${group.name_vi.toLowerCase()}: ${f.use_vi} Quy tắc chia từng nhóm và ví dụ.`)}>
   <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
     {prev && <a href={`${base}/${formPath(prev)}`} class={navLink}>← {prev.name_vi}</a>}
     {next && <a href={`${base}/${formPath(next)}`} class={navLink}>{next.name_vi} →</a>}
