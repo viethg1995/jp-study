@@ -369,6 +369,13 @@ body:has(#view-single:checked) .card-back .back-hv {
   margin-top: 0.5rem;
   font-size: clamp(0.9375rem, calc(4.2vw * var(--fs)), 1.25rem);
 }
+body:has(#view-single:checked) .card-back :is(.back-meta, .back-pairs) {
+  justify-content: center;
+}
+
+body:has(#view-single:checked) .card-back .back-pairs {
+  font-size: 1rem;
+}
 body:has(#view-single:checked) .card-back .example {
   margin-top: 1.25rem;
   padding-top: 1.25rem;

@@ -8,6 +8,7 @@ import { clip } from "../../lib/seo";
 import { partNumbers } from "../../lib/vocab-parts";
 import Segmented from "../ui/Segmented.astro";
 import type { NavLink } from "../ui/CardNav.astro";
+import type { PairLine } from "../../lib/word-pairs";
 import WordCard from "./WordCard.astro";
 
 interface Props {
@@ -17,9 +18,10 @@ interface Props {
   lastLesson: number;
   label: string; // tiền tố tên bài, vd "Bài" hoặc "N3 · Bài"
   conj: Map<string, string>; // vocab_id → trang chia thể (không có "/" đầu), chỉ động từ / tính từ
+  pairs: Map<string, PairLine[]>; // vocab_id → link cặp từ (lib/word-pairs.ts)
   counters?: Map<string, string>; // vocab_id → trang trợ số từ (không có "/" đầu)
 }
-const { lesson: n, entries, route, lastLesson, label, conj, counters = new Map<string, string>() } = Astro.props;
+const { lesson: n, entries, route, lastLesson, label, conj, pairs, counters = new Map<string, string>() } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const lessonHref = (k: number): string => `${base}/${route}/${k}/`;
 // Trang danh sách bài cùng cấp: N3 có route riêng; Minna 1–25 → N5, 26–50 → N4
@@ -138,7 +140,7 @@ const description = clip(
   </fieldset>
 
   <div class="word-list mt-4 grid gap-3 md:grid-cols-2" data-lesson={`${route}/${n}`}>
-    {entries.map((w, i) => <WordCard word={w} index={i + 1} total={entries.length} conjHref={conj.has(w.id) ? `${base}/${conj.get(w.id)}` : null} counterHref={counters.has(w.id) ? `${base}/${counters.get(w.id)}` : null} part={parts[i] ?? 1} {...navOf(i)} />)}
+    {entries.map((w, i) => <WordCard word={w} index={i + 1} total={entries.length} conjHref={conj.has(w.id) ? `${base}/${conj.get(w.id)}` : null} counterHref={counters.has(w.id) ? `${base}/${counters.get(w.id)}` : null} pairs={pairs.get(w.id)} part={parts[i] ?? 1} {...navOf(i)} />)}
   </div>
   <div data-known-done hidden class="known-done mx-auto mt-4 max-w-3xl rounded-lg border border-line bg-surface px-4 py-10 text-center">
     <p class="text-lg font-semibold text-ink">Đã thuộc hết bài này</p>

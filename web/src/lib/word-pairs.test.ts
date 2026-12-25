@@ -5,7 +5,7 @@ import { describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { loadVocab, loadWordPairs } from "../test/data.ts";
 import { audioManifest } from "./schemas.ts";
-import { groupPairs, memberAudio, memberCard, PAIR_KINDS } from "./word-pairs.ts";
+import { groupPairs, memberAudio, memberCard, PAIR_KINDS, pairLines } from "./word-pairs.ts";
 
 const file = loadWordPairs();
 const vocab = loadVocab();
@@ -14,6 +14,34 @@ const kanaOf = new Map(vocab.map((e) => [e.id, e.kana] as const));
 const manifest = audioManifest.parse(JSON.parse(readFileSync(fileURLToPath(new URL("../../../data/audio/manifest.json", import.meta.url)), "utf-8")));
 const files = new Set(manifest.items.map((i) => i.id));
 const members = file.pairs.flatMap((p) => [p.a, p.b]);
+
+describe("link cặp trên thẻ từ", () => {
+  const lines = pairLines(file);
+  const links = (id: string) => (lines.get(id) ?? []).flatMap((l) => l.links.map((k) => ({ label: l.label, ...k })));
+
+  test("hai chiều: mọi mục của vế này (kể cả also) có đúng một link tới cặp, nhãn và chữ là của vế kia", () => {
+    const known = new Set(vocab.map((e) => e.id));
+    let expected = 0;
+    for (const p of file.pairs) {
+      for (const [me, other, trans] of [[p.a, p.b, "Tha động từ"], [p.b, p.a, "Tự động từ"]] as const) {
+        const label = { transitivity: trans, antonym: "Trái nghĩa", counterpart: "Đi cặp với" }[p.kind];
+        for (const id of [me.vocab_id, ...me.also]) {
+          assert.ok(known.has(id), `${p.id}: ${id}`);
+          const hit = links(id).filter((l) => l.href === `vocabulary/cap-tu/#${p.id}`);
+          assert.deepEqual(hit.map((l) => [l.label, l.word]), [[label, other.dict_form?.word ?? other.word]], `${p.id} ${id}`);
+          expected++;
+        }
+      }
+    }
+    assert.equal([...lines.keys()].reduce((n, id) => n + links(id).length, 0), expected);
+  });
+
+  test("một từ nhiều cặp: gộp theo nhãn, mỗi nhãn một dòng", () => {
+    assert.deepEqual(lines.get("mn-08-017")!.map((l) => [l.label, l.links.map((k) => k.word)]), [["Trái nghĩa", ["寒い", "冷たい"]]]);
+    assert.deepEqual(lines.get("mn-14-004")!.map((l) => [l.label, l.links.map((k) => k.word)]), [["Trái nghĩa", ["開ける"]], ["Tự động từ", ["閉まる"]]]);
+    assert.equal(lines.get("n3-002"), undefined); // 目上: không có 目下 trong từ vựng
+  });
+});
 
 describe("cặp từ", () => {
   test("mỗi cặp nằm đúng một nhóm cùng loại", () => {

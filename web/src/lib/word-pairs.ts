@@ -47,3 +47,41 @@ export function memberAudio(m: WordPairMember, kanaOf: ReadonlyMap<string, strin
   if (plain) return { id: plain, say: m.dict_form!.kana, dict: true };
   return { id: null, say: m.kana, dict: false };
 }
+
+export interface PairLink {
+  /** Từ ở vế kia, thể từ điển nếu là động từ. */
+  word: string;
+  ruby: string;
+  /** Không có "/" đầu. */
+  href: string;
+}
+/** Một dòng trên thẻ từ: "Trái nghĩa" → các từ ở vế kia. */
+export interface PairLine {
+  label: string;
+  links: PairLink[];
+}
+
+/** Nhãn của vế kia. Cặp tự / tha: vế a luôn là tự động từ. */
+function otherLabel(p: WordPair, side: "a" | "b"): string {
+  if (p.kind === "transitivity") return side === "a" ? "Tha động từ" : "Tự động từ";
+  return p.kind === "antonym" ? "Trái nghĩa" : "Đi cặp với";
+}
+
+/** vocab_id (kể cả mục trong `also`) → các dòng link tới cặp ở /vocabulary/cap-tu/, theo thứ tự trong file. */
+export function pairLines(file: Pick<WordPairFile, "pairs">): Map<string, PairLine[]> {
+  const out = new Map<string, PairLine[]>();
+  for (const p of file.pairs) {
+    for (const [side, me, other] of [["a", p.a, p.b], ["b", p.b, p.a]] as const) {
+      const label = otherLabel(p, side);
+      const { word, ruby } = other.dict_form ?? other;
+      for (const id of [me.vocab_id, ...me.also]) {
+        const lines = out.get(id) ?? [];
+        let line = lines.find((l) => l.label === label);
+        if (!line) lines.push((line = { label, links: [] }));
+        line.links.push({ word, ruby, href: `vocabulary/cap-tu/#${p.id}` });
+        out.set(id, lines);
+      }
+    }
+  }
+  return out;
+}

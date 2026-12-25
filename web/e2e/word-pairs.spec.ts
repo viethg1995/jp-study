@@ -1,5 +1,5 @@
 // E2E cặp từ (plan/cap-tu): trang /vocabulary/cap-tu/ — lọc, che / mở, neo #wp-…, audio, bố cục.
-import { expect, expectNoHorizontalScroll, presetFontScale, presetTheme, test } from "./fixtures";
+import { expect, expectNoHorizontalScroll, openDisplayOptions, presetFontScale, presetTheme, test } from "./fixtures";
 
 const URL = "vocabulary/cap-tu/";
 const shown = ".wp-card:visible";
@@ -91,4 +91,37 @@ test("bố cục: không cuộn ngang ở mọi loại; chữ Đại trên đi�
     const [a, b] = await Promise.all(["a", "b"].map((s) => page.locator(`#wp-shimaru-shimeru [data-side="${s}"]`).boundingBox()));
     expect(b!.y).toBeGreaterThanOrEqual(a!.y + a!.height - 1);
   }
+});
+
+test("thẻ từ: link cặp ở mặt sau mở đúng cặp, không lật thẻ", async ({ page }) => {
+  await page.goto("vocabulary/14/#mn-14-004");
+  await openDisplayOptions(page);
+  await page.locator("label:has(#view-single)").click();
+  const card = page.locator("#mn-14-004");
+  const pairs = card.locator(".back-pairs");
+  const flip = card.locator(".flip-toggle");
+  await expect(pairs).toBeHidden();
+  await card.locator("label.card-faces").click({ position: { x: 20, y: 20 } });
+  await expect(pairs).toBeVisible();
+  await expect(pairs.locator("li")).toHaveCount(2);
+  // Chặn chuyển trang để xem riêng việc bấm link có lật thẻ không
+  const link = pairs.locator('a[href$="vocabulary/cap-tu/#wp-shimaru-shimeru"]');
+  await link.evaluate((a) => a.addEventListener("click", (e) => e.preventDefault(), { once: true }));
+  await link.click();
+  await expect(flip).toBeChecked();
+  await link.click();
+  await expect(page).toHaveURL(/vocabulary\/cap-tu\/#wp-shimaru-shimeru$/);
+  await expect(page.locator("#wp-shimaru-shimeru")).toBeInViewport();
+});
+
+test("thẻ từ: bỏ dòng trái nghĩa của sách N3; từ có hai cặp hiện cả hai; không cuộn ngang", async ({ page }) => {
+  await presetFontScale(page, "l");
+  await page.goto("vocabulary/n3/1/");
+  await expect(page.locator("#n3-002")).toBeVisible(); // 目上: thiếu vế kia
+  await expect(page.locator("#n3-002 .back-pairs")).toHaveCount(0);
+  await expect(page.locator("#n3-002")).not.toContainText("Trái nghĩa");
+  await expectNoHorizontalScroll(page, "N3 bài 1");
+  await page.goto("vocabulary/11/");
+  await expect(page.locator("#mn-11-032 .back-pairs a")).toHaveCount(2);
+  await expectNoHorizontalScroll(page, "bài 11");
 });

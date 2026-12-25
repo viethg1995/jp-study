@@ -19,3 +19,10 @@ Sửa rác `antonyms` / `related` trong parser N3 là việc của `.claude/rule
 ## Xong khi
 
 Link hai chiều đúng trên toàn bộ dữ liệu (unit test); link trong thẻ không làm lật thẻ.
+
+## Ghi chú khi làm
+
+- Bảng `vocab_id → dòng link` ở `pairLines()` (`lib/word-pairs.ts`). Từ có nhiều cặp cùng loại gộp một dòng (`Đi cặp với: 姉 → 弟 →`).
+- Động từ trong link hiện thể từ điển, có furigana (theo công tắc "Ẩn furigana").
+- Chế độ Từng thẻ: dòng cặp canh giữa; dòng thông tin phụ của từ N3 (`.back-meta`) trước đây lệch trái, sửa luôn.
+- 22 từ N3 có `antonyms`; 16 từ không nằm trong cặp nào nên không còn dòng "Trái nghĩa" (目上, 上司, 合格… và các giá trị rác).

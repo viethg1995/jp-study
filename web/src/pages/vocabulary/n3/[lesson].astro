@@ -2,8 +2,11 @@
 // Bài từ vựng N3 (sách N3 準備 文字語彙, 14 bài).
 import type { GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
+import rawPairs from "../../../../../data/word-pairs.json";
 import { conjLinks } from "../../../lib/conjugation";
 import { counterLinks } from "../../../lib/counters";
+import { wordPairFile } from "../../../lib/schemas";
+import { pairLines } from "../../../lib/word-pairs";
 import LessonView from "../../../components/vocab/LessonView.astro";
 
 export const getStaticPaths = (async () => {
@@ -13,8 +16,9 @@ export const getStaticPaths = (async () => {
 
 const { data } = Astro.props;
 const conj = conjLinks((await getCollection("conjEntries")).map((e) => e.data));
+const pairs = pairLines(wordPairFile.parse(rawPairs));
 const counters = counterLinks((await getCollection("counterItems")).map((c) => c.data));
 const last = (await getCollection("vocabularyN3")).length;
 ---
 
-<LessonView lesson={data.lesson} entries={data.entries} route="vocabulary/n3" lastLesson={last} label="N3 · Bài" conj={conj} counters={counters} />
+<LessonView lesson={data.lesson} entries={data.entries} route="vocabulary/n3" lastLesson={last} label="N3 · Bài" conj={conj} pairs={pairs} counters={counters} />
