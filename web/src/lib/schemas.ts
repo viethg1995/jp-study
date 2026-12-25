@@ -471,11 +471,51 @@ export const pitchPair = z.object({
 export const pitchPairFile = z.object({ schema_version: z.literal(PITCH_PAIR_SCHEMA_VERSION), pairs: z.array(pitchPair) });
 export type PitchPair = z.infer<typeof pitchPair>;
 
+// ---------------------------------------------------------------- cặp từ (plan/cap-tu) — khớp WordPairFile (schemas.py)
+export const WORD_PAIR_SCHEMA_VERSION = 1;
+export const wordPairKind = z.enum(["counterpart", "antonym", "transitivity"]);
+export const wordPairEnding = z.enum(["su", "aru-eru", "u-eru", "eru-u", "other"]); // kiểu đuôi cặp tự / tha
+export const wordPairGroup = z.enum([
+  "pronoun", "family-own", "family-other", "people", "position", "time", "adjective", "action", "noun", "verb-pair",
+]);
+export const wordForm = z.object({ word: z.string(), kana: z.string(), ruby: z.string() });
+export const wordPairMember = wordForm.extend({
+  vocab_id: z.string(),
+  also: z.array(z.string()), // mục khác cùng từ — thẻ đó cũng link về cặp
+  dict_form: wordForm.nullable(),
+  gloss_vi: z.string(),
+  example: z.object({ ruby: z.string(), vi: z.string() }).nullable(), // câu が / を của cặp tự / tha
+});
+export const wordPair = z.object({
+  id: z.string().regex(/^wp-[a-z0-9]+(-[a-z0-9]+)*$/),
+  kind: wordPairKind,
+  group: wordPairGroup,
+  level: z.enum(["n5", "n4", "n3"]),
+  lesson: z.number().int().min(1).max(50),
+  a: wordPairMember, // transitivity: tự động từ
+  b: wordPairMember, // transitivity: tha động từ
+  particle_contrast: z.boolean(), // …が[[a]] / …を[[b]] → quiz hỏi trợ từ được
+  ending: wordPairEnding.nullable(), // chỉ cặp tự / tha
+  note_vi: z.string().nullable(),
+  source: z.enum(["ai-draft", "user"]),
+  review: reviewStatus,
+});
+export const wordPairFile = z.object({
+  schema_version: z.literal(WORD_PAIR_SCHEMA_VERSION),
+  groups: z.array(z.object({ id: wordPairGroup, kind: wordPairKind, name_vi: z.string() })),
+  pairs: z.array(wordPair),
+});
+export type WordPairKind = z.infer<typeof wordPairKind>;
+export type WordPairEnding = z.infer<typeof wordPairEnding>;
+export type WordPairMember = z.infer<typeof wordPairMember>;
+export type WordPair = z.infer<typeof wordPair>;
+export type WordPairFile = z.infer<typeof wordPairFile>;
+
 // ---------------------------------------------------------------- audio TTS (plan/audio-tu-vung) — khớp AudioManifest (schemas.py)
 export const AUDIO_SCHEMA_VERSION = 1;
 export const audioMode = z.enum(["text", "text-unchecked", "kana", "kana-fallback", "override"]);
 export const audioItem = z.object({
-  id: z.string(), // id từ vựng mn-LL-NNN / n3-NNN hoặc id câu ví dụ …-eK
+  id: z.string(), // id từ vựng mn-LL-NNN / n3-NNN, id câu ví dụ …-eK, câu cặp tự / tha wp-…-a / -b
   file: z.string(), // tương đối trong data/audio/, vd "vocab/mn-01-001.mp3"
   text: z.string(),
   kana: z.string(),

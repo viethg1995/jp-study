@@ -49,6 +49,8 @@ expect("Bash 2>/dev/null | head", pre("Bash", { command: "ls sources 2>/dev/null
 expect("Bash 2>&1", pre("Bash", { command: "npm run build 2>&1 | tail -5" }), 0);
 expect("git status/diff", pre("Bash", { command: "git status && git diff --stat" }), 0);
 expect("jp_pipeline status", pre("Bash", { command: ".venv/Scripts/python -I -m jp_pipeline status" }), 0);
+expect("jp_pipeline check-word-pairs", pre("Bash", { command: ".venv/Scripts/python -I -m jp_pipeline check-word-pairs --suggest" }), 0);
+expect("jp_pipeline build-word-pairs", pre("Bash", { command: ".venv/Scripts/python -I -m jp_pipeline build-word-pairs" }), 2);
 expect("node -e arrow =>", pre("Bash", { command: "node -e \"[1].map(x => x)\"" }), 0);
 expect("Write ngoài dự án (scratchpad)", pre("Write", { file_path: join(root, "..", "tmp-scratch", "a.txt"), content: "" }), 0);
 expect("Read không bị gate", pre("Read", { file_path: join(root, "CLAUDE.md") }), 0);

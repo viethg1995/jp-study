@@ -110,6 +110,7 @@ test("trang tổng: mọi đường dẫn mixFiles đều được endpoint sinh
     ),
     ...CONJ_GROUPS.flatMap((g) => (["minna", "n3"] as const).map((b) => conjPath(CONJ_GROUP_SLUG[g], b))),
     "luyen-tap/dem-so.json",
+    "vocabulary/cap-tu/quiz.json",
   ]);
   for (let from = 1; from <= 50; from += 7)
     for (const to of [from, Math.min(50, from + 4), 50])

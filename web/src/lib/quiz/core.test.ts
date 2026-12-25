@@ -36,6 +36,15 @@ describe("makeOptions", () => {
     for (const n of pos) assert.ok(n >= 200 && n <= 300, `lệch: ${pos}`);
   });
 
+  test("pin: nhiễu ghim luôn có mặt, không trùng, vẫn đủ 4 lựa chọn", () => {
+    const rng = mulberry32(5);
+    for (let i = 0; i < 100; i++) {
+      const { options } = makeOptions({ ...q, pin: "p6" }, rng);
+      assert.ok(options.includes("p6"));
+      assert.equal(new Set(options).size, 4);
+    }
+  });
+
   test("pool ít hơn 3 → ít lựa chọn hơn, không lỗi", () => {
     const { options } = makeOptions({ answer: "ok", pool: ["x"] }, mulberry32(4));
     assert.deepEqual([...options].sort(), ["ok", "x"]);

@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { loadPitchPairs, loadVocab } from "../test/data.ts";
+import { loadPitchPairs, loadVocab, loadWordPairs } from "../test/data.ts";
 import { audioUrl, pickJaVoice, speechFromKana, speechFromRuby } from "./audio.ts";
 import { audioManifest } from "./schemas.ts";
 
@@ -34,6 +34,8 @@ test("dữ liệu thật: manifest hợp lệ, mỗi mục ứng với một t�
   const m = audioManifest.parse(JSON.parse(readFileSync(`${dataDir}manifest.json`, "utf-8")));
   const ids = new Set(loadVocab().flatMap((e) => [e.id, ...e.examples.map((x) => x.id)]));
   for (const p of loadPitchPairs()) for (const x of p.members) ids.add(x.audio_id);
+  // Câu của cặp tự / tha (plan/cap-tu đợt 3): <id cặp>-a / -b
+  for (const p of loadWordPairs().pairs) for (const [s, x] of [["a", p.a], ["b", p.b]] as const) if (x.example) ids.add(`${p.id}-${s}`);
   for (const it of m.items) {
     assert.ok(ids.has(it.id), `manifest có id không còn trong data: ${it.id}`);
     assert.equal(it.file, `vocab/${it.id}.mp3`);

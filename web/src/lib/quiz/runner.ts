@@ -9,7 +9,7 @@
 import { uniqueById } from "./chunks";
 import { groupByTarget, parseRuby } from "../ruby";
 import { isRuby } from "./validate";
-import { filterItems, parseRoundSize, partOf } from "./core";
+import { filterItems, parseRoundSize, partOf, subPartOf } from "./core";
 import { mulberry32, randomSeed } from "./random";
 import { type AnswerResult, type Question, type Session, createSession } from "./session";
 import type { Deck, Filter, QuizItem } from "./types";
@@ -95,7 +95,7 @@ export function mountQuiz(root: HTMLElement): QuizController {
   // Trộn đều: "kind" = theo loại câu; "part" = theo phần học (tiền tố loại câu: v-, k-, c-, n-), trong phần theo loại câu
   const balance = root.dataset.balance;
   const groupOf = balance === "kind" ? (it: QuizItem): string => it.kind : balance === "part" ? partOf : undefined;
-  const subOf = balance === "part" ? (it: QuizItem): string => it.kind : undefined;
+  const subOf = balance === "part" ? subPartOf : undefined;
   const base = (import.meta.env.BASE_URL ?? "/").replace(/\/?$/, "/");
   const rng = mulberry32(randomSeed());
 

@@ -162,3 +162,24 @@ def test_pair_text() -> None:
     m = PitchPairMember(vocab_id="mn-07-011", word="箸", kana="はし", accent=1, meaning_vi="Đũa", audio_id="mn-07-011-p")
     assert (pair_text(m, "が").text, pair_text(m, "が").kana) == ("acc:1:箸が", "はしが")
     assert pair_text(m, None).text == "acc:1:箸"
+
+
+def test_word_pair_sentences() -> None:
+    """Câu cặp tự / tha: id <id cặp>-a / -b, bỏ [[ ]] và furigana; override theo id; cặp không có câu → rỗng."""
+    from jp_pipeline.schemas import AUDIO_ID, WordPair
+    from jp_pipeline.transform.audio_text import word_pair_texts
+
+    def member(ruby: str | None) -> dict[str, object]:
+        return {"word": "x", "kana": "x", "ruby": "x", "vocab_id": "mn-01-001", "also": [], "dict_form": None,
+                "gloss_vi": "x", "example": {"ruby": ruby, "vi": "x"} if ruby else None}
+
+    base = {"id": "wp-shimaru-shimeru", "level": "n4", "lesson": 29, "note_vi": None, "source": "user", "review": "user"}
+    p = WordPair.model_validate({**base, "kind": "transitivity", "group": "verb-pair", "particle_contrast": True, "ending": "aru-eru",
+                                 "a": member("ドアが[[{閉|し}まります]]。"), "b": member("ドアを[[{閉|し}めます]]。")})
+    a, b = word_pair_texts(p, {"wp-shimaru-shimeru-b": "ドアを、閉めます。"})
+    assert (a.id, a.text, a.kana, a.mode) == ("wp-shimaru-shimeru-a", "ドアが閉まります。", "ドアがしまります。", "text")
+    assert (b.text, b.mode) == ("ドアを、閉めます。", "override")
+    assert AUDIO_ID.match(a.id) and not AUDIO_ID.match("wp-shimaru-shimeru")
+    q = WordPair.model_validate({**base, "kind": "antonym", "group": "noun", "particle_contrast": False, "ending": None,
+                                 "a": member(None), "b": member(None)})
+    assert word_pair_texts(q, {}) == []

@@ -3,7 +3,7 @@ import { parseRuby } from "../ruby";
 import { normalize } from "./core";
 import type { QuizItem } from "./types";
 
-export type DeckRule = "duplicate-id" | "answer-in-pool" | "pool-too-small" | "bad-ruby" | "leak";
+export type DeckRule = "duplicate-id" | "answer-in-pool" | "pool-too-small" | "bad-ruby" | "leak" | "pin-not-in-pool";
 
 export interface DeckIssue {
   id: string;
@@ -13,8 +13,8 @@ export interface DeckIssue {
 
 /** Số đáp án nhiễu tối thiểu để có 4 lựa chọn. */
 export const MIN_POOL = 3;
-/** Loại câu ít lựa chọn hơn: nhóm động từ I/II/III (Q6-3); trọng âm từ ngắn, cặp đồng âm (plan/trong-am Q5). */
-export const MIN_POOL_BY_KIND: Readonly<Record<string, number>> = { "c-group": 2, "v-pitch": 1, "v-pair": 1 };
+/** Loại câu ít lựa chọn hơn: nhóm động từ I/II/III (Q6-3); trọng âm từ ngắn, cặp đồng âm (plan/trong-am Q5); が / を (plan/cap-tu Q5). */
+export const MIN_POOL_BY_KIND: Readonly<Record<string, number>> = { "c-group": 2, "v-pitch": 1, "v-pair": 1, "v-trans": 1 };
 
 // Toàn chuỗi phải là dãy token ruby hợp lệ — parseRuby bỏ qua ký tự lạ ({ lẻ, | ngoài ngoặc) nên không tự báo lỗi.
 const RUBY_FULL = /^(?:\[\[|\]\]|\{[^{}|[\]]+\|[^{}|[\]]+\}|[^[\]{}|])*$/u;
@@ -54,7 +54,10 @@ export function rubyForms(s: string): { text: string; reading: string } {
  * 山 / {富士山|ふじさん}) cũng không tính — user chọn giữ câu gốc để tăng độ khó (2026-11-17).
  */
 export function leaks(it: Pick<QuizItem, "prompt" | "answer"> & { kind?: string }): boolean {
+  if (it.kind === "v-trans") return false; // đáp án là が / を: trùng kana trong từ khác ({上|あ}がります) không phải gợi ý
   const p = rubyForms(it.prompt), a = rubyForms(it.answer);
+  // Cặp từ (plan/cap-tu Q5): đề là một từ, chỉ tính khi trùng hẳn — 来ます nằm trong 行"きます", 彼 trong 彼女 không phải gợi ý
+  if (it.kind === "v-anto" || it.kind === "v-mate") return normalize(p.text) === normalize(a.text);
   if (it.kind === "v-cloze") {
     const t = normalize(a.text);
     if (t.length === 0) return true;
@@ -92,6 +95,8 @@ export function checkDeck(items: readonly QuizItem[]): DeckIssue[] {
     const shown = (s: string): string => normalize(rubyForms(s).text);
     const correct = new Set([it.answer, ...it.accepted].map(shown));
     for (const p of it.pool) if (correct.has(shown(p))) add("answer-in-pool", p);
+
+    if (it.pin !== undefined && !it.pool.includes(it.pin)) add("pin-not-in-pool", it.pin);
 
     // 2. đủ nhiễu khác nhau, không trùng
     const distinct = new Set(it.pool.map(shown));

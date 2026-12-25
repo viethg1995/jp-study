@@ -161,6 +161,7 @@ def cmd_build(_: argparse.Namespace) -> int:
     rc = rc or _build_counters(entries)
     rc = rc or _build_shop(entries)
     rc = rc or _build_connectives(entries + n3_entries)
+    rc = rc or _build_word_pairs(entries + n3_entries)
     return rc or _build_translation()
 
 
@@ -311,6 +312,40 @@ def cmd_build_connectives(_: argparse.Namespace) -> int:
     vocab = [e for d in (paths.OUT_VOCABULARY, paths.OUT_VOCAB_N3) for f in sorted(d.glob("lesson-*.json"))
              for e in VocabLesson.model_validate(_read_json(f)).entries]
     return _build_connectives(vocab)
+
+
+def _build_word_pairs(vocab: list) -> int:  # type: ignore[type-arg]
+    """enrichment/word-pairs/*.txt + từ vựng + data/conjugation.json (thể từ điển) → data/word-pairs.json."""
+    from jp_pipeline.schemas import ConjugationFile, WordPairFile
+    from jp_pipeline.transform.word_pairs import KINDS, build_word_pairs, parse_word_pairs
+
+    conj = ConjugationFile.model_validate(_read_json(paths.OUT_CONJUGATION)).entries
+    try:
+        raws = [r for k in KINDS
+                for r in parse_word_pairs(k, (paths.ENRICH_WORD_PAIRS / f"{k}.txt").read_text(encoding="utf-8"))]
+    except (OSError, ValueError) as ex:
+        print(f"CẶP TỪ FAIL — {ex}")
+        return 1
+    doc, rep = build_word_pairs(raws, vocab, conj)
+    if rep.errors:
+        print(f"CẶP TỪ FAIL — {len(rep.errors)} lỗi (không ghi {paths.OUT_WORD_PAIRS.name}):")
+        for e in rep.errors[:40]:
+            print(f"  - {e}")
+        return 1
+    _write_json(paths.OUT_WORD_PAIRS, doc.model_dump(mode="json"))
+    _write_json(paths.DATA_SCHEMA / "word-pairs.schema.json", WordPairFile.model_json_schema())
+    counts = ", ".join(f"{k} {sum(p.kind == k for p in doc.pairs)}" for k in KINDS)
+    print(f"  cặp từ    : {len(doc.pairs)} cặp ({counts}) | chờ duyệt {sum(p.review != 'user' for p in doc.pairs)}")
+    return 0
+
+
+def cmd_build_word_pairs(_: argparse.Namespace) -> int:
+    """Chỉ dựng data/word-pairs.json từ data/vocabulary/ + data/conjugation.json đã có (không cần từ điển)."""
+    from jp_pipeline.schemas import VocabLesson
+
+    vocab = [e for d in (paths.OUT_VOCABULARY, paths.OUT_VOCAB_N3) for f in sorted(d.glob("lesson-*.json"))
+             for e in VocabLesson.model_validate(_read_json(f)).entries]
+    return _build_word_pairs(vocab)
 
 
 def cmd_build_translation(_: argparse.Namespace) -> int:
@@ -1740,6 +1775,51 @@ def cmd_check_connectives(_: argparse.Namespace) -> int:
     return 1 if n_err else 0
 
 
+def cmd_check_word_pairs(args: argparse.Namespace) -> int:
+    """Kiểm data/word-pairs.json (chỉ đọc): câu が / を (furigana, từ có kanji viết kana, phạm vi bài), tự / tha khác JMdict.
+    --suggest: in cặp JMdict gợi ý mà chưa có."""
+    from jp_pipeline.dictionaries import load_jmdict, load_jmdict_antonyms
+    from jp_pipeline.schemas import ConjugationFile, VocabLesson, WordPairFile
+    from jp_pipeline.transform.examples import check_text, kana_to_kanji_map, parse_ruby, vocab_readings, word_forms
+    from jp_pipeline.transform.word_pairs import check_transitivity, suggest_pairs
+
+    doc = WordPairFile.model_validate(_read_json(paths.OUT_WORD_PAIRS))
+    vocab = [e for d in (paths.OUT_VOCABULARY, paths.OUT_VOCAB_N3) for f in sorted(d.glob("lesson-*.json"))
+             for e in VocabLesson.model_validate(_read_json(f)).entries]
+    jmdict = load_jmdict(paths.DICT_JMDICT, paths.JMDICT_INDEX)
+    if args.suggest:
+        conj = ConjugationFile.model_validate(_read_json(paths.OUT_CONJUGATION)).entries
+        antonyms = load_jmdict_antonyms(paths.DICT_JMDICT, paths.JMDICT_ANTONYMS_INDEX)
+        ants, trans = suggest_pairs(doc, vocab, conj, jmdict, antonyms)
+        for title, rows in (("Trái nghĩa", ants), ("Tự / tha", trans)):
+            print(f"{title} — {len(rows)} gợi ý:")
+            for r in rows:
+                print(f"  {r}")
+        return 0
+
+    minna = [e for e in vocab if e.book == "minna"]
+    readings = vocab_readings([(e.kana, e.kanji) for e in vocab])
+    k2k = kana_to_kanji_map([(e.kana, e.kanji, e.pos.code) for e in vocab])
+    n_ex = n_err = n_warn = 0
+    for p in doc.pairs:
+        scope = vocab if p.level == "n3" else [e for e in minna if e.lesson <= p.lesson]
+        known = {f for e in scope for f in word_forms(e.kana, e.kanji, e.pos.code)} if p.kind == "transitivity" else set()
+        for m in (p.a, p.b):
+            if not m.example:
+                continue
+            n_ex += 1
+            segs = parse_ruby(m.example.ruby)
+            for issue in check_text(segs, known, readings, k2k, "".join(s.text for s in segs if s.target)):
+                n_err += issue.level == "E"
+                n_warn += issue.level == "W"
+                print(f"{issue.level} {p.id} [{m.word}]: {issue.msg}")
+    diffs = check_transitivity(doc, jmdict)
+    for d in diffs:
+        print(f"W {d}")
+    print(f"\n{len(doc.pairs)} cặp, {n_ex} câu — {n_err} lỗi, {n_warn + len(diffs)} cảnh báo")
+    return 1 if n_err else 0
+
+
 def cmd_check_passages(args: argparse.Namespace) -> int:
     """Kiểm đoạn văn luyện dịch (data/translation.json): furigana khác Sudachi, từ có kanji viết kana,
     từ ngoài phạm vi cấp. Chỉ cảnh báo (W) — lỗi cú pháp ruby đã chặn ở build-translation."""
@@ -1796,7 +1876,7 @@ def cmd_check_passages(args: argparse.Namespace) -> int:
 def cmd_build_audio(args: argparse.Namespace) -> int:
     """data/vocabulary → data/audio/vocab/<id>.mp3 + manifest.json (VOICEVOX local, chỉ sinh mục đổi hash)."""
     from jp_pipeline.enrich.tts import TtsError, Voicevox, wav_to_mp3
-    from jp_pipeline.schemas import AudioItem, AudioManifest, PitchPairFile, VocabLesson
+    from jp_pipeline.schemas import AudioItem, AudioManifest, PitchPairFile, VocabLesson, WordPairFile
     from jp_pipeline.transform.audio_text import (
         TtsText,
         example_text,
@@ -1805,6 +1885,7 @@ def cmd_build_audio(args: argparse.Namespace) -> int:
         parse_reviewed,
         same_reading,
         source_hash,
+        word_pair_texts,
         word_text,
     )
 
@@ -1815,6 +1896,9 @@ def cmd_build_audio(args: argparse.Namespace) -> int:
                       for d in dirs["all"]}
     valid_ids = {x for es in entries_by_dir.values() for e in es
                  for x in [e.id, *(ex.id for ex in e.examples)]}
+    word_pairs = (WordPairFile.model_validate(_read_json(paths.OUT_WORD_PAIRS)).pairs
+                  if paths.OUT_WORD_PAIRS.exists() else [])
+    valid_ids |= {t.id for p in word_pairs for t in word_pair_texts(p, {})}
 
     overrides = (parse_overrides(paths.ENRICH_AUDIO_OVERRIDES.read_text(encoding="utf-8"))
                  if paths.ENRICH_AUDIO_OVERRIDES.exists() else {})
@@ -1834,6 +1918,8 @@ def cmd_build_audio(args: argparse.Namespace) -> int:
                 if paths.ENRICH_AUDIO_REVIEWED.exists() else {})
 
     targets: list[TtsText] = [] if args.lesson else list(pair_targets)
+    if not args.lesson and not args.no_examples:
+        targets.extend(t for p in word_pairs for t in word_pair_texts(p, overrides))
     for d in dirs[args.book]:
         for e in entries_by_dir[d]:
             if args.lesson and e.lesson != args.lesson:
@@ -1946,7 +2032,7 @@ def cmd_build_audio(args: argparse.Namespace) -> int:
 
 def cmd_audio_review(args: argparse.Namespace) -> int:
     """Danh sách + trang HTML nghe duyệt audio (Q5): mode đáng ngờ chưa duyệt + mẫu ngẫu nhiên mỗi bài."""
-    from jp_pipeline.schemas import AudioManifest, VocabLesson
+    from jp_pipeline.schemas import AudioManifest, VocabLesson, WordPairFile
     from jp_pipeline.transform.audio_text import ReviewRow, parse_reviewed, pick_review, review_html
 
     if not paths.OUT_AUDIO_MANIFEST.exists():
@@ -1968,6 +2054,13 @@ def cmd_audio_review(args: argparse.Namespace) -> int:
                 info[f"{e.id}-p"] = (label, e.lesson, f"{e.meaning_vi} (cặp trọng âm)")
                 for x in e.examples:
                     info[x.id] = (label, e.lesson, x.vi)
+    if paths.OUT_WORD_PAIRS.exists():  # câu của cặp tự / tha
+        for p in WordPairFile.model_validate(_read_json(paths.OUT_WORD_PAIRS)).pairs:
+            in_book = args.book == "all" or (args.book == "n3") == (p.level == "n3")
+            if in_book and args.lesson in (None, p.lesson):
+                for side, m in (("a", p.a), ("b", p.b)):
+                    if m.example:
+                        info[f"{p.id}-{side}"] = (f"{'N3' if p.level == 'n3' else 'Minna'} {p.lesson}", p.lesson, m.example.vi)
     rows = [ReviewRow(i.id, info[i.id][0], i.mode, i.text, i.kana, info[i.id][2], i.file, i.hash)
             for i in manifest.items if i.id in info]
     rows.sort(key=lambda r: (r.lesson.split()[0], info[r.id][1], r.id))
@@ -2074,6 +2167,11 @@ def main() -> int:
         func=cmd_build_translation)
     sub.add_parser("build-connectives", help="Chỉ dựng data/connectives.json (từ nối)").set_defaults(
         func=cmd_build_connectives)
+    sub.add_parser("build-word-pairs", help="Chỉ dựng data/word-pairs.json (cặp từ)").set_defaults(
+        func=cmd_build_word_pairs)
+    wp = sub.add_parser("check-word-pairs", help="Kiểm cặp từ: câu が / を, tự / tha so với JMdict")
+    wp.add_argument("--suggest", action="store_true", help="In cặp JMdict gợi ý mà chưa có")
+    wp.set_defaults(func=cmd_check_word_pairs)
     sub.add_parser("check-connectives", help="Kiểm câu ví dụ từ nối: furigana, kanji viết kana, phạm vi cấp").set_defaults(
         func=cmd_check_connectives)
     cp = sub.add_parser("check-passages", help="Kiểm đoạn văn luyện dịch: furigana, từ viết kana, từ vượt cấp")
