@@ -21,13 +21,13 @@ const panelCss = tabs
   .join("\n");
 ---
 
-<Base title="Số đếm" description="Số đếm tiếng Nhật: cách đọc số từ 1 đến hàng vạn, hàng ức, số đếm thuần Nhật ひとつ、ふたつ…">
+<Base title="Số đếm tiếng Nhật: cách đọc từ 1 đến hàng vạn, hàng ức" breadcrumb={[{ name: "Đếm số", path: "/dem-so/" }, { name: "Số đếm", path: "/dem-so/so-dem/" }]} description="Số đếm tiếng Nhật: cách đọc số từ 1 đến hàng vạn, hàng ức, số đếm thuần Nhật ひとつ、ふたつ…">
   <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
     <a href={`${base}/dem-so/`} class={navLink}>← Đếm số</a>
   </nav>
 
   <div class="mx-auto max-w-3xl">
-    <h1 class="text-2xl font-bold">Số đếm</h1>
+    <h1 class="text-2xl font-bold">Số đếm tiếng Nhật</h1>
     {numbers.intro_vi.map((p) => <p class="mt-1 text-ink-muted">{p}</p>)}
 
     <div class="mt-5 rounded-lg border border-line bg-surface px-4 py-3 text-sm text-ink-muted">

@@ -51,7 +51,7 @@ const payload = {
 const description = clip(`Luyện dịch đoạn văn ${LEVEL_LABELS[p.level]} — ${p.title_vi}: ${p.sentences.map((s) => s.vi).join(" ")}`);
 ---
 
-<Base title={`Luyện dịch: ${p.title_vi}`} description={description}>
+<Base title={`Luyện dịch: ${p.title_vi}`} description={description} breadcrumb={[{ name: "Luyện dịch", path: "/dich/" }, { name: "Đoạn văn", path: "/dich/doan/" }, { name: LEVEL_LABELS[p.level], path: `/dich/doan/${p.level}/` }, { name: p.title_vi, path: `/dich/doan/${p.id}/` }]}>
   <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
     <a href={`${base}/dich/doan/${p.level}/`} class={navLink}>Tất cả đoạn {LEVEL_LABELS[p.level]}</a>
   </nav>

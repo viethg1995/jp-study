@@ -52,7 +52,8 @@ const sections = [
 ---
 
 <Base
-  title={`Bộ ${r.name_vi} ${r.char}`}
+  title={`Bộ ${r.name_vi} ${r.char}: ý nghĩa, số nét, chữ Hán có bộ này`}
+  breadcrumb={[{ name: "Kanji", path: "/kanji/" }, { name: "Bộ thủ", path: "/kanji/bo-thu/" }, { name: `Bộ ${r.name_vi} ${r.char}`, path: `/kanji/bo-thu/${r.number}/` }]}
   description={clip(`Bộ thủ ${r.char} ${r.name_vi}${r.meaning_vi ? ` (${r.meaning_vi})` : ""} — bộ số ${r.number}, ${r.strokes} nét. ${data.total} chữ Hán trong giáo trình N5–N3 có bộ này${sample ? `: ${sample}` : ""}.`)}
 >
   <!-- Trước / sau theo số bộ, bỏ qua bộ không có trang -->

@@ -41,7 +41,7 @@ const chip =
 const kindLabels = Object.fromEntries(slugs.map((s) => [RADICAL_KINDS[s], RADICAL_KIND_LABEL[s]]));
 ---
 
-<Base title="Luyện tập bộ thủ" description="Luyện 214 bộ thủ Kanji: nhìn bộ đoán tên Hán-Việt và nghĩa, hoặc từ tên chọn đúng bộ — lọc theo bộ có trong Kanji N5, N4, N3.">
+<Base title="Luyện tập 214 bộ thủ Kanji" breadcrumb={[{ name: "Kanji", path: "/kanji/" }, { name: "Bộ thủ", path: "/kanji/bo-thu/" }, { name: "Luyện tập", path: "/kanji/bo-thu/quiz/" }]} description="Luyện 214 bộ thủ Kanji: nhìn bộ đoán tên Hán-Việt và nghĩa, hoặc từ tên chọn đúng bộ — lọc theo bộ có trong Kanji N5, N4, N3.">
   <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
     <a href={`${base}/kanji/bo-thu/`} class={navLink}>Bộ thủ</a>
     <a href={`${base}/kanji/quiz/`} class={navLink}>Luyện Kanji</a>

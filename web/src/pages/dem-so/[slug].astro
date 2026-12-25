@@ -43,7 +43,7 @@ const shopHref = shopLevel ? `${base}/dem-so/cua-hang/?che-do=ban-hang&man=${sho
 const vocabHref = (id: string): string => `${base}/vocabulary/${Number(id.slice(3, 5))}/#${id}`;
 ---
 
-<Base title={`～${c.char} ${c.name_vi} · Trợ số từ`} description={clip(`Trợ số từ ～${c.char} (${c.kana}): ${c.use_vi} Bảng cách đọc 1–10, biến âm và câu ví dụ.`)}>
+<Base title={`～${c.char} ${c.name_vi} · Trợ số từ tiếng Nhật`} breadcrumb={[{ name: "Đếm số", path: "/dem-so/" }, { name: `～${c.char}`, path: `/${counterPath(c)}` }]} description={clip(`Trợ số từ ～${c.char} (${c.kana}): ${c.use_vi} Bảng cách đọc 1–10, biến âm và câu ví dụ.`)}>
   <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
     {prev && <a href={`${base}/${counterPath(prev)}`} class={navLink}>← <span class="jp">～{prev.char}</span></a>}
     <a href={`${base}/dem-so/`} class={navLink}>Đếm số</a>

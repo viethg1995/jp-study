@@ -17,10 +17,10 @@ const groups = [...new Set(radicals.map((r) => r.strokes))].map((s) => ({
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
-<Base title="Bộ thủ" description="Bộ thủ Kanji: tên Hán-Việt, ý nghĩa, số nét và các chữ Hán trong giáo trình N5–N3 có chứa từng bộ.">
+<Base title="Bộ thủ Kanji: tên Hán-Việt, ý nghĩa, số nét" breadcrumb={[{ name: "Kanji", path: "/kanji/" }, { name: "Bộ thủ", path: "/kanji/bo-thu/" }]} description="Bộ thủ Kanji: tên Hán-Việt, ý nghĩa, số nét và các chữ Hán trong giáo trình N5–N3 có chứa từng bộ.">
   <div class="flex flex-wrap items-center justify-between gap-3">
     <div class="flex items-baseline gap-3">
-      <h1 class="text-2xl font-bold">Bộ thủ</h1>
+      <h1 class="text-2xl font-bold">Bộ thủ Kanji</h1>
       <a href={`${base}/kanji/bo-thu/quiz/`} class="text-sm text-primary hover:underline" data-radical-quiz>Luyện tập →</a>
     </div>
     <div class="flex items-center gap-2 text-sm">
