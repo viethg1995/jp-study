@@ -1,6 +1,6 @@
 # Q7: Soát theo lô bằng Batches API
 
-Phần chung: [README.md](README.md). Mục đề thi: 4.5. Phụ thuộc: [Q6](q06-agent-soat-du-lieu.md), quyết định D1.
+Phần chung: [README.md](README.md). Mục đề thi: 4.5 (Exam Guide tr. 19; câu mẫu 11). Phụ thuộc: [Q6](q06-agent-soat-du-lieu.md), quyết định D1.
 
 ## Khi nào dùng
 
@@ -32,7 +32,14 @@ Cùng dạng `_review/` với Q6. Không ghi `data/`, không đổi `review`.
 - Một nguồn còn lại ở Q6 được soát theo lô.
 - Ghi vào file này: số mục, số lỗi, thời gian chờ thật, chi phí so với Q6.
 
+## Phân vai
+
+- **User tự làm:** quyết định việc nào gửi theo lô; tính thời điểm gửi; duyệt kết quả.
+- **Claude làm:** viết script gửi, nhận, gửi lại mục lỗi; ghi số liệu.
+
 ## Tự kiểm tra kiến thức
+
+Ghi câu trả lời vào [kien-thuc.md](kien-thuc.md).
 
 - Cần kết quả trong 30 giờ, mỗi lô có thể mất 24 giờ. Bao lâu phải gửi một lô?
 - Sếp muốn chuyển cả review trước merge sang Batches để tiết kiệm. Trả lời thế nào?

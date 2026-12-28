@@ -1,6 +1,6 @@
 # Q2: Skill cho việc lặp lại, tách rule, dọn tài liệu
 
-Phần chung: [README.md](README.md). Mục đề thi: 3.2, 3.3, 3.4.
+Phần chung: [README.md](README.md). Mục đề thi: 3.1 (phần `@import`), 3.2, 3.3, 3.4 (Exam Guide tr. 12–14; câu mẫu 4, 5, 6). Mục 5 (dọn tài liệu) không có trong đề.
 
 ## Vấn đề
 
@@ -37,6 +37,15 @@ Gọi `/duyet-du-lieu <nguồn> [số lượng]`, vd `/duyet-du-lieu counters 20
 | `context: fork` | Chạy trong subagent mới, không kèm hội thoại |
 | `argument-hint` | Chỉ là gợi ý khi gõ, không kiểm tra tham số |
 
+### Command và `@import`: đề có nhắc, dự án chưa dùng
+
+| Cơ chế | Cần biết | Dùng ở dự án? |
+|---|---|---|
+| `.claude/commands/<tên>.md` | Tạo lệnh `/<tên>`. Trong repo thì cả nhóm dùng chung; ở `~/.claude/commands/` thì chỉ mình dùng | Không. Skill cũng tạo lệnh `/<tên>`, lại có thêm thư mục file phụ |
+| `@đường/dẫn` trong CLAUDE.md | Nạp nội dung file đó **ngay đầu phiên** | Không, trừ khi có file mà phiên nào cũng cần. Tách bằng `@import` làm file gọn hơn nhưng **không giảm token**; muốn giảm thì dùng rule có `paths` |
+
+Bài thử, làm xong thì xóa: viết một command nhỏ in trạng thái plan; `@import` một file ngắn vào `CLAUDE.local.md`, xem `/memory`, rồi so với rule có `paths`. Không commit `CLAUDE.local.md`.
+
 ## 4. Tách `web.md`
 
 | File mới | `paths` | Nội dung |
@@ -61,7 +70,16 @@ Gọi `/duyet-du-lieu <nguồn> [số lượng]`, vd `/duyet-du-lieu counters 20
 - `/memory` hiện đúng rule khi mở một file test, một file component.
 - `npm run check:gates` pass.
 
+## Phân vai
+
+- **User tự làm:** viết `/lam-task` bản đầu, chọn frontmatter; làm bài thử ở mục 3.
+- **Claude làm:** review skill của user, viết `/duyet-du-lieu`, tách `web.md`, dọn tài liệu.
+
 ## Tự kiểm tra kiến thức
+
+Ghi câu trả lời vào [kien-thuc.md](kien-thuc.md).
 
 - Một quy ước nên nằm ở CLAUDE.md, rule có `paths`, hay skill? Lấy ví dụ từ dự án này.
 - Việc nào của dự án nên dùng plan mode, việc nào làm thẳng?
+- Lệnh cho cả nhóm đặt ở đâu, lệnh cho riêng mình đặt ở đâu?
+- `@import` khác rule có `paths` ở thời điểm nạp như thế nào?

@@ -1,6 +1,6 @@
 # Q3: Claude review PR trong CI
 
-Phần chung: [README.md](README.md). Mục đề thi: 3.6, 4.1, 4.6. Phụ thuộc: [Q1](q01-bao-ve-main-ci-hook.md), quyết định D1 (chi phí).
+Phần chung: [README.md](README.md). Mục đề thi: 3.6, 4.1, 4.6 (Exam Guide tr. 15–17, 20; câu mẫu 10, 12). Phụ thuộc: [Q1](q01-bao-ve-main-ci-hook.md), quyết định D1 (chi phí).
 
 ## Vấn đề
 
@@ -59,7 +59,14 @@ Khi có commit mới: đưa phát hiện lần trước vào prompt, chỉ báo 
 - Chạy lại trên 5 PR cũ có commit sửa lỗi ngay sau đó: xem review có bắt được lỗi không, ghi số báo đúng và báo nhầm vào đây.
 - Review chỉ để tham khảo, **không** chặn merge cho tới khi tỉ lệ báo nhầm chấp nhận được.
 
+## Phân vai
+
+- **User tự làm:** viết tiêu chí trong `REVIEW.md`; chấm từng phát hiện trên 5 PR cũ là đúng hay báo nhầm.
+- **Claude làm:** viết workflow, schema kết quả, phần chia nhóm file; review tiêu chí của user.
+
 ## Tự kiểm tra kiến thức
+
+Ghi câu trả lời vào [kien-thuc.md](kien-thuc.md).
 
 - Vì sao phiên review độc lập tốt hơn yêu cầu "tự kiểm tra lại"?
 - Vì sao không dùng Batches API cho review trước khi merge?

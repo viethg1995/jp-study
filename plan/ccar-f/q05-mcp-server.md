@@ -1,6 +1,6 @@
 # Q5: MCP server chỉ đọc cho `data/`
 
-Phần chung: [README.md](README.md). Mục đề thi: 2.1–2.4. Quyết định liên quan: D2.
+Phần chung: [README.md](README.md). Mục đề thi: 2.1–2.4 (Exam Guide tr. 9–11; câu mẫu 2). Quyết định liên quan: D2.
 
 ## Vì sao cần
 
@@ -52,6 +52,18 @@ Trả `isError` kèm:
 - Khối trên suy ra từ ví dụ plugin; tài liệu không có ví dụ stdio cho phạm vi dự án. Chạy `claude mcp list` để xác nhận trước khi commit.
 - Phiên tương tác hỏi trước khi dùng server của dự án. `claude -p` và Agent SDK nạp luôn, không hỏi: tính tới điều này ở Q3.
 
+### Phạm vi cấu hình
+
+| Phạm vi | File | Ai dùng |
+|---|---|---|
+| `project` | `.mcp.json` ở gốc repo, commit | Mọi người mở repo |
+| `user` | `~/.claude.json` | Mình, ở mọi dự án |
+| `local` (mặc định của `claude mcp add`) | `~/.claude.json`, trong mục của dự án này | Mình, chỉ ở dự án này |
+
+- `jp-data` dùng phạm vi `project`. Server cá nhân hoặc đang thử thì để ở `user` / `local`.
+- Token không ghi thẳng vào `.mcp.json`; dùng `${TÊN_BIẾN}` và đặt giá trị ở biến môi trường.
+- Bài thử: thêm `jp-data` ở phạm vi `local`, xem bằng `claude mcp list`, xóa đi, rồi mới tạo `.mcp.json`.
+
 Code đặt ở `pipeline/jp_mcp/`, dùng lại model trong `schemas.py` và đường dẫn trong `paths.py`. Thêm `jp_mcp*` vào `packages.find` của `pyproject.toml`; thư viện MCP để ở nhóm phụ thuộc tùy chọn.
 
 ## Kiểm thử
@@ -64,7 +76,14 @@ Code đặt ở `pipeline/jp_mcp/`, dùng lại model trong `schemas.py` và đ�
 - Bảng chọn tool đúng / sai trước và sau khi sửa mô tả, ghi vào file này.
 - `pytest` pass; CLAUDE.md có dòng hướng dẫn dùng server.
 
+## Phân vai
+
+- **User tự làm:** viết mô tả 4 tool và chạy bảng câu hỏi mơ hồ; làm bài thử phạm vi cấu hình.
+- **Claude làm:** viết code server, lỗi có cấu trúc, unit test; review mô tả tool.
+
 ## Tự kiểm tra kiến thức
+
+Ghi câu trả lời vào [kien-thuc.md](kien-thuc.md).
 
 - Khi nào dùng resource, khi nào dùng tool?
 - `.mcp.json` khác `~/.claude.json` ở điểm nào? Token để ở đâu?

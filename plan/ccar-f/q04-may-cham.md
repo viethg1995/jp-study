@@ -1,6 +1,6 @@
 # Q4: Bộ bài mẫu và nâng chất lượng máy chấm
 
-Phần chung: [README.md](README.md). Mục đề thi: 4.1–4.4, 5.5. Liên quan: D1 (chi phí), D4 (nhà cung cấp chính là server của user).
+Phần chung: [README.md](README.md). Mục đề thi: 4.1–4.4, 5.5 (Exam Guide tr. 16–19, 23; không có câu mẫu). Mục 5 (cache) không có trong đề. Liên quan: D1 (chi phí), D4 (nhà cung cấp chính là server của user).
 
 ## Vấn đề
 
@@ -61,7 +61,14 @@ Nhánh Claude của worker dùng `output_config.format`, là cách hiện hành,
 - `worker/` có unit test cho mục 2, 3, 5 và chạy trong CI của Q1.
 - Deploy worker do user làm.
 
+## Phân vai
+
+- **User tự làm:** gán đáp án cho bộ bài mẫu; chọn ví dụ few-shot và viết lý do; viết script thử `tool_choice` ở mục 6; deploy worker.
+- **Claude làm:** viết `npm run eval`, kiểm tra ngữ nghĩa, phần gửi lại kèm lỗi, cache, unit test.
+
 ## Tự kiểm tra kiến thức
+
+Ghi câu trả lời vào [kien-thuc.md](kien-thuc.md).
 
 - Schema chặt loại được lỗi nào, không loại được lỗi nào?
 - Khi nào thử lại là vô ích?

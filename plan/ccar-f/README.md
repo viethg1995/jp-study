@@ -2,7 +2,7 @@
 
 Thư mục này gồm **README** (phần dùng chung) và **mỗi task một file** `qNN-*.md`.
 
-Quy trình mỗi task: spec → **user duyệt** → làm → test → gate pass → ghi "Sai khác so với spec" vào file task → cập nhật [STATUS.md](../STATUS.md).
+Quy trình mỗi task: spec → **user duyệt** → làm theo mục "Phân vai" → test → gate pass → ghi "Sai khác so với spec" vào file task → user ghi bài học vào [kien-thuc.md](kien-thuc.md) → cập nhật [STATUS.md](../STATUS.md).
 
 ## Yêu cầu (user nêu 2026-12-25)
 
@@ -10,7 +10,7 @@ Kiểm tra hệ thống, đối chiếu với chứng chỉ Claude Certified Arc
 
 ## Chứng chỉ
 
-Nguồn: Exam Guide v1.2, hiệu lực tháng 12/2026. Đọc lại bản mới nhất trước khi đăng ký thi.
+Nguồn: [Exam Guide v1.2](<https://cc.sj-cdn.net/instructor/34hhd92iyp94a0gtbr15cy5jk/public/1796944047/Claude+Certified+Architect+-+Foundations+Exam+Guide+(v1.2).pdf>), 42 trang, hiệu lực tháng 12/2026. File nằm trên máy chủ nội dung khóa học; chưa đối chiếu được với trang Partner Academy. Đọc lại bản mới nhất trước khi đăng ký thi.
 
 - Mã **CCAR-F**. 60 câu trắc nghiệm theo tình huống, 120 phút, 4 tình huống lấy từ 6.
 - Đạt từ 720 (thang 100–1.000). Phí 125 USD mỗi lần. Hiệu lực 12 tháng.
@@ -73,6 +73,22 @@ Chứng chỉ cấp cho người, không cấp cho dự án. Làm hết các tas
 | [Q6](q06-agent-soat-du-lieu.md) | Agent soát dữ liệu chờ duyệt | Q5 | ⬜ |
 | [Q7](q07-xu-ly-theo-lo.md) | Soát theo lô bằng Batches API | Q6 | ⬜ |
 
+### Dẫn chứng và sản phẩm
+
+Số trang là trang của file Exam Guide v1.2.
+
+| Task | Mục đề thi | Trang | Câu mẫu | Mức bám đề | Sản phẩm |
+|---|---|---|---|---|---|
+| Q1 | 1.4, 1.5, 3.1 | 7–8, 12–13 | 1 | Một phần | `.claude/hooks/`, `.github/workflows/ci.yml` |
+| Q2 | 3.1 (`@import`), 3.2–3.4 | 12–14 | 4, 5, 6 | Cao, trừ dọn tài liệu | `.claude/skills/`, `.claude/rules/` |
+| Q3 | 3.6, 4.1, 4.6 | 15–17, 20 | 10, 12 | Rất cao | `claude-review.yml`, `REVIEW.md` |
+| Q4 | 4.1–4.4, 5.5 | 16–19, 23 | | Cao, trừ cache | `worker/eval/`, `worker/src/` |
+| Q5 | 2.1–2.4 | 9–11 | 2 | Rất cao | `pipeline/jp_mcp/`, `.mcp.json` |
+| Q6 | 1.1–1.3, 1.5, 1.7, 2.3, 4.3, 5.1–5.6 | 5–11, 17–18, 20–24 | 7, 8, 9; 3 một phần | Rất cao | Code trong `pipeline/`, `pipeline/enrichment/_review/` |
+| Q7 | 4.5 | 19 | 11 | Rất cao | Script và báo cáo cùng chỗ với Q6 |
+
+Số liệu đo được ghi trong file task, kiến thức ghi ở [kien-thuc.md](kien-thuc.md).
+
 Q1 làm trước vì bảo vệ mọi thay đổi sau đó. Q5 và Q6 phủ nhiều nhất phần còn thiếu của đề (mục 1 và 2 chiếm 45%).
 
 ## Quyết định (user chốt 2026-12-28)
@@ -106,6 +122,7 @@ Tra tài liệu Claude Code ngày 2026-12-28. Khi thi trả lời theo Exam Guid
 
 Làm riêng, ngoài repo này:
 
+- Mục 1.6, 2.5, 3.5: dự án đã thể hiện nhưng không Q nào luyện, cần ôn lý thuyết.
 - Tình huống "Customer Support Resolution Agent": bài thực hành 1 trong Exam Guide (chuyển cho người, chặn hoàn tiền vượt ngưỡng).
 - Tình huống "Multi-Agent Research System": bài thực hành 4 (nguồn mâu thuẫn, báo chỗ thiếu). Q6 chỉ phủ phần điều phối.
 - 12 câu hỏi mẫu trong Exam Guide: tự trả lời trước, rồi mới đọc giải thích.

@@ -1,6 +1,6 @@
 # Q1: Bảo vệ `main`, CI đủ test, sửa hook
 
-Phần chung: [README.md](README.md). Mục đề thi: 1.4, 1.5, 3.1.
+Phần chung: [README.md](README.md). Mục đề thi: 1.4, 1.5, 3.1 (Exam Guide tr. 7–8, 12–13; câu mẫu 1). Ruleset, `pytest`, e2e không có trong đề, làm vì dự án cần.
 
 ## Vấn đề (kiểm tra 2026-12-25)
 
@@ -89,7 +89,14 @@ Regex không bao giờ bắt hết. Ghi rõ trong đầu file: hook chống sử
 - Chưa làm: dùng chung bản build với `preview.yml`, vì preview cần `SITE_URL` và biến riêng.
 - `worker/` mới kiểm tra kiểu; unit test làm ở Q4.
 
+## Phân vai
+
+- **User tự làm:** bật ruleset cho `main` (mục 1); trả lời câu tự kiểm tra.
+- **Claude làm:** sửa và viết test cho hook, viết `ci.yml`.
+
 ## Tự kiểm tra kiến thức
+
+Ghi câu trả lời vào [kien-thuc.md](kien-thuc.md).
 
 - Khi nào dùng hook, khi nào dùng `permissions.deny`, khi nào chỉ cần viết trong CLAUDE.md?
 - Vì sao "prompt nhắc kỹ hơn" không thay được chặn bằng code?

@@ -1,6 +1,6 @@
 # Q6: Agent soát dữ liệu chờ duyệt
 
-Phần chung: [README.md](README.md). Mục đề thi: 1.1–1.3, 1.5, 1.7, 2.3, 4.3, 5.1–5.6. Phụ thuộc: [Q5](q05-mcp-server.md), quyết định D1, D3.
+Phần chung: [README.md](README.md). Mục đề thi: 1.1–1.3, 1.5, 1.7, 2.3, 4.3, 5.1–5.6 (Exam Guide tr. 5–11, 17–18, 20–24; câu mẫu 7, 8, 9; câu 3 chỉ một phần). Phụ thuộc: [Q5](q05-mcp-server.md), quyết định D1, D3.
 
 ## Dữ liệu chờ duyệt (đếm lại 2026-12-28)
 
@@ -78,7 +78,14 @@ Mục đích là hiểu cơ chế; không cần giữ script này lâu dài.
 - Xong nguồn ở D3; có số liệu bắt đúng, báo nhầm, bỏ sót, chi phí, ghi vào file này.
 - User quyết có làm tiếp các nguồn khác không, dựa trên số liệu đó.
 
+## Phân vai
+
+- **User tự làm:** viết vòng lặp ở bước 1; viết prompt cho một agent con; soát tay 20 câu; quyết định mọi mục mâu thuẫn.
+- **Claude làm:** review vòng lặp, viết phần điều phối, lưu trạng thái, hook PostToolUse, báo cáo.
+
 ## Tự kiểm tra kiến thức
+
+Ghi câu trả lời vào [kien-thuc.md](kien-thuc.md).
 
 - Báo cáo thiếu một mảng dữ liệu, các agent con đều chạy đúng. Lỗi ở đâu?
 - Vì sao trả danh sách rỗng khi quá thời gian chờ là sai?
