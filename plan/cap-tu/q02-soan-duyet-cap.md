@@ -96,3 +96,10 @@ Sửa 13 cặp, vẫn là `# by: ai`, chờ user duyệt:
 - **Đổi câu:** 当たる / 当てる (thêm 窓に), 返る (返ってきました), 写す (カメラで), 延びる / 延ばす (会議 → 出発, chỉ còn nghĩa hoãn), 立つ / 立てる (本 → テント). Tạo lại 8 file mp3.
 - **Chỉ sửa câu dịch:** 外れる, 取れる, 届く / 届ける, 付ける, 掛かる / 掛ける, 伝わる, 覚ます.
 - **Ghi chú:** 溜まる / 溜める (tiền thường viết 貯), 覚める / 覚ます (đánh thức người khác dùng 起こす).
+
+## Rà soát `antonym.txt`, `counterpart.txt` (2026-12-28)
+
+Không có cặp ghép sai. Sửa nghĩa / ghi chú của 10 cặp, vẫn là `# by: ai`, chờ user duyệt:
+
+- **Nghĩa:** 太い / 細い, 就職 / 退職 (thẻ từ N3 vẫn ghi "Xin việc" theo sách), 積極的 / 消極的, 寝ます, 覚えます, 苦手, 不満, おじいさん / おばあさん.
+- **Ghi chú:** 太っている / やせている, 亡くなります, きれい nghĩa "đẹp", おじいさん / おばあさん dùng để gọi ông bà mình và người già.
