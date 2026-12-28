@@ -103,3 +103,7 @@ Không có cặp ghép sai. Sửa nghĩa / ghi chú của 10 cặp, vẫn là `#
 
 - **Nghĩa:** 太い / 細い, 就職 / 退職 (thẻ từ N3 vẫn ghi "Xin việc" theo sách), 積極的 / 消極的, 寝ます, 覚えます, 苦手, 不満, おじいさん / おばあさん.
 - **Ghi chú:** 太っている / やせている, 亡くなります, きれい nghĩa "đẹp", おじいさん / おばあさん dùng để gọi ông bà mình và người già.
+
+## Duyệt (2026-12-28)
+
+User đã duyệt cả ba file → `# by: user`; `data/word-pairs.json` có `source: user`, `review: user`.
