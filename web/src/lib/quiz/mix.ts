@@ -6,6 +6,7 @@ import { matches } from "./core";
 import { KANJI_KINDS, KANJI_KIND_LABEL } from "./kanji";
 import type { Deck, QuizItem } from "./types";
 import { LEVEL_LESSONS, VOCAB_KINDS, VOCAB_KIND_LABEL } from "./vocab";
+import { WORD_PAIR_KIND_LABEL, WORD_PAIR_KINDS, type WordPairKindSlug } from "./word-pairs";
 
 export type MixPart = "tu-vung" | "kanji" | "chia-the" | "dem-so";
 export const MIX_PARTS: readonly MixPart[] = ["tu-vung", "kanji", "chia-the", "dem-so"];
@@ -13,6 +14,8 @@ export const MIX_PART_LABEL: Record<MixPart, string> = { "tu-vung": "Từ vựng
 
 /** Loại câu cố định mỗi phần (Q8-2); muốn loại khác → trang từng phần. */
 const VOCAB_SLUGS = ["doc", "nghia", "dien"] as const;
+/** Cặp từ (plan/cap-tu Q5) thuộc phần Từ vựng: một file cho mọi cấp, lọc bỏ N3 ở mixItems. */
+const WORD_PAIR_FILE = "vocabulary/cap-tu/quiz.json";
 const KANJI_SLUGS = ["hv", "nghia", "doc"] as const;
 const CONJ_SLUGS = ["chia", "the"] as const;
 
@@ -46,8 +49,10 @@ export function mixFiles(o: MixOptions): MixFile[] {
   const levels = levelsOf(o);
   for (const part of MIX_PARTS) {
     if (!o.parts.includes(part)) continue;
-    if (part === "tu-vung")
+    if (part === "tu-vung") {
       for (const l of levels) for (const s of VOCAB_SLUGS) for (const path of chunkPaths("vocabulary/quiz", `${l}-${s}`, l, LEVEL_LESSONS[l], o.from, o.to)) out.push({ part, path });
+      out.push({ part, path: WORD_PAIR_FILE });
+    }
     if (part === "kanji")
       for (const l of levels) for (const s of KANJI_SLUGS) for (const path of chunkPaths("kanji/quiz", `tv-${l}-${s}`, l, LEVEL_LESSONS[l], o.from, o.to)) out.push({ part, path });
     if (part === "chia-the") for (const g of CONJ_GROUPS) out.push({ part, group: g, path: conjPath(CONJ_GROUP_SLUG[g], "minna") });
@@ -72,6 +77,7 @@ export function mixItems(o: MixOptions, files: readonly MixFile[], data: readonl
     const items = (d as Deck).items;
     // trợ số từ: chỉ ô cần nhớ; số đếm (Q7): mọi số
     if (f.part === "dem-so") return items.filter((it) => it.kind === "n-num" || it.tags.changed === 1);
+    if (f.path === WORD_PAIR_FILE) return items.filter((it) => matches(it, { ...lesson, level: MINNA_LEVELS })); // bài N3 đánh số riêng 1–14
     return items.filter((it) => matches(it, lesson));
   }));
 }
@@ -79,6 +85,7 @@ export function mixItems(o: MixOptions, files: readonly MixFile[], data: readonl
 /** Nhãn góc thẻ: "Từ vựng · Đọc", "Kanji · Hán-Việt"… */
 export const MIX_KIND_LABELS: Record<string, string> = {
   ...Object.fromEntries(VOCAB_SLUGS.map((s) => [VOCAB_KINDS[s], `Từ vựng · ${VOCAB_KIND_LABEL[s]}`])),
+  ...Object.fromEntries((Object.keys(WORD_PAIR_KINDS) as WordPairKindSlug[]).map((s) => [WORD_PAIR_KINDS[s], `Từ vựng · ${WORD_PAIR_KIND_LABEL[s]}`])),
   ...Object.fromEntries(KANJI_SLUGS.map((s) => [KANJI_KINDS[s], `Kanji · ${KANJI_KIND_LABEL[s]}`])),
   ...Object.fromEntries(CONJ_SLUGS.map((s) => [CONJ_KINDS[s], `Chia thể · ${CONJ_KIND_LABEL[s]}`])),
   "n-ctr": "Đếm số · Đồ vật",

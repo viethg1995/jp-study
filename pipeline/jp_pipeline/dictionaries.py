@@ -109,6 +109,21 @@ def build_jmdict_index(gz_path: Path) -> dict[str, list[JmEntry]]:
     return index
 
 
+def build_jmdict_antonyms(gz_path: Path) -> dict[str, list[str]]:
+    """từ (kanji hoặc kana) → từ trái nghĩa JMdict ghi (thẻ <ant>, dạng '閉まる・しまる・1' → '閉まる')."""
+    out: dict[str, set[str]] = {}
+    with gzip.open(gz_path, "rb") as f:
+        for _, el in ET.iterparse(f, events=("end",)):
+            if el.tag != "entry":
+                continue
+            ants = {nfc((a.text or "").split("・")[0]) for a in el.iter("ant")} - {""}
+            if ants:
+                for form in [*el.iter("keb"), *el.iter("reb")]:
+                    out.setdefault(nfc(form.text or ""), set()).update(ants)
+            el.clear()
+    return {k: sorted(v) for k, v in out.items()}
+
+
 # ---------------------------------------------------------------- KANJIDIC2
 
 
@@ -232,6 +247,10 @@ def load_jmdict(src: Path, cache: Path) -> dict[str, list[JmEntry]]:
         lambda d: {k: [e.model_dump() for e in v] for k, v in d.items()},
         lambda d: {k: [JmEntry.model_validate(e) for e in v] for k, v in d.items()},
     )
+
+
+def load_jmdict_antonyms(src: Path, cache: Path) -> dict[str, list[str]]:
+    return _cached(src, cache, build_jmdict_antonyms, lambda d: d, lambda d: d)
 
 
 def load_kanjidic(src: Path, cache: Path) -> dict[str, KanjiInfo]:

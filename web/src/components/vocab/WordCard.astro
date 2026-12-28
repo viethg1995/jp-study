@@ -13,6 +13,8 @@ import PitchAccent from "../jp/PitchAccent.astro";
 import { audioUrl, speechFromKana } from "../../lib/audio";
 import { hasAudio } from "../../lib/audio-index";
 import { headParts, takesParticle } from "../../lib/pitch";
+import type { PairLine } from "../../lib/word-pairs";
+import RubyText from "../jp/RubyText.astro";
 
 interface Props {
   word: VocabEntry;
@@ -22,17 +24,18 @@ interface Props {
   next: NavLink;
   conjHref: string | null; // trang chia thể (động từ, tính từ)
   counterHref?: string | null; // trang trợ số từ (～本, ～枚…)
+  pairs?: PairLine[]; // cặp từ (plan/cap-tu Q4): link tới /vocabulary/cap-tu/#wp-…
   part?: number; // phần của bài (lib/vocab-parts.ts) — LessonView lọc theo data-part
 }
-const { word, index, total, prev, next, conjHref, counterHref = null, part = 1 } = Astro.props;
+const { word, index, total, prev, next, conjHref, counterHref = null, pairs = [], part = 1 } = Astro.props;
 const ex = word.examples[0];
-// Thông tin phụ (chủ yếu sách N3): tự/tha động từ, trợ từ đi kèm, cách viết khác, trái nghĩa
+// Thông tin phụ (chủ yếu sách N3): tự/tha động từ, trợ từ đi kèm, cách viết khác.
+// Không hiện word.antonyms: nhiều giá trị là chữ rác từ PDF; trái nghĩa lấy từ cặp từ đã soạn (pairs).
 const TRANS: Record<string, string> = { 自: "tự động từ", 他: "tha động từ", "自/他": "tự / tha động từ" };
 const meta: { k: string; v: string }[] = [
   ...(word.transitivity ? [{ k: "Loại:", v: TRANS[word.transitivity] ?? word.transitivity }] : []),
   ...(word.particle ? [{ k: "Đi với:", v: word.particle }] : []),
   ...(word.variants.length ? [{ k: "Cách viết khác:", v: word.variants.join("、") }] : []),
-  ...(word.antonyms.length ? [{ k: "Trái nghĩa:", v: word.antonyms.join("、") }] : []),
 ];
 // Trọng âm (plan/trong-am Q3): kana chia đoạn, đoạn có trọng âm vẽ đường; null → kana như cũ
 const head = headParts(word.kana, word.pitch?.items ?? []);
@@ -40,6 +43,7 @@ const dictForm = word.pitch?.dict_form ?? null;
 const ghost = takesParticle(word.pos.code);
 const flipId = `flip-${word.id}`;
 const base = import.meta.env.BASE_URL;
+const root = base.replace(/\/$/, "");
 const wordSrc = hasAudio(word.id) ? audioUrl(base, word.id) : null;
 ---
 
@@ -101,7 +105,7 @@ const wordSrc = hasAudio(word.id) ? audioUrl(base, word.id) : null;
         conjHref && (
           <a
             href={conjHref}
-            class="back-conj mt-2 inline-flex items-center gap-1 rounded border border-line px-1.5 py-0.5 text-xs text-primary hover:border-primary-line hover:bg-primary-soft"
+            class="back-conj mt-2 self-center inline-flex items-center gap-1 rounded border border-line px-1.5 py-0.5 text-xs text-primary hover:border-primary-line hover:bg-primary-soft"
           >
             <span class="jp" lang="ja">活</span> Chia thể →
           </a>
@@ -111,7 +115,7 @@ const wordSrc = hasAudio(word.id) ? audioUrl(base, word.id) : null;
         counterHref && (
           <a
             href={counterHref}
-            class="back-conj mt-2 inline-flex items-center gap-1 rounded border border-line px-1.5 py-0.5 text-xs text-primary hover:border-primary-line hover:bg-primary-soft"
+            class="back-conj mt-2 self-center inline-flex items-center gap-1 rounded border border-line px-1.5 py-0.5 text-xs text-primary hover:border-primary-line hover:bg-primary-soft"
           >
             <span class="jp" lang="ja">数</span> Cách đếm →
           </a>
@@ -123,6 +127,20 @@ const wordSrc = hasAudio(word.id) ? audioUrl(base, word.id) : null;
             {meta.map((m) => (
               <li>
                 <span class="text-ink-faint">{m.k}</span> <span class="jp" lang="ja">{m.v}</span>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+      {
+        pairs.length > 0 && (
+          <ul class="back-pairs mt-2 flex flex-wrap items-baseline gap-x-4 gap-y-1 text-sm text-ink-muted">
+            {pairs.map((l) => (
+              <li class="flex flex-wrap items-baseline gap-x-2">
+                <span class="text-xs text-ink-faint">{l.label}:</span>
+                {l.links.map((k) => (
+                  <a href={`${root}/${k.href}`} class="text-primary hover:underline"><RubyText ruby={k.ruby} /> →</a>
+                ))}
               </li>
             ))}
           </ul>

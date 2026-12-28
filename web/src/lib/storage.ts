@@ -13,6 +13,7 @@ export const KEYS = {
   lastLesson: "jp:last-lesson", // bài từ vựng mở gần nhất → "Học tiếp" ở trang chủ: "vocabulary/12" (lib/last-lesson.ts)
   audioAuto: "jp:audio:auto", // tự đọc từ khi sang thẻ (flashcard Từng thẻ): "1" | "0" (lib/audio-auto.ts, plan/audio-tu-vung Q4)
   pitchShow: "jp:pitch:show", // hiện trọng âm trên thẻ từ: "1" | "0", thiếu → bật (lib/pitch-toggle.ts, plan/trong-am Q3)
+  pairsLearned: "jp:pairs:learned", // cặp từ đã nhớ: JSON lib/pair-learned.ts (plan/cap-tu)
   theme: "jp:theme", // giao diện: "system" | "light" | "dark" (lib/theme.ts, plan/che-do-toi)
 } as const;
 

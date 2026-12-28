@@ -1,0 +1,154 @@
+---
+// Quiz cặp từ (plan/cap-tu Q5): trái nghĩa · đi cặp · điền が / を · chọn tự / tha động từ. Một file câu hỏi cho mọi cấp
+// (/vocabulary/cap-tu/quiz.json), lọc cấp / bài / loại câu trên trình duyệt.
+// Bộ lọc ghi lên URL: ?cap=n4&tu=26&den=40&loai=trai-nghia,tro-tu — không localStorage. Mọi cấp → không có khoảng bài
+// (bài N3 đánh số riêng 1–14).
+import QuizRunner from "../../../../components/quiz/QuizRunner.astro";
+import Segmented from "../../../../components/ui/Segmented.astro";
+import Base from "../../../../layouts/Base.astro";
+import type { ParamDef } from "../../../../lib/quiz/params";
+import { LEVEL_LESSONS, VOCAB_LEVELS } from "../../../../lib/quiz/vocab";
+import { WORD_PAIR_KIND_LABEL, WORD_PAIR_KINDS, type WordPairKindSlug } from "../../../../lib/quiz/word-pairs";
+
+const slugs = Object.keys(WORD_PAIR_KINDS) as WordPairKindSlug[];
+const params: ParamDef[] = [
+  { param: "cap", tag: "level", type: "enum", options: Object.fromEntries(VOCAB_LEVELS.map((l) => [l, l])) },
+  { param: "tu", tag: "lesson", type: "min", lo: 1, hi: 50 },
+  { param: "den", tag: "lesson", type: "max", lo: 1, hi: 50 },
+  { param: "loai", tag: "kind", type: "enum", options: { ...WORD_PAIR_KINDS }, multi: true },
+];
+const KIND_HINT: Record<WordPairKindSlug, string> = {
+  "trai-nghia": "大きい → 小さい",
+  "di-cap": "ご主人 → 奥さん",
+  "tro-tu": "ドア＿閉まります → が",
+  "dong-tu": "ドアを＿ → 閉めます",
+};
+const kindLabels = Object.fromEntries(slugs.map((s) => [WORD_PAIR_KINDS[s], WORD_PAIR_KIND_LABEL[s]]));
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const select = "rounded-md border border-line bg-surface px-2 py-1 text-ink";
+// Chọn nhiều: nền nhạt + ✓ (quy ước ở .claude/rules/web.md)
+const chip =
+  "group relative inline-flex cursor-pointer items-center gap-1 rounded-full border border-line bg-surface px-3 py-1 whitespace-nowrap text-ink hover:border-primary-line has-checked:border-primary has-checked:bg-primary-soft has-checked:font-semibold has-checked:text-primary has-focus-visible:outline-2 has-focus-visible:outline-primary";
+---
+
+<Base title="Luyện tập cặp từ tiếng Nhật: trái nghĩa, tự / tha động từ" breadcrumb={[{ name: "Từ vựng", path: "/vocabulary/" }, { name: "Cặp từ", path: "/vocabulary/cap-tu/" }, { name: "Luyện tập", path: "/vocabulary/cap-tu/quiz/" }]} description="Luyện cặp từ tiếng Nhật N5–N3: chọn từ trái nghĩa, từ đi cặp, điền が / を và chọn đúng tự động từ hay tha động từ.">
+  <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
+    <a href={`${base}/vocabulary/cap-tu/`} class="rounded px-2 py-1 text-primary hover:bg-primary-soft">Cặp từ</a>
+  </nav>
+
+  <div class="mx-auto max-w-2xl">
+    <h1 class="text-2xl font-bold">Luyện tập cặp từ</h1>
+
+    <div class="mt-4">
+      <QuizRunner question="Chọn đáp án đúng" linkLabel="Xem cặp từ →" kindLabels={kindLabels} balanceKinds furiganaToggle>
+        <Fragment slot="filters">
+          <Segmented name="q-level" label="Cấp" options={[{ id: "cap-all", label: "Tất cả" }, ...VOCAB_LEVELS.map((l) => ({ id: `cap-${l}`, label: LEVEL_LESSONS[l].label }))]} checked="cap-all" />
+          <div id="q-lesson-row" hidden>
+            <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
+              <label for="q-from" class="seg-label shrink-0">Bài:</label>
+              <div class="flex items-center gap-2">
+                <select id="q-from" class={select} aria-label="Từ bài"></select>
+                <span>–</span>
+                <select id="q-to" class={select} aria-label="Đến bài"></select>
+              </div>
+            </div>
+          </div>
+          <div class="flex items-baseline gap-3" role="group" aria-label="Loại câu (chọn nhiều để trộn)">
+            <span class="seg-label shrink-0">Loại câu:</span>
+            <div>
+              <div class="flex flex-wrap gap-1.5">
+                {
+                  slugs.map((s) => (
+                    <label class={chip} title={KIND_HINT[s]}>
+                      <input type="checkbox" name="q-kind" value={s} id={`loai-${s}`} class="sr-only" checked />
+                      <span class="hidden group-has-[:checked]:inline" aria-hidden="true">✓</span>
+                      {WORD_PAIR_KIND_LABEL[s]}
+                    </label>
+                  ))
+                }
+              </div>
+              <p class="mt-1.5 text-xs text-ink-faint">Chọn nhiều để trộn — mỗi lượt chia đều số câu cho các loại.</p>
+            </div>
+          </div>
+        </Fragment>
+      </QuizRunner>
+    </div>
+  </div>
+
+  <script type="application/json" id="q-config" set:html={JSON.stringify({ params, levels: LEVEL_LESSONS, kinds: WORD_PAIR_KINDS })} />
+</Base>
+
+<script>
+  import { readFilter, writeFilter, type ParamDef } from "../../../../lib/quiz/params";
+  import { mountQuiz } from "../../../../lib/quiz/runner";
+  import type { Filter } from "../../../../lib/quiz/types";
+
+  type Level = "n5" | "n4" | "n3";
+  const cfg = JSON.parse(document.getElementById("q-config")!.textContent ?? "{}") as {
+    params: ParamDef[];
+    levels: Record<Level, { from: number; to: number }>;
+    kinds: Record<string, string>;
+  };
+  const url = `${import.meta.env.BASE_URL.replace(/\/?$/, "/")}vocabulary/cap-tu/quiz.json`;
+  const lessonRow = document.getElementById("q-lesson-row")!;
+  const fromSel = document.getElementById("q-from") as HTMLSelectElement;
+  const toSel = document.getElementById("q-to") as HTMLSelectElement;
+  const levelRadios = [...document.querySelectorAll<HTMLInputElement>('input[name="q-level"]')];
+  const kindBoxes = [...document.querySelectorAll<HTMLInputElement>('input[name="q-kind"]')];
+
+  const level = (): Level | null => {
+    const id = levelRadios.find((r) => r.checked)?.id.replace("cap-", "");
+    return id && id in cfg.levels ? (id as Level) : null;
+  };
+
+  /** Hiện khoảng bài của cấp; giữ giá trị còn nằm trong khoảng, không thì về cả cấp. */
+  function fillLessons(from?: number, to?: number): void {
+    const lv = level();
+    lessonRow.hidden = lv === null;
+    if (lv === null) return;
+    const r = cfg.levels[lv];
+    const pick = (n: number | undefined, fallback: number): string => String(n !== undefined && n >= r.from && n <= r.to ? n : fallback);
+    for (const sel of [fromSel, toSel]) sel.replaceChildren(...Array.from({ length: r.to - r.from + 1 }, (_, i) => new Option(String(r.from + i))));
+    fromSel.value = pick(from, r.from);
+    toSel.value = pick(to, r.to);
+  }
+
+  // URL → điều khiển
+  const fromUrl = readFilter(location.search, cfg.params);
+  if (Array.isArray(fromUrl.level)) (document.getElementById(`cap-${fromUrl.level[0]}`) as HTMLInputElement).checked = true;
+  const lesson = fromUrl.lesson && !Array.isArray(fromUrl.lesson) ? (fromUrl.lesson as { min?: number; max?: number }) : {};
+  fillLessons(lesson.min, lesson.max);
+  if (Array.isArray(fromUrl.kind)) {
+    const want = new Set(fromUrl.kind.map(String));
+    for (const b of kindBoxes) b.checked = want.has(cfg.kinds[b.value]!);
+  }
+
+  // Điều khiển → bộ lọc, URL (chọn đủ loại câu → không ghi `loai`)
+  const quiz = mountQuiz(document.querySelector<HTMLElement>("[data-quiz]")!);
+  function apply(): void {
+    const lv = level();
+    const kinds = kindBoxes.filter((b) => b.checked).map((b) => cfg.kinds[b.value]!);
+    const filter: Filter = { kind: kinds };
+    if (lv !== null) Object.assign(filter, { level: [lv], lesson: { min: Number(fromSel.value), max: Number(toSel.value) } });
+    const { kind, ...rest } = filter;
+    const qs = writeFilter(kinds.length < kindBoxes.length ? { ...rest, kind: kind! } : rest, cfg.params);
+    history.replaceState(null, "", qs ? `?${qs}` : location.pathname);
+    quiz.setFilter(filter, [url]);
+  }
+  for (const r of levelRadios) {
+    r.addEventListener("change", () => {
+      fillLessons();
+      apply();
+    });
+  }
+  fromSel.addEventListener("change", () => {
+    if (Number(fromSel.value) > Number(toSel.value)) toSel.value = fromSel.value;
+    apply();
+  });
+  toSel.addEventListener("change", () => {
+    if (Number(toSel.value) < Number(fromSel.value)) fromSel.value = toSel.value;
+    apply();
+  });
+  for (const b of kindBoxes) b.addEventListener("change", apply);
+  apply();
+</script>

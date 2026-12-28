@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import { type KanjiSource, kanjiSource } from "../lib/quiz/kanji.ts";
 import { type ConjugationFile, conjugationFile, type ConnectiveFile, connectiveFile, type Counter, counterFile, type NumberSystem, kanjiFile, radicalFile, strokeFile, type TranslationFile, translationFile, type VocabEntry, vocabLesson } from "../lib/schemas.ts";
 
-import { type PitchPair, pitchPairFile, type ShopFile, shopFile } from "../lib/schemas.ts";
+import { type PitchPair, pitchPairFile, type ShopFile, shopFile, type WordPairFile, wordPairFile } from "../lib/schemas.ts";
 
 const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
 
@@ -26,6 +26,11 @@ export function loadNumbers(): NumberSystem {
 /** Nhóm từ cùng kana khác trọng âm (plan/trong-am Q5). */
 export function loadPitchPairs(): PitchPair[] {
   return pitchPairFile.parse(readJson("pitch-pairs.json")).pairs;
+}
+
+/** Cặp từ (data/word-pairs.json, plan/cap-tu). */
+export function loadWordPairs(): WordPairFile {
+  return wordPairFile.parse(readJson("word-pairs.json"));
 }
 
 /** Toàn bộ từ vựng Minna (data/vocabulary/lesson-*.json) + N3 (data/vocabulary/n3/), như collection vocabulary + vocabularyN3. */

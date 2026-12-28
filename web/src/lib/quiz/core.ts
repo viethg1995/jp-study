@@ -8,10 +8,12 @@ export const OPTION_COUNT = 4;
 
 /**
  * 4 lựa chọn: đáp án đúng + (count − 1) nhiễu bốc ngẫu nhiên trong `near` mục đầu pool, trộn vị trí.
- * Không lấy cố định 3 mục đầu để người học không nhớ "mặt" đáp án.
+ * Không lấy cố định 3 mục đầu để người học không nhớ "mặt" đáp án. `pin` (nếu có) luôn được chọn.
  */
-export function makeOptions(item: Pick<QuizItem, "answer" | "pool">, rng: Rng, count = OPTION_COUNT, near = NEAR): Options {
-  const wrong = sample(item.pool.slice(0, Math.max(near, count - 1)), count - 1, rng);
+export function makeOptions(item: Pick<QuizItem, "answer" | "pool" | "pin">, rng: Rng, count = OPTION_COUNT, near = NEAR): Options {
+  const pinned = item.pin === undefined ? [] : [item.pin];
+  const rest = item.pool.slice(0, Math.max(near, count - 1)).filter((p) => p !== item.pin);
+  const wrong = [...pinned, ...sample(rest, count - 1 - pinned.length, rng)];
   const options = shuffle([item.answer, ...wrong], rng);
   return { options, correct: options.indexOf(item.answer) };
 }
@@ -68,6 +70,14 @@ export function parseRoundSize(raw: string, max: number | null): number | null {
 /** Phần học của câu hỏi = tiền tố loại câu ("k-hv" → "k"). Trang tổng /luyen-tap/ chia đều theo phần. */
 export function partOf(it: Pick<QuizItem, "kind">): string {
   return it.kind.split("-")[0]!;
+}
+
+/**
+ * Nhóm con khi chia đều trong một phần ở /luyen-tap/: mỗi loại câu một nhóm, riêng 4 loại câu cặp từ (plan/cap-tu Q5)
+ * tính chung một nhóm để không lấn câu đọc / nghĩa / điền từ.
+ */
+export function subPartOf(it: Pick<QuizItem, "kind">): string {
+  return /^v-(anto|mate|trans|trans-verb)$/.test(it.kind) ? "v-word-pair" : it.kind;
 }
 
 export function filterItems(items: readonly QuizItem[], filter: Filter): QuizItem[] {

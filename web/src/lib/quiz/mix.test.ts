@@ -1,11 +1,11 @@
 // Trang tổng /luyen-tap/ (Q8) trên dữ liệu thật: dựng đúng "file" như endpoint sinh lúc build rồi chạy mixFiles → mixItems.
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { loadConjugation, loadCounters, loadKanjiSource, loadNumbers, loadVocab } from "../../test/data.ts";
+import { loadConjugation, loadCounters, loadKanjiSource, loadNumbers, loadVocab, loadWordPairs } from "../../test/data.ts";
 import { buildQuizItems, toQuizItems } from "../counter-quiz.ts";
 import { splitByChunk } from "./chunks.ts";
 import { buildConjTable, CONJ_GROUP_SLUG, CONJ_GROUPS, type ConjTable, learnedForms } from "./conjugation.ts";
-import { partOf } from "./core.ts";
+import { partOf, subPartOf } from "./core.ts";
 import { buildKanjiDeck, type KanjiKindSlug, type KanjiLevel } from "./kanji.ts";
 import { MIX_KIND_LABELS, MIX_PARTS, type MixFile, type MixOptions, mixFiles, mixItems } from "./mix.ts";
 import { numberItems } from "./numbers.ts";
@@ -14,12 +14,23 @@ import { createSession } from "./session.ts";
 import type { Deck, QuizItem } from "./types.ts";
 import { checkDeck } from "./validate.ts";
 import { LEVEL_LESSONS, buildVocabDeck, type VocabKindSlug, type VocabLevel } from "./vocab.ts";
+import { buildWordPairDeck } from "./word-pairs.ts";
 
 const vocab = loadVocab();
 const kanji = loadKanjiSource();
 const conj = loadConjugation();
 const tables = new Map<string, ConjTable>(CONJ_GROUPS.map((g) => [CONJ_GROUP_SLUG[g], buildConjTable(g, conj.entries, conj.forms)]));
 const counters: Deck = { version: 1, name: "dem-so", items: [...toQuizItems(buildQuizItems(loadCounters())), ...numberItems(loadNumbers())] };
+
+const wordPairs: Deck = {
+  version: 1,
+  name: "cap-tu",
+  items: buildWordPairDeck(
+    loadWordPairs(),
+    new Map(vocab.map((e) => [e.id, e.pos.code])),
+    new Map(conj.entries.flatMap((e) => e.forms.filter((f) => f.form === "te").map((f) => [e.vocab_id, f.kana] as const))),
+  ).items,
+};
 
 const cache = new Map<string, unknown>();
 const chunkCache = new Map<string, Map<number, QuizItem[]>>();
@@ -45,6 +56,7 @@ function fileData(f: MixFile): unknown {
     const t = tables.get(m[1]!);
     d = t && { ...t, rows: t.rows.filter((r) => r.book === m![2]) };
   } else if (f.path === "luyen-tap/dem-so.json") d = counters;
+  else if (f.path === "vocabulary/cap-tu/quiz.json") d = wordPairs;
   assert.ok(d, `không dựng được ${f.path}`);
   cache.set(f.path, d);
   return d;
@@ -57,11 +69,11 @@ const mix = (o: Partial<MixOptions> = {}): QuizItem[] => {
 const lessonsOf = (q: QuizItem): number[] => [q.tags.lesson ?? []].flat().map(Number);
 
 describe("mixFiles: chỉ tải file của cấp có bài trong khoảng (Q8-4)", () => {
-  test("bài 1–25 → chỉ N5: (3 từ vựng + 3 Kanji) × 5 chunk + 3 bảng chia Minna + đếm số", () => {
+  test("bài 1–25 → chỉ N5: (3 từ vựng + 3 Kanji) × 5 chunk + 3 bảng chia Minna + đếm số + cặp từ", () => {
     const files = mixFiles({ from: 1, to: 25, parts: MIX_PARTS });
-    assert.equal(files.length, 34);
-    // bộ lọc hẹp (Q12): bài 3–5 → 1 chunk mỗi deck
-    assert.equal(mixFiles({ from: 3, to: 5, parts: ["tu-vung", "kanji"] }).length, 6);
+    assert.equal(files.length, 35);
+    // bộ lọc hẹp (Q12): bài 3–5 → 1 chunk mỗi deck, cặp từ luôn 1 file
+    assert.equal(mixFiles({ from: 3, to: 5, parts: ["tu-vung", "kanji"] }).length, 7);
     assert.ok(!files.some((f) => /n4/.test(f.path)), files.map((f) => f.path).join(" "));
   });
   test("bài 20–30 → cả N5 và N4; bài 26–50 → chỉ N4", () => {
@@ -100,6 +112,11 @@ describe("mixItems trên dữ liệu thật", () => {
     assert.ok(verbForms.length > 0);
     for (const f of verbForms) assert.ok(learned.has(f), f);
   });
+  test("cặp từ: chỉ cặp Minna trong khoảng bài, không lẫn bài N3 (đánh số 1–14)", () => {
+    const pairs = mix({ from: 1, to: 14, parts: ["tu-vung"] }).filter((q) => q.id.includes(":wp-"));
+    assert.ok(pairs.length > 0 && pairs.every((q) => q.tags.level === "n5"));
+    assert.equal(new Set(mix({ parts: ["tu-vung"] }).map(subPartOf)).size, 4); // đọc, nghĩa, điền từ, cặp từ
+  });
   test("chia thể: thông tin ⓘ có nhóm từ; không có câu Nhóm động từ", () => {
     const items = mix({ parts: ["chia-the"] });
     assert.ok(items.length > 0 && items.every((q) => /^(Động từ|Tính từ い|Tính từ な) - .+\nBài \d+$/.test(q.info ?? "")), items[0]?.info ?? "");
@@ -118,7 +135,7 @@ describe("trộn đều theo phần, trong phần theo loại câu (Q8-3)", () =
   test("lượt 20 câu × 4 phần → 5/5/5/5; trong phần, số câu mỗi loại chênh ≤ 1", () => {
     const items = mix({ to: 50 });
     for (let seed = 1; seed <= 10; seed++) {
-      const s = createSession(items, mulberry32(seed), 20, partOf, (q) => q.kind);
+      const s = createSession(items, mulberry32(seed), 20, partOf, subPartOf);
       const asked: QuizItem[] = [];
       while (s.current) {
         asked.push(s.current.item);
@@ -129,8 +146,8 @@ describe("trộn đều theo phần, trong phần theo loại câu (Q8-3)", () =
       const byPart = Map.groupBy(asked, partOf);
       assert.deepEqual([...byPart.values()].map((v) => v.length), [5, 5, 5, 5]);
       for (const [p, qs] of byPart) {
-        const counts = [...Map.groupBy(qs, (q) => q.kind).values()].map((v) => v.length);
-        const kindsInPart = new Set(items.filter((q) => partOf(q) === p).map((q) => q.kind)).size;
+        const counts = [...Map.groupBy(qs, subPartOf).values()].map((v) => v.length);
+        const kindsInPart = new Set(items.filter((q) => partOf(q) === p).map(subPartOf)).size;
         assert.equal(counts.length, Math.min(kindsInPart, 5), `${p}: ${counts}`);
         assert.ok(Math.max(...counts) - Math.min(...counts) <= 1, `${p}: ${counts}`);
       }

@@ -7,6 +7,7 @@ import { CONJ_KINDS } from "./conjugation";
 import { KANJI_KINDS, RADICAL_KINDS } from "./kanji";
 import { PAIR_KIND } from "./pair";
 import { VOCAB_KINDS, type VocabLevel } from "./vocab";
+import { WORD_PAIR_KINDS } from "./word-pairs";
 import { kindOfId, type WrongStore } from "./wrong";
 
 export interface WrongGroup {
@@ -33,6 +34,7 @@ const invert = (o: Readonly<Record<string, string>>): Record<string, string> => 
 
 const SECTIONS: readonly Section[] = [
   { key: "vocab", label: "Từ vựng", path: "vocabulary/quiz/", kinds: invert(VOCAB_KINDS) },
+  { key: "word-pair", label: "Cặp từ", path: "vocabulary/cap-tu/quiz/", kinds: invert(WORD_PAIR_KINDS) },
   { key: "kanji", label: "Kanji", path: "kanji/quiz/", kinds: invert(KANJI_KINDS) },
   { key: "radical", label: "Bộ thủ", path: "kanji/bo-thu/quiz/", kinds: invert(RADICAL_KINDS) },
   { key: "conj", label: "Chia thể", path: "chia-the/quiz/", kinds: invert(CONJ_KINDS) },

@@ -26,6 +26,7 @@ DICT_KANJIVG = SRC_DICT / "kanjivg"  # kanjivg-YYYYMMDD-main.zip (CC BY-SA 3.0) 
 DICT_UNIDIC = SRC_DICT / "unidic" / "unidic-lite-1.0.8.tar.gz"  # trọng âm, nguồn chính (BSD)
 DICT_KANJIUM = SRC_DICT / "kanjium" / "accents.txt"  # trọng âm, đối chiếu (CC BY-SA 4.0)
 DICT_INDEX = SRC_DICT / "_index"
+JMDICT_ANTONYMS_INDEX = DICT_INDEX / "jmdict-antonyms-v1.json"
 JMDICT_INDEX = DICT_INDEX / "jmdict-v3.json"  # v3: thêm JmEntry.common_reading (đổi cấu trúc → đổi tên để build lại cache)
 DICT_TESSDATA = SRC_DICT / "tessdata"  # jpn.traineddata (tessdata_best) cho OCR
 TESSERACT_DIR = Path(r"C:\Program Files\Tesseract-OCR")  # cài qua winget UB-Mannheim.TesseractOCR
@@ -48,6 +49,8 @@ ENRICH_TRANSLATION_EXERCISES = ENRICH_TRANSLATION / "exercises"  # câu đơn: l
 ENRICH_TRANSLATION_PASSAGES = ENRICH_TRANSLATION / "passages"  # đoạn văn: n5.json, n4.json, n3.json
 # connectives.json (từ nối: nghĩa, cách nối, chức năng, thay thế được), examples/*.txt (câu ví dụ) → data/connectives.json
 ENRICH_CONNECTIVES = ROOT / "pipeline" / "enrichment" / "connectives"
+# Cặp từ (plan/cap-tu): counterpart.txt, antonym.txt, transitivity.txt → data/word-pairs.json
+ENRICH_WORD_PAIRS = ROOT / "pipeline" / "enrichment" / "word-pairs"
 # Game Cửa hàng 数え (plan/cua-hang-dem): món hàng (ID từ vựng + trợ số từ + mẫu 3D) + mẫu câu
 ENRICH_SHOP = ROOT / "pipeline" / "enrichment" / "game" / "shop-items.json"
 # Trọng âm (plan/trong-am): _auto/ do enrich-accent sinh; file ngoài _auto/ do người duyệt
@@ -77,6 +80,7 @@ OUT_CONJUGATION = DATA / "conjugation.json"
 OUT_TRANSLATION = DATA / "translation.json"
 OUT_CONNECTIVES = DATA / "connectives.json"
 OUT_PITCH_PAIRS = DATA / "pitch-pairs.json"  # từ cùng kana khác trọng âm (plan/trong-am Q5)
+OUT_WORD_PAIRS = DATA / "word-pairs.json"
 OUT_SHOP = DATA / "game" / "shop.json"
 # Audio TTS từ vựng (plan/audio-tu-vung): vocab/<id>.mp3 + manifest.json — commit (ngoại lệ *.mp3 trong .gitignore)
 OUT_AUDIO = DATA / "audio"
