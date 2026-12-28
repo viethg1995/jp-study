@@ -222,7 +222,9 @@ test("kiểu đuôi: chỉ còn cặp đúng kiểu, nhóm trống ẩn, ghi URL
   await page.evaluate(() => scrollTo(0, 0));
   await page.locator("label:has(#wp-l-n5)").click();
   await expect(page.locator(".wp-empty")).toBeVisible();
+  await expect(page.locator("[data-wp-reset]")).toHaveText("Bỏ lọc kiểu đuôi");
   await page.locator("[data-wp-reset]").click();
+  await expect(page.locator("#wp-l-n5")).toBeChecked();
   await expect(page.locator(shown)).toHaveCount(2);
   // loại khác không có kiểu đuôi: lọc không ảnh hưởng, URL không ghi
   await page.locator("label:has(#wp-e-eru-u)").click();
@@ -371,6 +373,7 @@ test("Từng thẻ: Đã nhớ; đang lọc Chưa nhớ thì sang cặp kế, h�
   await expect(page.locator(".wp-empty")).toBeVisible();
   await expect(page.locator(".wp-nav")).toBeHidden();
   await expect(page.locator(shown)).toHaveCount(0);
+  await expect(page.locator("[data-wp-reset]")).toHaveText("Hiện cả cặp đã nhớ");
   await page.locator("[data-wp-reset]").click();
   await expect(page.locator(pos)).toHaveText("1 / 2");
 });
@@ -413,6 +416,52 @@ for (const [width, fs] of [[320, null], [375, null], [320, "l"], [768, "l"], [12
     }
   });
 }
+
+for (const [width, fs] of [[320, null], [768, null], [375, "l"]] as const) {
+  test(`hai vế xếp dọc ở ${width}px${fs ? ", chữ Đại" : ""}: có vạch chia`, async ({ page }) => {
+    if (fs) await presetFontScale(page, fs);
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto(`${URL}?loai=trai-nghia`);
+    const sides = page.locator(shown).first().locator(".wp-side");
+    const [a, b] = await Promise.all([sides.first().boundingBox(), sides.last().boundingBox()]);
+    expect(b!.y).toBeGreaterThan(a!.y);
+    await expect(sides.first()).toHaveCSS("border-bottom-width", "1px");
+  });
+}
+
+test("câu tự / tha: nút nghe luôn cùng dòng với chữ cuối câu; furigana không nhỏ hơn 10px", async ({ page }) => {
+  await page.goto(`${URL}?loai=tu-tha`);
+  const [total, orphans, small] = await page.evaluate(() => {
+    const says = [...document.querySelectorAll<HTMLElement>(".wp-say")];
+    const orphan = says.filter((e) => {
+      const range = document.createRange();
+      range.setStart(e.closest(".sentence")!, 0);
+      range.setEndBefore(e);
+      const last = [...range.getClientRects()].filter((r) => r.width > 1).at(-1)!;
+      return e.getBoundingClientRect().top >= last.bottom - 6;
+    });
+    const rts = [...document.querySelectorAll(".wp-card rt")].filter((r) => parseFloat(getComputedStyle(r).fontSize) < 10);
+    return [says.length, orphan.length, rts.length];
+  });
+  expect(total).toBe(174);
+  expect(orphans).toBe(0);
+  expect(small).toBe(0);
+});
+
+test("điện thoại: thấy cặp đầu tiên ngay màn đầu ở cả ba tab, nút Xem dễ chạm, Đã nhớ không nằm dưới nút nổi", async ({ page }, info) => {
+  test.skip(info.project.name !== "mobile", "bố cục điện thoại");
+  for (const loai of ["di-cap", "trai-nghia", "tu-tha"]) {
+    await page.goto(`${URL}?loai=${loai}`);
+    expect((await page.locator(shown).first().boundingBox())!.y, loai).toBeLessThan(600);
+  }
+  await expect(page.locator(".wp-rules")).not.toHaveAttribute("open", "");
+  await page.locator(".wp-rules summary").click();
+  await expect(page.locator(".wp-rules ul")).toBeVisible();
+  for (const label of await page.locator(".wp-views label:visible").all()) expect((await label.boundingBox())!.height).toBeGreaterThanOrEqual(38);
+  const dock = (await page.locator("[data-dock-toggle]").boundingBox())!;
+  const learned = (await page.locator(shown).first().locator("[data-wp-learned]").boundingBox())!;
+  expect(learned.x + learned.width).toBeLessThan(dock.x);
+});
 
 test("nút nghe phát đúng file; link mở thẻ từ", async ({ page }) => {
   await page.goto(`${URL}#wp-ugoku-ugokasu`);

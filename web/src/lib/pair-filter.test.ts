@@ -4,7 +4,7 @@ import { describe, test } from "node:test";
 import { loadWordPairs } from "../test/data.ts";
 import { PAIR_FILTER_DEFAULT, type PairFilter, pairQuizQuery, readPairFilter, writePairFilter } from "./pair-filter.ts";
 import { WORD_PAIR_KINDS } from "./quiz/word-pairs.ts";
-import { groupByTarget, parseRuby, splitParticle } from "./ruby.ts";
+import { groupByTarget, parseRuby, splitParticle, splitTail } from "./ruby.ts";
 import { PAIR_ENDINGS, PAIR_KINDS } from "./word-pairs.ts";
 
 describe("bộ lọc ↔ URL", () => {
@@ -56,5 +56,20 @@ describe("splitParticle", () => {
   test("không có が / を ngay trước từ đang học → giữ nguyên", () => {
     const g = groupByTarget(parseRuby("{部屋|へや}に[[{入|はい}ります]]。"));
     assert.deepEqual(splitParticle(g, ["が", "を"]), g);
+  });
+});
+
+describe("splitTail", () => {
+  const groups = (ruby: string) => groupByTarget(parseRuby(ruby));
+  test("tách chữ cuối, phần còn lại giữ nguyên", () => {
+    const a = splitTail(groups("ドアが[[{閉|し}まります]]。"));
+    assert.equal(a.tail, "。");
+    assert.deepEqual(a.groups, groups("ドアが[[{閉|し}まります]]"));
+    const b = splitTail(groups("[[{入|はい}って]]います。"));
+    assert.equal(b.tail, "。");
+    assert.deepEqual(b.groups, groups("[[{入|はい}って]]います"));
+  });
+  test("kết thúc bằng từ đang học hoặc chữ có furigana → giữ nguyên", () => {
+    for (const ruby of ["ドアが[[{閉|し}まります]]", "これは{本|ほん}", ""]) assert.deepEqual(splitTail(groups(ruby)), { groups: groups(ruby), tail: "" });
   });
 });

@@ -64,6 +64,7 @@ describe("cặp từ", () => {
       const lessons = new Set(g.pairs.map((p) => p.lesson));
       assert.ok(lessons.size === 1 || g.pairs.length <= LESSON_GROUP_MAX, g.id);
       assert.equal(g.short === undefined, !seen.has(level), g.id); // nhóm đầu của cấp ghi đủ "N4 bài …"
+      if (g.short !== undefined) assert.match(g.short, /^Bài \d+(–\d+)?$/, g.id); // số trơn không rõ là bài
       seen.add(level);
     }
   });

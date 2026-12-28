@@ -19,7 +19,7 @@ export interface PairGroup {
   id: string;
   kind: WordPairKind;
   name_vi: string;
-  /** Chữ trên mục lục khi ngắn hơn tên nhóm: "34–42" đứng sau "N4 bài 29–33". */
+  /** Chữ trên mục lục khi ngắn hơn tên nhóm: "Bài 34–42" đứng sau "N4 bài 29–33". */
   short?: string;
   pairs: WordPair[];
 }
@@ -51,7 +51,7 @@ export function splitByLesson(groups: readonly PairGroup[]): PairGroup[] {
     return runs.map((r, i) => {
       const range = r.from === r.to ? `${r.from}` : `${r.from}–${r.to}`;
       const first = runs[i - 1]?.level !== r.level;
-      return { id: `${g.id}-${r.level}-${r.from}`, kind: g.kind, name_vi: `${r.level.toUpperCase()} bài ${range}`, ...(first ? {} : { short: range }), pairs: r.pairs };
+      return { id: `${g.id}-${r.level}-${r.from}`, kind: g.kind, name_vi: `${r.level.toUpperCase()} bài ${range}`, ...(first ? {} : { short: `Bài ${range}` }), pairs: r.pairs };
     });
   });
 }

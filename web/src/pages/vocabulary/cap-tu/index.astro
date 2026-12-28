@@ -50,9 +50,9 @@ const link = "text-primary hover:underline";
 >
   <div class="wp mx-auto max-w-4xl">
     <h1 class="text-2xl font-bold">Cặp từ</h1>
-    <p class="mt-1 text-ink-muted">Học hai từ đi với nhau để nhớ lâu hơn. Muốn tự kiểm tra thì chọn phần cần che, chạm vào cặp để mở, chạm lại để che.</p>
-    <div class="wp-views mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-      <a href={`${baseUrl}vocabulary/cap-tu/quiz/?${pairQuizQuery(PAIR_FILTER_DEFAULT)}`} class="inline-block rounded-md border border-primary px-3 py-1 font-semibold text-primary hover:bg-primary-soft" data-pair-quiz>Luyện tập cặp từ →</a>
+    <p class="mt-1 text-ink-muted">Học theo cặp cho dễ nhớ. Muốn tự kiểm tra thì chọn phần cần che.</p>
+    <div class="wp-views mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm max-md:gap-x-2">
+      <a href={`${baseUrl}vocabulary/cap-tu/quiz/?${pairQuizQuery(PAIR_FILTER_DEFAULT)}`} class="inline-flex items-center rounded-md border border-primary px-3 py-1 font-semibold whitespace-nowrap text-primary hover:bg-primary-soft" data-pair-quiz><span>Luyện tập<span class="max-md:sr-only"> cặp từ</span> →</span></a>
       <Segmented name="wp-view" label="Xem" checked="wp-v-list" options={[{ id: "wp-v-list", label: "Danh sách" }, { id: "wp-v-single", label: "Từng thẻ" }]} />
       <div data-wp-order hidden>
         <Segmented name="wp-order" label="Thứ tự" checked="wp-o-seq" options={[{ id: "wp-o-seq", label: "Tuần tự" }, { id: "wp-o-random", label: "Ngẫu nhiên" }]} />
@@ -83,7 +83,7 @@ const link = "text-primary hover:underline";
       <Segmented name="wp-mask" label="Che" checked="wp-m-none" options={[{ id: "wp-m-none", label: "Không" }, { id: "wp-m-b", label: "Bên phải" }, { id: "wp-m-ja", label: "Tiếng Nhật" }, { id: "wp-m-vi", label: "Nghĩa" }]} />
       <div class="flex w-full min-w-0 items-center gap-2">
         <button type="button" class="wp-again shrink-0 rounded-md border border-line px-3 py-1 text-primary hover:border-primary" data-wp-again>Che lại</button>
-        <nav class="wp-index flex min-w-0 flex-1 gap-1.5 overflow-x-auto" aria-label="Nhóm cặp từ">
+        <nav class="wp-index flex min-w-0 flex-1 gap-1.5 overflow-x-auto lg:flex-wrap" aria-label="Nhóm cặp từ">
           {/* chip `relative`: chữ sr-only (position: absolute) neo trong chip, không thoát vùng cuộn làm tràn ngang trang */}
           {
             groups.map((g) => (
@@ -100,18 +100,24 @@ const link = "text-primary hover:underline";
     </div>
 
     <div class="wp-list">
-      <section class="wp-intro mt-5 rounded-lg border border-line bg-surface px-4 py-3 text-sm text-ink-muted" data-kind="transitivity">
-        <h2 class="font-semibold text-ink">Tự động từ và tha động từ</h2>
-        <ul class="mt-1.5 list-disc space-y-1 pl-5">
-          <li><b class="text-ink">Tự động từ:</b> sự việc tự xảy ra, không nói ai làm. Vật đứng trước <span class="jp" lang="ja">が</span>.</li>
-          <li><b class="text-ink">Tha động từ:</b> có người làm việc đó. Vật đứng trước <span class="jp" lang="ja">を</span>.</li>
-          <li>Nhìn đuôi thể từ điển: trong các cặp ở đây, đuôi <span class="jp" lang="ja">す</span> luôn là tha động từ (<span class="jp" lang="ja">直す</span>, <span class="jp" lang="ja">消す</span>). Đuôi -eru có thể là cả hai: <span class="jp" lang="ja">開ける</span> là tha, <span class="jp" lang="ja">焼ける</span> là tự.</li>
-          <li>
-            Tự động từ không phải thể bị động: <span class="jp" lang="ja">閉まる</span> là cửa đóng lại, còn <span class="jp" lang="ja">閉められる</span> là
-            bị ai đó đóng. Xem thêm <a href={`${baseUrl}chia-the/dong-tu/`} class={link}>chia thể động từ</a>.
-          </li>
-        </ul>
-        <details class="wp-endings mt-2">
+      <section class="wp-intro mt-5 rounded-lg border border-line bg-surface px-4 py-3 text-sm text-ink-muted max-md:mt-3 max-md:py-2" data-kind="transitivity">
+        <details class="wp-rules" open>
+          <summary class="cursor-pointer py-1 text-ink"><h2 class="inline font-semibold">Tự động từ và tha động từ</h2></summary>
+          <ul class="mt-1 list-disc space-y-1 pl-5">
+            <li><b class="text-ink">Tự động từ:</b> sự việc tự xảy ra, không nói ai làm. Vật đứng trước <span class="jp" lang="ja">が</span>.</li>
+            <li><b class="text-ink">Tha động từ:</b> có người làm việc đó. Vật đứng trước <span class="jp" lang="ja">を</span>.</li>
+            <li>Nhìn đuôi thể từ điển: trong các cặp ở đây, đuôi <span class="jp" lang="ja">す</span> luôn là tha động từ (<span class="jp" lang="ja">直す</span>, <span class="jp" lang="ja">消す</span>). Đuôi -eru có thể là cả hai: <span class="jp" lang="ja">開ける</span> là tha, <span class="jp" lang="ja">焼ける</span> là tự.</li>
+            <li>
+              Tự động từ không phải thể bị động: <span class="jp" lang="ja">閉まる</span> là cửa đóng lại, còn <span class="jp" lang="ja">閉められる</span> là
+              bị ai đó đóng. Xem thêm <a href={`${baseUrl}chia-the/dong-tu/`} class={link}>chia thể động từ</a>.
+            </li>
+          </ul>
+        </details>
+        {/* Điện thoại: gập sẵn để thấy ngay cặp đầu tiên. Chạy trước khi vẽ nên trang không nhảy; tắt JS thì vẫn mở */}
+        <script is:inline>
+          if (!matchMedia("(min-width: 48rem)").matches) document.querySelector(".wp-rules").open = false;
+        </script>
+        <details class="wp-endings mt-1">
           <summary class="cursor-pointer py-1 font-semibold text-primary">Xem theo kiểu đuôi</summary>
           <div class="mt-1 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Kiểu đuôi">
             {
@@ -155,7 +161,7 @@ const link = "text-primary hover:underline";
 
       <p class="wp-empty mt-8 text-ink-muted" hidden>
         <span data-wp-empty-text></span>
-        <button type="button" class="ml-1 text-primary underline" data-wp-reset>Hiện mọi cặp</button>
+        <button type="button" class="ml-1 text-primary underline" data-wp-reset></button>
       </p>
     </div>
   </div>
@@ -165,6 +171,10 @@ const link = "text-primary hover:underline";
 <style is:global>
   .wp-card:target {
     border-color: var(--color-primary);
+  }
+  /* Furigana không nhỏ hơn 10px (thể từ điển 14px × 0.55 = 7.7px) */
+  .wp-card rt {
+    font-size: max(0.55em, 0.625rem);
   }
   .wp-reveal,
   .wp-cover {
@@ -191,9 +201,10 @@ const link = "text-primary hover:underline";
   .wp-learned[aria-pressed="true"]::before {
     content: "✓ " / "";
   }
-  /* Nút nghe câu không làm cao dòng */
+  /* Nút nghe câu không làm cao dòng; lấn nhẹ vào lề thẻ để từ dài + nút vẫn vừa cột trên điện thoại */
   .wp-say {
     margin-block: -0.5rem;
+    margin-inline: -0.125rem -0.625rem;
     vertical-align: middle;
   }
   /* Từng thẻ: chỉ hiện nhóm + cặp đang xem; phần giải thích tự / tha xuống dưới thẻ */
@@ -313,8 +324,19 @@ const link = "text-primary hover:underline";
       --wp-top: 12.25rem;
     }
   }
-  /* Điện thoại: nút cao 2.5rem dễ chạm; ẩn nhãn "Cấp:" (nút tự nói rõ, nhóm vẫn có aria-label) */
+  /* Điện thoại: nút cao 2.5rem dễ chạm; ẩn nhãn "Cấp:", "Xem:", "Thứ tự:" (nút tự nói rõ, nhóm vẫn có aria-label) */
   @media (max-width: 47.99rem) {
+    .wp-views .seg-label {
+      display: none;
+    }
+    .wp-views :is(a, label) {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.375rem;
+    }
+    .wp-views label {
+      padding-inline: 0.5rem;
+    }
     .wp-bar [role="radiogroup"]:not(.wp-tabs) {
       flex-wrap: wrap;
     }
@@ -455,12 +477,15 @@ const link = "text-primary hover:underline";
     chip: root.querySelector<HTMLElement>(`.wp-chip[href="#${el.getAttribute("aria-labelledby")}"]`)!,
   }));
   const empty = root.querySelector<HTMLElement>(".wp-empty")!;
+  const reset = empty.querySelector<HTMLElement>("[data-wp-reset]")!;
   // Số trên tab: cặp đang hiện nếu chuyển sang loại đó (theo cấp, kiểu đuôi và "Chưa nhớ")
   const tabCounts = [...root.querySelectorAll<HTMLElement>(".wp-tab-n")];
+  /** Hợp cấp và kiểu đuôi đang chọn (chưa xét loại và "Chưa nhớ"). */
+  const inFilter = ({ dataset: d }: HTMLElement, f = current()): boolean => (f.level === "all" || d.level === f.level) && (f.ending === "all" || !d.ending || d.ending === f.ending);
   const refresh = (): void => {
     const f = current();
     let total = 0;
-    const cards = groups.flatMap((g) => g.cards).filter(({ dataset: d }) => (f.level === "all" || d.level === f.level) && (f.ending === "all" || !d.ending || d.ending === f.ending));
+    const cards = groups.flatMap((g) => g.cards).filter((c) => inFilter(c, f));
     const scope = new Set(cards.filter((c) => c.dataset.kind === f.kind));
     for (const n of tabCounts) n.textContent = String(cards.filter(({ dataset: d }) => d.kind === n.dataset.kind && !(f.learned === "todo" && "learned" in d)).length);
     for (const g of groups) {
@@ -474,7 +499,10 @@ const link = "text-primary hover:underline";
       g.el.querySelector(".wp-n")!.textContent = done ? `${shown} cặp, đã nhớ ${learned}` : `${shown} cặp`;
     }
     empty.hidden = total > 0;
-    empty.querySelector("[data-wp-empty-text]")!.textContent = f.learned === "todo" ? "Bạn đã nhớ hết các cặp ở đây." : "Không có cặp nào thuộc kiểu đuôi này ở cấp đang chọn.";
+    // Không có cặp nào ở cấp + kiểu đuôi này, hay có nhưng đã nhớ hết? Nút chỉ bỏ đúng bộ lọc gây trống, giữ Cấp
+    const noneInScope = scope.size === 0;
+    empty.querySelector("[data-wp-empty-text]")!.textContent = noneInScope ? "Không có cặp nào thuộc kiểu đuôi này ở cấp đang chọn." : "Bạn đã nhớ hết các cặp ở đây.";
+    reset.textContent = noneInScope ? "Bỏ lọc kiểu đuôi" : "Hiện cả cặp đã nhớ";
     syncDeck(cards.filter((c) => scope.has(c) && !(f.learned === "todo" && "learned" in c.dataset)));
     markCurrent();
   };
@@ -641,9 +669,9 @@ const link = "text-primary hover:underline";
     refresh();
     writeUrl();
   };
-  root.querySelector("[data-wp-reset]")!.addEventListener("click", () => {
-    todo.checked = false;
-    radio("wp-e-all").checked = true;
+  reset.addEventListener("click", () => {
+    if (groups.some((g) => g.cards.some((c) => c.dataset.kind === value("wp-kind") && inFilter(c)))) todo.checked = false;
+    else radio("wp-e-all").checked = true;
     syncUrl();
   });
   root.addEventListener("change", (e) => {
@@ -654,6 +682,7 @@ const link = "text-primary hover:underline";
       coverAll();
     }
     syncUrl();
+    fitTop();
     // Sang Từng thẻ mà thẻ chưa lọt màn hình → cuộn tới
     if (name === "wp-view" && single.checked && nav.getBoundingClientRect().bottom > innerHeight) list.scrollIntoView();
     // Đổi loại / cấp giữa danh sách → về đầu danh sách mới; đổi kiểu che thì đứng yên
@@ -674,6 +703,13 @@ const link = "text-primary hover:underline";
     refresh();
   });
 
+  // Chừa chỗ cho thanh lọc theo chiều cao thật (màn hẹp, chữ to thì thanh xuống thêm dòng); CSS có sẵn số dự phòng.
+  const bar = root.querySelector<HTMLElement>(".wp-bar")!;
+  const fitTop = (): void => {
+    const { position, top } = getComputedStyle(bar);
+    if (position === "sticky") root.style.setProperty("--wp-top", `${parseFloat(top) + bar.offsetHeight + 12}px`);
+    else root.style.removeProperty("--wp-top");
+  };
   // Vào bằng #wp-… (thẻ từ, quiz): thẻ có thể đang bị bộ lọc ẩn → chọn đúng loại, bỏ lọc cấp rồi cuộn tới.
   const openTarget = (): void => {
     const card = document.getElementById(decodeURIComponent(location.hash.slice(1)));
@@ -686,14 +722,8 @@ const link = "text-primary hover:underline";
     cur = card.id;
     syncQuiz();
     refresh();
+    fitTop(); // đổi loại → mục lục có thể thêm dòng; đo lại trước khi cuộn, ResizeObserver chạy sau thì muộn
     card.scrollIntoView();
-  };
-  // Chừa chỗ cho thanh lọc theo chiều cao thật (màn hẹp, chữ to thì thanh xuống thêm dòng); CSS có sẵn số dự phòng.
-  const bar = root.querySelector<HTMLElement>(".wp-bar")!;
-  const fitTop = (): void => {
-    const { position, top } = getComputedStyle(bar);
-    if (position === "sticky") root.style.setProperty("--wp-top", `${parseFloat(top) + bar.offsetHeight + 12}px`);
-    else root.style.removeProperty("--wp-top");
   };
   fitTop();
   new ResizeObserver(fitTop).observe(bar);

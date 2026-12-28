@@ -71,3 +71,12 @@ Phần chung: [README.md](README.md). Phụ thuộc: [Q2](q02-soan-duyet-cap.md)
 - "Xem: Danh sách / Từng thẻ" (`?xem=the#wp-…`): mỗi lần một cặp, chữ to, hai vế luôn cạnh nhau, **không lật** (user yêu cầu). Dùng lại `PairCard`, phóng to bằng CSS `.wp-list[data-view="single"]`; không dùng `ui/card-deck.ts` vì script đó gắn với thẻ lật và "Đã thuộc" tạm.
 - Trước / Sau quay vòng, phím ← →, vuốt ngang, thứ tự Tuần tự / Ngẫu nhiên, nút Đã nhớ. Chỉ gồm các cặp hợp tab, cấp, kiểu đuôi, "Chưa nhớ". Mục lục nhóm mở cặp đầu của nhóm.
 - Che dùng như ở Danh sách: chạm để mở tại chỗ, sang cặp khác thì che lại. Phần giải thích tự / tha nằm dưới thẻ.
+
+## Rà soát UI (2026-12-28)
+
+- Thẻ xếp dọc có lại vạch chia hai vế (`@max-xs:divide-y`; `max-@xs:` không phải cú pháp Tailwind 4 nên không sinh CSS).
+- Nút nghe câu ví dụ dính với chữ cuối câu: slot của `Furigana` + `splitTail` (`lib/ruby.ts`). Furigana trong thẻ không nhỏ hơn 10px.
+- "Đã nhớ" chuyển sang vế trái, tránh cụm nút nổi ở mép phải điện thoại. Hệ quả: khi "Che: Bên phải" vẫn bấm được mà không cần mở.
+- Điện thoại: "Luyện tập" và "Xem" chung một hàng, cao như nút lọc; phần giải thích tự / tha gập sẵn (`.wp-rules`).
+- Mục lục ghi "Bài 34–42" thay cho "34–42"; màn từ 64rem thì xuống dòng thay vì cuộn ngang.
+- Danh sách trống: nút ghi đúng việc nó làm ("Hiện cả cặp đã nhớ" / "Bỏ lọc kiểu đuôi"), giữ nguyên Cấp.

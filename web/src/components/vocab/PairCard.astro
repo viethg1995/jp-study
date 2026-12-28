@@ -33,7 +33,7 @@ const sides = [
 
 <article id={pair.id} class="wp-card relative @container rounded-lg border border-line bg-surface" data-kind={pair.kind} data-level={pair.level} data-ending={pair.ending ?? undefined}>
   <input type="checkbox" id={`${pair.id}-open`} class="wp-reveal sr-only" aria-label="Hiện phần bị che của cặp này" />
-  <div class="wp-sides grid divide-line max-@xs:divide-y @xs:grid-cols-2 @xs:divide-x">
+  <div class="wp-sides grid divide-line @max-xs:divide-y @xs:grid-cols-2 @xs:divide-x">
     {
       sides.map((s) => {
         const speak = <SpeakButton say={s.audio.say} src={s.audio.id && audioUrl(baseUrl, s.audio.id)} label={`Nghe ${s.audio.dict ? s.m.dict_form!.word : s.m.word}`} />;
@@ -53,9 +53,7 @@ const sides = [
                       {s.audio.dict && speak}
                     </p>
                   )}
-                  {s.m.example && <p class="mt-2 text-ink"><Furigana ruby={s.m.example.ruby} particles={trans ? ["が", "を"] : []} />
-                    <SpeakButton say={speechFromRuby(s.m.example.ruby)} src={s.sentence && audioUrl(baseUrl, s.sentence)} label="Nghe câu ví dụ" class="wp-say" />
-                  </p>}
+                  {s.m.example && <p class="mt-2 text-ink"><Furigana ruby={s.m.example.ruby} particles={trans ? ["が", "を"] : []}><SpeakButton say={speechFromRuby(s.m.example.ruby)} src={s.sentence && audioUrl(baseUrl, s.sentence)} label="Nghe câu ví dụ" class="wp-say" /></Furigana></p>}
                 </div>
                 <label for={`${pair.id}-open`} class="wp-cover wp-cover-ja">Xem tiếng Nhật</label>
               </div>
@@ -66,9 +64,10 @@ const sides = [
                 </div>
                 <label for={`${pair.id}-open`} class="wp-cover wp-cover-vi">Xem nghĩa</label>
               </div>
-              <div class="mt-auto flex flex-wrap items-end justify-between gap-x-2 pt-2 text-xs">
+              {/* "Đã nhớ" ở vế trái: mép phải màn điện thoại là chỗ của cụm nút nổi (CornerDock). Xếp dọc thì đặt sát link, cũng để tránh mép phải */}
+              <div class="mt-auto flex flex-wrap items-end gap-x-3 pt-2 text-xs @xs:justify-between @xs:gap-x-2">
                 <a href={`${base}/${s.card.href}`} class="wp-link text-primary hover:underline" aria-label={`Thẻ từ ${s.m.word}, ${s.card.label}`}>{s.card.label} →</a>
-                {s.key === "b" && <button type="button" class="wp-learned rounded-full border border-line px-2 py-0.5 text-ink-muted hover:border-primary hover:text-primary" aria-pressed="false" data-wp-learned>Đã nhớ</button>}
+                {s.key === "a" && <button type="button" class="wp-learned rounded-full border border-line px-2 py-0.5 text-ink-muted hover:border-primary hover:text-primary" aria-pressed="false" data-wp-learned>Đã nhớ</button>}
               </div>
             </div>
             {s.key === "b" && <label for={`${pair.id}-open`} class="wp-cover wp-cover-b">Chạm để xem</label>}

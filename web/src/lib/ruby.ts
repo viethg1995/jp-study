@@ -39,6 +39,20 @@ export function groupByTarget(segs: RubySegment[]): RubyGroup[] {
   return groups;
 }
 
+/**
+ * Tách ký tự cuối của câu (thường là "。") để giữ nút đặt sau câu dính vào chữ, không rớt xuống dòng riêng.
+ * Câu kết thúc bằng chữ có furigana hoặc từ đang học → tail rỗng, câu giữ nguyên.
+ */
+export function splitTail(groups: RubyGroup[]): { groups: RubyGroup[]; tail: string } {
+  const g = groups.at(-1);
+  const seg = g?.segs.at(-1);
+  if (!g || !seg || g.target || g.particle || seg.reading !== null) return { groups, tail: "" };
+  const chars = [...seg.text];
+  const tail = chars.pop()!;
+  const segs = [...g.segs.slice(0, -1), ...(chars.length > 0 ? [{ ...seg, text: chars.join("") }] : [])];
+  return { groups: [...groups.slice(0, -1), ...(segs.length > 0 ? [{ ...g, segs }] : [])], tail };
+}
+
 /** Tách trợ từ đứng ngay trước từ đang học thành nhóm riêng để làm nổi: ドアが[[閉まります]] → ドア · が · 閉まります. */
 export function splitParticle(groups: RubyGroup[], particles: readonly string[]): RubyGroup[] {
   return groups.flatMap((g, i) => {
