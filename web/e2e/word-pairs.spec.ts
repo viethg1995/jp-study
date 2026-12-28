@@ -271,6 +271,7 @@ test("mục lục tô nhóm đang xem khi cuộn", async ({ page }) => {
 });
 
 const pos = ".wp-pos";
+const openFilters = (page: Page) => page.locator("[data-wp-filter-btn]").click();
 const single = (page: Page) => page.locator("label:has(#wp-v-single)").click();
 
 test("Từng thẻ: mỗi lần một cặp, đủ hai vế, không lật; Trước / Sau quay vòng, phím mũi tên, tải lại giữ nguyên cặp", async ({ page }) => {
@@ -336,6 +337,7 @@ test("Từng thẻ + che: chạm mở tại chỗ, sang cặp khác rồi quay l
 
 test("Từng thẻ: Ngẫu nhiên đủ mọi cặp, không lặp; đổi tab về cặp 1", async ({ page }) => {
   await page.goto(`${URL}?xem=the`);
+  await openFilters(page);
   await page.locator("label:has(#wp-o-random)").click();
   await expect(page.locator(pos)).toHaveText("1 / 23");
   const seen = await page.evaluate(() => {
@@ -358,6 +360,7 @@ test("Từng thẻ: chọn nhóm thì chỉ học nhóm đó, cả khi Ngẫu nh
   await expect(all).toHaveAttribute("aria-current", "true");
   await expect(all.locator(".wp-n")).toHaveText("113");
   const n = Number(await chip.locator(".wp-n").textContent());
+  await openFilters(page);
   await page.locator("label:has(#wp-o-random)").click();
   await chip.click();
   await expect(chip).toHaveAttribute("aria-current", "true");
@@ -404,6 +407,45 @@ test("Từng thẻ: nhớ hết một nhóm khi lọc Chưa nhớ → báo, chip
   await expect(page.locator(pos)).toHaveText(`1 / ${113 - n}`);
 });
 
+test("Từng thẻ: Cấp, Chưa nhớ, Thứ tự gập trong Bộ lọc; nút ghi mục đang lọc; về Danh sách thì hiện lại như cũ", async ({ page }, info) => {
+  await page.goto(`${URL}?loai=trai-nghia&cap=n5&xem=the`);
+  const btn = page.locator("[data-wp-filter-btn]");
+  const level = page.locator("label:has(#wp-l-n4)");
+  const mobile = info.project.name === "mobile";
+  await expect(level).toBeHidden();
+  await expect(btn).toHaveAttribute("aria-expanded", "false");
+  await expect(btn).toContainText(mobile ? "Bộ lọc (1)" : "Bộ lọc: N5", { useInnerText: true });
+  await btn.click();
+  await expect(btn).toHaveAttribute("aria-expanded", "true");
+  await level.click();
+  await expect(page).toHaveURL(/cap=n4/);
+  await page.locator("label:has(#wp-o-random)").click();
+  await expect(btn).toContainText(mobile ? "Bộ lọc (2)" : "Bộ lọc: N4, Ngẫu nhiên", { useInnerText: true });
+  await expectNoHorizontalScroll(page, "mở Bộ lọc");
+  await btn.click();
+  await expect(level).toBeHidden();
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.locator("label:has(#wp-v-list)").click();
+  await expect(btn).toBeHidden();
+  await expect(level).toBeVisible();
+  await expect(page.locator("#wp-l-n4")).toBeChecked();
+  expect((await level.boundingBox())!.y).toBeLessThanOrEqual((await page.locator("label:has(#wp-m-b)").boundingBox())!.y);
+});
+
+test("Từng thẻ trên điện thoại: thẻ và ba nút lọt màn đầu, không bị cụm nút nổi che", async ({ page }, info) => {
+  test.skip(info.project.name !== "mobile", "bố cục điện thoại");
+  for (const loai of ["di-cap", "trai-nghia"]) {
+    await page.goto(`${URL}?loai=${loai}&xem=the`);
+    for (const sel of ['[data-wp-step="-1"]', "[data-wp-deck-learned]", '[data-wp-step="1"]']) {
+      const hit = await page.locator(sel).evaluate((el) => {
+        const r = el.getBoundingClientRect();
+        return [r.left + 2, (r.left + r.right) / 2, r.right - 2].every((x) => [r.top + 2, r.bottom - 2].every((y) => el.contains(document.elementFromPoint(x, y))));
+      });
+      expect(hit, `${loai} ${sel}`).toBe(true);
+    }
+  }
+});
+
 test("Từng thẻ: từ nằm giữa vế, thẳng với nghĩa; hai từ ngang hàng", async ({ page }) => {
   await page.goto(`${URL}?loai=trai-nghia&xem=the#wp-hayai-osoi`);
   const mid = async (sel: string) => {
@@ -432,6 +474,7 @@ test("Từng thẻ: Đã nhớ thì sang cặp kế; đang lọc Chưa nhớ th�
   await expect(page.locator(shown)).toHaveAttribute("id", first!);
   await expect(learned).toHaveAttribute("aria-pressed", "true");
   await page.evaluate(() => scrollTo(0, 0));
+  await openFilters(page);
   await page.locator("label:has(#wp-todo)").click();
   await expect(page.locator(pos)).toHaveText("1 / 1");
   await expect(page.locator(shown)).not.toHaveAttribute("id", first!);

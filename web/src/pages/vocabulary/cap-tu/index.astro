@@ -54,9 +54,6 @@ const link = "text-primary hover:underline";
     <div class="wp-views mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm max-md:gap-x-2">
       <a href={`${baseUrl}vocabulary/cap-tu/quiz/?${pairQuizQuery(PAIR_FILTER_DEFAULT)}`} class="inline-flex items-center rounded-md border border-primary px-3 py-1 font-semibold whitespace-nowrap text-primary hover:bg-primary-soft" data-pair-quiz><span>Luyện tập<span class="max-md:sr-only"> cặp từ</span> →</span></a>
       <Segmented name="wp-view" label="Xem" checked="wp-v-list" options={[{ id: "wp-v-list", label: "Danh sách" }, { id: "wp-v-single", label: "Từng thẻ" }]} />
-      <div data-wp-order hidden>
-        <Segmented name="wp-order" label="Thứ tự" checked="wp-o-seq" options={[{ id: "wp-o-seq", label: "Tuần tự" }, { id: "wp-o-random", label: "Ngẫu nhiên" }]} />
-      </div>
     </div>
 
     <!-- Dính dưới header (h-14). Điện thoại: tab Loại và dòng Cấp trượt khuất, chỉ dòng Che và mục lục nhóm ở lại -->
@@ -74,15 +71,26 @@ const link = "text-primary hover:underline";
           ))
         }
       </div>
-      <Segmented name="wp-level" label="Cấp" checked="wp-l-all" options={[{ id: "wp-l-all", label: "Tất cả" }, ...LEVELS.map((l) => ({ id: `wp-l-${l}`, label: LEVEL_LABEL[l] }))]} />
-      <label class="wp-todo group relative inline-flex cursor-pointer items-center gap-1 rounded-full border border-line bg-surface px-3 py-1 whitespace-nowrap text-ink hover:border-primary-line has-checked:border-primary has-checked:bg-primary-soft has-checked:font-semibold has-checked:text-primary has-focus-visible:outline-2 has-focus-visible:outline-primary">
-        <input type="checkbox" id="wp-todo" class="sr-only" />
-        <span class="hidden group-has-[:checked]:inline" aria-hidden="true">✓</span>
-        Chưa nhớ
-      </label>
+      {/* Danh sách: các nút nằm thẳng trong thanh (display: contents). Từng thẻ: gập sau nút "Bộ lọc" để thẻ lên cao;
+          script chuyển khối này xuống cuối thanh để thứ tự Tab khớp với chỗ nhìn thấy */}
+      <div class="wp-filters" id="wp-filters" data-wp-filters>
+        <Segmented name="wp-level" label="Cấp" checked="wp-l-all" options={[{ id: "wp-l-all", label: "Tất cả" }, ...LEVELS.map((l) => ({ id: `wp-l-${l}`, label: LEVEL_LABEL[l] }))]} />
+        <label class="wp-todo group relative inline-flex cursor-pointer items-center gap-1 rounded-full border border-line bg-surface px-3 py-1 whitespace-nowrap text-ink hover:border-primary-line has-checked:border-primary has-checked:bg-primary-soft has-checked:font-semibold has-checked:text-primary has-focus-visible:outline-2 has-focus-visible:outline-primary">
+          <input type="checkbox" id="wp-todo" class="sr-only" />
+          <span class="hidden group-has-[:checked]:inline" aria-hidden="true">✓</span>
+          Chưa nhớ
+        </label>
+        <div data-wp-order hidden>
+          <Segmented name="wp-order" label="Thứ tự" checked="wp-o-seq" options={[{ id: "wp-o-seq", label: "Tuần tự" }, { id: "wp-o-random", label: "Ngẫu nhiên" }]} />
+        </div>
+      </div>
       <Segmented name="wp-mask" label="Che" checked="wp-m-none" options={[{ id: "wp-m-none", label: "Không" }, { id: "wp-m-b", label: "Bên phải" }, { id: "wp-m-ja", label: "Tiếng Nhật" }, { id: "wp-m-vi", label: "Nghĩa" }]} />
       <div class="flex w-full min-w-0 items-center gap-2">
         <button type="button" class="wp-again shrink-0 rounded-md border border-line px-3 py-1 text-primary hover:border-primary" data-wp-again>Che lại</button>
+        <button type="button" class="wp-filter-btn inline-flex shrink-0 items-center gap-1 rounded-md border border-line bg-surface px-3 py-1 whitespace-nowrap text-ink hover:border-primary hover:text-primary" aria-expanded="false" aria-controls="wp-filters" data-wp-filter-btn hidden>
+          <span>Bộ lọc<span class="max-md:hidden" data-wp-filter-text></span><span class="md:hidden" data-wp-filter-n></span></span>
+          <span class="wp-caret" aria-hidden="true">▾</span>
+        </button>
         <nav class="wp-index flex min-w-0 flex-1 gap-1.5 overflow-x-auto lg:flex-wrap" aria-label="Nhóm cặp từ">
           {/* chip `relative`: chữ sr-only (position: absolute) neo trong chip, không thoát vùng cuộn làm tràn ngang trang.
               Danh sách: chip cuộn tới nhóm. Từng thẻ: chip lọc theo nhóm, có thêm "Mọi nhóm" */}
@@ -190,6 +198,30 @@ const link = "text-primary hover:underline";
   .wp-all[hidden],
   .wp-group[hidden] {
     display: none;
+  }
+  .wp-filters {
+    display: contents;
+  }
+  .wp-bar[data-single] .wp-filters {
+    display: none;
+  }
+  .wp-bar[data-single] .wp-filters[data-open] {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    width: 100%;
+  }
+  .wp-filter-btn[hidden] {
+    display: none;
+  }
+  .wp-filter-btn[data-on] {
+    border-color: var(--color-primary);
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+    font-weight: 600;
+  }
+  .wp-filter-btn[aria-expanded="true"] .wp-caret {
+    transform: rotate(180deg);
   }
   :is(.wp-chip, .wp-all)[aria-current] {
     border-color: var(--color-primary);
@@ -382,7 +414,7 @@ const link = "text-primary hover:underline";
     .wp-bar [role="radiogroup"]:not([aria-label="Che"]) .seg-label {
       display: none;
     }
-    .wp-bar :is([role="radiogroup"]:not(.wp-tabs) label, .wp-chip, .wp-all:not([hidden]), .wp-again, .wp-todo) {
+    .wp-bar :is([role="radiogroup"]:not(.wp-tabs) label, .wp-chip, .wp-all:not([hidden]), .wp-filter-btn:not([hidden]), .wp-again, .wp-todo) {
       display: inline-flex;
       align-items: center;
       min-height: 2.375rem;
@@ -422,6 +454,10 @@ const link = "text-primary hover:underline";
     /* Trừ phần tab Loại + Cấp (đệm 0.5 + 2 dòng 2.5 + khe 0.5 = 6rem); khe thứ hai còn lại làm khoảng hở dưới header */
     .wp-bar {
       top: -2.5rem;
+    }
+    /* Từng thẻ: không có dòng Cấp → chỉ trừ dòng tab */
+    .wp-bar[data-single] {
+      top: 0.5rem;
     }
     .wp {
       --wp-top: 10.75rem;
@@ -556,6 +592,31 @@ const link = "text-primary hover:underline";
     markCurrent();
   };
 
+  // Từng thẻ: Cấp, Chưa nhớ, Thứ tự gập sau nút "Bộ lọc"; nút ghi các mục đang khác mặc định (điện thoại: chỉ ghi số).
+  const filters = root.querySelector<HTMLElement>("[data-wp-filters]")!;
+  const filterBtn = root.querySelector<HTMLElement>("[data-wp-filter-btn]")!;
+  const filterBar = filters.parentElement!;
+  const maskGroup = filters.nextElementSibling!;
+  const paintFilters = (on: boolean): void => {
+    if (on !== filterBar.hasAttribute("data-single")) {
+      filterBar.toggleAttribute("data-single", on);
+      if (on) filterBar.append(filters);
+      else maskGroup.before(filters);
+    }
+    filterBtn.hidden = !on;
+    const active = [
+      ...(value("wp-level") === "all" ? [] : [radio(`wp-l-${value("wp-level")}`).parentElement!.textContent!.trim()]),
+      ...(todo.checked ? ["Chưa nhớ"] : []),
+      ...(random.checked ? ["Ngẫu nhiên"] : []),
+    ];
+    filterBtn.toggleAttribute("data-on", active.length > 0);
+    filterBtn.querySelector("[data-wp-filter-text]")!.textContent = active.length ? `: ${active.join(", ")}` : "";
+    filterBtn.querySelector("[data-wp-filter-n]")!.textContent = active.length ? ` (${active.length})` : "";
+  };
+  filterBtn.addEventListener("click", () => {
+    filterBtn.setAttribute("aria-expanded", String(filters.toggleAttribute("data-open")));
+  });
+
   // Từng thẻ: `order` = ID các cặp hợp bộ lọc theo thứ tự đang chọn, `cur` = cặp đang xem (class .is-current).
   const single = radio("wp-v-single");
   const random = radio("wp-o-random");
@@ -577,6 +638,7 @@ const link = "text-primary hover:underline";
   const syncDeck = (shown: HTMLElement[]): void => {
     const on = single.checked;
     list.dataset.view = on ? "single" : "list";
+    paintFilters(on);
     root.querySelector<HTMLElement>("[data-wp-order]")!.hidden = !on;
     nav.hidden = !on || shown.length === 0;
     if (!on) return;

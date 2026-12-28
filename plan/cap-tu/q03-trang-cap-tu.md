@@ -87,3 +87,4 @@ Phần chung: [README.md](README.md). Phụ thuộc: [Q2](q02-soan-duyet-cap.md)
 - "Đã nhớ" to bằng Trước / Sau; bấm xong sang cặp kế, bỏ đánh dấu thì ở lại.
 - Đi cặp / Trái nghĩa (không có câu ví dụ): thẻ cao tối thiểu 14rem thay cho 20rem, nội dung lùi xuống giữa.
 - Từ nằm đúng giữa vế: khung rộng thì nút nghe ở cột riêng bên phải, khung hẹp thì xuống dưới từ.
+- Cấp, Chưa nhớ, Thứ tự gập sau nút "Bộ lọc" cùng hàng với nhóm; nút ghi các mục đang lọc (điện thoại chỉ ghi số). Danh sách giữ các nút như cũ. Nhờ vậy ở 375×800 thẻ Đi cặp / Trái nghĩa và ba nút lọt màn đầu, "Sau" không còn bị nút nổi che.
