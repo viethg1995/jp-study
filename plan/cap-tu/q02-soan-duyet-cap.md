@@ -88,3 +88,11 @@ Kiểm tra máy: 0 lỗi, 6 cảnh báo (ボタン, ひげ chưa có trong từ 
 - Chỉ hai cặp không hỏi được が / を: 渡る / 渡す, 降りる / 降ろす. 入る và 出る dùng câu có đồ vật (かばんに本が入っています, 水が出ます) nên vẫn hỏi được; ghi chú nêu cách dùng khi chỉ người.
 - Bỏ: 売れる / 売る, 過ぎる / 過ごす, 見える / 見る, 聞こえる / 聞く, 積もる / 積む (hay được xếp thành cặp nhưng câu không nói về cùng một vật).
 - Chữ của mỗi vế theo cách viết của giáo trình; riêng cặp tự / tha có 付けます, 取れます, 濡れます ghi kanji để hai vế thấy chung gốc.
+
+## Rà soát `transitivity.txt` (2026-12-28)
+
+Sửa 13 cặp, vẫn là `# by: ai`, chờ user duyệt:
+
+- **Đổi câu:** 当たる / 当てる (thêm 窓に), 返る (返ってきました), 写す (カメラで), 延びる / 延ばす (会議 → 出発, chỉ còn nghĩa hoãn), 立つ / 立てる (本 → テント). Tạo lại 8 file mp3.
+- **Chỉ sửa câu dịch:** 外れる, 取れる, 届く / 届ける, 付ける, 掛かる / 掛ける, 伝わる, 覚ます.
+- **Ghi chú:** 溜まる / 溜める (tiền thường viết 貯), 覚める / 覚ます (đánh thức người khác dùng 起こす).

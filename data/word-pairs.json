@@ -5200,7 +5200,7 @@
         },
         "example": {
           "ruby": "ボタンが[[{外|はず}れました]]。",
-          "vi": "Cúc áo tuột ra rồi."
+          "vi": "Cúc áo bung ra rồi."
         },
         "gloss_vi": "tuột, bung ra",
         "kana": "はずれます",
@@ -5363,7 +5363,7 @@
         },
         "example": {
           "ruby": "{肉|にく}にソースを[[{付|つ}けます]]。",
-          "vi": "Tôi chấm thịt vào nước sốt."
+          "vi": "Tôi cho nước sốt lên thịt."
         },
         "gloss_vi": "chấm, gắn vào",
         "kana": "つけます",
@@ -5640,7 +5640,7 @@
         },
         "example": {
           "ruby": "{鍵|かぎ}が[[{掛|か}かって]]います。",
-          "vi": "Khóa đang khóa."
+          "vi": "Cửa đang khóa."
         },
         "gloss_vi": "(khóa) đã khóa",
         "kana": "かかります",
@@ -5659,7 +5659,7 @@
         },
         "example": {
           "ruby": "{鍵|かぎ}を[[{掛|か}けます]]。",
-          "vi": "Tôi khóa lại."
+          "vi": "Tôi khóa cửa."
         },
         "gloss_vi": "khóa lại",
         "kana": "かけます",
@@ -5924,7 +5924,7 @@
         },
         "example": {
           "ruby": "ボタンが[[{取|と}れました]]。",
-          "vi": "Cúc áo tuột mất rồi."
+          "vi": "Cúc áo đứt rời ra rồi."
         },
         "gloss_vi": "tuột ra, rời ra",
         "kana": "とれます",
@@ -6160,7 +6160,7 @@
         },
         "example": {
           "ruby": "{荷物|にもつ}が[[{届|とど}きました]]。",
-          "vi": "Hành lý đã đến nơi."
+          "vi": "Bưu kiện đã đến nơi."
         },
         "gloss_vi": "được gửi đến",
         "kana": "とどきます",
@@ -6179,7 +6179,7 @@
         },
         "example": {
           "ruby": "{荷物|にもつ}を[[{届|とど}けました]]。",
-          "vi": "Tôi đã giao hành lý đến nơi."
+          "vi": "Tôi đã giao bưu kiện đến nơi."
         },
         "gloss_vi": "gửi đến, giao đến",
         "kana": "とどけます",
@@ -6702,8 +6702,8 @@
           "word": "写す"
         },
         "example": {
-          "ruby": "{写真|しゃしん}に{山|やま}を[[{写|うつ}しました]]。",
-          "vi": "Tôi đã chụp ngọn núi vào ảnh."
+          "ruby": "カメラで{山|やま}を[[{写|うつ}しました]]。",
+          "vi": "Tôi đã chụp ngọn núi bằng máy ảnh."
         },
         "gloss_vi": "chụp, chép lại",
         "kana": "うつします",
@@ -7289,8 +7289,8 @@
           "word": "当たる"
         },
         "example": {
-          "ruby": "ボールが[[{当|あ}たりました]]。",
-          "vi": "Quả bóng trúng rồi."
+          "ruby": "{窓|まど}にボールが[[{当|あ}たりました]]。",
+          "vi": "Quả bóng trúng cửa sổ."
         },
         "gloss_vi": "trúng, chạm vào",
         "kana": "あたります",
@@ -7306,8 +7306,8 @@
           "word": "当てる"
         },
         "example": {
-          "ruby": "ボールを[[{当|あ}てました]]。",
-          "vi": "Tôi đã ném trúng bóng."
+          "ruby": "{窓|まど}にボールを[[{当|あ}てました]]。",
+          "vi": "Tôi đã ném bóng trúng cửa sổ."
         },
         "gloss_vi": "ném trúng, áp vào",
         "kana": "あてます",
@@ -7381,7 +7381,7 @@
           "word": "返る"
         },
         "example": {
-          "ruby": "お{金|かね}が[[{返|かえ}りました]]。",
+          "ruby": "お{金|かね}が[[{返|かえ}って]]きました。",
           "vi": "Tiền đã được trả lại."
         },
         "gloss_vi": "được trả lại",
@@ -7707,8 +7707,8 @@
           "word": "立つ"
         },
         "example": {
-          "ruby": "{棚|たな}に{本|ほん}が[[{立|た}って]]います。",
-          "vi": "Sách dựng đứng trên giá."
+          "ruby": "{庭|にわ}にテントが[[{立|た}って]]います。",
+          "vi": "Có cái lều dựng trong vườn."
         },
         "gloss_vi": "đứng",
         "kana": "たちます",
@@ -7724,8 +7724,8 @@
           "word": "立てる"
         },
         "example": {
-          "ruby": "{棚|たな}に{本|ほん}を[[{立|た}てました]]。",
-          "vi": "Tôi đã dựng sách lên giá."
+          "ruby": "{庭|にわ}にテントを[[{立|た}てました]]。",
+          "vi": "Tôi đã dựng lều trong vườn."
         },
         "gloss_vi": "dựng lên",
         "kana": "たてます",
@@ -8053,7 +8053,7 @@
         },
         "example": {
           "ruby": "{目|め}を[[{覚|さ}ましました]]。",
-          "vi": "Tôi mở mắt tỉnh dậy."
+          "vi": "Tôi đã tỉnh giấc."
         },
         "gloss_vi": "làm tỉnh giấc",
         "kana": "さまします",
@@ -8067,7 +8067,7 @@
       "kind": "transitivity",
       "lesson": 8,
       "level": "n3",
-      "note_vi": "Hay đi với 目. Viết 冷める / 冷ます khi nghĩa là nguội.",
+      "note_vi": "Hay đi với 目; đánh thức người khác thì dùng 起こす. Viết 冷める / 冷ます khi nghĩa là nguội.",
       "particle_contrast": true,
       "review": "auto",
       "source": "ai-draft"
@@ -8266,7 +8266,7 @@
         },
         "example": {
           "ruby": "{意味|いみ}が[[{伝|つた}わりました]]。",
-          "vi": "Ý nghĩa đã được truyền đạt."
+          "vi": "Người nghe đã hiểu ý."
         },
         "gloss_vi": "được truyền đạt",
         "kana": "つたわります",
@@ -8451,8 +8451,8 @@
           "word": "延びる"
         },
         "example": {
-          "ruby": "{会議|かいぎ}が[[{延|の}びました]]。",
-          "vi": "Cuộc họp bị hoãn."
+          "ruby": "{出発|しゅっぱつ}が[[{延|の}びました]]。",
+          "vi": "Chuyến đi bị hoãn."
         },
         "gloss_vi": "bị hoãn, kéo dài",
         "kana": "のびます",
@@ -8468,8 +8468,8 @@
           "word": "延ばす"
         },
         "example": {
-          "ruby": "{会議|かいぎ}を[[{延|の}ばしました]]。",
-          "vi": "Tôi đã hoãn cuộc họp."
+          "ruby": "{出発|しゅっぱつ}を[[{延|の}ばしました]]。",
+          "vi": "Tôi đã hoãn chuyến đi."
         },
         "gloss_vi": "hoãn, kéo dài",
         "kana": "のばします",
@@ -8621,7 +8621,7 @@
       "kind": "transitivity",
       "lesson": 13,
       "level": "n3",
-      "note_vi": null,
+      "note_vi": "Nói về tiền thường viết 貯まる / 貯める.",
       "particle_contrast": true,
       "review": "auto",
       "source": "ai-draft"
