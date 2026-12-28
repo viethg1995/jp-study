@@ -88,3 +88,4 @@ Phần chung: [README.md](README.md). Phụ thuộc: [Q2](q02-soan-duyet-cap.md)
 - Đi cặp / Trái nghĩa (không có câu ví dụ): thẻ cao tối thiểu 14rem thay cho 20rem, nội dung lùi xuống giữa.
 - Từ nằm đúng giữa vế: khung rộng thì nút nghe ở cột riêng bên phải, khung hẹp thì xuống dưới từ.
 - Cấp, Chưa nhớ, Thứ tự gập sau nút "Bộ lọc" cùng hàng với nhóm; nút ghi các mục đang lọc (điện thoại chỉ ghi số). Danh sách giữ các nút như cũ. Nhờ vậy ở 375×800 thẻ Đi cặp / Trái nghĩa và ba nút lọt màn đầu, "Sau" không còn bị nút nổi che.
+- Đang che: Space mở / che cặp đang xem mà không cần focus vào thẻ. Nút focus bằng Tab vẫn nhận Space; nút vừa bấm bằng chuột thì không. Máy có chuột hiện dòng nhắc phím dưới bộ đếm.

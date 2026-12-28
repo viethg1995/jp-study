@@ -446,6 +446,38 @@ test("Từng thẻ trên điện thoại: thẻ và ba nút lọt màn đầu, k
   }
 });
 
+test("Từng thẻ + che: Space mở / che mà không cần focus, kể cả sau khi bấm Sau bằng chuột; focus bằng Tab thì vẫn bấm nút", async ({ page }) => {
+  await page.goto(`${URL}?che=phai&xem=the`);
+  const right = page.locator(shown).locator('[data-side="b"] .wp-body');
+  const next = page.locator('[data-wp-step="1"]');
+  await expect(right).toBeHidden();
+  await page.keyboard.press("Space");
+  await expect(right).toBeVisible();
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await page.keyboard.press("Space");
+  await expect(right).toBeHidden();
+  await next.click();
+  await expect(page.locator(pos)).toHaveText("2 / 23");
+  await page.keyboard.press("Space");
+  await expect(right).toBeVisible();
+  await expect(page.locator(pos)).toHaveText("2 / 23");
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator(pos)).toHaveText("3 / 23");
+  await expect(right).toBeHidden();
+  // Bàn phím: Tab tới "Sau" rồi Space → bấm nút
+  await page.locator("[data-wp-deck-learned]").focus();
+  await page.keyboard.press("Tab");
+  await expect(next).toBeFocused();
+  await page.keyboard.press("Space");
+  await expect(page.locator(pos)).toHaveText("4 / 23");
+  await expect(right).toBeHidden();
+  // Vừa chọn kiểu che bằng chuột: Space mở luôn
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.locator("label:has(#wp-m-vi)").click();
+  await page.keyboard.press("Space");
+  await expect(page.locator(shown).locator(".wp-vi-text").first()).toBeVisible();
+});
+
 test("Từng thẻ: từ nằm giữa vế, thẳng với nghĩa; hai từ ngang hàng", async ({ page }) => {
   await page.goto(`${URL}?loai=trai-nghia&xem=the#wp-hayai-osoi`);
   const mid = async (sel: string) => {

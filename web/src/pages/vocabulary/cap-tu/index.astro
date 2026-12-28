@@ -167,6 +167,7 @@ const link = "text-primary hover:underline";
         <div class="flex min-w-0 flex-col items-center gap-1">
           <button type="button" class="wp-step wp-learned border-primary whitespace-nowrap text-primary hover:bg-primary-soft" aria-pressed="false" data-wp-deck-learned>Đã nhớ</button>
           <span class="wp-pos whitespace-nowrap text-xs text-ink-faint tabular-nums" aria-live="polite"></span>
+          <span class="wp-keys text-xs text-ink-faint">Phím Space: mở / che · ← →: chuyển cặp</span>
         </div>
         <button type="button" class="wp-step border-primary bg-primary text-on-primary hover:bg-primary-strong" data-wp-step="1">Sau →</button>
       </nav>
@@ -198,6 +199,15 @@ const link = "text-primary hover:underline";
   .wp-all[hidden],
   .wp-group[hidden] {
     display: none;
+  }
+  /* Nhắc phím: chỉ khi đang che và máy có chuột (thường có bàn phím) */
+  .wp-keys {
+    display: none;
+  }
+  @media (hover: hover) and (pointer: fine) and (min-width: 48rem) {
+    .wp-bar:not(:has(#wp-m-none:checked)) ~ .wp-list .wp-keys {
+      display: block;
+    }
   }
   .wp-filters {
     display: contents;
@@ -686,6 +696,27 @@ const link = "text-primary hover:underline";
     if ((e.target as HTMLElement).closest?.('input:not([type="checkbox"]), textarea, select, dialog, [role="radiogroup"]')) return;
     e.preventDefault();
     step(e.key === "ArrowRight" ? 1 : -1);
+  });
+  // Đang che: Space mở / che cặp đang xem, không cần focus vào thẻ. Nút được focus bằng Tab thì Space vẫn bấm nút đó;
+  // nút vừa bấm bằng chuột (vd "Sau") thì bỏ focus để Space không bấm lại nó.
+  let byPointer = false;
+  addEventListener("pointerdown", () => {
+    byPointer = true;
+  }, { capture: true, passive: true });
+  addEventListener("keydown", (e) => {
+    if (e.key === "Tab") byPointer = false;
+    if (e.key !== " " || !single.checked || cur === null || radio("wp-m-none").checked || e.ctrlKey || e.metaKey || e.altKey || e.shiftKey) return;
+    const target = e.target as HTMLElement;
+    if (target !== document.body && !root.contains(target)) return;
+    if (target.matches(".wp-reveal")) return; // checkbox của thẻ tự đổi
+    if (target.closest('button, summary, input:not([type="radio"]:checked)')) {
+      if (!byPointer) return;
+      target.blur();
+    }
+    e.preventDefault(); // không cuộn trang
+    if (e.repeat) return;
+    const box = cardOf(cur).querySelector<HTMLInputElement>(".wp-reveal")!;
+    box.checked = !box.checked;
   });
   // Vuốt ngang trên thẻ: trái → cặp sau, phải → cặp trước. Kéo dọc để trình duyệt cuộn (touch-action: pan-y).
   let touch: { x: number; y: number } | null = null;
