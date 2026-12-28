@@ -65,7 +65,7 @@ Chứng chỉ cấp cho người, không cấp cho dự án. Làm hết các tas
 
 | Task | Nội dung | Phụ thuộc | Trạng thái |
 |---|---|---|---|
-| [Q1](q01-bao-ve-main-ci-hook.md) | Bảo vệ `main`, CI đủ test, sửa hook | | ⬜ |
+| [Q1](q01-bao-ve-main-ci-hook.md) | Bảo vệ `main`, CI đủ test, sửa hook | | 🔶 hook, CI viết xong 2026-12-28; chờ CI chạy thật và user bật ruleset |
 | [Q2](q02-skill-va-rule.md) | Skill cho việc lặp lại, tách `web.md`, dọn tài liệu | | ⬜ |
 | [Q3](q03-review-pr.md) | Claude review PR trong CI | Q1 | ⬜ |
 | [Q4](q04-may-cham.md) | Bộ bài mẫu và nâng chất lượng máy chấm | | ⬜ |

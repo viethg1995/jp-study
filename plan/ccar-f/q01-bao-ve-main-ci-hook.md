@@ -76,6 +76,19 @@ Regex không bao giờ bắt hết. Ghi rõ trong đầu file: hook chống sử
 - Mọi ca ở mục 3 và 4 có trong file test hook và pass.
 - Cập nhật bảng Gate trong CLAUDE.md.
 
+## Sai khác so với spec (2026-12-28)
+
+- **Mất duyệt giữa chừng: đã xác nhận.** Tài liệu ghi `UserPromptSubmit` cũng chạy khi agent nền báo xong. Tệ hơn dự đoán: thông báo có chữ `APPLY` còn **tự bật** cờ duyệt. Nay các lượt này không đổi cờ.
+- Thêm: `APPLY` / `đồng ý` nằm trong phần dán vào hoặc đoạn đang chọn trong editor không tính là duyệt.
+- Script ngoài dự án (đường dẫn tuyệt đối, vd scratchpad) vẫn được chạy khi chưa duyệt. Chạy lại hook trên khoảng 4.300 lệnh trong lịch sử phiên cho thấy chặn cả nhóm này thì vướng việc kiểm tra bằng script tạm.
+- Redirect ra ngoài dự án chỉ được cho qua khi viết đường dẫn tuyệt đối. Đường dẫn qua biến (`> $S/x.log`) vẫn bị chặn vì hook không biết giá trị biến.
+- Hook bắt thêm mà spec chưa nêu: `&> file`, `2> file`, `find -delete`, `git -C … commit`, `git worktree add/remove`.
+- `guard-sources`: PDF tên tương đối hoặc theo glob vẫn bị chặn, vì có thể trúng file trong `sources/`. Chỉ cho qua URL và đường dẫn tuyệt đối cụ thể.
+- Ruleset chỉ cần bắt buộc hai check: **CI** (job tổng của `ci.yml`) và **check** (Guard copyright).
+- CI cài thêm nhóm `audio` để không test nào bị bỏ qua.
+- Chưa làm: dùng chung bản build với `preview.yml`, vì preview cần `SITE_URL` và biến riêng.
+- `worker/` mới kiểm tra kiểu; unit test làm ở Q4.
+
 ## Tự kiểm tra kiến thức
 
 - Khi nào dùng hook, khi nào dùng `permissions.deny`, khi nào chỉ cần viết trong CLAUDE.md?
