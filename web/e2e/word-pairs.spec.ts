@@ -334,7 +334,7 @@ test("Từng thẻ + che: chạm mở tại chỗ, sang cặp khác rồi quay l
   await expect(right).toBeVisible();
 });
 
-test("Từng thẻ: Ngẫu nhiên đủ mọi cặp, không lặp; mục lục mở cặp của nhóm; đổi tab về cặp 1", async ({ page }) => {
+test("Từng thẻ: Ngẫu nhiên đủ mọi cặp, không lặp; đổi tab về cặp 1", async ({ page }) => {
   await page.goto(`${URL}?xem=the`);
   await page.locator("label:has(#wp-o-random)").click();
   await expect(page.locator(pos)).toHaveText("1 / 23");
@@ -347,23 +347,90 @@ test("Từng thẻ: Ngẫu nhiên đủ mọi cặp, không lặp; mục lục m
     return ids;
   });
   expect(new Set(seen).size).toBe(23);
-  const chip = page.locator(".wp-chip:visible").last();
-  await chip.click();
-  await expect(chip).toHaveAttribute("aria-current", "true");
-  expect(`#${await page.locator(".wp-group:visible h2").getAttribute("id")}`).toBe(await chip.getAttribute("href"));
-  await page.evaluate(() => scrollTo(0, 0));
   await page.locator("label:has(#wp-k-antonym)").click();
   await expect(page.locator(pos)).toHaveText("1 / 113");
 });
 
-test("Từng thẻ: Đã nhớ; đang lọc Chưa nhớ thì sang cặp kế, hết cặp thì báo và ẩn nút", async ({ page }) => {
+test("Từng thẻ: chọn nhóm thì chỉ học nhóm đó, cả khi Ngẫu nhiên; tải lại vẫn giữ; Mọi nhóm bỏ lọc mà không đổi cặp", async ({ page }) => {
+  await page.goto(`${URL}?loai=trai-nghia&xem=the`);
+  const all = page.locator("[data-wp-all]");
+  const chip = page.locator('.wp-chip[href="#wpg-adjective"]');
+  await expect(all).toHaveAttribute("aria-current", "true");
+  await expect(all.locator(".wp-n")).toHaveText("113");
+  const n = Number(await chip.locator(".wp-n").textContent());
+  await page.locator("label:has(#wp-o-random)").click();
+  await chip.click();
+  await expect(chip).toHaveAttribute("aria-current", "true");
+  await expect(all).not.toHaveAttribute("aria-current", "true");
+  await expect(page.locator(pos)).toHaveText(`1 / ${n}`);
+  const titles = await page.evaluate((count) => {
+    const out = new Set<string>();
+    for (let i = 0; i < count; i++) {
+      out.add(document.querySelector(".wp-group.is-current h2")!.id);
+      document.querySelector<HTMLElement>('[data-wp-step="1"]')!.click();
+    }
+    return [...out];
+  }, n);
+  expect(titles).toEqual(["wpg-adjective"]);
+  await expect(page).toHaveURL(/&xem=the&nhom=adjective#wp-/);
+  const cur = await page.locator(shown).getAttribute("id");
+  await page.reload();
+  await expect(page.locator(shown)).toHaveAttribute("id", cur!);
+  await expect(page.locator(pos)).toContainText(`/ ${n}`);
+  await all.click();
+  await expect(page.locator(shown)).toHaveAttribute("id", cur!);
+  await expect(page.locator(pos)).toContainText("/ 113");
+  await expect(page).not.toHaveURL(/nhom=/);
+  // Đổi tab → nhóm cũ không còn, về mọi nhóm; về Danh sách thì không có "Mọi nhóm"
+  await chip.click();
+  await page.evaluate(() => scrollTo(0, 0));
+  await page.locator("label:has(#wp-k-counterpart)").click();
+  await expect(page.locator(pos)).toHaveText("1 / 23");
+  await expect(all).toHaveAttribute("aria-current", "true");
+  await page.locator("label:has(#wp-v-list)").click();
+  await expect(all).toBeHidden();
+});
+
+test("Từng thẻ: nhớ hết một nhóm khi lọc Chưa nhớ → báo, chip nhóm vẫn còn, Mọi nhóm học tiếp", async ({ page }) => {
+  await page.goto(`${URL}?loai=trai-nghia&nho=chua&xem=the&nhom=position`);
+  const chip = page.locator(".wp-chip[aria-current]");
+  await expect(chip).toHaveCount(1);
+  const n = Number(await chip.locator(".wp-n").textContent());
+  for (let i = 0; i < n; i++) await page.locator("[data-wp-deck-learned]").click();
+  await expect(page.locator(".wp-empty")).toBeVisible();
+  await expect(chip).toBeVisible();
+  await page.locator("[data-wp-all]").click();
+  await expect(page.locator(".wp-empty")).toBeHidden();
+  await expect(page.locator(pos)).toHaveText(`1 / ${113 - n}`);
+});
+
+test("Từng thẻ: từ nằm giữa vế, thẳng với nghĩa; hai từ ngang hàng", async ({ page }) => {
+  await page.goto(`${URL}?loai=trai-nghia&xem=the#wp-hayai-osoi`);
+  const mid = async (sel: string) => {
+    const b = (await page.locator(shown).locator(sel).first().boundingBox())!;
+    return { x: b.x + b.width / 2, y: b.y };
+  };
+  const ys: number[] = [];
+  for (const s of ["a", "b"]) {
+    const word = await mid(`[data-side="${s}"] .wp-ja > p > :first-child`);
+    const gloss = await mid(`[data-side="${s}"] .wp-gloss`);
+    expect(Math.abs(word.x - gloss.x)).toBeLessThan(2);
+    ys.push(word.y);
+  }
+  expect(ys[0]).toBe(ys[1]);
+});
+
+test("Từng thẻ: Đã nhớ thì sang cặp kế; đang lọc Chưa nhớ thì sang cặp kế, hết cặp thì báo và ẩn nút", async ({ page }) => {
   await page.goto(`${URL}?loai=tu-tha&cap=n5&xem=the`);
   const learned = page.locator("[data-wp-deck-learned]");
   await expect(page.locator(pos)).toHaveText("1 / 2");
   const first = await page.locator(shown).getAttribute("id");
   await learned.click();
-  await expect(learned).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(pos)).toHaveText("2 / 2");
+  await expect(learned).toHaveAttribute("aria-pressed", "false");
+  await page.locator('[data-wp-step="-1"]').click();
   await expect(page.locator(shown)).toHaveAttribute("id", first!);
+  await expect(learned).toHaveAttribute("aria-pressed", "true");
   await page.evaluate(() => scrollTo(0, 0));
   await page.locator("label:has(#wp-todo)").click();
   await expect(page.locator(pos)).toHaveText("1 / 1");

@@ -20,13 +20,17 @@ describe("bộ lọc ↔ URL", () => {
         for (const mask of ["none", "b", "ja", "vi"] as const)
           for (const learned of ["all", "todo"] as const)
             for (const ending of ["all", ...PAIR_ENDINGS.map((e) => e.id)] as const)
-              for (const view of ["list", "single"] as const) {
-                const f: PairFilter = { kind, level, mask, ending, learned, view };
+              for (const [view, group] of [["list", "all"], ["single", "all"], ["single", "verb-pair-n3-7"]] as const) {
+                const f: PairFilter = { kind, level, mask, ending, learned, view, group };
                 const want = kind === "transitivity" ? f : { ...f, ending: "all" }; // kiểu đuôi chỉ của tự / tha
                 assert.deepEqual(readPairFilter(writePairFilter(f)), want);
               }
-    const f: PairFilter = { kind: "transitivity", level: "n4", mask: "b", ending: "other", learned: "todo", view: "single" };
+    const f: PairFilter = { kind: "transitivity", level: "n4", mask: "b", ending: "other", learned: "todo", view: "single", group: "all" };
     assert.equal(writePairFilter(f), "loai=tu-tha&cap=n4&che=phai&duoi=khac&nho=chua&xem=the");
+    // Nhóm chỉ dùng ở Từng thẻ
+    assert.equal(writePairFilter({ ...PAIR_FILTER_DEFAULT, group: "adjective" }), "");
+    assert.equal(readPairFilter("?nhom=adjective").group, "all");
+    assert.equal(readPairFilter("?xem=the&nhom=%22x").group, "all");
   });
 
   test("link quiz: chỉ dùng loại câu quiz có thật, ba loại cặp phủ đủ mọi loại câu", () => {

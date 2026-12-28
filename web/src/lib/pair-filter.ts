@@ -1,4 +1,4 @@
-// Bộ lọc trang /vocabulary/cap-tu/ ↔ query (?loai=tu-tha&cap=n4&che=phai&duoi=aru-eru&nho=chua&xem=the) và link sang quiz cùng loại, cùng cấp.
+// Bộ lọc trang /vocabulary/cap-tu/ ↔ query (?loai=tu-tha&cap=n4&che=phai&duoi=aru-eru&nho=chua&xem=the&nhom=adjective) và link sang quiz cùng loại, cùng cấp.
 // Mặc định không ghi lên URL. Hàm thuần, chạy trên trình duyệt → chỉ import type từ các module nặng.
 import { type ParamDef, readFilter, writeFilter } from "./quiz/params";
 import type { WordPairKindSlug } from "./quiz/word-pairs";
@@ -16,8 +16,10 @@ export interface PairFilter {
   learned: "all" | "todo";
   /** single = Từng thẻ: mỗi lần một cặp, không lật. */
   view: "list" | "single";
+  /** ID nhóm đang học, chỉ có nghĩa ở Từng thẻ (Danh sách: mục lục chỉ cuộn tới nhóm). Trang tự kiểm tra ID có thật. */
+  group: string;
 }
-export const PAIR_FILTER_DEFAULT: PairFilter = { kind: "counterpart", level: "all", mask: "none", ending: "all", learned: "all", view: "list" };
+export const PAIR_FILTER_DEFAULT: PairFilter = { kind: "counterpart", level: "all", mask: "none", ending: "all", learned: "all", view: "list", group: "all" };
 
 const PARAMS: readonly ParamDef[] = [
   { param: "loai", tag: "kind", type: "enum", options: { "di-cap": "counterpart", "trai-nghia": "antonym", "tu-tha": "transitivity" } },
@@ -33,6 +35,8 @@ export function readPairFilter(search: string): PairFilter {
   const f = readFilter(search, PARAMS);
   const pick = (tag: string): object => (Array.isArray(f[tag]) ? { [tag]: f[tag][0] } : {});
   const out: PairFilter = { ...PAIR_FILTER_DEFAULT, ...pick("kind"), ...pick("level"), ...pick("mask"), ...pick("ending"), ...pick("learned"), ...pick("view") };
+  const group = new URLSearchParams(search).get("nhom") ?? "";
+  if (out.view === "single" && /^[a-z0-9-]+$/.test(group)) out.group = group;
   return out.kind === "transitivity" ? out : { ...out, ending: "all" };
 }
 
@@ -40,7 +44,8 @@ export function readPairFilter(search: string): PairFilter {
 export function writePairFilter(f: PairFilter): string {
   const own: PairFilter = f.kind === "transitivity" ? f : { ...f, ending: "all" };
   const changed = Object.entries(own).filter(([tag, v]) => v !== PAIR_FILTER_DEFAULT[tag as keyof PairFilter]);
-  return writeFilter(Object.fromEntries(changed.map(([tag, v]) => [tag, [v]])), PARAMS);
+  const qs = writeFilter(Object.fromEntries(changed.map(([tag, v]) => [tag, [v]])), PARAMS);
+  return f.view === "single" && f.group !== "all" ? `${qs}&nhom=${f.group}` : qs;
 }
 
 /** Loại cặp → loại câu của quiz (tự / tha có hai loại câu). */

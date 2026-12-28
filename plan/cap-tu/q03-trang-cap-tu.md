@@ -80,3 +80,10 @@ Phần chung: [README.md](README.md). Phụ thuộc: [Q2](q02-soan-duyet-cap.md)
 - Điện thoại: "Luyện tập" và "Xem" chung một hàng, cao như nút lọc; phần giải thích tự / tha gập sẵn (`.wp-rules`).
 - Mục lục ghi "Bài 34–42" thay cho "34–42"; màn từ 64rem thì xuống dòng thay vì cuộn ngang.
 - Danh sách trống: nút ghi đúng việc nó làm ("Hiện cả cặp đã nhớ" / "Bỏ lọc kiểu đuôi"), giữ nguyên Cấp.
+
+## Từng thẻ đợt 2 (2026-12-28)
+
+- Nhóm là bộ lọc thật: bấm nhóm thì chỉ học nhóm đó (bộ đếm "1 / 41", Ngẫu nhiên cũng chỉ trong nhóm), "Mọi nhóm" bỏ lọc và giữ cặp đang xem. URL `&nhom=`. Ở Danh sách, mục lục vẫn chỉ cuộn tới nhóm.
+- "Đã nhớ" to bằng Trước / Sau; bấm xong sang cặp kế, bỏ đánh dấu thì ở lại.
+- Đi cặp / Trái nghĩa (không có câu ví dụ): thẻ cao tối thiểu 14rem thay cho 20rem, nội dung lùi xuống giữa.
+- Từ nằm đúng giữa vế: khung rộng thì nút nghe ở cột riêng bên phải, khung hẹp thì xuống dưới từ.
