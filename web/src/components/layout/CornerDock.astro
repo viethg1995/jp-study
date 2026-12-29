@@ -6,16 +6,18 @@
 // bấm lại / bấm ra ngoài / Esc để đóng. "↑ Lên đầu" vẫn đứng riêng. Tắt JS: Liên hệ, Mời cà phê còn ở chân trang.
 import BackToTop from "./BackToTop.astro";
 import DisplayPicker from "./DisplayPicker.astro";
-import { pageBase } from "../../i18n/locales";
+import { dict } from "../../i18n";
+import { localeOfPath, pageBase } from "../../i18n/locales";
 
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const assets = import.meta.env.BASE_URL.replace(/\/$/, ""); // file tĩnh không theo ngôn ngữ
+const t = dict(localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname));
 const here = Astro.url.pathname.replace(/\/?$/, "/");
 
 const links = [
   // icon: SVG đen trong public/, dùng làm mask-image để tô bằng currentColor (text-primary). size: rem (to theo cỡ chữ).
-  { id: "contact", href: `${base}/lien-he/`, label: "Liên hệ", icon: `${assets}/lien-he/message-svgrepo-com.svg`, size: 1.5 },
-  { id: "donate", href: `${base}/moi-ca-phe/`, label: "Mời cà phê", icon: `${assets}/moi-ca-phe/yen-symbol-svgrepo-com.svg`, size: 1.125 },
+  { id: "contact", href: `${base}/lien-he/`, label: t.layout.contact, icon: `${assets}/lien-he/message-svgrepo-com.svg`, size: 1.5 },
+  { id: "donate", href: `${base}/moi-ca-phe/`, label: t.layout.donate, icon: `${assets}/moi-ca-phe/yen-symbol-svgrepo-com.svg`, size: 1.125 },
 ].filter((l) => l.href !== here);
 ---
 
@@ -46,7 +48,7 @@ const links = [
   <button
     type="button"
     data-dock-toggle
-    aria-label="Hiển thị, liên hệ, mời cà phê"
+    aria-label={t.dock.toggle}
     aria-expanded="false"
     aria-controls="dock-items"
     class="dock-toggle pointer-events-auto size-11 place-items-center rounded-full border border-line bg-surface text-primary shadow-md transition-colors hover:bg-primary-soft aria-expanded:bg-primary-soft"

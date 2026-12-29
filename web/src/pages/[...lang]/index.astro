@@ -1,32 +1,35 @@
 ---
 // Trang chủ: banner + lời giới thiệu + nút học (tiếp) → câu chào ngẫu nhiên → phần học.
-import { pageBase } from "../../i18n/locales";
+import { dict } from "../../i18n";
+import { localeOfPath, pageBase } from "../../i18n/locales";
 import { withLocales } from "../../i18n/availability";
 import { getCollection } from "astro:content";
 import Furigana from "../../components/jp/Furigana.astro";
 import Base from "../../layouts/Base.astro";
-import { NAV } from "../../lib/nav";
+import { buildNav } from "../../lib/nav";
 import { QUOTES } from "../../lib/quotes";
-import { DEFAULT_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from "../../lib/seo";
+import { SITE_NAME } from "../../lib/seo";
 
 export const getStaticPaths = withLocales("home");
 
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const t = dict(locale);
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const assets = import.meta.env.BASE_URL.replace(/\/$/, ""); // file tĩnh không theo ngôn ngữ
-const sections = NAV.filter((n) => !n.home && !n.extra);
+const sections = buildNav(t.nav).filter((n) => !n.home && !n.extra);
 const featured = sections.filter((s) => s.featured);
 const others = sections.filter((s) => !s.featured);
 const n3Last = (await getCollection("vocabularyN3")).length;
 ---
 
-<Base title={`${SITE_NAME} · ${SITE_TAGLINE}`} fullTitle pattern jsonLd={{ "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, alternateName: "Lu-JP · Học tiếng Nhật", description: DEFAULT_DESCRIPTION, inLanguage: "vi", url: Astro.site ? new URL(import.meta.env.BASE_URL, Astro.site).href : undefined }}>
+<Base title={`${SITE_NAME} · ${t.site.tagline}`} fullTitle pattern jsonLd={{ "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, alternateName: t.site.alternateName, description: t.site.description, inLanguage: locale, url: Astro.site ? new URL(`${base}/`, Astro.site).href : undefined }}>
   <section class="grid items-center gap-5 sm:gap-6 lg:grid-cols-[3fr_2fr] lg:gap-8">
     <!-- Banner nhận diện; điện thoại dùng logo vì chữ trong banner thu nhỏ không đọc được -->
     <picture>
       <source media="(min-width: 40rem)" srcset={`${assets}/brand/banner.webp`} width="1600" height="595" />
       <img
         src={`${assets}/brand/logo.webp`}
-        alt="Lu-JP · Học nhiều ngu nhiều, học ít ngu ít, không học ngu hẳn"
+        alt={t.home.logoAlt}
         width="720"
         height="517"
         fetchpriority="high"
@@ -35,9 +38,9 @@ const n3Last = (await getCollection("vocabularyN3")).length;
       />
     </picture>
     <div class="text-center lg:text-left">
-      <h1 class="text-3xl leading-tight font-bold text-balance text-ink">Học tiếng Nhật N5–N3</h1>
+      <h1 class="text-3xl leading-tight font-bold text-balance text-ink">{t.home.heading}</h1>
       <p class="mt-3 text-balance text-ink-muted">
-        Từ vựng, Kanji, chia thể theo từng bài <span class="jp whitespace-nowrap" lang="ja">みんなの日本語</span> và sách N3, giải thích bằng tiếng Việt.
+        {t.home.introBefore} <span class="jp whitespace-nowrap" lang="ja">みんなの日本語</span> {t.home.introAfter}
       </p>
       <div class="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 lg:justify-start">
         <a
@@ -46,24 +49,26 @@ const n3Last = (await getCollection("vocabularyN3")).length;
           data-continue
           data-base={base}
           data-n3-last={n3Last}
+          data-continue-minna={t.home.continueMinna}
+          data-continue-n3={t.home.continueN3}
         >
-          Bắt đầu từ Bài 1
+          {t.home.start}
         </a>
-        <a href={`${base}/vocabulary/`} class="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline">Chọn bài khác</a>
+        <a href={`${base}/vocabulary/`} class="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline">{t.home.otherLesson}</a>
       </div>
     </div>
   </section>
 
   <!-- Câu chào ngẫu nhiên: ngay dưới banner để thấy lúc vừa vào trang -->
-  <section class="py-8 text-center" aria-label="Câu chào" data-greeting>
+  <section class="py-8 text-center" aria-label={t.home.greeting} data-greeting>
     {
       QUOTES.map((q, i) => (
         <figure data-quote hidden={i !== 0}>
-          {q.vi && <blockquote class="font-semibold text-ink">“{q.vi}”</blockquote>}
+          {q[locale].slogan && <blockquote class="font-semibold text-ink">“{q[locale].slogan}”</blockquote>}
           <p class="mt-1 text-xl font-bold text-balance text-ink sm:text-2xl">
             <Furigana ruby={q.jp} />
           </p>
-          <figcaption class="mt-1 text-sm text-ink-muted">{q.jpVi}</figcaption>
+          <figcaption class="mt-1 text-sm text-ink-muted">{q[locale].meaning}</figcaption>
         </figure>
       ))
     }
@@ -71,13 +76,13 @@ const n3Last = (await getCollection("vocabularyN3")).length;
 
   <!-- Câu hay sai (Q10): chỉ hiện khi đã lưu câu sai trên trình duyệt này (script dưới) -->
   <section class="pb-8" data-wrong hidden>
-    <h2 class="text-lg font-bold">Ôn câu hay sai</h2>
-    <p class="mt-1 text-sm text-ink-muted">Câu bạn trả lời sai khi luyện tập được lưu trên trình duyệt này; trả lời đúng 3 lần liên tiếp thì tự xóa.</p>
-    <ul class="mt-3 flex flex-wrap gap-2" data-wrong-list data-base={base}></ul>
+    <h2 class="text-lg font-bold">{t.home.wrongHeading}</h2>
+    <p class="mt-1 text-sm text-ink-muted">{t.home.wrongNote}</p>
+    <ul class="mt-3 flex flex-wrap gap-2" data-wrong-list data-base={base} data-labels={JSON.stringify(t.wrongSections)}></ul>
   </section>
 
   <section>
-    <h2 class="text-lg font-bold">Nội dung học</h2>
+    <h2 class="text-lg font-bold">{t.home.sections}</h2>
     <ul class="mt-4 grid gap-3 lg:grid-cols-2">
       {
         featured.map((s) => (
@@ -119,7 +124,7 @@ const n3Last = (await getCollection("vocabularyN3")).length;
               <span class="min-w-0">
                 <span class="flex items-center gap-2 font-semibold text-ink">
                   {s.label}
-                  {s.href === null && <span class="rounded border border-line px-1 text-[0.625rem] font-normal text-ink-faint">Sắp có</span>}
+                  {s.href === null && <span class="rounded border border-line px-1 text-[0.625rem] font-normal text-ink-faint">{t.sidebar.soon}</span>}
                 </span>
                 <span class="mt-0.5 block text-sm text-ink-muted">{s.description}</span>
               </span>
@@ -143,9 +148,10 @@ const n3Last = (await getCollection("vocabularyN3")).length;
 </Base>
 
 <script>
+  import { fill } from "../../i18n/format";
   import { getLastLesson } from "../../lib/last-lesson";
   import { KEYS, readString } from "../../lib/storage";
-  import { summarizeWrong } from "../../lib/quiz/wrong-summary";
+  import { type WrongSection, summarizeWrong } from "../../lib/quiz/wrong-summary";
   import { parseStore } from "../../lib/quiz/wrong";
 
   // Đã mở một bài từ vựng trên trình duyệt này → nút chính dẫn về đúng bài đó.
@@ -153,13 +159,14 @@ const n3Last = (await getCollection("vocabularyN3")).length;
   const last = cta && getLastLesson(Number(cta.dataset.n3Last));
   if (cta && last) {
     cta.href = `${cta.dataset.base ?? ""}/${last.href}`;
-    cta.textContent = `Học tiếp ${last.label}`;
+    cta.textContent = fill((last.book === "n3" ? cta.dataset.continueN3 : cta.dataset.continueMinna) ?? "", { n: last.lesson });
   }
 
   // Lối vào "Câu hay sai": mỗi trang quiz một nút (Từ vựng tách theo cấp) → mở trang đó ở chế độ ôn (?on=sai).
   // localStorage bị chặn / chưa có câu sai → giữ ẩn.
   const wrongList = document.querySelector<HTMLElement>("[data-wrong-list]");
-  const groups = summarizeWrong(parseStore(readString(KEYS.quizWrong)));
+  const labels = JSON.parse(wrongList?.dataset.labels ?? "{}") as Record<WrongSection, string>;
+  const groups = summarizeWrong(parseStore(readString(KEYS.quizWrong)), labels);
   if (wrongList && groups.length > 0) {
     const base = wrongList.dataset.base ?? "";
     for (const g of groups) {

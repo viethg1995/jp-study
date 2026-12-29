@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { OPENED, type Section, expandLocales, localesOf, withLocales } from "./availability";
+import { fill } from "./format";
 import { dict } from "./index";
 import { LOCALES, localeBase, localeHref, localeOfPath, pageBase } from "./locales";
 
@@ -53,4 +54,25 @@ test("từ điển: không ngôn ngữ nào để chuỗi rỗng", () => {
     }
   };
   for (const l of LOCALES) walk(dict(l), l);
+});
+
+test("từ điển: mẫu {tên} ở mọi ngôn ngữ có cùng chỗ trống", () => {
+  const slots = (o: object, path: string, out: Record<string, string>): Record<string, string> => {
+    for (const [k, v] of Object.entries(o) as [string, unknown][]) {
+      if (typeof v === "string") out[`${path}.${k}`] = [...v.matchAll(/\{\w+\}/g)].map((m) => m[0]).sort().join();
+      else if (typeof v === "object" && v !== null) slots(v, `${path}.${k}`, out);
+    }
+    return out;
+  };
+  const vi = slots(dict("vi"), "", {});
+  for (const l of LOCALES) assert.deepEqual(slots(dict(l), "", {}), vi, l);
+});
+
+test("từ điển: bản tiếng Anh không còn chữ Việt có dấu", () => {
+  assert.doesNotMatch(JSON.stringify(dict("en")), /[ăâđêôơưàáảãạèéẻẽẹìíỉĩịòóỏõọùúủũụỳýỷỹỵ\u1ea0-\u1ef9]/i);
+});
+
+test("fill: điền chỗ trống, thiếu giá trị thì giữ nguyên", () => {
+  assert.equal(fill("Học tiếp Bài {n}", { n: 12 }), "Học tiếp Bài 12");
+  assert.equal(fill("{a} / {b}", { a: "x" }), "x / {b}");
 });

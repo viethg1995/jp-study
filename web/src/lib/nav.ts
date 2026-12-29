@@ -1,5 +1,7 @@
 // Cấu hình menu — nguồn duy nhất cho thanh menu bên trái (Sidebar) và các thẻ phần học ở trang chủ.
 // Icon là chữ Hán (glyph) mang nghĩa của phần học. Mục chưa có trang: href = null → hiện "Sắp có".
+// Chữ hiển thị nằm ở từ điển i18n (nhánh `nav`), file này giữ cấu trúc, link và icon.
+import type { Dict } from "../i18n/vi";
 
 export interface NavChild {
   label: string;
@@ -19,123 +21,97 @@ export interface NavItem {
   extra?: boolean; // trang ngoài phần học (vd /sensei/): hiện ở menu, không làm thẻ trang chủ
 }
 
-export const NAV: NavItem[] = [
-  { id: "home", label: "Trang chủ", glyph: "家", glyphMeaning: "家 — nhà", description: "", href: "", home: true },
-  {
-    id: "vocabulary",
-    label: "Từ vựng",
-    glyph: "語",
-    glyphMeaning: "語 — ngôn ngữ, từ",
-    description: "Từ vựng theo bài: kanji, furigana, âm Hán-Việt, câu ví dụ, flashcard",
-    href: "vocabulary/",
-    featured: true,
-    children: [
-      { label: "N5 · Bài 1–25", href: "vocabulary/n5/" },
-      { label: "N4 · Bài 26–50", href: "vocabulary/n4/" },
-      { label: "N3 · Bài 1–14", href: "vocabulary/n3/" },
-      { label: "Cặp từ", href: "vocabulary/cap-tu/" },
-      { label: "Trọng âm", href: "vocabulary/trong-am/" },
-      { label: "Luyện tập", href: "vocabulary/quiz/" },
-      { label: "Phi thuyền chữ (game)", href: "vocabulary/phi-thuyen/" },
-    ],
-  },
-  {
-    id: "kanji",
-    label: "Kanji",
-    glyph: "字",
-    glyphMeaning: "字 — chữ",
-    description: "Chữ Hán trong từ vựng: âm On/Kun, Hán-Việt, bộ thủ, số nét",
-    href: "kanji/",
-    featured: true,
-    children: [
-      { label: "N5", href: "kanji/n5/" },
-      { label: "N4", href: "kanji/n4/" },
-      { label: "N3", href: "kanji/n3/" },
-      { label: "Bộ thủ", href: "kanji/bo-thu/" },
-      { label: "Luyện tập", href: "kanji/quiz/" },
-      { label: "Phi thuyền Kanji (game)", href: "kanji/phi-thuyen/" },
-    ],
-  },
-  {
-    id: "conjugation",
-    label: "Chia thể",
-    glyph: "活",
-    glyphMeaning: "活 — 活用: chia thể",
-    description: "Chia động từ, tính từ, danh từ từ thể ます theo cách học ở Việt Nam",
-    href: "chia-the/",
-    children: [
-      { label: "Quy tắc", href: "chia-the/" },
-      { label: "Động từ", href: "chia-the/dong-tu/" },
-      { label: "Tính từ い", href: "chia-the/tinh-tu-i/" },
-      { label: "Tính từ な", href: "chia-the/tinh-tu-na/" },
-      { label: "Luyện tập", href: "chia-the/quiz/" },
-      { label: "Bẻ ghi đường ray (game)", href: "chia-the/duong-ray/" },
-    ],
-  },
-  {
-    id: "counters",
-    label: "Đếm số",
-    glyph: "数",
-    glyphMeaning: "数 — số",
-    description: "Số đếm, trợ số từ (～人, ～枚, ～本…), biến âm và ví dụ",
-    href: "dem-so/",
-    children: [
-      { label: "Trợ số từ", href: "dem-so/" },
-      { label: "Số đếm", href: "dem-so/so-dem/" },
-      { label: "Biến âm", href: "dem-so/bien-am/" },
-      { label: "Luyện tập", href: "dem-so/quiz/" },
-      { label: "Cửa hàng 数え (game)", href: "dem-so/cua-hang/" },
-    ],
-  },
-  {
-    id: "practice",
-    label: "Luyện tập",
-    glyph: "練",
-    glyphMeaning: "練 — luyện tập",
-    description: "Ôn tổng hợp từ vựng, Kanji, chia thể, đếm số theo bài đã học",
-    href: "luyen-tap/",
-  },
-  {
-    id: "translation",
-    label: "Luyện dịch",
-    glyph: "訳",
-    glyphMeaning: "訳 — dịch",
-    description: "Dịch đoạn văn tiếng Việt, tiếng Anh sang tiếng Nhật, AI chấm và chỉ ra câu sai",
-    href: "dich/",
-    children: [
-      { label: "Câu đơn", href: "dich/" },
-      { label: "Đoạn văn N5", href: "dich/doan/n5/" },
-      { label: "Đoạn văn N4", href: "dich/doan/n4/" },
-      { label: "Đoạn văn N3", href: "dich/doan/n3/" },
-    ],
-  },
-  {
-    id: "conjunctions",
-    label: "Từ nối",
-    glyph: "接",
-    glyphMeaning: "接 — 接続詞: từ nối",
-    description: "Từ nối câu và mẫu nối mệnh đề (から, のに, ても…): ý nghĩa, cách nối, phân biệt, ví dụ",
-    href: "tu-noi/",
-  },
-  {
-    id: "sensei",
-    label: "Sensei",
-    glyph: "師",
-    glyphMeaning: "師 — thầy, cô giáo",
-    description: "Cô giáo đã dạy tôi tiếng Nhật",
-    href: "sensei/",
-    extra: true,
-  },
-  {
-    id: "donate",
-    label: "Mời cà phê",
-    glyph: "茶",
-    glyphMeaning: "茶 — trà, mời một ly nhé",
-    description: "Mời người làm trang một ly cà phê",
-    href: "moi-ca-phe/",
-    extra: true,
-  },
-];
+/** Menu theo ngôn ngữ: `t` = dict(locale).nav. */
+export function buildNav(t: Dict["nav"]): NavItem[] {
+  const { vocabulary: v, kanji: k, conjugation: c, counters: n, translation: tr } = t;
+  return [
+    { id: "home", ...t.home, glyph: "家", description: "", href: "", home: true },
+    {
+      id: "vocabulary",
+      label: v.label,
+      glyph: "語",
+      glyphMeaning: v.glyphMeaning,
+      description: v.description,
+      href: "vocabulary/",
+      featured: true,
+      children: [
+        { label: v.n5, href: "vocabulary/n5/" },
+        { label: v.n4, href: "vocabulary/n4/" },
+        { label: v.n3, href: "vocabulary/n3/" },
+        { label: v.pairs, href: "vocabulary/cap-tu/" },
+        { label: v.pitch, href: "vocabulary/trong-am/" },
+        { label: v.practice, href: "vocabulary/quiz/" },
+        { label: v.game, href: "vocabulary/phi-thuyen/" },
+      ],
+    },
+    {
+      id: "kanji",
+      label: k.label,
+      glyph: "字",
+      glyphMeaning: k.glyphMeaning,
+      description: k.description,
+      href: "kanji/",
+      featured: true,
+      children: [
+        { label: "N5", href: "kanji/n5/" },
+        { label: "N4", href: "kanji/n4/" },
+        { label: "N3", href: "kanji/n3/" },
+        { label: k.radicals, href: "kanji/bo-thu/" },
+        { label: k.practice, href: "kanji/quiz/" },
+        { label: k.game, href: "kanji/phi-thuyen/" },
+      ],
+    },
+    {
+      id: "conjugation",
+      label: c.label,
+      glyph: "活",
+      glyphMeaning: c.glyphMeaning,
+      description: c.description,
+      href: "chia-the/",
+      children: [
+        { label: c.rules, href: "chia-the/" },
+        { label: c.verbs, href: "chia-the/dong-tu/" },
+        { label: c.iAdjectives, href: "chia-the/tinh-tu-i/" },
+        { label: c.naAdjectives, href: "chia-the/tinh-tu-na/" },
+        { label: c.practice, href: "chia-the/quiz/" },
+        { label: c.game, href: "chia-the/duong-ray/" },
+      ],
+    },
+    {
+      id: "counters",
+      label: n.label,
+      glyph: "数",
+      glyphMeaning: n.glyphMeaning,
+      description: n.description,
+      href: "dem-so/",
+      children: [
+        { label: n.counters, href: "dem-so/" },
+        { label: n.numbers, href: "dem-so/so-dem/" },
+        { label: n.soundChanges, href: "dem-so/bien-am/" },
+        { label: n.practice, href: "dem-so/quiz/" },
+        { label: n.game, href: "dem-so/cua-hang/" },
+      ],
+    },
+    { id: "practice", ...t.practice, glyph: "練", href: "luyen-tap/" },
+    {
+      id: "translation",
+      label: tr.label,
+      glyph: "訳",
+      glyphMeaning: tr.glyphMeaning,
+      description: tr.description,
+      href: "dich/",
+      children: [
+        { label: tr.sentences, href: "dich/" },
+        { label: tr.passagesN5, href: "dich/doan/n5/" },
+        { label: tr.passagesN4, href: "dich/doan/n4/" },
+        { label: tr.passagesN3, href: "dich/doan/n3/" },
+      ],
+    },
+    { id: "conjunctions", ...t.connectives, glyph: "接", href: "tu-noi/" },
+    { id: "sensei", ...t.sensei, glyph: "師", href: "sensei/", extra: true },
+    { id: "donate", ...t.donate, glyph: "茶", href: "moi-ca-phe/", extra: true },
+  ];
+}
 
 /** Mục đang mở: so đường dẫn hiện tại (đã bỏ BASE_URL) với href. */
 export function isActive(item: NavItem, path: string): boolean {

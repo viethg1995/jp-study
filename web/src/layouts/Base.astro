@@ -1,18 +1,18 @@
 ---
 // Khung trang: header (logo + ☰ trên điện thoại + slot "header") · menu trái (Sidebar) · nội dung.
 // <head> gồm thẻ SEO: description, canonical (bỏ query ?ds=…), Open Graph/Twitter, JSON-LD (tùy chọn).
+// global.css import đầu tiên: Astro xếp thứ tự file CSS theo vị trí import, CSS riêng của trang phải đứng sau.
+import "../styles/global.css";
 import Sidebar from "../components/layout/Sidebar.astro";
 import CornerDock from "../components/layout/CornerDock.astro";
-import { DEFAULT_DESCRIPTION, SITE_NAME, clip } from "../lib/seo";
+import { SITE_NAME, clip } from "../lib/seo";
 import { FONT_SCALE_BOOT, THEME_BOOT } from "../lib/storage";
-import "../styles/global.css";
 // CSS @font-face của Noto Sans JP (~200 KB) tách thành file riêng, nạp KHÔNG chặn render.
 // Nếu gộp vào bundle chung thì trình duyệt phải tải xong mới vẽ trang. Lý do dùng font tĩnh: xem fonts.css.
 import fontsHref from "../styles/fonts.css?url";
 // Preload file font chữ Việt thường (400) để nó về cùng lúc với CSS font → gần như không thấy chữ đổi font.
 import viLatin400 from "@fontsource/noto-sans/files/noto-sans-latin-400-normal.woff2?url";
 import viViet400 from "@fontsource/noto-sans/files/noto-sans-vietnamese-400-normal.woff2?url";
-// Hai import này để cuối: Astro xếp thứ tự file CSS theo vị trí import, thêm lên trên là CSS riêng của trang đứng trước global.css.
 import { dict } from "../i18n";
 import { DEFAULT_LOCALE, localeBase, localeOfPath } from "../i18n/locales";
 
@@ -34,7 +34,7 @@ const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
 const base = localeBase(import.meta.env.BASE_URL, locale);
 const t = dict(locale);
 const pageTitle = fullTitle ? title : `${title} · ${SITE_NAME}`;
-const desc = clip(description ?? DEFAULT_DESCRIPTION);
+const desc = clip(description ?? t.site.description);
 // Thư mục build dạng /a/b/ → canonical luôn có "/" cuối (trừ file có đuôi, vd 404.html)
 const path = /\/$|\.[a-z0-9]+$/i.test(Astro.url.pathname) ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonical = Astro.site ? new URL(path, Astro.site).href : null;
@@ -87,7 +87,7 @@ const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION as string | undefined;
         <meta property="og:image" content={ogImage} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="Lu-JP: mèo đeo băng đầu 日本語 đọc sách trước núi Phú Sĩ" />
+        <meta property="og:image:alt" content={t.layout.ogImageAlt} />
       </>
     )}
     <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />

@@ -4,19 +4,21 @@
 //   Nhóm mục con mặc định đóng; mỗi lần thu gọn/mở lại menu → mọi nhóm đóng lại như ban đầu.
 //   Điện thoại: menu trượt, mở bằng nút ☰ ở header (checkbox #nav-open, thuần CSS).
 // Icon là chữ Hán (lib/nav.ts). Mục chưa có trang → mờ + nhãn "Sắp có".
-import { NAV, isActive } from "../../lib/nav";
-import { pageBase } from "../../i18n/locales";
+import { buildNav, isActive } from "../../lib/nav";
+import { dict } from "../../i18n";
+import { localeOfPath, pageBase } from "../../i18n/locales";
 
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
+const t = dict(localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname));
 const path = Astro.url.pathname.replace(base, "");
 const href = (h: string): string => `${base}/${h}`;
 ---
 
-<aside id="sidebar" class="sidebar" aria-label="Menu chính">
+<aside id="sidebar" class="sidebar" aria-label={t.sidebar.title}>
   <nav class="flex h-full flex-col gap-1 p-2">
     <ul class="flex flex-col gap-1">
       {
-        NAV.map((item) => {
+        buildNav(t.nav).map((item) => {
           const active = isActive(item, path);
           const glyph = (
             <span class="nav-glyph jp" aria-hidden="true" title={item.glyphMeaning}>
@@ -26,10 +28,10 @@ const href = (h: string): string => `${base}/${h}`;
           if (item.href === null) {
             return (
               <li>
-                <span class="nav-item nav-disabled" aria-disabled="true" title={`${item.label} — sắp có`}>
+                <span class="nav-item nav-disabled" aria-disabled="true" title={t.sidebar.soonTitle(item.label)}>
                   {glyph}
                   <span class="nav-label">{item.label}</span>
-                  <span class="nav-soon">Sắp có</span>
+                  <span class="nav-soon">{t.sidebar.soon}</span>
                 </span>
               </li>
             );
@@ -41,7 +43,7 @@ const href = (h: string): string => `${base}/${h}`;
                   type="checkbox"
                   id={`nav-group-${item.id}`}
                   class="nav-group-toggle sr-only"
-                  aria-label={`Thu/xổ mục con của ${item.label}`}
+                  aria-label={t.sidebar.toggleGroupOf(item.label)}
                 />
               )}
               <div class="flex items-center">
@@ -55,7 +57,7 @@ const href = (h: string): string => `${base}/${h}`;
                   <span class="nav-label">{item.label}</span>
                 </a>
                 {item.children && (
-                  <label for={`nav-group-${item.id}`} class="nav-expander" title="Thu/xổ mục con">
+                  <label for={`nav-group-${item.id}`} class="nav-expander" title={t.sidebar.toggleGroup}>
                     <span aria-hidden="true">▾</span>
                   </label>
                 )}
@@ -81,9 +83,9 @@ const href = (h: string): string => `${base}/${h}`;
       }
     </ul>
 
-    <button type="button" id="sidebar-toggle" class="nav-toggle mt-auto" aria-controls="sidebar" aria-expanded="true">
+    <button type="button" id="sidebar-toggle" class="nav-toggle mt-auto" aria-controls="sidebar" aria-expanded="true" data-collapse={t.sidebar.collapse} data-expand={t.sidebar.expand} data-collapse-title={t.sidebar.collapseTitle} data-expand-title={t.sidebar.expandTitle}>
       <span class="nav-toggle-icon" aria-hidden="true">«</span>
-      <span class="nav-label">Thu gọn</span>
+      <span class="nav-label">{t.sidebar.collapse}</span>
     </button>
   </nav>
 </aside>
@@ -105,8 +107,8 @@ const href = (h: string): string => `${base}/${h}`;
     const icon = btn?.querySelector(".nav-toggle-icon");
     const label = btn?.querySelector(".nav-label");
     if (icon) icon.textContent = collapsed ? "»" : "«";
-    if (label) label.textContent = collapsed ? "Mở rộng" : "Thu gọn";
-    btn?.setAttribute("title", collapsed ? "Mở rộng menu" : "Thu gọn menu");
+    if (label) label.textContent = (collapsed ? btn?.dataset.expand : btn?.dataset.collapse) ?? "";
+    btn?.setAttribute("title", (collapsed ? btn.dataset.expandTitle : btn.dataset.collapseTitle) ?? "");
   };
   btn?.addEventListener("click", () => {
     root.classList.toggle("sidebar-collapsed");

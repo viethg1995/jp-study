@@ -1,8 +1,11 @@
 // Lối vào "Câu hay sai" ở trang chủ: gom câu sai theo trang quiz + link đúng bộ lọc.
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { kanjiCharOfId, mostCommon, pickConjScope, pickKanjiLevel, summarizeWrong, vocabLevelOfId } from "./wrong-summary.ts";
+import { kanjiCharOfId, mostCommon, pickConjScope, pickKanjiLevel, summarizeWrong as summarize, vocabLevelOfId } from "./wrong-summary.ts";
 import { emptyStore, type WrongStore } from "./wrong.ts";
+import { vi } from "../../i18n/vi.ts";
+
+const summarizeWrong = (st: Parameters<typeof summarize>[0]) => summarize(st, vi.wrongSections);
 
 const store = (...ids: string[]): WrongStore => ({ ...emptyStore(), items: Object.fromEntries(ids.map((id) => [id, { w: 1, s: 0, t: 1 }])) });
 

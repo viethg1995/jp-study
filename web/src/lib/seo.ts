@@ -2,9 +2,7 @@
 
 /** Tên thương hiệu: logo chữ ở header, đuôi <title>, og:site_name, tên site trên Google (JSON-LD). */
 export const SITE_NAME = "Lu-JP";
-export const SITE_TAGLINE = "Học tiếng Nhật N5–N3 cho người Việt";
-export const DEFAULT_DESCRIPTION =
-  "Học tiếng Nhật N5–N3 miễn phí cho người Việt theo Minna no Nihongo: từ vựng có ví dụ, Kanji kèm âm Hán-Việt, chia thể, cách đếm và bài luyện tập.";
+// Khẩu hiệu và mô tả mặc định của site nằm ở từ điển i18n (nhánh `site`).
 /** Tên Latin của giáo trình みんなの日本語 — dùng trong title / H1 / description vì người Việt tìm bằng tên này. */
 export const MINNA = "Minna no Nihongo";
 

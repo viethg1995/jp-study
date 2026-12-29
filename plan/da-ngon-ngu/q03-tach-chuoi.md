@@ -22,3 +22,22 @@ Game để ở [Q9](q09-game.md), luyện dịch ở [Q8](q08-luyen-dich.md).
 ## Xong khi
 
 Mỗi nhóm một PR; trang Việt không đổi chữ nào; e2e hiện có pass mà không phải sửa selector.
+
+## Tiến độ
+
+| Nhóm | Trạng thái |
+|---|---|
+| 1. Khung, trang chủ, 404, SEO | ✅ 2026-12-29 |
+| 2. Từ vựng, Kanji, bộ thủ | ⬜ |
+| 3. Quiz | ⬜ |
+| 4. Chia thể, đếm số, từ nối, cặp từ, trọng âm | ⬜ |
+
+## Ghi chú khi làm
+
+- **Thứ tự CSS:** `Base.astro` import `global.css` đầu tiên, nên thêm import ở nơi khác ít làm lệch thứ tự hơn. Đã so computed style 49 trang (mỗi route một trang) ở 1280px và 375px, chế độ sáng: không khác bản trước. Thay cho cách xếp import cuối ở Q2.
+- **Chuỗi cho script:** hàm trong từ điển không truyền qua `data-*` được → viết mẫu `"Học tiếp Bài {n}"`, script điền bằng `fill()` ở `i18n/format.ts`.
+- `NAV` thành `buildNav(t.nav)`; `SITE_TAGLINE`, `DEFAULT_DESCRIPTION` chuyển vào từ điển (`site`).
+- `summarizeWrong` nhận nhãn qua tham số; `parseLastLesson` trả `book` + `lesson` thay cho chữ ghép sẵn.
+- Câu chào (`lib/quotes.ts`) để bản Việt và Anh cạnh nhau theo từng câu, không đưa vào từ điển.
+- Banner trang chủ là ảnh có khẩu hiệu tiếng Việt → Q6 cần quyết định ảnh cho bản Anh.
+- `404.html` ở gốc luôn là tiếng Việt; bản Anh (`/en/404.html`, chỉ Cloudflare dùng được) để Q6.
