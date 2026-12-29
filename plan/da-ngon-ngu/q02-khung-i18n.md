@@ -1,0 +1,22 @@
+# Q2: Khung i18n
+
+Phần chung: [README.md](README.md). Phụ thuộc: [Q1](q01-do-va-chot.md).
+
+## Thiết kế
+
+- `web/src/i18n/`: `locales.ts` (`LOCALES`, `DEFAULT_LOCALE = "vi"`), `vi.ts` (bản gốc), `en.ts` (kiểu suy từ `vi.ts`, thiếu khóa → lỗi type).
+- Chuỗi có tham số là hàm: `lessonTitle: (n: number) => string`. Không ghép câu từ mảnh.
+- `localeHref(locale, path)`: thay cho cách ghép `BASE_URL` rải rác (79 dòng). Phải đúng với cả base `/<repo>/` và `/`.
+- Trang song ngữ chuyển vào `pages/[...lang]/`; `getStaticPaths` trả `lang: undefined` (Việt) và `"en"`. Trang chỉ tiếng Việt giữ chỗ cũ.
+- Endpoint JSON có nghĩa trong nội dung (deck quiz) cũng theo ngôn ngữ.
+- `i18n/availability.ts`: phần nào đã mở ở ngôn ngữ nào. Q2 để trống tiếng Anh → không sinh trang `/en/`.
+- `Base.astro`: `lang`, `og:locale` theo ngôn ngữ.
+
+## Xong khi
+
+- Danh sách file HTML/JSON trong `dist/` giống hệt trước khi đổi; HTML trang Việt không đổi ngoài tên file có hash.
+- Unit test `localeHref` với hai kiểu base; `npm run build` và `test:e2e` pass.
+
+## Rủi ro
+
+Chuyển thư mục trang làm lệch import tương đối và thứ tự ưu tiên route. Chuyển từng nhóm, so `dist/` sau mỗi nhóm.
