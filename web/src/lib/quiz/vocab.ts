@@ -13,7 +13,7 @@ import { describePitch, pitchOption, splitMoras, takesParticle } from "../pitch"
 import { parseRuby } from "../ruby";
 import type { VocabEntry, VocabExample } from "../schemas";
 import { badForms, type ConjRow, type ConjTable, shownText as conjText } from "./conjugation";
-import { misreadings } from "./kana";
+import { borrowStems, frameCheck, misreadings, stemSources } from "./kana";
 import type { QuizItem } from "./types";
 import { normalize } from "./core";
 import { partNumbers } from "../vocab-parts";
@@ -210,6 +210,7 @@ function readItems(all: readonly VocabEntry[], level: VocabLevel, mine: readonly
   const byKanji = new Map<string, VocabEntry[]>();
   for (const e of all) if (e.kanji) (byKanji.get(e.kanji) ?? byKanji.set(e.kanji, []).get(e.kanji)!).push(e);
   const eligible = mine.filter((e) => e.kanji && e.display === "kanji");
+  const sources = stemSources(eligible.map((e) => ({ word: e.kanji!, kana: e.kana })));
   return groupBy(eligible, (e) => `${e.kanji}|${e.kana}`).map((g) => {
     const e = g.first;
     const others = (byKanji.get(e.kanji!) ?? []).filter((x) => x.kana !== e.kana);
@@ -218,11 +219,15 @@ function readItems(all: readonly VocabEntry[], level: VocabLevel, mine: readonly
     const accepted = [...new Set(others.map((x) => x.kana))];
     const homograph = accepted.length > 0;
     const valid = new Set([e.kana, ...accepted]);
-    const machine = misreadings(e.kana, valid, 6);
+    // đề có kana (乗ります) → mọi nhiễu giữ nguyên phần kana đó; thiếu thì mượn âm của chữ khác, không lấy cả từ khác
+    const inFrame = frameCheck(e.kanji!, e.kana);
+    const machine = misreadings(e.kana, valid, Infinity).filter(inFrame ?? (() => true)).slice(0, 6);
     const pool =
       machine.length >= 3
         ? machine
-        : [
+        : inFrame
+          ? [...machine, ...borrowStems(e.kanji!, e.kana, sources, new Set([...valid, ...machine]), 3 - machine.length)]
+          : [
             ...machine,
             ...nearest(
               e,

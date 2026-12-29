@@ -4,6 +4,7 @@ import { describe, test } from "node:test";
 import { gzipSync } from "node:zlib";
 import { loadKanjiSource } from "../../test/data.ts";
 import { filterItems } from "./core.ts";
+import { frameCheck, realReadings } from "./kana.ts";
 import {
   KANJI_KINDS,
   KANJI_LEVELS,
@@ -178,6 +179,41 @@ describe("k-read (Q5-3)", () => {
         }
       }
     }
+  });
+  test("đề có kana: mọi nhiễu giữ nguyên phần kana đó (弟さん → …さん, 乗ります → …ります)", () => {
+    let n = 0;
+    for (const v of KANJI_VIEWS) {
+      for (const l of KANJI_LEVELS) {
+        for (const q of deck(v, l, "doc")) {
+          const inFrame = frameCheck(rubyForms(q.prompt).text, q.answer);
+          if (!inFrame) continue;
+          n++;
+          assert.ok(q.pool.length >= 3, q.id);
+          for (const p of q.pool) assert.ok(inFrame(p), `${q.id}: ${p}`);
+        }
+      }
+    }
+    assert.ok(n > 1500, String(n));
+    const q = deck("gt", "n4", "doc").find((x) => rubyForms(x.prompt).text === "弟さん")!;
+    assert.ok(q.pool.every((p) => p.endsWith("さん")), q.pool.join(" "));
+  });
+  test("cách đọc khác có thật không làm nhiễu (包みます: くるみます, 止めます: やめます, 抱く: だく)", () => {
+    const known: Record<string, string> = { 包みます: "くるみます", 止めます: "やめます", 抱く: "だく" };
+    const kun = new Map(src.kanji.map((k) => [k.char, k.kun]));
+    const met = new Set<string>();
+    for (const v of KANJI_VIEWS) {
+      for (const l of KANJI_LEVELS) {
+        for (const q of deck(v, l, "doc")) {
+          const w = rubyForms(q.prompt).text;
+          const real = realReadings(w, q.answer, (c) => kun.get(c) ?? []);
+          for (const p of q.pool) assert.ok(!real.has(p), `${q.id}: ${p}`);
+          if (!known[w]) continue;
+          met.add(w);
+          assert.ok(!q.pool.includes(known[w]), `${q.id}: ${q.pool.join(" ")}`);
+        }
+      }
+    }
+    assert.equal(met.size, 3);
   });
   test("大学 nằm ở deck tv-n5 với nhiễu たいがく hoặc おおがく", () => {
     const q = deck("tv", "n5", "doc").find((x) => rubyForms(x.prompt).text === "大学")!;
