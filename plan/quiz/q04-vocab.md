@@ -45,3 +45,5 @@ Trạng thái: ✅ xong 2026-11-12
 - Số câu thêm **"Tự nhập"** (1–100; bỏ "Không giới hạn", thêm nút 100; số sai báo lỗi, giữ lượt đang làm; gõ số trong ô không bị coi là chọn đáp án).
 - Thêm dòng **"Furigana: Hiện / Ẩn"** (prop `furiganaToggle` của QuizRunner, thuần CSS): ẩn cách đọc ở câu hỏi + lựa chọn; phản hồi, giải thích, tổng kết vẫn hiện. Chỉ bật ở quiz từ vựng (quiz đếm số không có furigana). Không lưu URL/localStorage.
 - Test: unit +5 (trộn đều), e2e +4 (trộn đều 4/4/4/4/4, ✓, tự nhập, nhãn loại) → unit 99, e2e 26 × 2 màn hình.
+
+> **Cập nhật 2026-12-28 — nhiễu `v-read` giữ nguyên phần kana của đề** (Q4-3): từ có kana (起きます) không còn nhiễu là cả từ khác (ねます, やすみます) hay đổi âm ở phần kana; thiếu thì mượn âm của chữ khác cùng đuôi. Từ toàn chữ Hán giữ cách cũ. Số câu đủ 3 dạng máy sinh: 942 → 820. Chi tiết: [q05-kanji.md](q05-kanji.md).

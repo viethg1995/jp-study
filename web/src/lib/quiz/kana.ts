@@ -151,3 +151,142 @@ export function misreadings(reading: string, valid: Iterable<string> = [], max =
   }
   return out;
 }
+
+// ---------------------------------------------------------------- Khung kana của đề
+// Đề có sẵn kana (弟さん, 乗ります, お母さん) → mọi lựa chọn phải giữ đúng phần kana đó, chỉ khác ở âm của chữ Hán;
+// nếu không người học loại được ngay (おとうとざん) mà không cần biết cách đọc.
+
+const LITERAL = /[ぁ-ゖァ-ヴー～？。]/u;
+
+interface Frame {
+  pattern: RegExp;
+  /** Cụm chữ Hán theo thứ tự (持って行きます → 持, 行). */
+  runs: string[];
+  /** Kana ngay sau từng cụm (って, きます). */
+  tails: string[];
+}
+
+function parseFrame(word: string): Frame | null {
+  const parts = word.match(/[ぁ-ゖァ-ヴー～？。]+|[^ぁ-ゖァ-ヴー～？。]+/gu) ?? [];
+  const isKana = (p: string | undefined): boolean => p !== undefined && LITERAL.test(p);
+  if (!parts.some(isKana) || parts.every(isKana)) return null;
+  const runs: string[] = [];
+  const tails: string[] = [];
+  parts.forEach((p, i) => {
+    if (isKana(p)) return;
+    runs.push(p);
+    tails.push(isKana(parts[i + 1]) ? parts[i + 1]! : "");
+  });
+  return { pattern: new RegExp(`^${parts.map((p) => (isKana(p) ? p : "(.+)")).join("")}$`, "u"), runs, tails };
+}
+
+/** Khung của `word` khớp với `reading`; đề ghi nhiều cách viết ("暑い, 熱い") → lấy cách viết đầu tiên khớp. */
+function frameOf(word: string, reading: string): Frame | null {
+  for (const w of [word, ...word.split(/[,、]\s*/u)]) {
+    const f = parseFrame(w);
+    if (f?.pattern.test(reading)) return f;
+  }
+  return null;
+}
+
+/** Hàm kiểm một lựa chọn có giữ phần kana của đề không; null = đề không có kana (hoặc không ghép được với cách đọc). */
+export function frameCheck(word: string, reading: string): ((x: string) => boolean) | null {
+  const f = frameOf(word, reading);
+  return f && ((x) => f.pattern.test(x));
+}
+
+export interface StemSource {
+  run: string;
+  stem: string;
+  tail: string;
+}
+
+/** Âm của từng cụm chữ Hán trong các từ thật (借ります/かります → 借: か, đuôi ります) — nguồn cho borrowStems. */
+export function stemSources(words: Iterable<{ word: string; kana: string }>): StemSource[] {
+  const out = new Map<string, StemSource>();
+  for (const { word, kana } of words) {
+    const f = frameOf(word, kana);
+    if (!f) continue;
+    const m = f.pattern.exec(kana)!;
+    f.runs.forEach((run, i) => {
+      const s = { run, stem: m[i + 1]!, tail: f.tails[i]! };
+      out.set(`${s.run}|${s.stem}|${s.tail}`, s);
+    });
+  }
+  return [...out.values()];
+}
+
+/**
+ * Bù nhiễu cho đề có kana: thay âm của một cụm chữ Hán bằng âm của cụm khác (乗ります → かります, とります).
+ * Ưu tiên cụm cùng đuôi kana, cùng số chữ, cùng độ dài âm. `avoid`: âm khác của chính chữ đó (có thể cũng đúng).
+ */
+export function borrowStems(
+  word: string,
+  reading: string,
+  sources: readonly StemSource[],
+  banned: ReadonlySet<string>,
+  max: number,
+  avoid: ReadonlySet<string> = new Set(),
+): string[] {
+  const f = frameOf(word, reading);
+  if (!f || max <= 0) return [];
+  const stems = f.pattern.exec(reading)!.slice(1);
+  const own = new Set([...avoid, ...sources.filter((s) => f.runs.includes(s.run)).map((s) => s.stem)]);
+  const ranked: { x: string; score: number }[] = [];
+  f.runs.forEach((run, i) => {
+    const cur = stems[i]!;
+    for (const s of sources) {
+      const diff = Math.abs(s.stem.length - cur.length);
+      if (diff > 1 || own.has(s.stem)) continue;
+      const score = (s.tail === f.tails[i] ? 0 : s.tail[0] === f.tails[i]![0] ? 2 : 4) + diff * 3 + (s.run.length === run.length ? 0 : 3);
+      // ghép lại từ đầu: cụm chữ → âm, kana giữ nguyên
+      let n = 0;
+      const x = f.pattern.source.slice(1, -1).replace(/\(\.\+\)/g, () => (n++ === i ? s.stem : stems[n - 1]!));
+      ranked.push({ x, score });
+    }
+  });
+  ranked.sort((a, b) => a.score - b.score);
+  return [...new Set(ranked.map((r) => r.x))].filter((x) => x !== reading && !banned.has(x)).slice(0, max);
+}
+
+// ---------------------------------------------------------------- Cách đọc có thật
+// 包みます: つつみます và くるみます đều là từ thật → くるみます không được làm nhiễu (chọn vào bị chấm sai oan).
+
+const GODAN: Record<string, string> = {
+  う: "わいうえお", く: "かきくけこ", ぐ: "がぎぐげご", す: "さしすせそ", つ: "たちつてと",
+  ぬ: "なにぬねの", ぶ: "ばびぶべぼ", む: "まみむめも", る: "らりるれろ",
+};
+
+/** Kana sau chữ trên đề (みます) có phải một dạng chia của đuôi trong từ điển (む) không. */
+function tailFits(okurigana: string, tail: string): boolean {
+  if (tail.startsWith(okurigana)) return true;
+  const last = okurigana.slice(-1);
+  const head = okurigana.slice(0, -1);
+  if (!tail.startsWith(head)) return false;
+  const next = tail[head.length] ?? "";
+  if (last === "い") return /[いくかけさみ]/u.test(next); // tính từ い: 高く, 高さ
+  if (last === "る" && head && /[えけせてねへめれげぜでべぺいきしちにひみりぎじびぴ]$/u.test(head)) return true; // nhóm II: 止め(る) → 止めます
+  return next !== "" && (GODAN[last]?.includes(next) ?? false);
+}
+
+/**
+ * Các cách đọc khác cũng có thật của `word`, suy từ âm Kun có đuôi kana (KANJIDIC: "くる.む") của từng chữ đứng một mình
+ * trước kana. Thà loại thừa vài nhiễu còn hơn chấm sai một cách đọc đúng. Bỏ âm "-づか.い" (chỉ dùng trong từ ghép).
+ */
+export function realReadings(word: string, reading: string, kunOf: (char: string) => readonly string[]): Set<string> {
+  const out = new Set<string>();
+  const f = frameOf(word, reading);
+  if (!f) return out;
+  const stems = f.pattern.exec(reading)!.slice(1);
+  f.runs.forEach((run, i) => {
+    if ([...run].length !== 1) return;
+    for (const kun of kunOf(run)) {
+      const [stem, okurigana] = kun.split(".");
+      if (!stem || !okurigana || kun.startsWith("-") || !tailFits(okurigana.replace(/-$/, ""), f.tails[i]!)) continue;
+      let n = 0;
+      const x = f.pattern.source.slice(1, -1).replace(/\(\.\+\)/g, () => (n++ === i ? stem : stems[n - 1]!));
+      if (x !== reading) out.add(x);
+    }
+  });
+  return out;
+}

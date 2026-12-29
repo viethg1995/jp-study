@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { misreadings } from "./kana.ts";
+import { borrowStems, frameCheck, misreadings, realReadings, stemSources } from "./kana.ts";
 
 test("せんせい: có bỏ trường âm (せんせ) và các loại lỗi khác", () => {
   const m = misreadings("せんせい");
@@ -82,4 +82,37 @@ test("giữ tiền tố ～", () => {
 test("max giới hạn số kết quả; chữ quá ngắn vẫn không lỗi", () => {
   assert.ok(misreadings("せんせい", [], 2).length <= 2);
   assert.ok(Array.isArray(misreadings("め")));
+});
+
+test("frameCheck: giữ kana đầu, giữa, cuối của đề; đề toàn chữ Hán → null", () => {
+  const ototo = frameCheck("弟さん", "おとうとさん")!;
+  assert.ok(ototo("おどうとさん") && !ototo("おとうとざん"));
+  const haha = frameCheck("お母さん", "おかあさん")!;
+  assert.ok(haha("おがあさん") && !haha("こかあさん") && !haha("おかあざん"));
+  const motte = frameCheck("持って行きます", "もっていきます")!;
+  assert.ok(motte("じっていきます") && !motte("もていきます"));
+  assert.ok(frameCheck("暑い, 熱い", "あつい")!("さむい"));
+  assert.equal(frameCheck("大学", "だいがく"), null);
+});
+
+test("borrowStems: mượn âm của chữ khác cùng đuôi; không lấy âm khác của chính chữ đó", () => {
+  const sources = stemSources([
+    { word: "借ります", kana: "かります" },
+    { word: "取ります", kana: "とります" },
+    { word: "降ります", kana: "おります" },
+    { word: "降ります", kana: "ふります" },
+  ]);
+  assert.deepEqual(borrowStems("乗ります", "のります", sources, new Set(["とります"]), 2), ["かります", "おります"]);
+  assert.deepEqual(borrowStems("降ります", "おります", sources, new Set(), 9), ["かります", "とります"]);
+  assert.deepEqual(borrowStems("借ります", "かります", sources, new Set(), 9, new Set(["と"])), ["おります", "ふります"]);
+});
+
+test("realReadings: âm Kun khác khớp đuôi kana của đề là cách đọc có thật", () => {
+  const real = (word: string, reading: string, ...kun: string[]): string[] => [...realReadings(word, reading, () => kun)];
+  assert.deepEqual(real("包みます", "つつみます", "つつ.む", "くる.む"), ["くるみます"]);
+  assert.deepEqual(real("止めます", "とめます", "と.める", "や.める", "とど.める", "-ど.め"), ["やめます", "とどめます"]);
+  assert.deepEqual(real("悪い", "わるい", "わる.い", "にく.い", "あ.し"), ["にくい"]);
+  // đuôi không khớp → không phải từ thật, vẫn làm nhiễu được
+  assert.deepEqual(real("上げます", "あげます", "あ.げる", "のぼ.る"), []);
+  assert.deepEqual(real("大学", "だいがく", "おお.きい"), []);
 });

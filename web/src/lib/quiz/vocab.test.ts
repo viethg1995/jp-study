@@ -6,7 +6,7 @@ import { loadConjugation, loadVocab } from "../../test/data.ts";
 import { parseRuby } from "../ruby.ts";
 import { buildConjTable, CONJ_GROUPS, type ConjRow } from "./conjugation.ts";
 import { filterItems } from "./core.ts";
-import { misreadings } from "./kana.ts";
+import { frameCheck, misreadings } from "./kana.ts";
 import type { QuizItem } from "./types.ts";
 import { checkDeck, rubyForms } from "./validate.ts";
 import { partCount, partNumbers } from "../vocab-parts.ts";
@@ -55,16 +55,30 @@ describe("v-read (đọc)", () => {
     let full = 0;
     for (const level of VOCAB_LEVELS) {
       for (const q of deck(level, "doc")) {
-        const machine = misreadings(q.answer, [q.answer, ...q.accepted], 6);
+        const inFrame = frameCheck(q.prompt, q.answer) ?? (() => true);
+        const machine = misreadings(q.answer, [q.answer, ...q.accepted], Infinity).filter(inFrame).slice(0, 6);
         if (machine.length >= 3) {
           full++;
           assert.deepEqual(q.pool, machine, q.id);
         } else assert.equal(q.pool.length, 3, q.id); // bù bằng cách đọc từ thật cho đủ 3
       }
     }
-    // Đo 2026-11-12: 942/1.604 câu đủ 3 dạng máy sinh; còn lại là từ ngắn / toàn âm n, m, r, y, w (なに, いま, でんわ)
-    // → bù cách đọc từ thật. Mốc 900 để bắt hồi quy khi sửa kana.ts.
-    assert.ok(full >= 900, `chỉ ${full} câu có đủ 3 dạng máy sinh`);
+    // Đo 2026-12-28: 820 câu đủ 3 dạng máy sinh (942 lúc đo 2026-11-12, trước khi bắt nhiễu giữ nguyên kana của đề);
+    // còn lại bù bằng âm của chữ khác (đề có kana) hoặc cách đọc từ thật. Mốc 800 để bắt hồi quy khi sửa kana.ts.
+    assert.ok(full >= 800, `chỉ ${full} câu có đủ 3 dạng máy sinh`);
+  });
+
+  test("đề có kana: mọi nhiễu giữ nguyên phần kana đó (起きます → …きます, không ねます)", () => {
+    let n = 0;
+    for (const level of VOCAB_LEVELS) {
+      for (const q of deck(level, "doc")) {
+        const inFrame = frameCheck(q.prompt, q.answer);
+        if (!inFrame) continue;
+        n++;
+        for (const p of q.pool) assert.ok(inFrame(p), `${q.id} ${q.prompt}: ${p}`);
+      }
+    }
+    assert.ok(n > 700, String(n));
   });
 
   test("降ります: nhận cả ふります và おります, gợi ý hiện nghĩa, không cách đọc nào làm nhiễu", () => {

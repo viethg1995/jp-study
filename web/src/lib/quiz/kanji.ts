@@ -4,15 +4,16 @@
 //   k-mean  学 → học                 nhiễu: nghĩa chữ giống hình; loại nghĩa trùng ý (休/憩 "nghỉ ngơi")
 //   k-char  HỌC · học → 学           nhiễu: chữ giống hình; loại chữ cùng âm VÀ cùng nghĩa
 //   k-read  [[大]]学 → だいがく        nhiễu: thay âm của chữ bằng âm On/Kun khác của nó (たいがく, おおがく),
-//                                     rồi lỗi đọc máy sinh (kana.ts) — Q5-3: ≤ 3 từ/chữ, mỗi từ hỏi 1 lần
+//                                     rồi lỗi đọc máy sinh (kana.ts) — Q5-3: ≤ 3 từ/chữ, mỗi từ hỏi 1 lần;
+//                                     đề có kana (弟さん) → mọi nhiễu giữ nguyên phần kana đó
 //   r-name  氵 → Thủy · nước         (trang bộ thủ) nhiễu: bộ có số nét gần
 //   r-char  Thủy · nước → 水 氵      (trang bộ thủ) chiều ngược
 // Đóng gói: chữ theo [xếp theo × cấp × loại] (Q5-2), bộ thủ theo loại (Q5-1).
 import { kunReadings, n3VocabLessonMap } from "../kanji";
 import type { KanjiComponent, KanjiEntry, KanjiExample, Radical, VocabEntry } from "../schemas";
-import { misreadings } from "./kana";
+import { borrowStems, frameCheck, misreadings, realReadings, stemSources } from "./kana";
 import type { QuizItem } from "./types";
-import { type DeckIssue, finalizeDeck, leaks } from "./validate";
+import { type DeckIssue, finalizeDeck, leaks, MIN_POOL } from "./validate";
 import { meaningKeys } from "./vocab";
 
 export type KanjiLevel = "n5" | "n4" | "n3";
@@ -321,13 +322,20 @@ function readItems(ctx: Ctx): QuizItem[] {
       if (!cur || late(k) > late(cur.k)) chosen.set(ex.word, { k, ex });
     }
   }
+  const kun = new Map(ctx.src.kanji.map((k) => [k.char, k.kun]));
+  const sources = stemSources(ctx.mine.flatMap((k) => pickExamples(k)));
   const out: QuizItem[] = [];
   for (const { k, ex } of chosen.values()) {
     const ok = valid.get(ex.word)!;
-    const swaps = swapReadings(k, ex).filter((x) => !ok.has(x));
-    const machine = misreadings(ex.kana, new Set([...ok, ...swaps]), 6);
-    const others = [...new Set(k.examples.map((e) => e.kana))].filter((x) => !ok.has(x) && Math.abs(x.length - ex.kana.length) <= 1);
-    const pool = [...new Set([...swaps.slice(0, 4), ...machine, ...others])].filter((x) => !ok.has(x)).slice(0, POOL_SIZE);
+    const inFrame = frameCheck(ex.word, ex.kana) ?? (() => true);
+    // không làm nhiễu: cách đọc đúng trong dữ liệu + cách đọc khác có thật (包みます: くるみます)
+    const no = new Set([...ok, ...realReadings(ex.word, ex.kana, (c) => kun.get(c) ?? [])]);
+    const swaps = swapReadings(k, ex).filter((x) => !no.has(x) && inFrame(x));
+    const machine = misreadings(ex.kana, new Set([...no, ...swaps]), Infinity).filter(inFrame).slice(0, 6);
+    const others = [...new Set(k.examples.map((e) => e.kana))].filter((x) => !no.has(x) && Math.abs(x.length - ex.kana.length) <= 1);
+    const pool = [...new Set([...swaps.slice(0, 4), ...machine, ...others])].filter((x) => !no.has(x) && inFrame(x)).slice(0, POOL_SIZE);
+    const ownStems = new Set([...k.on, ...k.kun].map(readingStem));
+    pool.push(...borrowStems(ex.word, ex.kana, sources, new Set([...no, ...pool]), MIN_POOL - pool.length, ownStems));
     const i = ex.word.indexOf(k.char);
     const prompt = `${ex.word.slice(0, i)}[[${k.char}]]${ex.word.slice(i + 1)}`;
     const meaning = ex.meaning_vi ?? ex.meaning_en;
