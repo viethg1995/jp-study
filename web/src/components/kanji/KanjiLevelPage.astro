@@ -10,6 +10,7 @@ import Base from "../../layouts/Base.astro";
 import LevelTabs from "../ui/LevelTabs.astro";
 import Segmented from "../ui/Segmented.astro";
 import KanjiTile from "./KanjiTile.astro";
+import { pageBase } from "../../i18n/locales";
 
 interface Props {
   level: Level;
@@ -22,7 +23,7 @@ const views: { cls: string; group: KanjiGroup | null }[] = [
   { cls: "kview-book", group: book },
   { cls: "kview-vocab", group: vocab },
 ];
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 // Đếm chữ khác nhau: sách N3 có chữ nằm ở nhiều bài
 const charCount = new Set((book ?? vocab)?.lessons.flatMap((l) => l.items.map((k) => k.char))).size;
 const title = `Kanji ${LEVEL_LABEL[level]}`;

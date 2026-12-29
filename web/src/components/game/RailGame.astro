@@ -202,12 +202,13 @@ const MODE_HINT: Record<RailMode, string> = { chia: "書きます → 書いて"
 <script type="application/json" id="rail-data" set:html={JSON.stringify(adj)} />
 
 <script>
+  import { pageBase } from "../../i18n/locales";
   import type { RailGroup } from "../../lib/game/rail/stages";
   import { mountRail } from "../../lib/game/rail/controller";
 
   const root = document.querySelector<HTMLElement>("[data-rail]");
   const raw = document.getElementById("rail-data")?.textContent;
-  if (root && raw) mountRail(root, import.meta.env.BASE_URL.replace(/\/$/, ""), JSON.parse(raw) as Record<string, RailGroup>);
+  if (root && raw) mountRail(root, pageBase(import.meta.env.BASE_URL, location.pathname), JSON.parse(raw) as Record<string, RailGroup>);
 </script>
 
 <style is:global>

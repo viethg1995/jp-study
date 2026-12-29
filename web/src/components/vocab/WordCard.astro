@@ -15,6 +15,7 @@ import { hasAudio } from "../../lib/audio-index";
 import { headParts, takesParticle } from "../../lib/pitch";
 import type { PairLine } from "../../lib/word-pairs";
 import RubyText from "../jp/RubyText.astro";
+import { pageBase } from "../../i18n/locales";
 
 interface Props {
   word: VocabEntry;
@@ -43,7 +44,7 @@ const dictForm = word.pitch?.dict_form ?? null;
 const ghost = takesParticle(word.pos.code);
 const flipId = `flip-${word.id}`;
 const base = import.meta.env.BASE_URL;
-const root = base.replace(/\/$/, "");
+const root = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const wordSrc = hasAudio(word.id) ? audioUrl(base, word.id) : null;
 ---
 

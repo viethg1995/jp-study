@@ -1,0 +1,56 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { OPENED, type Section, expandLocales, localesOf, withLocales } from "./availability";
+import { dict } from "./index";
+import { LOCALES, localeBase, localeHref, localeOfPath, pageBase } from "./locales";
+
+for (const base of ["/", "/jp-study/", "/jp-study"]) {
+  const root = base.replace(/\/$/, "");
+  test(`đường dẫn theo ngôn ngữ, base "${base}"`, () => {
+    assert.equal(localeBase(base, "vi"), root);
+    assert.equal(localeBase(base, "en"), `${root}/en`);
+    assert.equal(localeHref(base, "vi", "kanji/n5/"), `${root}/kanji/n5/`);
+    assert.equal(localeHref(base, "en", "/kanji/n5/"), `${root}/en/kanji/n5/`);
+    assert.equal(localeHref(base, "en", ""), `${root}/en/`);
+    assert.equal(localeOfPath(base, `${root}/`), "vi");
+    assert.equal(localeOfPath(base, `${root}/kanji/日/`), "vi");
+    assert.equal(localeOfPath(base, `${root}/en/kanji/日/`), "en");
+    assert.equal(localeOfPath(base, `${root}/en`), "en");
+    assert.equal(pageBase(base, `${root}/en/kanji/`), `${root}/en`);
+    assert.equal(pageBase(base, `${root}/kanji/`), root);
+  });
+}
+
+test("localeOfPath: chỉ nhận đúng đoạn đầu tiên sau base", () => {
+  assert.equal(localeOfPath("/", "/english/"), "vi");
+  assert.equal(localeOfPath("/", "/kanji/en/"), "vi");
+  assert.equal(localeOfPath("/en/", "/en/kanji/"), "vi"); // repo tên "en": đoạn đầu là base, không phải ngôn ngữ
+  assert.equal(localeOfPath("/en/", "/en/en/kanji/"), "en");
+});
+
+test("expandLocales: tiếng Việt lang = undefined, giữ params và props", () => {
+  const out = expandLocales([{ params: { char: "日" }, props: { n: 1 } }], ["vi", "en"]);
+  assert.deepEqual(out, [
+    { params: { char: "日", lang: undefined }, props: { n: 1 } },
+    { params: { char: "日", lang: "en" }, props: { n: 1 } },
+  ]);
+});
+
+test("withLocales: mọi phần luôn có tiếng Việt, không trùng ngôn ngữ", async () => {
+  for (const s of Object.keys(OPENED) as Section[]) {
+    const ls = localesOf(s);
+    assert.equal(ls[0], "vi");
+    assert.equal(new Set(ls).size, ls.length, s);
+    assert.equal((await withLocales(s)()).length, ls.length);
+  }
+});
+
+test("từ điển: không ngôn ngữ nào để chuỗi rỗng", () => {
+  const walk = (o: object, path: string): void => {
+    for (const [k, v] of Object.entries(o) as [string, unknown][]) {
+      if (typeof v === "string") assert.notEqual(v.trim(), "", `${path}.${k}`);
+      else if (typeof v === "object" && v !== null) walk(v, `${path}.${k}`);
+    }
+  };
+  for (const l of LOCALES) walk(dict(l), l);
+});

@@ -4,7 +4,7 @@ Phần chung: [README.md](README.md). Phụ thuộc: [Q3](q03-tach-chuoi.md), [Q
 
 ## Trang
 
-Trang chủ, từ vựng N5, Kanji N5, bộ thủ, quiz của các phần này, Liên hệ, Chính sách. Menu chỉ hiện phần đã mở.
+Trang chủ, từ vựng N5, Kanji N5, bộ thủ, quiz của các phần này, Liên hệ, Chính sách. Menu, `CornerDock` và thẻ trang chủ chỉ hiện phần đã mở; bỏ link Sensei, Mời cà phê (trang không có bản Anh).
 
 ## Nút đổi ngôn ngữ
 

@@ -6,6 +6,7 @@
 // "Câu hay sai" → áp thêm lên bộ lọc của trang, URL ?on=sai (runner tự gắn sau khi trang ghi URL trong setFilter).
 // Gõ kana (Q9): dòng "Trả lời" chọn "Gõ kana" → câu loại gõ được (typing.ts) hiện ô nhập thay 4 lựa chọn, romaji chuyển
 // kana ngay khi gõ (romaji.ts), chấm bằng Session.answerTyped; URL ?tra-loi=go (gắn như ?on=sai).
+import { pageBase } from "../../i18n/locales";
 import { uniqueById } from "./chunks";
 import { groupByTarget, parseRuby } from "../ruby";
 import { isRuby } from "./validate";
@@ -96,7 +97,8 @@ export function mountQuiz(root: HTMLElement): QuizController {
   const balance = root.dataset.balance;
   const groupOf = balance === "kind" ? (it: QuizItem): string => it.kind : balance === "part" ? partOf : undefined;
   const subOf = balance === "part" ? subPartOf : undefined;
-  const base = (import.meta.env.BASE_URL ?? "/").replace(/\/?$/, "/");
+  const assets = (import.meta.env.BASE_URL ?? "/").replace(/\/?$/, "/"); // mp3 dùng chung mọi ngôn ngữ
+  const base = `${pageBase(assets, location.pathname)}/`;
   const rng = mulberry32(randomSeed());
 
   const startBar = q("start-bar"), startBtn = q<HTMLButtonElement>("start"), lockedNote = q("locked-note"), lockedSummary = q("locked-summary");
@@ -616,7 +618,7 @@ export function mountQuiz(root: HTMLElement): QuizController {
 
   function playListen(): void {
     const audio = session?.current?.item.audio;
-    if (audio) playAudio(`${base}${audio.src}`, audio.say, listen);
+    if (audio) playAudio(`${assets}${audio.src}`, audio.say, listen);
   }
   listen.addEventListener("click", playListen);
 

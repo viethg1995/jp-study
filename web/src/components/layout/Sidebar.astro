@@ -5,8 +5,9 @@
 //   Điện thoại: menu trượt, mở bằng nút ☰ ở header (checkbox #nav-open, thuần CSS).
 // Icon là chữ Hán (lib/nav.ts). Mục chưa có trang → mờ + nhãn "Sắp có".
 import { NAV, isActive } from "../../lib/nav";
+import { pageBase } from "../../i18n/locales";
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const path = Astro.url.pathname.replace(base, "");
 const href = (h: string): string => `${base}/${h}`;
 ---

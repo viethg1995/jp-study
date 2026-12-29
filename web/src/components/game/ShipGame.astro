@@ -7,12 +7,13 @@ import "../../styles/game-full.css";
 import { DEFAULT_SPEED, SPEEDS } from "../../lib/game/ship/levels";
 import { DEFAULT_SHIP, SHIP_MODELS } from "../../lib/game/ship/ships";
 import { rangeOf, type ShipSourceData } from "../../lib/game/ship/source";
+import { pageBase } from "../../i18n/locales";
 
 interface Props {
   source: ShipSourceData;
 }
 const { source } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const Unit = source.unit.charAt(0).toUpperCase() + source.unit.slice(1);
 const firstView = source.views?.[0]?.id ?? null;
 const LEVELS = source.levels.map((l) => {
@@ -264,12 +265,13 @@ const typingKinds = new Set(source.modes.map((m) => m.typing));
 <script type="application/json" id="ship-data" set:html={JSON.stringify(source)} />
 
 <script>
+  import { pageBase } from "../../i18n/locales";
   import { mountShip } from "../../lib/game/ship/controller";
   import type { ShipSourceData } from "../../lib/game/ship/source";
 
   const root = document.querySelector<HTMLElement>("[data-ship]");
   const raw = document.getElementById("ship-data")?.textContent;
-  if (root && raw) mountShip(root, JSON.parse(raw) as ShipSourceData, import.meta.env.BASE_URL.replace(/\/$/, ""));
+  if (root && raw) mountShip(root, JSON.parse(raw) as ShipSourceData, pageBase(import.meta.env.BASE_URL, location.pathname), import.meta.env.BASE_URL.replace(/\/$/, ""));
 </script>
 
 <style is:global>

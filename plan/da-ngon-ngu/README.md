@@ -72,7 +72,7 @@ Triển khai đa ngôn ngữ cho hệ thống. Ngôn ngữ thứ hai là tiếng
 | Task | Nội dung | Phụ thuộc | Trạng thái |
 |---|---|---|---|
 | [Q1](q01-do-va-chot.md) | Danh mục chuỗi, danh sách trang, bảng thuật ngữ | | ✅ 2026-12-29, user đã duyệt [thuật ngữ](thuat-ngu.md) |
-| [Q2](q02-khung-i18n.md) | Từ điển, hàm link, route `[...lang]` | Q1 | ⬜ |
+| [Q2](q02-khung-i18n.md) | Từ điển, hàm link, route `[...lang]` | Q1 | ✅ 2026-12-29 |
 | [Q3](q03-tach-chuoi.md) | Tách chuỗi giao diện | Q2 | ⬜ |
 | [Q4](q04-du-lieu-dich.md) | Schema, build, báo cáo độ phủ bản dịch | Q1 | ⬜ |
 | [Q5](q05-tu-vung-n5.md) | Nội dung tiếng Anh từ vựng N5 | Q4 | ⬜ |

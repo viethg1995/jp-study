@@ -8,13 +8,14 @@ import Tag from "../ui/Tag.astro";
 import Base from "../../layouts/Base.astro";
 import { levelTabs } from "../../lib/levels";
 import { GENRE_LABELS, LEVEL_LABELS, passagePath, type PassageLevel } from "../../lib/translation";
+import { pageBase } from "../../i18n/locales";
 
 interface Props {
   level: PassageLevel;
   passages: TranslationPassage[]; // đoạn của cấp này, đã sắp theo id
 }
 const { level, passages } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const label = LEVEL_LABELS[level];
 ---
 

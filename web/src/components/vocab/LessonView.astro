@@ -10,6 +10,7 @@ import Segmented from "../ui/Segmented.astro";
 import type { NavLink } from "../ui/CardNav.astro";
 import type { PairLine } from "../../lib/word-pairs";
 import WordCard from "./WordCard.astro";
+import { pageBase } from "../../i18n/locales";
 
 interface Props {
   lesson: number;
@@ -22,7 +23,7 @@ interface Props {
   counters?: Map<string, string>; // vocab_id → trang trợ số từ (không có "/" đầu)
 }
 const { lesson: n, entries, route, lastLesson, label, conj, pairs, counters = new Map<string, string>() } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const lessonHref = (k: number): string => `${base}/${route}/${k}/`;
 // Trang danh sách bài cùng cấp: N3 có route riêng; Minna 1–25 → N5, 26–50 → N4
 const listHref = `${base}/${route === "vocabulary" ? `vocabulary/${n <= 25 ? "n5" : "n4"}` : route}/`;

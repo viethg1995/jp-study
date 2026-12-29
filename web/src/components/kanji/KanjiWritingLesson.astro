@@ -12,13 +12,14 @@ import { clip } from "../../lib/seo";
 import { kanjiDeckHref, kanjiWritingHref } from "../../lib/kanji";
 import PrintSheet, { type PrintItem } from "./PrintSheet.astro";
 import WritingFlipCard from "./WritingFlipCard.astro";
+import { pageBase } from "../../i18n/locales";
 
 interface Props {
   page: KanjiDeckPage;
   strokes: Record<string, KanjiStroke[]>;
 }
 const { page: p, strokes } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 // Chữ không có dữ liệu nét (không xảy ra với dữ liệu hiện tại: 1.085/1.085) → bỏ qua
 const items: PrintItem[] = p.items
   .filter((k) => (strokes[k.char]?.length ?? 0) > 0)

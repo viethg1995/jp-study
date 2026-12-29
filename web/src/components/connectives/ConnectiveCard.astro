@@ -6,6 +6,7 @@ import { TYPE_LABEL, grammarLabel, sourceLabel, splitStructure } from "../../lib
 import Furigana from "../jp/Furigana.astro";
 import RubyText from "../jp/RubyText.astro";
 import Tag from "../ui/Tag.astro";
+import { pageBase } from "../../i18n/locales";
 
 interface Props {
   c: Connective;
@@ -15,7 +16,7 @@ interface Props {
   vocabLinks: { id: string; href: string; label: string }[];
 }
 const { c, names, vocabLinks } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const grammar = [...new Set(c.grammar_refs.map(grammarLabel))];
 const structure = splitStructure(c.connects_vi);
 ---

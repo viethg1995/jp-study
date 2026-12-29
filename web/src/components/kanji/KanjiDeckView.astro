@@ -11,13 +11,14 @@ import { partNumbers } from "../../lib/vocab-parts";
 import type { NavLink } from "../ui/CardNav.astro";
 import Segmented from "../ui/Segmented.astro";
 import KanjiCard from "./KanjiCard.astro";
+import { pageBase } from "../../i18n/locales";
 
 interface Props {
   page: KanjiDeckPage;
   strokes: Record<string, KanjiStroke[]>; // nét KanjiVG theo chữ (hình động cách viết, PC)
 }
 const { page: p, strokes } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const items = p.items;
 const idOf = (i: number): string => `k-${items[(i + items.length) % items.length]?.char}`;
 const navOf = (i: number): { prev: NavLink; next: NavLink } => ({

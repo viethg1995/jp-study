@@ -9,6 +9,7 @@ import type { MemberAudio } from "../../lib/word-pairs";
 import Furigana from "../jp/Furigana.astro";
 import RubyText from "../jp/RubyText.astro";
 import SpeakButton from "../ui/SpeakButton.astro";
+import { pageBase } from "../../i18n/locales";
 
 interface Side {
   card: { href: string; label: string };
@@ -23,7 +24,7 @@ interface Props {
 }
 const { pair, a, b } = Astro.props;
 const baseUrl = import.meta.env.BASE_URL;
-const base = baseUrl.replace(/\/$/, "");
+const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const trans = pair.kind === "transitivity";
 const sides = [
   { key: "a", m: pair.a, ...a, role: trans ? "Tự động từ" : null },

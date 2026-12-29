@@ -58,7 +58,8 @@ function promptNodes(s: string): Node[] {
   });
 }
 
-export function mountShip(root: HTMLElement, source: ShipSourceData, base: string): void {
+/** `base`: gốc link trang theo ngôn ngữ; `assets`: gốc file tĩnh (mp3), không theo ngôn ngữ. */
+export function mountShip(root: HTMLElement, source: ShipSourceData, base: string, assets: string): void {
   const audioIds = new Set(source.audioIds);
   const Unit = source.unit.charAt(0).toUpperCase() + source.unit.slice(1);
   root.dataset.source = source.id;
@@ -592,12 +593,12 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
   /** Câu hỏi chế độ Nghe: luôn phát (là đề bài), không theo công tắc "Đọc từ". */
   function sayQuestion(q: ShipQuestion): void {
     if (!q.audio) return;
-    playAudio(`${base}/${q.audio.src}`, q.audio.say, speakBtn);
+    playAudio(`${assets}/${q.audio.src}`, q.audio.say, speakBtn);
   }
 
   function sayWord(q: ShipQuestion): void {
     if (!progress.speakHit) return;
-    if (q.audio) return playAudio(`${base}/${q.audio.src}`, q.audio.say, speakBtn);
+    if (q.audio) return playAudio(`${assets}/${q.audio.src}`, q.audio.say, speakBtn);
     if (source.id === "kanji") {
       // Kanji không có mp3 → giọng Web Speech: Cách đọc đọc cả từ, chế độ khác đọc âm On/Kun đầu tiên
       const say = mode.id === "doc" ? readingOf(q.answer) : kanjiSay(q.explain);
@@ -605,7 +606,7 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
       return;
     }
     const id = vocabIdOf(q);
-    if (audioIds.has(id)) playAudio(audioUrl(base, id), q.keys[0] ?? "", speakBtn);
+    if (audioIds.has(id)) playAudio(audioUrl(assets, id), q.keys[0] ?? "", speakBtn);
   }
 
   /** Dòng nhật ký: ✓ / 💥 + đề → đáp án (giải thích của deck: 学生（がくせい） — học sinh). */

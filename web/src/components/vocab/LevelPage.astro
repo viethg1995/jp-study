@@ -4,6 +4,7 @@ import Base from "../../layouts/Base.astro";
 import LevelTabs from "../ui/LevelTabs.astro";
 import { LEVEL_LABEL, levelTabs, type Level } from "../../lib/levels";
 import { MINNA } from "../../lib/seo";
+import { pageBase } from "../../i18n/locales";
 
 interface Props {
   level: Level;
@@ -12,7 +13,7 @@ interface Props {
   lessons: { lesson: number; count: number }[];
 }
 const { level, subtitle, route, lessons } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const total = lessons.reduce((n, l) => n + l.count, 0);
 const heading = `Từ vựng ${LEVEL_LABEL[level]}${level === "n3" ? "" : ` ${MINNA}`}`;
 const range = `Bài ${lessons[0]?.lesson}–${lessons.at(-1)?.lesson}`;

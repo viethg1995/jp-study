@@ -5,12 +5,13 @@
 import type { GameData } from "../../lib/game/shop/data";
 import { LEVELS, MODES } from "../../lib/game/shop/levels";
 import "../../styles/game-full.css";
+import { pageBase } from "../../i18n/locales";
 
 interface Props {
   data: GameData;
 }
 const { data } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const MODE_ICON: Record<string, string> = { sell: "🛒", stock: "📦", counter: "🏷️", pay: "💴" };
 const btn = "rounded-md bg-primary px-4 py-2 font-semibold text-on-primary hover:bg-primary-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50";
 const btn2 = "rounded-md border border-line bg-surface px-3 py-2 text-ink hover:border-primary-line hover:bg-primary-soft disabled:opacity-50";
@@ -207,12 +208,13 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
 <script type="application/json" id="shop-data" set:html={JSON.stringify(data)} />
 
 <script>
+  import { pageBase } from "../../i18n/locales";
   import { mountShop } from "../../lib/game/shop/controller";
   import type { GameData } from "../../lib/game/shop/data";
 
   const root = document.querySelector<HTMLElement>("[data-shop]");
   const raw = document.getElementById("shop-data")?.textContent;
-  if (root && raw) mountShop(root, JSON.parse(raw) as GameData, import.meta.env.BASE_URL.replace(/\/$/, ""));
+  if (root && raw) mountShop(root, JSON.parse(raw) as GameData, pageBase(import.meta.env.BASE_URL, location.pathname));
 </script>
 
 <style is:global>
