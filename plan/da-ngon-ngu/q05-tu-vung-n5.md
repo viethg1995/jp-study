@@ -4,7 +4,7 @@ Phần chung: [README.md](README.md). Phụ thuộc: [Q4](q04-du-lieu-dich.md).
 
 ## Phạm vi
 
-Minna bài 1–25: nghĩa từ, ngữ cảnh, câu ví dụ; nhãn từ loại; nghĩa từ ví dụ của Kanji N5 còn thiếu `meaning_en`; nghĩa bộ thủ và thành phần Kanji.
+Minna bài 1–25 (845 từ, 838 câu ví dụ): nghĩa từ, ngữ cảnh, câu ví dụ; nhãn từ loại; nghĩa từ ví dụ của Kanji N5 còn thiếu `meaning_en`; nghĩa bộ thủ và thành phần Kanji.
 
 ## Cách làm
 
