@@ -73,7 +73,7 @@ Giới hạn đã biết: câu đã nhớ (đã xóa khỏi danh sách sai) ở 
 | Task | Nội dung | Phụ thuộc | Trạng thái |
 |---|---|---|---|
 | [Q1](q01-loi-sao-luu.md) | Lõi: đóng gói, đọc, gộp, ghi an toàn + test | | ✅ 2026-12-30 |
-| [Q2](q02-trang-sao-luu.md) | Trang `/backup/`: file và mã | Q1 | |
+| [Q2](q02-trang-sao-luu.md) | Trang `/backup/`: file và mã | Q1 | ✅ 2026-12-30 |
 | [Q3](q03-chuyen-mot-cham.md) | Chuyển một chạm giữa hai domain, lời nhắc | Q2, D3 | |
 | [Q4](q04-e2e-tai-lieu.md) | e2e, thử máy thật, chính sách, tài liệu | Q2, Q3 | |
 | [Q5](q05-doi-domain.md) | Quy trình đổi domain và bật 301 | Q4, đã mua domain | |

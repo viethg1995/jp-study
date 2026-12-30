@@ -1,0 +1,206 @@
+---
+// Sao lưu tiến độ học (plan/sao-luu-tien-do Q2): xuất ra file / mã, nhập lại ở máy khác. Chạy hoàn toàn trên trình duyệt.
+// Logic: lib/backup.ts (gộp), lib/backup-code.ts (mã). Chữ: lib/backup-text.ts.
+import Base from "../layouts/Base.astro";
+import { BACKUP_TEXT as T } from "../lib/backup-text";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const btn = "inline-flex min-h-11 cursor-pointer items-center justify-center rounded-md px-4 py-2 font-medium transition";
+const solid = `${btn} bg-primary text-on-primary hover:bg-primary-strong`;
+const outline = `${btn} border border-line-strong bg-surface text-ink hover:border-primary hover:text-primary`;
+const card = "mt-6 rounded-lg border border-line bg-surface p-5";
+const codeBox = "w-full rounded-md border border-line-strong bg-surface p-3 font-mono text-sm break-all text-ink";
+---
+
+<Base title={T.pageTitle} description={T.description}>
+  <div class="mx-auto max-w-2xl text-ink" data-backup>
+    <h1 class="text-2xl font-bold">{T.title}</h1>
+    <p class="mt-3 text-ink-muted">{T.intro}</p>
+    <noscript><p class="mt-6 text-danger">{T.noScript}</p></noscript>
+    <p class="mt-6 text-danger" role="alert" data-b="no-storage" hidden>{T.noStorage}</p>
+
+    <div data-b="app" hidden>
+      <section class={card} aria-labelledby="b-export">
+        <h2 id="b-export" class="text-lg font-bold">{T.exportHeading}</h2>
+        <p class="mt-2 text-ink-muted" data-b="none" hidden>{T.noProgress}</p>
+        <div data-b="export" hidden>
+          <ul class="mt-2 list-disc space-y-1 pl-5" data-b="mine"></ul>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <button type="button" class={solid} data-b="download">{T.download}</button>
+            <button type="button" class={outline} data-b="copy">{T.copy}</button>
+          </div>
+          <p class="mt-3 text-sm text-ink-muted">{T.exportHint}</p>
+          <p class="mt-3 text-success" role="status" data-b="copied"></p>
+          <div data-b="manual" hidden>
+            <p class="mb-2">{T.copyManual}</p>
+            <textarea class={codeBox} rows="4" readonly aria-label={T.codeLabel} data-b="manual-code"></textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class={card} aria-labelledby="b-import">
+        <h2 id="b-import" class="text-lg font-bold">{T.importHeading}</h2>
+        <div data-b="input">
+          <label class:list={[outline, "mt-4 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-primary"]}>
+            <input type="file" class="sr-only" accept=".json,.txt,application/json,text/plain" data-b="file" />
+            {T.chooseFile}
+          </label>
+          <form class="mt-4" data-b="paste">
+            <label for="b-code" class="mb-2 block">{T.pasteLabel}</label>
+            <textarea id="b-code" class={codeBox} rows="3" autocomplete="off" autocapitalize="off" spellcheck="false" data-b="code"></textarea>
+            <button type="submit" class:list={[outline, "mt-3"]}>{T.readCode}</button>
+          </form>
+        </div>
+        <p class="mt-3 text-danger" role="alert" data-b="error"></p>
+        <div class="mt-4 rounded-md bg-primary-soft p-4" data-b="preview" hidden>
+          <h3 class="font-bold outline-none!" tabindex="-1" data-b="preview-title">{T.previewHeading}</h3>
+          <ul class="mt-2 list-disc space-y-1 pl-5" data-b="theirs"></ul>
+          <p class="mt-2 text-sm text-ink-muted" data-b="skipped" hidden></p>
+          <p class="mt-2">{T.mergeNote}</p>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <button type="button" class={solid} data-b="confirm">{T.confirm}</button>
+            <button type="button" class={outline} data-b="cancel">{T.cancel}</button>
+          </div>
+        </div>
+        <p class="mt-3 text-success" role="status" data-b="done"></p>
+        <p class="mt-2" data-b="home" hidden><a href={`${base}/`} class="font-medium text-primary underline">{T.goHome}</a></p>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { applyWrites, type Backup, buildBackup, hasProgress, MAX_SIZE, type ParsedBackup, planImport, readerOf, summarize } from "../lib/backup";
+  import { decodeBackup, encodeBackup } from "../lib/backup-code";
+  import { BACKUP_ERRORS, BACKUP_TEXT as T, backupFileName, fillText, summaryLines } from "../lib/backup-text";
+  import { readString, removeKey, storageAvailable, tryWriteString } from "../lib/storage";
+
+  const el = <E extends HTMLElement = HTMLElement>(name: string): E => document.querySelector<E>(`[data-b="${name}"]`)!;
+  const fill = (ul: HTMLElement, lines: string[]): void =>
+    ul.replaceChildren(...lines.map((text) => Object.assign(document.createElement("li"), { textContent: text })));
+
+  // Mã tạo sẵn: Safari chỉ cho ghi clipboard ngay trong cú bấm, không chờ nén xong.
+  let code = "";
+  let latest = 0;
+  async function refresh(): Promise<void> {
+    const mine = summarize(readString);
+    const has = hasProgress(mine);
+    el("none").hidden = has;
+    el("export").hidden = !has;
+    fill(el("mine"), summaryLines(mine));
+    el("copied").textContent = "";
+    el("manual").hidden = true;
+    const turn = ++latest;
+    const next = await encodeBackup(buildBackup(readString, new Date()));
+    if (turn === latest) code = next;
+  }
+
+  el("download").addEventListener("click", () => {
+    const now = new Date();
+    const url = URL.createObjectURL(new Blob([JSON.stringify(buildBackup(readString, now), null, 2)], { type: "application/json" }));
+    const a = Object.assign(document.createElement("a"), { href: url, download: backupFileName(now) });
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  });
+
+  el("copy").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(code);
+      el("manual").hidden = true;
+      el("copied").textContent = T.copied;
+    } catch {
+      el("copied").textContent = "";
+      el("manual").hidden = false;
+      const box = el<HTMLTextAreaElement>("manual-code");
+      box.value = code;
+      box.focus();
+      box.select();
+    }
+  });
+
+  // Nhập: đọc → xem trước → chỉ ghi khi bấm "Nhập".
+  let pending: Backup | null = null;
+  let reading = 0;
+  function reset(): void {
+    reading++;
+    pending = null;
+    el("preview").hidden = true;
+    el("input").hidden = false;
+    el("home").hidden = true;
+    for (const name of ["error", "done"]) el(name).textContent = "";
+  }
+
+  async function preview(read: () => Promise<ParsedBackup>): Promise<void> {
+    reset();
+    const turn = reading;
+    let r: ParsedBackup;
+    try {
+      r = await read();
+    } catch {
+      r = { ok: false, error: "not-json" }; // file không đọc được (bị xóa, mất quyền)
+    }
+    if (turn !== reading) return; // người dùng đã chọn cái khác
+    if (!r.ok || Object.keys(r.backup.data).length === 0) {
+      el("error").textContent = r.ok ? T.noData : BACKUP_ERRORS[r.error];
+      return;
+    }
+    pending = r.backup;
+    const lines = summaryLines(summarize(readerOf(r.backup)));
+    fill(el("theirs"), lines.length > 0 ? lines : [T.settingsOnly]);
+    const at = r.backup.exportedAt;
+    el("preview-title").textContent = at
+      ? fillText(T.previewDate, { date: new Date(at).toLocaleDateString(T.locale, { day: "2-digit", month: "2-digit", year: "numeric" }) })
+      : T.previewHeading;
+    el("skipped").hidden = r.skipped === 0;
+    el("skipped").textContent = fillText(T.skipped, { n: r.skipped });
+    el("input").hidden = true;
+    el("preview").hidden = false;
+    el("preview-title").focus();
+  }
+
+  el<HTMLInputElement>("file").addEventListener("change", (e) => {
+    const input = e.currentTarget as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+    // Một ký tự UTF-8 tối đa 4 byte; file lớn hơn thì khỏi đọc
+    void preview(async () => (file.size > MAX_SIZE * 4 ? { ok: false, error: "too-big" } : decodeBackup(await file.text())));
+    input.value = ""; // chọn lại đúng file đó vẫn nhận
+  });
+
+  el<HTMLFormElement>("paste").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = el<HTMLTextAreaElement>("code").value;
+    void preview(() => decodeBackup(text));
+  });
+
+  el("cancel").addEventListener("click", () => {
+    reset();
+    el<HTMLInputElement>("file").focus();
+  });
+
+  el("confirm").addEventListener("click", () => {
+    if (!pending) return;
+    const writes = planImport(pending, readString);
+    const ok = applyWrites(writes, { read: readString, write: tryWriteString, remove: removeKey });
+    reset();
+    if (!ok) {
+      el("error").textContent = T.writeFailed;
+      return;
+    }
+    el<HTMLTextAreaElement>("code").value = "";
+    el("done").textContent = writes.length > 0 ? T.done : T.nothingNew;
+    el("home").hidden = false;
+    el("home").querySelector("a")!.focus();
+    void refresh();
+  });
+
+  if (storageAvailable()) {
+    el("app").hidden = false;
+    void refresh();
+    // Học thêm ở tab khác, hoặc quay lại trang bằng nút Back → số liệu và mã phải mới
+    addEventListener("storage", () => void refresh());
+    addEventListener("pageshow", (e) => {
+      if (e.persisted) void refresh();
+    });
+  } else el("no-storage").hidden = false;
+</script>

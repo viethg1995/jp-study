@@ -48,3 +48,13 @@ Tiến độ lưu trên trình duyệt này, không gửi lên máy chủ.
 ## Xong khi
 
 375px với cỡ chữ Đại không tràn ngang; dùng được bằng bàn phím; đọc rõ ở chế độ tối; `npm run build` pass.
+
+## Sai khác so với spec
+
+- Nút "Xem bản sao lưu" dưới ô dán mã: dán xong phải bấm, không tự đọc khi đang gõ. Chọn file thì xem trước ngay.
+- Đang xem trước thì ẩn phần chọn file / dán mã, chỉ còn "Nhập" và "Hủy".
+- Thêm trạng thái: bản sao lưu không có tiến độ; chỉ có cài đặt; máy này đã có đủ (không có gì thay đổi).
+- `not-json` và `not-ours` có câu báo riêng: mã bị thiếu khác với nhầm file.
+- Mã được tạo sẵn khi mở trang, vì Safari chỉ cho ghi clipboard ngay trong cú bấm. Tạo lại khi tab khác ghi tiến độ hoặc quay lại bằng nút Back.
+- Link ở trang chủ nằm trong khối "Ôn câu hay sai", nên chỉ hiện khi có câu sai. Chân trang luôn có link.
+- e2e viết luôn ở `e2e/backup.spec.ts`, gồm cả bộ nhớ đầy giữa chừng. Q4 còn lại: chuyển giữa hai domain, máy thật, chính sách, `web.md`.
