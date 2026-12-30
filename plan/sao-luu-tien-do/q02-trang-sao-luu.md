@@ -1,11 +1,11 @@
-# Q2: Trang `/sao-luu/`
+# Q2: Trang `/backup/`
 
-Phần chung: [README.md](README.md). Phụ thuộc: [Q1](q01-loi-sao-luu.md), D2.
+Phần chung: [README.md](README.md). Phụ thuộc: [Q1](q01-loi-sao-luu.md).
 
 ## Màn hình
 
 ```
-Sao lưu tiến độ học
+Sao lưu tiến độ
 Tiến độ lưu trên trình duyệt này, không gửi lên máy chủ.
 
 ┌ Tiến độ trên máy này ───────────────┐
@@ -24,7 +24,7 @@ Tiến độ lưu trên trình duyệt này, không gửi lên máy chủ.
 ## Hành vi
 
 - Chưa có tiến độ → khối xuất ghi "Chưa có tiến độ trên máy này", ẩn hai nút.
-- Tên file: `lu-jp-tien-do-2027-01-05.json`.
+- Tên file: `lu-jp-backup-2027-01-05.json`.
 - "Sao chép mã" dùng Clipboard API; bị chặn → hiện ô chữ chọn sẵn để tự sao chép.
 - Chọn file hoặc dán mã → **chỉ xem trước**. Bấm "Nhập" mới ghi.
 - Xong: báo đã nhập gì, kèm link về trang chủ. Giao diện, cỡ chữ mới có hiệu lực sau khi tải lại trang.
@@ -40,7 +40,7 @@ Tiến độ lưu trên trình duyệt này, không gửi lên máy chủ.
 
 ## Kỹ thuật
 
-- `pages/sao-luu.astro` + script; không cần Preact.
+- `pages/backup.astro` + script; không cần Preact.
 - Link: chân trang (`Base.astro`) và cạnh "Câu hay sai" ở trang chủ. Không thêm vào menu.
 - Trang được index bình thường, có `description` riêng. Không gắn `noindex`: sitemap hiện liệt kê mọi trang, `check:seo` sẽ báo lỗi.
 - Thông báo kết quả đặt trong vùng `role="status"`; lỗi dùng `role="alert"`.

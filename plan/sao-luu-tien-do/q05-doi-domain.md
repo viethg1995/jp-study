@@ -12,7 +12,7 @@ Phần lớn là việc trên dashboard, **user làm**; Claude chuẩn bị bi�
 4. Kiểm tra thống kê: domain mới có script đo không, có dùng mã site khác không. Nếu khác, cập nhật `CF_WEB_ANALYTICS_SITE_TAG`.
 5. Search Console: thêm domain mới, gửi sitemap.
 6. Chờ khoảng 2 tuần, theo dõi lỗi.
-7. Bật 301 từ `lu-jp.pages.dev`, **trừ `/sao-luu/` và `/_astro/`** (trang sao lưu cần CSS, JS).
+7. Bật 301 từ `lu-jp.pages.dev`, **trừ `/backup/` và `/_astro/`** (trang sao lưu cần CSS, JS).
 8. Search Console: dùng Change of Address nếu công cụ chấp nhận.
 
 ## Cấu hình 301
@@ -21,13 +21,13 @@ Cloudflare hướng dẫn dùng [Bulk Redirects](https://developers.cloudflare.c
 
 - **Không bật "Include subdomains"** như ví dụ trong tài liệu, nếu không bản preview `*.lu-jp.pages.dev` cũng bị chuyển.
 - Bật "Subpath matching" và "Preserve path suffix" để giữ đúng đường dẫn.
-- **Chưa chắc chắn:** tài liệu cho phép [sửa biểu thức của rule](https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/concepts/) nhưng không có ví dụ loại trừ một đường dẫn. Thử biểu thức dạng `http.request.full_uri in $<list> and not starts_with(http.request.uri.path, "/sao-luu") and not starts_with(http.request.uri.path, "/_astro/")` bằng Rules simulator trước khi bật.
+- **Chưa chắc chắn:** tài liệu cho phép [sửa biểu thức của rule](https://developers.cloudflare.com/rules/url-forwarding/bulk-redirects/concepts/) nhưng không có ví dụ loại trừ một đường dẫn. Thử biểu thức dạng `http.request.full_uri in $<list> and not starts_with(http.request.uri.path, "/backup") and not starts_with(http.request.uri.path, "/_astro/")` bằng Rules simulator trước khi bật.
 - Không loại trừ được → hỏi lại user: chuyển hướng bằng Pages Function (tính vào hạn mức request miễn phí), hoặc kéo dài thời gian chờ rồi chuyển hướng tất cả.
 
 ## Kiểm tra sau khi bật
 
 - Vài URL cũ mỗi nhóm → 301 đúng trang tương ứng, một bước.
-- `/sao-luu/` ở domain cũ → 200, chuyển tiến độ được.
+- `/backup/` ở domain cũ → 200, chuyển tiến độ được.
 - Bản preview PR vẫn mở được.
 - Chấm bài luyện dịch, sitemap, `robots.txt` ở domain mới.
 

@@ -57,6 +57,24 @@ export function writeString(key: string, value: string): void {
   }
 }
 
+/** Như writeString nhưng báo kết quả: false = không ghi được (đầy, bị chặn). Dùng khi người dùng cần biết (nhập sao lưu). */
+export function tryWriteString(key: string, value: string): boolean {
+  try {
+    localStorage.setItem(key, value);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function removeKey(key: string): void {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    /* bị chặn → không có gì để xóa */
+  }
+}
+
 // sessionStorage: sống theo tab (mất khi đóng tab), dùng cho trạng thái tạm của một trang (vd từ đã thuộc).
 export function readSession(key: string): string | null {
   try {

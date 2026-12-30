@@ -5,11 +5,11 @@ Phần chung: [README.md](README.md). Phụ thuộc: [Q2](q02-trang-sao-luu.md),
 ## Luồng
 
 1. Domain cũ, người có tiến độ thấy lời nhắc: "Lu-JP đã chuyển sang địa chỉ mới. Mang tiến độ học theo?" · **[Chuyển tiến độ]** · [Để sau].
-2. Bấm → mở `https://<domain mới>/sao-luu/#nhap=<mã>`.
+2. Bấm → mở `https://<domain mới>/backup/#import=<mã>`.
 3. Trang mới xóa ngay phần `#` khỏi thanh địa chỉ, hiện tóm tắt như Q2.
 4. Người dùng bấm **[Nhập]**. Xong → về trang chủ ở domain mới.
 
-Chiều ngược lại, cho người tới thẳng domain mới: trang `/sao-luu/` có link "Lấy tiến độ từ địa chỉ cũ" → mở `/sao-luu/` ở domain cũ → bước 2. Link này là đường chính sau khi bật 301.
+Chiều ngược lại, cho người tới thẳng domain mới: trang `/backup/` có link "Lấy tiến độ từ địa chỉ cũ" → mở `/backup/` ở domain cũ → bước 2. Link này là đường chính sau khi bật 301.
 
 ## Bật / tắt
 

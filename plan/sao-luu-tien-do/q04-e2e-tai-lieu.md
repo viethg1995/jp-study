@@ -7,7 +7,7 @@ Phần chung: [README.md](README.md). Phụ thuộc: [Q2](q02-trang-sao-luu.md),
 - Có tiến độ → tải file → context trình duyệt mới → nhập → trang chủ hiện "Học tiếp" và "Câu hay sai" đúng.
 - Như trên bằng mã.
 - Máy nhận có sẵn tiến độ → gộp đúng; nhập lần hai không đổi.
-- Mở link `#nhap=…` → chưa bấm "Nhập" thì storage không đổi; thanh địa chỉ không còn mã.
+- Mở link `#import=…` → chưa bấm "Nhập" thì storage không đổi; thanh địa chỉ không còn mã.
 - Mã hỏng → báo lỗi, tiến độ giữ nguyên.
 - 375px, chế độ tối, không lỗi JS.
 - Chuyển giữa hai origin (hai cổng localhost).

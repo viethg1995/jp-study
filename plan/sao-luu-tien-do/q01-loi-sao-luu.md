@@ -50,3 +50,13 @@ Chụp giá trị cũ của các key sắp ghi → ghi lần lượt → một k
 ## Xong khi
 
 `npm run test`, `npm run check:storage` pass. Chưa có giao diện.
+
+## Sai khác so với spec
+
+- `planImport` chỉ trả về các key cần ghi. Tóm tắt tách thành `summarize(read)`, dùng chung cho máy này (`readString`) và bản sao lưu (`readerOf(backup)`).
+- Q2 phải gọi `planImport` **lúc bấm Nhập**, không phải lúc xem trước: tab khác có thể vừa ghi tiến độ.
+- `BACKUP[key]` gồm hai hàm `valid` và `merge`. Mục sai phiên bản hoặc sai giá trị bị bỏ ngay khi đọc và tính vào `skipped`; khi xuất cũng không lấy mục hỏng.
+- Thêm lỗi `unsupported`: mã đã nén nhưng trình duyệt không có `DecompressionStream`. Câu báo đề xuất cho Q2: "Trình duyệt này không đọc được mã. Hãy dùng file sao lưu."
+- Ô dán mã nhận cả nội dung file JSON.
+- Khi trả lại giá trị cũ, xóa các key vừa ghi trước rồi mới ghi lại, để có chỗ khi bộ nhớ đầy.
+- Thêm `hasProgress(summary)` cho lời nhắc ở Q3 (D3); chỉ có cài đặt thì chưa tính là có tiến độ.

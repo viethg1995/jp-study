@@ -56,9 +56,9 @@ Giới hạn đã biết: câu đã nhớ (đã xóa khỏi danh sách sai) ở 
 | # | Nội dung | Trạng thái |
 |---|---|---|
 | D1 | Khi nhập **chỉ gộp**, không có lựa chọn ghi đè | User chốt 2026-12-30 |
-| D2 | Trang `/sao-luu/`, tên "Sao lưu tiến độ học"; link ở chân trang và cạnh "Câu hay sai" ở trang chủ | Đề xuất, chờ duyệt |
+| D2 | Trang `/backup/`, tên "Sao lưu tiến độ" (tiếng Anh: "Back up progress"); link ở chân trang và cạnh "Câu hay sai" ở trang chủ. Tên URL trung tính vì bản `/en/` giữ nguyên phần đường dẫn | User chốt 2026-12-30 |
 | D3 | Khi đổi domain, chỉ người **có tiến độ** ở domain cũ thấy lời nhắc | Đề xuất, chờ duyệt |
-| D4 | Sau khi bật 301, domain cũ **giữ riêng `/sao-luu/`** để người quay lại muộn vẫn lấy được tiến độ | User chốt 2026-12-30; phải thử cấu hình Cloudflare (Q5) |
+| D4 | Sau khi bật 301, domain cũ **giữ riêng `/backup/`** để người quay lại muộn vẫn lấy được tiến độ | User chốt 2026-12-30; phải thử cấu hình Cloudflare (Q5) |
 
 ## Ràng buộc
 
@@ -72,8 +72,8 @@ Giới hạn đã biết: câu đã nhớ (đã xóa khỏi danh sách sai) ở 
 
 | Task | Nội dung | Phụ thuộc | Trạng thái |
 |---|---|---|---|
-| [Q1](q01-loi-sao-luu.md) | Lõi: đóng gói, đọc, gộp, ghi an toàn + test | | |
-| [Q2](q02-trang-sao-luu.md) | Trang `/sao-luu/`: file và mã | Q1, D2 | |
+| [Q1](q01-loi-sao-luu.md) | Lõi: đóng gói, đọc, gộp, ghi an toàn + test | | ✅ 2026-12-30 |
+| [Q2](q02-trang-sao-luu.md) | Trang `/backup/`: file và mã | Q1 | |
 | [Q3](q03-chuyen-mot-cham.md) | Chuyển một chạm giữa hai domain, lời nhắc | Q2, D3 | |
 | [Q4](q04-e2e-tai-lieu.md) | e2e, thử máy thật, chính sách, tài liệu | Q2, Q3 | |
 | [Q5](q05-doi-domain.md) | Quy trình đổi domain và bật 301 | Q4, đã mua domain | |
@@ -82,5 +82,5 @@ Q1 → Q2 dùng được ngay, không cần chờ domain. Q3 viết và test đ�
 
 ## Lưu ý khi merge
 
-- `feat/da-ngon-ngu` (PR #40) sửa nhiều ở `Base.astro`, `nav.ts` và tách chuỗi giao diện. Nên merge PR đó trước Q2 để trang mới theo cách đa ngôn ngữ ngay từ đầu.
+- `feat/da-ngon-ngu` (PR #40) chưa merge và không cần chờ. Trang `/backup/` làm trên `main`, mọi chữ giao diện gom ở một chỗ (`lib/backup-text.ts`). Khi PR đó merge: chuyển trang vào `pages/[...lang]/` và đưa chữ vào `i18n/vi.ts`, `en.ts`.
 - `feat/quiz-dau-truong` thêm key `jp:game:arena`: nhánh nào merge sau thì khai cách gộp cho key đó.
