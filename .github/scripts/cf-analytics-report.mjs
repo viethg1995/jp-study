@@ -3,7 +3,8 @@
 //   - Không truyền tháng → lấy tháng trước (UTC).
 // Env bắt buộc: CF_ANALYTICS_TOKEN (quyền Account Analytics: Read), CF_ACCOUNT_ID, CF_SITE_TAG.
 // Truy vấn từng ngày một (tránh giới hạn khoảng thời gian của gói free) rồi cộng dồn.
-// Web Analytics không đếm bot và người dùng chặn script đo → số liệu thấp hơn thực tế.
+// CF_SITE_TAG = `siteTag` trên URL dashboard Web Analytics, KHÔNG phải token trong data-cf-beacon của trang.
+// Đã lọc bot (bot: 0, như "Exclude bots" trên dashboard). Người dùng chặn script đo không được đếm → thấp hơn thực tế.
 import { mkdir, writeFile, appendFile } from "node:fs/promises";
 import { join } from "node:path";
 
@@ -13,6 +14,15 @@ const LIMIT = 5000;
 function env(name) {
   const v = process.env[name];
   if (!v) throw new Error(`Thiếu biến môi trường ${name}`);
+  return v;
+}
+
+/** Mã sai không làm API báo lỗi mà trả về rỗng → report ghi 0. Chặn sớm. */
+function siteTag() {
+  const v = env("CF_SITE_TAG").trim();
+  if (!/^[0-9a-f]{32}$/.test(v)) {
+    throw new Error(`CF_SITE_TAG không hợp lệ: "${v}" (cần 32 ký tự hex — xem siteTag trên URL dashboard Web Analytics)`);
+  }
   return v;
 }
 
@@ -37,19 +47,19 @@ function monthRange(arg) {
 
 const QUERY = `query($acc: String!, $site: String!, $from: Time!, $to: Time!, $limit: Int!) {
   viewer { accounts(filter: { accountTag: $acc }) {
-    total: rumPageloadEventsAdaptiveGroups(limit: 1, filter: { siteTag: $site, datetime_geq: $from, datetime_lt: $to }) {
+    total: rumPageloadEventsAdaptiveGroups(limit: 1, filter: { siteTag: $site, bot: 0, datetime_geq: $from, datetime_lt: $to }) {
       count sum { visits }
     }
-    paths: rumPageloadEventsAdaptiveGroups(limit: $limit, orderBy: [count_DESC], filter: { siteTag: $site, datetime_geq: $from, datetime_lt: $to }) {
+    paths: rumPageloadEventsAdaptiveGroups(limit: $limit, orderBy: [count_DESC], filter: { siteTag: $site, bot: 0, datetime_geq: $from, datetime_lt: $to }) {
       count sum { visits } dimensions { key: requestPath }
     }
-    referers: rumPageloadEventsAdaptiveGroups(limit: $limit, orderBy: [count_DESC], filter: { siteTag: $site, datetime_geq: $from, datetime_lt: $to }) {
+    referers: rumPageloadEventsAdaptiveGroups(limit: $limit, orderBy: [count_DESC], filter: { siteTag: $site, bot: 0, datetime_geq: $from, datetime_lt: $to }) {
       count sum { visits } dimensions { key: refererHost }
     }
-    countries: rumPageloadEventsAdaptiveGroups(limit: $limit, orderBy: [count_DESC], filter: { siteTag: $site, datetime_geq: $from, datetime_lt: $to }) {
+    countries: rumPageloadEventsAdaptiveGroups(limit: $limit, orderBy: [count_DESC], filter: { siteTag: $site, bot: 0, datetime_geq: $from, datetime_lt: $to }) {
       count sum { visits } dimensions { key: countryName }
     }
-    devices: rumPageloadEventsAdaptiveGroups(limit: $limit, orderBy: [count_DESC], filter: { siteTag: $site, datetime_geq: $from, datetime_lt: $to }) {
+    devices: rumPageloadEventsAdaptiveGroups(limit: $limit, orderBy: [count_DESC], filter: { siteTag: $site, bot: 0, datetime_geq: $from, datetime_lt: $to }) {
       count sum { visits } dimensions { key: deviceType }
     }
   } }
@@ -98,7 +108,7 @@ function sorted(map) {
 async function main() {
   const token = env("CF_ANALYTICS_TOKEN");
   const acc = env("CF_ACCOUNT_ID");
-  const site = env("CF_SITE_TAG");
+  const site = siteTag();
   const { start, end, label } = monthRange(process.argv[2]);
   const outDir = process.argv[3] ?? join("analytics-report", label);
 
@@ -141,6 +151,9 @@ async function main() {
   await writeFile(join(outDir, "summary.md"), md);
   if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, md);
 
+  if (totalViews === 0) {
+    console.log(`::warning title=Report ${label} bằng 0::Không có lượt xem nào — kiểm tra variable CF_WEB_ANALYTICS_SITE_TAG và script đo trên trang.`);
+  }
   console.log(`Đã xuất ${label}: ${totalViews} lượt xem, ${totalVisits} lượt truy cập → ${outDir}`);
 }
 
