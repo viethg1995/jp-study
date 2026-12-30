@@ -2,6 +2,7 @@
 // Ca làm chạy toàn trang (common/fullscreen.ts, html.shop-full): Back của trình duyệt = về màn thiết lập; có tạm dừng + nhạc nền.
 // Giao diện DOM 2D luôn chơi được (bàn phím, trình đọc màn hình, máy không WebGL); cảnh 3D (scene3d.ts, tải động)
 // chỉ là lớp trình bày gọi cùng các hàm add / remove / submit / choose của ShopSession.
+import { fill } from "../../../i18n/format.ts";
 import { speechFromRuby } from "../../audio.ts";
 import { formatNumberJa } from "../../counters.ts";
 import { mulberry32, randomSeed } from "../../quiz/random.ts";
@@ -11,6 +12,7 @@ import { el, reducedMotion, rubyNodes } from "../common/env.ts";
 import { createFullscreen } from "../common/fullscreen.ts";
 import { musicStart, musicStop, setMusicDucked, setMusicEnabled, setMusicIntensity } from "../common/music.ts";
 import { hasJaVoice, onVoicesChanged, playSfx, setSoundEnabled, speakJa, stopVoice } from "../common/sfx.ts";
+import type { ShopText } from "../text.ts";
 import { countLabel, countSequence, countWhilePlaying } from "./count.ts";
 import { type GameData, type GameItem, MODEL_EMOJI, itemRuby } from "./data.ts";
 import { LEVELS, MODES, type LevelDef, type ModeDef, levelById, levelItems, modeById, modeBySlug } from "./levels.ts";
@@ -26,7 +28,7 @@ const AUTO_NEXT_MS = 1200;
 const BANNER_MS = 1400;
 
 
-export function mountShop(root: HTMLElement, data: GameData, base: string): void {
+export function mountShop(root: HTMLElement, data: GameData, base: string, text: ShopText): void {
   const itemById = new Map(data.items.map((i) => [i.id, i]));
   const screens = {
     setup: el(root, '[data-screen="setup"]'),
@@ -94,7 +96,7 @@ export function mountShop(root: HTMLElement, data: GameData, base: string): void
   opt.music.checked = progress.music;
   if (reducedMotion()) {
     opt.three.checked = false;
-    note3d.textContent = "Máy đang bật giảm chuyển động → mặc định giao diện 2D.";
+    note3d.textContent = text.reducedMotion;
   }
 
   function renderLevels(): void {
@@ -107,7 +109,9 @@ export function mountShop(root: HTMLElement, data: GameData, base: string): void
       const stars = levelStars(progress, id);
       el(label, "[data-stars]").textContent = open ? "★".repeat(stars) + "☆".repeat(3 - stars) : "🔒";
       const mode = currentMode();
-      el(label, "[data-stars]").title = open ? `Tốt nhất (${mode.label}): ${"★".repeat(progress.stars[slotKey(id, mode.id)] ?? 0) || "chưa có"}` : "Cần ≥ 1★ ở màn trước";
+      el(label, "[data-stars]").title = open
+        ? fill(text.best, { mode: text.modes[mode.id].label, stars: "★".repeat(progress.stars[slotKey(id, mode.id)] ?? 0) || text.bestNone })
+        : text.locked;
     }
     if (!levelInputs.some((i) => i.checked && !i.disabled)) {
       const firstOpen = levelInputs.find((i) => !i.disabled);
@@ -119,7 +123,7 @@ export function mountShop(root: HTMLElement, data: GameData, base: string): void
       const st = progress.stars[slotKey(lv.id, pick.dataset.modePick as ModeDef["id"])] ?? 0;
       const box = el(pick, "[data-mode-stars]");
       box.textContent = "★".repeat(st) + "☆".repeat(3 - st);
-      box.setAttribute("aria-label", `${lv.label}: ${st} trên 3 sao`);
+      box.setAttribute("aria-label", fill(text.starsOf, { level: text.levels[lv.id].label, n: st }));
     }
     el(root, "[data-total-coins]").textContent = formatNumberJa(progress.coins);
     el<HTMLButtonElement>(root, '[data-act="unlock"]').hidden = progress.unlockAll || LEVELS.every((l) => isUnlocked(progress, l.id));
@@ -133,7 +137,7 @@ export function mountShop(root: HTMLElement, data: GameData, base: string): void
     const ok = hasJaVoice();
     opt.listen.disabled = !ok;
     if (!ok) opt.listen.checked = false;
-    for (const row of root.querySelectorAll<HTMLElement>("[data-listen-row]")) row.title = ok ? "" : "Máy không có giọng đọc tiếng Nhật";
+    for (const row of root.querySelectorAll<HTMLElement>("[data-listen-row]")) row.title = ok ? "" : text.noVoice;
     syncMirrors();
   };
   updateVoice();
@@ -202,18 +206,18 @@ export function mountShop(root: HTMLElement, data: GameData, base: string): void
       try {
         const mod = await import("./scene3d.ts");
         if (!mod.webglAvailable()) {
-          fallback2d("Trình duyệt không hỗ trợ WebGL → dùng giao diện 2D.");
+          fallback2d(text.noWebgl);
           return null;
         }
         stage.hidden = false;
         scene = mod.createShopScene(stage, {
-          onFail: () => fallback2d("Cảnh 3D gặp lỗi → chuyển sang giao diện 2D."),
+          onFail: () => fallback2d(text.sceneFailed),
           onPick: (e) => (e.from === "shelf" ? addItem(e.itemId) : removeItem(e.itemId)),
           onLayout: () => positionBubble(),
         });
         return scene;
       } catch {
-        fallback2d("Không tải được cảnh 3D → dùng giao diện 2D.");
+        fallback2d(text.sceneMissing);
         return null;
       } finally {
         sceneLoading = null;
@@ -355,12 +359,12 @@ export function mountShop(root: HTMLElement, data: GameData, base: string): void
   function renderHud(): void {
     if (!session) return;
     hud.lives.textContent = "♥".repeat(Math.max(0, session.lives)) + "♡".repeat(Math.max(0, 3 - session.lives));
-    hud.lives.setAttribute("aria-label", `Còn ${session.lives} mạng`);
+    hud.lives.setAttribute("aria-label", fill(text.lives, { n: session.lives }));
     hud.combo.textContent = `×${session.combo}`;
     hud.comboBox.dataset.on = session.combo >= 2 ? "1" : "";
     hud.comboBox.dataset.rush = session.isRush ? "1" : "";
     hud.coins.textContent = formatNumberJa(session.coins);
-    hud.progress.textContent = `Khách ${session.index + 1}/${session.orders.length}`;
+    hud.progress.textContent = fill(text.customer, { n: session.index + 1, total: session.orders.length });
     if (session.patienceMs !== null) {
       const pct = (session.remainingMs / session.patienceMs) * 100;
       hud.patience.style.width = `${pct}%`;
@@ -377,16 +381,16 @@ export function mountShop(root: HTMLElement, data: GameData, base: string): void
     bubble.dataset.mood = m;
     avatar.textContent = MOOD_EMOJI[m];
     scene?.setMood(m);
-    moodLive.textContent = m === "angry" && session.phase === "serving" ? "Khách sắp hết kiên nhẫn" : "";
+    moodLive.textContent = m === "angry" && session.phase === "serving" ? text.impatient : "";
   }
 
   /** Nhãn đếm to nổi lên ở giỏ (Q3): 3D tại giỏ trên quầy, 2D trên thanh giỏ ở khay. */
-  function countPop(text: string): void {
-    root.dataset.countLast = text; // e2e đọc
+  function countPop(label: string): void {
+    root.dataset.countLast = label; // e2e đọc
     const pop = document.createElement("span");
     pop.className = "shop-countpop";
     pop.lang = "ja";
-    pop.textContent = text;
+    pop.textContent = label;
     pop.setAttribute("aria-hidden", "true");
     if (scene && use3d()) {
       const a = scene.basketAnchor();
@@ -411,9 +415,9 @@ export function mountShop(root: HTMLElement, data: GameData, base: string): void
     if (opt.sound.checked) speakJa(label, 1.15);
   }
 
-  function showBanner(text: string): void {
+  function showBanner(message: string): void {
     clearTimeout(bannerTimer);
-    banner.textContent = text;
+    banner.textContent = message;
     banner.dataset.show = "1";
     bannerTimer = window.setTimeout(() => (banner.dataset.show = ""), BANNER_MS);
   }
@@ -432,7 +436,7 @@ export function mountShop(root: HTMLElement, data: GameData, base: string): void
     if (!session) return;
     basketEl.replaceChildren();
     const o = session.current;
-    if (session.basket.size === 0) basketEl.textContent = "(trống)";
+    if (session.basket.size === 0) basketEl.textContent = text.empty;
     added = added.filter((id) => session!.basket.has(id));
     for (const [id, n] of session.basket) {
       const i = itemById.get(id)!;
@@ -440,9 +444,9 @@ export function mountShop(root: HTMLElement, data: GameData, base: string): void
       b.type = "button";
       b.className = "shop-chip";
       b.dataset.remove = id;
-      b.title = "Bỏ bớt một";
+      b.title = text.removeOne;
       b.append(itemFigure(i), ` ${itemName(i)} ×${n}`);
-      b.setAttribute("aria-label", `${itemName(i)} ${n} cái — bỏ bớt một`);
+      b.setAttribute("aria-label", fill(text.inBasket, { item: itemName(i), n }));
       basketEl.append(b);
     }
     for (const b of shelfEl.querySelectorAll<HTMLElement>("[data-add]")) {
@@ -490,7 +494,7 @@ export function mountShop(root: HTMLElement, data: GameData, base: string): void
           key.textContent = String(idx + 1);
           key.setAttribute("aria-hidden", "true");
           b.append(key, itemFigure(i), name, vi, n);
-          b.setAttribute("aria-label", `Lấy một ${itemName(i)} (${i.meaning})`);
+          b.setAttribute("aria-label", fill(text.takeOne, { item: itemName(i), meaning: i.meaning }));
           return b;
         }),
       );
@@ -505,18 +509,18 @@ export function mountShop(root: HTMLElement, data: GameData, base: string): void
         key.className = "shop-key";
         key.textContent = String(idx + 1);
         key.setAttribute("aria-hidden", "true");
-        const text = document.createElement("span");
-        text.lang = "ja";
+        const label = document.createElement("span");
+        label.lang = "ja";
         if (o.mode === "counter") {
           const c = data.counters[x]!;
-          text.textContent = `～${c.char}`;
+          label.textContent = `～${c.char}`;
           if (c.kana !== c.char) {
             const sub = document.createElement("small");
             sub.textContent = ` ${c.kana}`;
-            text.append(sub);
+            label.append(sub);
           }
-        } else text.textContent = x;
-        b.append(key, text);
+        } else label.textContent = x;
+        b.append(key, label);
         return b;
       });
       optionsEl.replaceChildren(...opts);
@@ -552,7 +556,7 @@ export function mountShop(root: HTMLElement, data: GameData, base: string): void
         tr.className = "shop-total";
         const a = document.createElement("td");
         a.colSpan = 2;
-        a.textContent = "合計 (Tổng)";
+        a.textContent = text.total;
         const c = document.createElement("td");
         c.textContent = `${formatNumberJa(o.total)}円`;
         c.dataset.total = "";
@@ -603,7 +607,7 @@ export function mountShop(root: HTMLElement, data: GameData, base: string): void
     const ctr = (id: string) => data.counters[id]!;
     if (o.mode === "sell") {
       const c = ctr(o.item.counter);
-      return { detail: `Khách cần: ${itemName(o.item)} ${o.n}${c.char} — ${o.reading}`, href: c.href };
+      return { detail: fill(text.wanted, { item: itemName(o.item), n: o.n, counter: c.char, reading: o.reading }), href: c.href };
     }
     if (o.mode === "stock") {
       const c = ctr(o.item.counter);
@@ -612,9 +616,9 @@ export function mountShop(root: HTMLElement, data: GameData, base: string): void
     if (o.mode === "counter") {
       const c = ctr(o.item.counter);
       const also = o.item.also.map((id) => `～${ctr(id).char}`).join(", ");
-      return { detail: `${itemName(o.item)}: ${o.answer} · ${c.name}${also ? ` (cũng dùng ${also})` : ""}`, href: c.href };
+      return { detail: `${itemName(o.item)}: ${o.answer} · ${c.name}${also ? fill(text.also, { counters: also }) : ""}`, href: c.href };
     }
-    return { detail: `Tổng ${o.answer}`, href: "dem-so/en/" };
+    return { detail: fill(text.totalOf, { answer: o.answer }), href: "dem-so/en/" };
   }
 
   function onResult(r: OrderResult): void {
@@ -632,10 +636,10 @@ export function mountShop(root: HTMLElement, data: GameData, base: string): void
     fb.hidden = false;
     fb.dataset.ok = r.ok ? "1" : "";
     el(fb, "[data-fb-title]").textContent = r.ok
-      ? `✓ ありがとうございます！ +${r.coins} 🪙${r.rush ? " (cao điểm ×2)" : ""}`
+      ? `✓ ありがとうございます！ +${r.coins} 🪙${r.rush ? text.rushPart : ""}`
       : r.timeout
-        ? "⏰ Khách đã đi mất"
-        : "✗ Chưa đúng";
+        ? text.left
+        : text.wrong;
     el(fb, "[data-fb-detail]").textContent = d.detail;
     const link = el<HTMLAnchorElement>(fb, "[data-fb-link]");
     link.href = `${base}/${d.href}`;
@@ -659,7 +663,7 @@ export function mountShop(root: HTMLElement, data: GameData, base: string): void
     }
     // giờ cao điểm (Q5): vào ở đúng đơn thứ RUSH_COMBO liên tiếp, ra khi sai
     if (r.ok && r.rush && session.combo === RUSH_COMBO) {
-      showBanner("🔥 Giờ cao điểm! Xu ×2");
+      showBanner(text.rush);
       playSfx("win");
       setMusicIntensity(2, false);
     } else if (!r.ok) setMusicIntensity(0, false);
@@ -670,7 +674,7 @@ export function mountShop(root: HTMLElement, data: GameData, base: string): void
     renderHud();
     const last = session.lives <= 0 || r.index + 1 >= session.orders.length;
     const next = el<HTMLButtonElement>(fb, '[data-act="next"]');
-    next.textContent = last ? "Xem kết quả →" : r.ok ? "Tiếp →" : "Khách tiếp →";
+    next.textContent = last ? text.showResult : r.ok ? text.next : text.nextCustomer;
     next.focus({ preventScroll: true });
     scheduleAdvance();
   }
@@ -722,12 +726,18 @@ export function mountShop(root: HTMLElement, data: GameData, base: string): void
     renderLevels();
     show("summary");
     el(root, "[data-sum-stars]").textContent = "★".repeat(sum.stars) + "☆".repeat(3 - sum.stars);
-    el(root, "[data-sum-stars]").setAttribute("aria-label", `${sum.stars} trên 3 sao`);
-    el(root, "[data-sum-title]").textContent = sum.failed ? (session.lives <= 0 ? "Hết mạng — đóng cửa hàng!" : "Đã dừng ca làm") : sum.stars === 3 ? "Hoàn hảo! お疲れさまでした！" : "Xong ca làm! お疲れさまでした！";
+    el(root, "[data-sum-stars]").setAttribute("aria-label", fill(text.stars3, { n: sum.stars }));
+    el(root, "[data-sum-title]").textContent = sum.failed ? (session.lives <= 0 ? text.outOfLives : text.stopped) : sum.stars === 3 ? text.perfect : text.done;
     el(root, "[data-sum-text]").textContent =
-      `${level.label} · ${mode.label}: đúng ${sum.correct}/${sum.served} khách` +
-      (sum.served < sum.total ? ` (ca có ${sum.total} khách)` : "") +
-      ` · ${formatNumberJa(sum.coins)} xu · combo cao nhất ${sum.bestCombo}`;
+      fill(text.summary, {
+        level: text.levels[level.id].label,
+        mode: text.modes[mode.id].label,
+        correct: sum.correct,
+        served: sum.served,
+        shift: sum.served < sum.total ? fill(text.shift, { n: sum.total }) : "",
+        coins: formatNumberJa(sum.coins),
+        combo: sum.bestCombo,
+      });
     const list = el(root, "[data-sum-wrong]");
     list.replaceChildren(
       ...session.results

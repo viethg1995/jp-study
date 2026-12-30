@@ -86,6 +86,7 @@ const description = clip(t.description(LEVEL_LABELS[p.level], p.title_vi, p.sent
         label={t.direction}
         checked={`dir-${DEFAULT_DIRECTION}`}
         options={DIRECTIONS.map((x) => ({ id: `dir-${x}`, label: d.directions[x] }))}
+        wrap={locale !== "vi"}
       />
       <label class="flex cursor-pointer items-center gap-2" data-dir-only="ja-vi">
         <input type="checkbox" id="toggle-furigana" class="accent-primary" />

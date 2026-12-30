@@ -1,5 +1,6 @@
 // Nối DOM ↔ luật chơi ↔ cảnh của Bẻ ghi đường ray (plan/be-ghi-duong-ray Q3). Khung DOM: components/game/RailGame.astro.
 // URL: ?nhom=dong-tu&che-do=chia&man=te&bai=14 · &sach=n3 · man=hay-sai (ôn câu hay sai) · &toc-do= · &seed= (cố định bộ câu, e2e) · &3d=0 (cảnh 2D).
+import { fill } from "../../../i18n/format.ts";
 import { jaVoice, play as playAudio, stop as stopAudio } from "../../audio-player.ts";
 import { conjPath } from "../../quiz/chunks.ts";
 import { CONJ_GROUP_SLUG, type ConjTable } from "../../quiz/conjugation.ts";
@@ -12,13 +13,14 @@ import { createFullscreen } from "../common/fullscreen.ts";
 import { musicStart, musicStop, setMusicDucked, setMusicIntensity } from "../common/music.ts";
 import { playSfx } from "../common/sfx.ts";
 import { DEFAULT_SPEED, type GameSpeed, isSpeed, SPEEDS, speedFactor } from "../common/speed.ts";
+import type { RailText } from "../text.ts";
 import { countRailWrong, pickRound, pickWrong, type RailQuestion, sayOf } from "./deck.ts";
 import { isUnlocked, parseProgress, type RailProgress, recordRound, starsAt } from "./progress.ts";
 import { createRail2D } from "./render2d.ts";
 import type { RailScene, SceneState } from "./scene-types.ts";
 import { type Branch, type Junction, LEGS, LOCK_AT, type RailEvent, RailSession, type RailSummary, START_LIVES, summarize } from "./session.ts";
 import { signFontPx, signPieces } from "./sign-text.ts";
-import { clampLesson, MAX_LESSON, modesOf, RAIL_GROUPS, RAIL_MODES, type RailBook, type RailGroup, type RailMode, type RailStage, stagesOf } from "./stages.ts";
+import { clampLesson, MAX_LESSON, modesOf, RAIL_GROUPS, RAIL_MODES, type RailBook, type RailGroup, type RailMode, type RailStage, stageLabel, stagesOf } from "./stages.ts";
 
 const MAX_STEP_MS = 100;
 /** "Tiếp tục" chỉ nhận sau bấy nhiêu ms — Enter bấm đúng lúc trật ray không tắt mất lời giải thích. */
@@ -31,7 +33,9 @@ const FULL_CLASS = "rail-full";
 const REVIEW_SLUG = "hay-sai";
 
 /** `adj`: ID tính từ → nhóm từ (đếm câu hay sai trước khi tải bảng chia). */
-export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<string, RailGroup>>): void {
+export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<string, RailGroup>>, text: RailText): void {
+  /** Ngôn ngữ của trang (chữ không phải tiếng Nhật trên biển). */
+  const pageLang = document.documentElement.lang;
   const params = new URLSearchParams(location.search);
   const radios = (name: string): HTMLInputElement[] => [...root.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`)];
   const checked = (name: string): string | undefined => radios(name).find((i) => i.checked)?.value;
@@ -74,6 +78,7 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
   mountAudioSettings({
     root,
     button: el<HTMLButtonElement>(root, '[data-act="sound"]'),
+    text,
     get: () => progress,
     set: (patch) => {
       progress = { ...progress, ...patch };
@@ -84,12 +89,12 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
   let duckTimer = 0;
   /** Đọc bằng giọng ja của máy (không có mp3 cho dạng chia); nhạc nhỏ lại trong lúc đọc. Máy không có giọng → bỏ qua. */
   function say(q: RailQuestion): void {
-    const text = sayOf(q);
-    if (!jaVoice() || !text) return;
-    playAudio(null, text, sayBtn);
+    const kana = sayOf(q);
+    if (!jaVoice() || !kana) return;
+    playAudio(null, kana, sayBtn);
     setMusicDucked(true);
     clearTimeout(duckTimer);
-    duckTimer = window.setTimeout(() => setMusicDucked(paused), 700 + text.length * 170);
+    duckTimer = window.setTimeout(() => setMusicDucked(paused), 700 + kana.length * 170);
   }
   const silence = (): void => {
     clearTimeout(duckTimer);
@@ -142,7 +147,7 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
         input.disabled = !open(s);
         const name = document.createElement("span");
         name.className = "rail-stop-name";
-        name.textContent = s.label;
+        name.textContent = stageLabel(text.stages, g, s);
         const stars = document.createElement("span");
         stars.className = "rail-stars";
         const n = starsAt(progress, g, s.id, m);
@@ -151,8 +156,9 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
           got.textContent = "★".repeat(n);
           stars.append(got, "☆".repeat(3 - n));
         } else stars.textContent = "🔒";
-        stars.setAttribute("aria-label", open(s) ? `${n} sao` : `khóa, cần ≥ 1 sao ở màn ${list[i - 1]?.label ?? ""}`);
-        if (!open(s)) label.title = `Cần ≥ 1★ ở màn ${list[i - 1]?.label ?? ""}`;
+        const before = { stage: list[i - 1] ? stageLabel(text.stages, g, list[i - 1]!) : "" };
+        stars.setAttribute("aria-label", open(s) ? fill(text.stars, { n }) : fill(text.lockedLabel, before));
+        if (!open(s)) label.title = fill(text.lockedTitle, before);
         const dot = document.createElement("span");
         dot.className = "rail-stop-dot";
         dot.setAttribute("aria-hidden", "true");
@@ -166,7 +172,7 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
     (inputs.find((x) => x.value === keep && !x.disabled) ?? chain.at(-1) ?? inputs[0]!).checked = true;
     el(root, '[data-act="unlock"]').hidden = progress.unlockAll || list.every(open);
     const n = countRailWrong(parseStore(readString(KEYS.quizWrong)), g, m, adj);
-    wrongBtn.textContent = `Câu hay sai (${n})`;
+    wrongBtn.textContent = fill(text.wrong, { n });
     wrongBtn.disabled = n === 0;
     renderWords();
   }
@@ -183,7 +189,7 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
       ...Array.from({ length: MAX_LESSON - s.lesson + 1 }, (_, i) => {
         const o = document.createElement("option");
         o.value = String(s.lesson + i);
-        o.textContent = `Bài ${s.lesson + i}`;
+        o.textContent = fill(text.lesson, { n: s.lesson + i });
         return o;
       }),
     );
@@ -277,17 +283,17 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
     const want = threeBox.checked ? "3d" : "2d";
     if (scene && sceneKind === want) return;
     if (want === "2d") return use2d();
-    if (!webglAvailable()) return use2d("Trình duyệt không hỗ trợ WebGL, game dùng cảnh 2D.");
+    if (!webglAvailable()) return use2d(text.noWebgl);
     try {
       const mod = await import("./scene3d.ts");
-      const next = mod.createRail3D(view, { onFail: () => use2d("Cảnh 3D gặp lỗi, game đã chuyển sang cảnh 2D."), state: sceneState });
+      const next = mod.createRail3D(view, { onFail: () => use2d(text.sceneFailed), state: sceneState });
       scene?.dispose();
       scene = next;
       sceneKind = "3d";
       screens.play.classList.add("is-3d");
     } catch (e) {
       console.info("rail: không dựng được cảnh 3D", e);
-      use2d("Không tải được cảnh 3D, game dùng cảnh 2D.");
+      use2d(text.sceneMissing);
     }
   }
 
@@ -296,7 +302,7 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
     busy = true;
     const label = startBtn.textContent;
     startBtn.disabled = true;
-    startBtn.textContent = "Đang chuẩn bị…";
+    startBtn.textContent = text.preparing;
     noteEl.textContent = "";
     try {
       const g = group(), m = mode(), s = stage(), b = book(), sp = speed();
@@ -313,7 +319,7 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
       if (questions.length === 0) {
         if (!review) throw new Error("màn không có câu");
         backToSetup(false);
-        noteEl.textContent = "Không còn câu hay sai nào ở phần này.";
+        noteEl.textContent = text.noWrong;
         return;
       }
       session = new RailSession({ questions, rng, speed: speedFactor(sp) });
@@ -347,7 +353,7 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
       raf = requestAnimationFrame(loop);
     } catch (e) {
       console.warn("rail: không bắt đầu được màn", e);
-      noteEl.textContent = "Không tải được bảng chia. Kiểm tra mạng rồi thử lại.";
+      noteEl.textContent = text.loadError;
       show("setup");
     } finally {
       busy = false;
@@ -410,7 +416,7 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
         signsEl.dataset.state = "pass";
         playSfx("pass");
         if (progress.speakHit) say(e.junction.q);
-        liveEl.textContent = `Đúng: ${plain(e.junction.q.answer)}`;
+        liveEl.textContent = fill(text.rightLive, { answer: plain(e.junction.q.answer) });
         break;
       case "derail":
         scene?.derail(e.selected, e.junction.options.correct as Branch);
@@ -424,7 +430,7 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
         scene?.arrive();
         signsEl.dataset.state = "arrive";
         playSfx("arrive");
-        el(root, "[data-ask]").textContent = "Tàu vào ga!";
+        el(root, "[data-ask]").textContent = text.arrive;
         el(root, "[data-prompt]").replaceChildren();
         break;
       case "over":
@@ -439,9 +445,9 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
   const isJa = (q: RailQuestion): boolean => q.kind === "c-to";
 
   /** Chữ trên biển: mỗi mảnh không ngắt bên trong, chỉ ngắt giữa các mảnh. */
-  function signNodes(text: string, ja: boolean): Node[] {
-    if (!ja) return [document.createTextNode(text)];
-    return signPieces(text).map((p) => {
+  function signNodes(label: string, ja: boolean): Node[] {
+    if (!ja) return [document.createTextNode(label)];
+    return signPieces(label).map((p) => {
       const s = document.createElement("span");
       s.className = "rail-piece";
       s.append(...rubyNodes(p.reading ? `{${p.text}|${p.reading}}` : p.text));
@@ -454,8 +460,8 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
     const cs = getComputedStyle(signsEl);
     const maxPx = parseFloat(cs.fontSize);
     signs.forEach((b, i) => {
-      const text = el(b, "[data-text]");
-      text.style.fontSize = isJa(j.q) ? `${signFontPx(j.options.options[i]!, text.clientWidth, maxPx)}px` : "";
+      const label = el(b, "[data-text]");
+      label.style.fontSize = isJa(j.q) ? `${signFontPx(j.options.options[i]!, label.clientWidth, maxPx)}px` : "";
     });
   }
   new ResizeObserver(fitSigns).observe(signsEl);
@@ -469,9 +475,9 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
     field.classList.toggle("has-keys", session!.number <= 2);
     signsEl.classList.toggle("is-ja", isJa(j.q));
     signs.forEach((b, i) => {
-      const text = el(b, "[data-text]");
-      text.lang = isJa(j.q) ? "ja" : "vi";
-      text.replaceChildren(...signNodes(j.options.options[i]!, isJa(j.q)));
+      const label = el(b, "[data-text]");
+      label.lang = isJa(j.q) ? "ja" : pageLang;
+      label.replaceChildren(...signNodes(j.options.options[i]!, isJa(j.q)));
       b.dataset.result = "";
     });
     fitSigns();
@@ -494,11 +500,11 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
   function renderHud(): void {
     if (!session) return;
     const lives = el(root, '[data-hud="lives"]');
-    lives.setAttribute("aria-label", `Còn ${session.lives}/${START_LIVES} mạng`);
+    lives.setAttribute("aria-label", fill(text.lives, { n: session.lives, total: START_LIVES }));
     [...lives.querySelectorAll("i")].forEach((x, i) => x.classList.toggle("is-lost", i >= session!.lives));
     const j = session.junction;
-    el(root, '[data-hud="junction"]').textContent = j?.retry ? "Ôn lại" : `${session.number}/${session.total}`;
-    el(root, '[data-hud="leg"]').textContent = `Chặng ${(j?.leg ?? 0) + 1}/${LEGS}`;
+    el(root, '[data-hud="junction"]').textContent = j?.retry ? text.retry : `${session.number}/${session.total}`;
+    el(root, '[data-hud="leg"]').textContent = fill(text.leg, { n: (j?.leg ?? 0) + 1, total: LEGS });
     el(root, '[data-hud="score"]').textContent = String(session.score);
     el(root, '[data-hud="combo"]').textContent = session.combo > 1 ? `×${session.combo}` : "";
   }
@@ -506,26 +512,31 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
   function renderDerail(j: Junction, selected: Branch | null): void {
     const q = j.q;
     signs.forEach((b, i) => (b.dataset.result = i === j.options.correct ? "right" : i === selected ? "wrong" : ""));
-    el(root, "[data-derail-title]").textContent = selected === null ? "Chưa bẻ ghi!" : "Vào đường cụt!";
-    const fill = (sel: string, text: string): void => {
+    el(root, "[data-derail-title]").textContent = selected === null ? text.notSwitched : text.deadEnd;
+    const put = (sel: string, answer: string): void => {
       const e = el(root, sel);
-      e.lang = isJa(q) ? "ja" : "vi";
-      e.replaceChildren(...(isJa(q) ? rubyNodes(text) : [document.createTextNode(text)]));
+      e.lang = isJa(q) ? "ja" : pageLang;
+      e.replaceChildren(...(isJa(q) ? rubyNodes(answer) : [document.createTextNode(answer)]));
     };
     sayBtn.hidden = !jaVoice(); // máy không có giọng Nhật → nút bấm không ra tiếng, ẩn đi
     el(root, "[data-derail-chosen-box]").hidden = selected === null;
-    if (selected !== null) fill("[data-derail-chosen]", j.options.options[selected]!);
+    if (selected !== null) put("[data-derail-chosen]", j.options.options[selected]!);
     el(root, "[data-derail-prompt]").replaceChildren(...rubyNodes(q.prompt));
     el(root, "[data-derail-form]").textContent = q.kind === "c-to" ? formName(q) : "";
-    fill("[data-derail-answer]", q.answer);
+    put("[data-derail-answer]", q.answer);
     el(root, "[data-derail-explain]").textContent = q.explain ?? "";
     // dòng đầu của info: "Động từ - viết"
     el(root, "[data-derail-meaning]").textContent = (q.info ?? "").split("\n")[0] ?? "";
-    resumeBtn.textContent = session!.lives > 0 ? "Tiếp tục" : "Xem kết quả";
+    resumeBtn.textContent = session!.lives > 0 ? text.resume : text.showResult;
     derailEl.hidden = false;
     derailedAt = performance.now();
     if (!paused) resumeBtn.focus();
-    liveEl.textContent = `${selected === null ? "Chưa bẻ ghi" : "Sai"}. Đáp án đúng: ${plain(q.answer)}. ${q.explain ?? ""}. Còn ${session!.lives} mạng.`;
+    liveEl.textContent = fill(text.derailLive, {
+      why: selected === null ? text.notSwitchedLive : text.wrongLive,
+      answer: plain(q.answer),
+      explain: q.explain ?? "",
+      n: session!.lives,
+    });
   }
 
   function choose(i: Branch, focus: boolean): void {
@@ -591,12 +602,19 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
     const stars = el(root, "[data-sum-stars]");
     stars.hidden = p.stage === null;
     stars.textContent = "★".repeat(s.stars) + "☆".repeat(3 - s.stars);
-    stars.setAttribute("aria-label", `${s.stars} sao`);
-    el(root, "[data-sum-title]").textContent = s.won ? (s.stars === 3 ? "Về ga hoàn hảo!" : "Tàu đã về ga!") : "Tàu dừng giữa đường";
+    stars.setAttribute("aria-label", fill(text.stars, { n: s.stars }));
+    el(root, "[data-sum-title]").textContent = s.won ? (s.stars === 3 ? text.perfect : text.won) : text.lost;
     const sp = SPEEDS.find((x) => x.id === p.speed)!;
     el(root, "[data-sum-text]").textContent =
-      `${RAIL_MODES.find((m) => m.id === p.mode)!.label} · ${p.stage?.label ?? "Câu hay sai (không tính sao)"} · đúng ${s.correct}/${s.total} · ${s.score} điểm · combo cao nhất ×${s.bestCombo}` +
-      (p.speed !== DEFAULT_SPEED ? ` · tốc độ ${sp.label.toLowerCase()}${sp.factor > 1 && p.stage ? " (tối đa 2★)" : ""}` : "");
+      fill(text.summary, {
+        mode: text.modes[p.mode],
+        stage: p.stage ? stageLabel(text.stages, p.group, p.stage) : text.wrongRound,
+        correct: s.correct,
+        total: s.total,
+        score: s.score,
+        combo: s.bestCombo,
+      }) +
+      (p.speed !== DEFAULT_SPEED ? fill(text.speedPart, { speed: text.speeds[p.speed].toLowerCase() }) + (sp.factor > 1 && p.stage ? text.speedCap : "") : "");
     el(root, "[data-sum-wrong-box]").hidden = s.missed.length === 0;
     el(root, "[data-sum-wrong]").replaceChildren(
       ...s.missed.map((q) => {
@@ -604,7 +622,7 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
         const a = document.createElement("a");
         a.href = `${base}/${q.href}`;
         a.className = "rail-link";
-        a.title = "Xem bảng chia";
+        a.title = text.table;
         const ja = (ruby: string): HTMLElement => {
           const x = document.createElement("span");
           x.lang = "ja";

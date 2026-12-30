@@ -20,3 +20,11 @@ Phần chung: [README.md](README.md). Phụ thuộc: [Q6](q06-mo-ban-anh.md); B�
 ## Xong khi
 
 e2e 4 game pass ở cả hai ngôn ngữ, có ảnh chụp mobile cho user xem.
+
+## Sai khác so với spec (2026-12-30)
+
+- Chữ của game ở nhánh từ điển `game`. Component nhúng JSON cho script, kiểu ở `web/src/lib/game/text.ts`. Hằng số màn / chế độ / tàu chỉ còn khóa.
+- Phi thuyền Kanji tiếng Anh có 3 chế độ (Reading, Meaning, Character). Sao của chế độ Hán-Việt vẫn lưu nhưng không tính vào tổng mở tàu.
+- Cửa hàng: tên món khi đếm ở `enrichment/i18n/en/shop/items.txt`, dạng `cup of coffee ; cups of coffee`. Pipeline báo lỗi nếu thiếu một trong hai dạng.
+- Không có chữ tiếng Việt nào vẽ trong canvas.
+- e2e tiếng Anh chơi thử từng game ở cảnh 2D, máy tính và 375px. Cảnh 3D dùng chung code với bản Việt, không có test riêng cho tiếng Anh.

@@ -2,6 +2,7 @@
 // — chạy trên trình duyệt. Mọi chỗ khác nhau giữa hai game đọc từ `source` (source.ts).
 // Chữ (nhãn thiên thạch, lựa chọn, ô gõ) luôn là DOM — bàn phím, trình đọc màn hình. Hình vẽ ở lớp dưới:
 // Canvas 2D (render2d.ts, luôn có) hoặc three (scene3d.ts, tải động khi bật 3D), cùng tọa độ (layout.ts).
+import { fill } from "../../../i18n/format.ts";
 import { audioUrl } from "../../audio.ts";
 import { play as playAudio, stop as stopAudio } from "../../audio-player.ts";
 import { uniqueById } from "../../quiz/chunks.ts";
@@ -16,9 +17,10 @@ import { el, reducedMotion, rubyNodes, touchFirst } from "../common/env.ts";
 import { createFullscreen } from "../common/fullscreen.ts";
 import { musicStart, musicStop, setMusicDucked, setMusicIntensity } from "../common/music.ts";
 import { playSfx } from "../common/sfx.ts";
+import type { ShipText } from "../text.ts";
 import { inputKey, pickRound, pickWrong, type ShipQuestion } from "./deck.ts";
 import { SHIP_POS, bossPos, rockPos } from "./layout.ts";
-import { type AnswerMode, DEFAULT_SPEED, isSpeed, SPEEDS, type ShipSpeed, speedFactor } from "./levels.ts";
+import { type AnswerMode, DEFAULT_SPEED, isSpeed, type ShipSpeed, speedFactor } from "./levels.ts";
 import { type ShipProgress, isUnlocked, lessonStars, parseProgress, recordRound, totalStars } from "./progress.ts";
 import { createShip2D } from "./render2d.ts";
 import { BOSS_R, Pilot, ROCK_R, type SceneState, type ShipScene } from "./scene-types.ts";
@@ -59,9 +61,9 @@ function promptNodes(s: string): Node[] {
 }
 
 /** `base`: gốc link trang theo ngôn ngữ; `assets`: gốc file tĩnh (mp3), không theo ngôn ngữ. */
-export function mountShip(root: HTMLElement, source: ShipSourceData, base: string, assets: string): void {
+export function mountShip(root: HTMLElement, source: ShipSourceData, base: string, assets: string, text: ShipText): void {
   const audioIds = new Set(source.audioIds);
-  const Unit = source.unit.charAt(0).toUpperCase() + source.unit.slice(1);
+  const modeIds = source.modes.map((m) => m.id);
   root.dataset.source = source.id;
   const screens = {
     setup: el(root, '[data-screen="setup"]'),
@@ -150,13 +152,14 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
   if (params.get("3d") === "0") opt.three.checked = false;
   if (reducedMotion()) {
     opt.three.checked = false;
-    noteEl.textContent = "Máy đang bật giảm chuyển động → mặc định giao diện 2D.";
+    noteEl.textContent = text.reducedMotion;
   }
 
   // ---------------------------------------------------------------- âm thanh: 3 công tắc riêng (thiết lập + màn tạm dừng)
   mountAudioSettings({
     root,
     button: el<HTMLButtonElement>(root, '[data-act="sound"]'),
+    text,
     get: () => progress,
     set: (patch) => {
       progress = { ...progress, ...patch };
@@ -168,7 +171,7 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
   // ---------------------------------------------------------------- chọn phi thuyền (mở theo tổng sao)
   const previews = [...root.querySelectorAll<HTMLCanvasElement>("canvas[data-ship-preview]")];
   function renderShips(): void {
-    const total = progress.unlockAll ? Number.MAX_SAFE_INTEGER : totalStars(progress);
+    const total = progress.unlockAll ? Number.MAX_SAFE_INTEGER : totalStars(progress, modeIds);
     let pick = shipModel(progress.ship);
     if (!shipUnlocked(pick, total)) pick = SHIP_MODELS[0]!;
     for (const i of shipInputs) {
@@ -177,11 +180,11 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
       i.disabled = !open;
       i.checked = m.id === pick.id;
       const card = i.closest<HTMLElement>("[data-ship-model]")!;
-      el(card, "[data-ship-req]").textContent = open ? (m.stars ? `${m.stars}★ ✓` : "Có sẵn") : `🔒 ${m.stars}★`;
-      card.title = open ? m.desc : `${m.desc} — cần tổng ${m.stars}★`;
+      el(card, "[data-ship-req]").textContent = open ? (m.stars ? `${m.stars}★ ✓` : text.available) : `🔒 ${m.stars}★`;
+      card.title = open ? text.models[m.id].desc : fill(text.needStars, { desc: text.models[m.id].desc, n: m.stars });
     }
     el(root, "[data-ship-total]").textContent =
-      `Tổng sao: ${progress.unlockAll ? "—" : totalStars(progress)}★ · tàu mới mở theo tổng sao. Chỉ khác hình dáng, luật chơi như nhau.`;
+      fill(text.total, { n: progress.unlockAll ? "—" : totalStars(progress, modeIds) });
   }
   function drawPreviews(): void {
     for (const c of previews) {
@@ -232,7 +235,7 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
         stars.dataset.stars = "";
         const s = lessonStars(progress, level, n, view);
         stars.textContent = open ? "★".repeat(s) + "☆".repeat(3 - s) : "🔒";
-        label.title = open ? `Bài ${n}` : `Bài ${n}: cần ≥ 1★ ở bài ${n - 1}`;
+        label.title = open ? fill(text.lesson, { n }) : fill(text.lessonLocked, { n, prev: n - 1 });
         label.append(input, num, stars);
         return label;
       }),
@@ -253,10 +256,10 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
       if (i.value === "type") i.disabled = !typable;
       i.checked = i.value === want;
     }
-    el(root, "[data-answer-note]").textContent = typable ? "" : `Chế độ ${mode.label} chỉ chọn đáp án.`;
+    el(root, "[data-answer-note]").textContent = typable ? "" : fill(text.pickOnly, { mode: mode.label });
     for (const h of root.querySelectorAll<HTMLElement>("[data-type-hint]")) h.hidden = h.dataset.typeHint !== (mode.typing ?? "kana");
     const n = countWrong(parseStore(readString(KEYS.quizWrong)), [mode.kind]);
-    wrongBtn.textContent = `${Unit} hay sai (${n})`;
+    wrongBtn.textContent = fill(source.text.wrong, { n });
     wrongBtn.disabled = n === 0;
   }
   renderLessons();
@@ -320,13 +323,13 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
     if (want === "2d") return use2d();
     try {
       const mod = await import("./scene3d.ts");
-      if (!mod.webglAvailable()) return use2d("Trình duyệt không hỗ trợ WebGL → dùng cảnh 2D.");
+      if (!mod.webglAvailable()) return use2d(text.noWebgl);
       scene?.dispose();
-      scene = mod.createShipScene(stage, { onFail: () => use2d("Cảnh 3D gặp lỗi → chuyển sang cảnh 2D."), state: sceneState, ship: currentShip });
+      scene = mod.createShipScene(stage, { onFail: () => use2d(text.sceneFailed), state: sceneState, ship: currentShip });
       sceneKind = "3d";
       root.classList.add("is-3d");
     } catch {
-      use2d("Không tải được cảnh 3D → dùng cảnh 2D.");
+      use2d(text.sceneMissing);
     }
   }
 
@@ -409,7 +412,7 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
     const rng = mulberry32(seed);
     startBtn.disabled = wrongBtn.disabled = true;
     const label = startBtn.textContent;
-    startBtn.textContent = "Đang tải…";
+    startBtn.textContent = text.loading;
     let questions: ShipQuestion[];
     try {
       if (review) {
@@ -420,7 +423,7 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
         questions = pickRound(items, lesson, answer === "type", rng, roundConfig(source, mode));
       }
     } catch {
-      noteEl.textContent = "Không tải được dữ liệu từ vựng — kiểm tra kết nối mạng rồi thử lại.";
+      noteEl.textContent = text.loadError;
       return;
     } finally {
       startBtn.disabled = false;
@@ -428,7 +431,7 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
       renderOptions();
     }
     if (questions.length === 0) {
-      noteEl.textContent = review ? "Không có từ hay sai ở cấp + chế độ này." : "Bài này không có từ cho chế độ này.";
+      noteEl.textContent = review ? text.noWrong : text.noWords;
       return;
     }
     noteEl.textContent = "";
@@ -442,8 +445,8 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
     full.enter();
     history.replaceState(history.state, "", `?${qs}`);
     root.dataset.mode = mode.id;
-    typeInput.placeholder = mode.typing === "hv" ? "gõ âm Hán-Việt, không dấu… (hoc)" : "gõ cách đọc… (gakusei)";
-    typeInput.setAttribute("aria-label", mode.typing === "hv" ? "Gõ âm Hán-Việt" : "Gõ cách đọc");
+    typeInput.placeholder = mode.typing === "hv" ? text.hvPlaceholder : text.kanaPlaceholder;
+    typeInput.setAttribute("aria-label", mode.typing === "hv" ? text.hvLabel : text.kanaLabel);
     typeInput.lang = mode.typing === "hv" ? "vi" : "ja";
     root.dataset.answer = answer;
     rocksEl.replaceChildren();
@@ -504,7 +507,7 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
     const btn = el(root, '[data-act="pause"]');
     // chỉ đổi hình trong SVG (không ghi emoji đè icon)
     btn.querySelector("svg")!.innerHTML = on ? '<path d="M8 5l11 7-11 7z"></path>' : '<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path>';
-    btn.setAttribute("aria-label", on ? "Tiếp tục" : "Tạm dừng");
+    btn.setAttribute("aria-label", on ? text.resume : text.pause);
     setMusicDucked(on);
     if (on) scene?.pause();
     else {
@@ -577,11 +580,11 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
           const key = document.createElement("span");
           key.className = "ship-key";
           key.textContent = String(i + 1);
-          const text = document.createElement("span");
+          const label = document.createElement("span");
           const ja = /[぀-ヿ㐀-鿿]/u.test(o);
-          if (ja) text.lang = "ja";
-          text.append(...(ja ? rubyNodes(o) : [document.createTextNode(o)]));
-          b.append(key, text);
+          if (ja) label.lang = "ja";
+          label.append(...(ja ? rubyNodes(o) : [document.createTextNode(o)]));
+          b.append(key, label);
           b.setAttribute("aria-label", `${i + 1}: ${plain(o)}`);
           return b;
         }),
@@ -616,10 +619,10 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
     p.dataset.q = q.id;
     const icon = document.createElement("span");
     icon.textContent = kind === "ok" ? "✓ " : "✗ ";
-    const text = document.createElement("span");
-    text.lang = "ja";
-    text.textContent = q.explain ?? `${plain(q.prompt)} → ${plain(q.answer)}`;
-    p.append(icon, text);
+    const line = document.createElement("span");
+    line.lang = "ja";
+    line.textContent = q.explain ?? `${plain(q.prompt)} → ${plain(q.answer)}`;
+    p.append(icon, line);
     if (extra) {
       const x = document.createElement("span");
       x.className = "text-ink-muted";
@@ -683,7 +686,7 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
         break;
       case "boss":
         playSfx("bell");
-        banner("⚠ TRÙM XUẤT HIỆN", "danger");
+        banner(text.bossBanner, "danger");
         bossEl.hidden = false;
         bossHp.style.width = "100%";
         renderTarget();
@@ -713,9 +716,9 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
   let bannerTimer = 0;
 
   /** Banner sự kiện ngắn giữa phía trên khung bay. */
-  function banner(text: string, tone: "glow" | "danger" | "gold" = "glow"): void {
+  function banner(message: string, tone: "glow" | "danger" | "gold" = "glow"): void {
     clearTimeout(bannerTimer);
-    bannerEl.textContent = text;
+    bannerEl.textContent = message;
     bannerEl.dataset.tone = tone;
     bannerEl.classList.remove("is-on");
     void bannerEl.offsetWidth;
@@ -747,7 +750,7 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
   function renderHud(): void {
     if (!session) return;
     const lives = Math.max(0, session.lives);
-    hud.lives.setAttribute("aria-label", `Còn ${lives} mạng`);
+    hud.lives.setAttribute("aria-label", fill(text.lives, { n: lives }));
     hudCells.forEach((c, i) => c.classList.toggle("is-empty", i >= lives));
     const low = lives === 1 && !session.isOver;
     hud.lives.classList.toggle("is-low", low);
@@ -758,17 +761,19 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
     const per = Math.ceil(session.total / 3);
     for (let i = 0; i < 3; i++) {
       const size = Math.max(1, Math.min(per, session.total - i * per));
-      const fill = Math.min(1, Math.max(0, (session.done - i * per) / size));
-      hudSegs[i]!.style.width = `${fill * 100}%`;
+      const part = Math.min(1, Math.max(0, (session.done - i * per) / size));
+      hudSegs[i]!.style.width = `${part * 100}%`;
     }
     const bossDone = boss ? boss.max - boss.queue.length : 0;
     hudSegs[3]!.style.width = boss ? `${(bossDone / Math.max(1, boss.max)) * 100}%` : "0%";
     hudTrack.classList.toggle("is-boss", Boolean(boss));
     setMusicIntensity(session.wave, Boolean(boss));
-    hud.progress.textContent = boss ? `Trùm · ${bossDone}/${boss.max}` : `Sóng ${session.wave + 1} · ${session.done}/${session.total}`;
+    hud.progress.textContent = boss
+      ? fill(text.boss, { n: bossDone, total: boss.max })
+      : fill(text.wave, { wave: session.wave + 1, n: session.done, total: session.total });
     if (!boss && session.phase === "waves" && session.wave > hudWave) {
       hudWave = session.wave;
-      banner(`SÓNG ${hudWave + 1}`);
+      banner(fill(text.waveBanner, { n: hudWave + 1 }));
     }
 
     // combo: ô cố định, nảy khi tăng, vàng từ ×5, banner mỗi mốc 5
@@ -866,11 +871,11 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
     if (won) {
       bossEl.hidden = true;
       scene?.bossDown();
-      banner("TRÙM BỊ HẠ!", "gold");
+      banner(text.bossDown, "gold");
       for (const ms of calm ? [0] : [0, 400, 800, 1000]) setTimeout(() => playSfx("boom"), ms);
     } else {
       scene?.shipDown();
-      banner("PHI THUYỀN BỊ HẠ", "danger");
+      banner(text.shipDown, "danger");
       playSfx("boom");
     }
     finaleTimer = window.setTimeout(finish, calm ? 600 : won ? 2000 : 1500);
@@ -900,12 +905,12 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
 
   function renderSummary(s: ShipSummary): void {
     el(root, "[data-sum-stars]").textContent = "★".repeat(s.stars) + "☆".repeat(3 - s.stars);
-    el(root, "[data-sum-stars]").setAttribute("aria-label", `${s.stars} sao`);
-    el(root, "[data-sum-title]").textContent = s.won ? (s.stars === 3 ? "Hoàn hảo! 🚀" : "Qua màn!") : "Phi thuyền bị hạ 💥";
+    el(root, "[data-sum-stars]").setAttribute("aria-label", fill(text.stars, { n: s.stars }));
+    el(root, "[data-sum-title]").textContent = s.won ? (s.stars === 3 ? text.perfect : text.won) : text.lost;
     el(root, "[data-sum-text]").textContent =
-      `Đúng ${s.correct}/${s.total} ${source.unit} · ${s.score} điểm · combo cao nhất ×${s.bestCombo}` +
-      (speed !== DEFAULT_SPEED ? ` · tốc độ ${SPEEDS.find((x) => x.id === speed)?.label.toLowerCase()}${speedFactor(speed) > 1 ? " (tối đa 2★)" : ""}` : "") +
-      (review ? ` · màn ${Unit} hay sai (không tính sao)` : "");
+      fill(source.text.score, { correct: s.correct, total: s.total, score: s.score, combo: s.bestCombo }) +
+      (speed !== DEFAULT_SPEED ? fill(text.speedPart, { speed: text.speeds[speed].toLowerCase() }) + (speedFactor(speed) > 1 ? text.speedCap : "") : "") +
+      (review ? source.text.reviewRound : "");
     const box = el(root, "[data-sum-wrong-box]");
     const list = el(root, "[data-sum-wrong]");
     box.hidden = s.missed.length === 0;

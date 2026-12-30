@@ -76,7 +76,17 @@ Triển khai đa ngôn ngữ cho hệ thống. Ngôn ngữ thứ hai là tiếng
 | [Q3](q03-tach-chuoi.md) | Tách chuỗi giao diện | Q2 | ✅ 2026-12-30 |
 | [Q4](q04-du-lieu-dich.md) | Schema, build, báo cáo độ phủ bản dịch | Q1 | ✅ 2026-12-30 |
 | [Q5](q05-tu-vung-n5.md) | Nội dung tiếng Anh từ vựng N5 | Q4 | 🟡 2026-12-30 AI dịch xong (kèm N4, N3, ngữ pháp, luyện dịch), chờ user duyệt |
-| [Q6](q06-mo-ban-anh.md) | Mở `/en/`: N5, nút đổi ngôn ngữ, SEO | Q3, Q5 | ⬜ |
-| [Q7](q07-mo-rong.md) | N4, N3 và các phần còn lại | Q6 | ⬜ |
-| [Q8](q08-luyen-dich.md) | Luyện dịch, Worker | Q6 | ⬜ |
-| [Q9](q09-game.md) | 4 game | Q6; riêng đường ray, cửa hàng cần Q7 | ⬜ |
+| [Q6](q06-mo-ban-anh.md) | Mở `/en/`: N5, nút đổi ngôn ngữ, SEO | Q3, Q5 | ✅ 2026-12-30 code, chờ duyệt bản dịch |
+| [Q7](q07-mo-rong.md) | N4, N3 và các phần còn lại | Q6 | ✅ 2026-12-30 code, chờ duyệt bản dịch |
+| [Q8](q08-luyen-dich.md) | Luyện dịch, Worker | Q6 | 🟡 2026-12-30 code xong, chưa thử chấm bằng AI thật |
+| [Q9](q09-game.md) | 4 game | Q6; riêng đường ray, cửa hàng cần Q7 | ✅ 2026-12-30 code, chờ duyệt bản dịch |
+
+## Trước khi lên trang công khai
+
+Code Q1–Q9 nằm ở nhánh `feat/da-ngon-ngu`, chưa push, chưa deploy. Merge vào `main` là mở luôn mọi trang tiếng Anh, nên cần xong ba việc:
+
+1. User duyệt bản dịch ở `pipeline/enrichment/i18n/en/` (tất cả đang là `ai-draft`, trừ nhãn từ loại). Muốn mở dần: bỏ `"en"` của phần chưa duyệt trong `OPENED` (`web/src/i18n/availability.ts`).
+2. Thử chấm vài bài dịch tiếng Anh bằng AI thật, user xem chất lượng (Q8).
+3. Deploy Worker trước, web sau.
+
+Dung lượng `dist/` khi mở đủ hai ngôn ngữ: khoảng 10.400 file, 431 MB (giới hạn tự đặt 12.000 file, 500 MB).

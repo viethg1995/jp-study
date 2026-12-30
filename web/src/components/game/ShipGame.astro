@@ -7,6 +7,9 @@ import "../../styles/game-full.css";
 import { DEFAULT_SPEED, SPEEDS } from "../../lib/game/ship/levels";
 import { DEFAULT_SHIP, SHIP_MODELS } from "../../lib/game/ship/ships";
 import { rangeOf, type ShipSourceData } from "../../lib/game/ship/source";
+import { shipText } from "../../lib/game/text";
+import { pageDict } from "../../i18n";
+import { fill } from "../../i18n/format";
 import { pageBase } from "../../i18n/locales";
 
 interface Props {
@@ -14,21 +17,22 @@ interface Props {
 }
 const { source } = Astro.props;
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
-const Unit = source.unit.charAt(0).toUpperCase() + source.unit.slice(1);
+const g = pageDict(import.meta.env.BASE_URL, Astro.url.pathname).game;
+const t = g.ship;
 const firstView = source.views?.[0]?.id ?? null;
 const LEVELS = source.levels.map((l) => {
   const r = rangeOf(source, l.id, firstView);
-  return { ...l, sub: source.views ? "" : `Bài ${r.from}–${r.to}` };
+  return { ...l, sub: source.views ? "" : t.lessons(r.from, r.to) };
 });
 const typingKinds = new Set(source.modes.map((m) => m.typing));
 ---
 
 <div class="ship" data-ship data-source={source.id}>
   <!-- Thiết lập -->
-  <section data-screen="setup" class="ship-panel" aria-label="Chọn bài và chế độ">
+  <section data-screen="setup" class="ship-panel" aria-label={t.setupLabel}>
     <div class="ship-setup-grid">
       <fieldset class="min-w-0">
-        <legend class="ship-legend">Cấp độ</legend>
+        <legend class="ship-legend">{t.level}</legend>
         <div class="flex flex-wrap gap-2">
           {
             LEVELS.map((l, i) => (
@@ -43,7 +47,7 @@ const typingKinds = new Set(source.modes.map((m) => m.typing));
           source.views && (
             <>
               <p class="ship-legend mt-3" id="ship-view-label">
-                Cách xếp bài
+                {t.view}
               </p>
               <div class="flex flex-wrap gap-2" role="radiogroup" aria-labelledby="ship-view-label">
                 {source.views.map((v, i) => (
@@ -59,7 +63,7 @@ const typingKinds = new Set(source.modes.map((m) => m.typing));
       </fieldset>
 
       <fieldset class="min-w-0">
-        <legend class="ship-legend">Chế độ</legend>
+        <legend class="ship-legend">{t.mode}</legend>
         <div class:list={["grid gap-2", source.modes.length === 4 ? "sm:grid-cols-2" : "sm:grid-cols-3"]}>
           {
             source.modes.map((m, i) => (
@@ -76,113 +80,113 @@ const typingKinds = new Set(source.modes.map((m) => m.typing));
     </div>
 
     <fieldset class="mt-5 min-w-0">
-      <legend class="ship-legend">Chọn bài — mục tiêu</legend>
+      <legend class="ship-legend">{t.target}</legend>
       <div class="ship-lessons" data-lessons></div>
-      <button type="button" class="ship-link mt-2 text-sm" data-act="unlock">Mở tất cả bài (đã học rồi)</button>
+      <button type="button" class="ship-link mt-2 text-sm" data-act="unlock">{t.unlock}</button>
     </fieldset>
 
     <fieldset class="mt-5 min-w-0">
-      <legend class="ship-legend">Phi thuyền</legend>
+      <legend class="ship-legend">{t.ship}</legend>
       <div class="ship-hangar">
         {
           SHIP_MODELS.map((m) => (
-            <label class="ship-hull" data-ship-model={m.id} title={m.desc}>
+            <label class="ship-hull" data-ship-model={m.id} title={t.models[m.id].desc}>
               <input type="radio" name="ship-model" value={m.id} class="sr-only" checked={m.id === DEFAULT_SHIP} />
               <canvas class="ship-hull-img" width="96" height="96" data-ship-preview={m.id} aria-hidden="true" />
-              <span class="font-semibold">{m.label}</span>
+              <span class="font-semibold">{t.models[m.id].label}</span>
               <span class="ship-hull-req" data-ship-req>
-                {m.stars ? `🔒 ${m.stars}★` : "Có sẵn"}
+                {m.stars ? `🔒 ${m.stars}★` : t.client.available}
               </span>
             </label>
           ))
         }
       </div>
-      <p class="ship-dim mt-1 text-xs" data-ship-total>Tàu mới mở theo tổng sao đã đạt. Chỉ khác hình dáng, luật chơi như nhau.</p>
+      <p class="ship-dim mt-1 text-xs" data-ship-total>{t.shipNote}</p>
     </fieldset>
 
     <div class="ship-setup-grid mt-5">
       <fieldset class="min-w-0">
-        <legend class="ship-legend">Trả lời</legend>
+        <legend class="ship-legend">{t.answer}</legend>
         <div class="flex flex-wrap items-center gap-2">
-          <label class="ship-chip"><input type="radio" name="ship-answer" value="type" class="sr-only" /> ⌨️ Gõ đáp án</label>
-          <label class="ship-chip"><input type="radio" name="ship-answer" value="pick" class="sr-only" /> 👆 Chọn đáp án</label>
+          <label class="ship-chip"><input type="radio" name="ship-answer" value="type" class="sr-only" /> ⌨️ {t.type}</label>
+          <label class="ship-chip"><input type="radio" name="ship-answer" value="pick" class="sr-only" /> 👆 {t.pick}</label>
         </div>
         <p class="ship-dim mt-1 text-xs" data-answer-note></p>
         {
           typingKinds.has("kana") && (
             <p class="ship-dim mt-1 text-xs" data-type-hint="kana">
-              Gõ romaji (gakusei → がくせい) hoặc bàn phím tiếng Nhật — gõ đúng là bắn luôn.
+              {t.typeHintKana}
             </p>
           )
         }
         {
           typingKinds.has("hv") && (
             <p class="ship-dim mt-1 text-xs" data-type-hint="hv" hidden>
-              Gõ âm Hán-Việt không dấu (学 → hoc) — gõ đúng là bắn luôn; nhiều chữ cùng âm thì bắn viên gần tàu nhất.
+              {t.typeHintHv}
             </p>
           )
         }
       </fieldset>
       <fieldset class="min-w-0">
-        <legend class="ship-legend">Tùy chọn</legend>
+        <legend class="ship-legend">{t.options}</legend>
         <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm">
           <label class="ship-check"><input type="checkbox" id="ship-furi" checked /> Furigana</label>
-          <label class="ship-check"><input type="checkbox" id="ship-3d" checked /> Cảnh 3D</label>
+          <label class="ship-check"><input type="checkbox" id="ship-3d" checked /> {t.scene3d}</label>
         </div>
-        <p class="ship-legend mt-3" id="ship-audio-label">Âm thanh</p>
+        <p class="ship-legend mt-3" id="ship-audio-label">{g.client.sound}</p>
         <div class="flex flex-wrap gap-x-4 gap-y-2 text-sm" role="group" aria-labelledby="ship-audio-label">
-          <label class="ship-check"><input type="checkbox" id="ship-music" data-audio="music" checked /> 🎵 Nhạc nền</label>
-          <label class="ship-check"><input type="checkbox" id="ship-sfx" data-audio="sfx" checked /> 💥 Hiệu ứng</label>
-          <label class="ship-check"><input type="checkbox" id="ship-speak" data-audio="speak" checked /> 🗣️ Đọc từ khi bắn trúng</label>
+          <label class="ship-check"><input type="checkbox" id="ship-music" data-audio="music" checked /> 🎵 {t.audio.music}</label>
+          <label class="ship-check"><input type="checkbox" id="ship-sfx" data-audio="sfx" checked /> 💥 {t.audio.sfx}</label>
+          <label class="ship-check"><input type="checkbox" id="ship-speak" data-audio="speak" checked /> 🗣️ {t.speakHit}</label>
         </div>
-        <p class="ship-legend mt-3" id="ship-speed-label">Tốc độ thiên thạch</p>
+        <p class="ship-legend mt-3" id="ship-speed-label">{t.speed}</p>
         <div class="flex flex-wrap gap-2" role="radiogroup" aria-labelledby="ship-speed-label">
           {
             SPEEDS.map((s) => (
               <label class="ship-chip">
                 <input type="radio" name="ship-speed" value={s.id} class="sr-only" checked={s.id === DEFAULT_SPEED} />
-                {s.label}
+                {g.client.speeds[s.id]}
               </label>
             ))
           }
         </div>
-        <p class="ship-dim mt-1 text-xs">Chậm hơn Vừa: tối đa 2★.</p>
+        <p class="ship-dim mt-1 text-xs">{g.slowNote}</p>
       </fieldset>
     </div>
     <p class="ship-note mt-3 text-sm" data-note aria-live="polite"></p>
 
     <div class="mt-5 flex flex-wrap items-center gap-3">
-      <button type="button" class="ship-launch" data-act="start">🚀 Cất cánh</button>
-      <button type="button" class="ship-btn" data-act="wrong" disabled>{Unit} hay sai (0)</button>
+      <button type="button" class="ship-launch" data-act="start">🚀 {t.start}</button>
+      <button type="button" class="ship-btn" data-act="wrong" disabled>{fill(source.text.wrong, { n: 0 })}</button>
     </div>
   </section>
 
   <!-- Màn chơi -->
-  <section data-screen="play" hidden class="ship-arena" aria-label="Màn chơi">
+  <section data-screen="play" hidden class="ship-arena" aria-label={t.playLabel}>
     <!-- HUD: giáp (sống còn) → tiến độ sóng / trùm → combo + điểm → nút -->
     <div class="ship-hud">
-      <div class="ship-hud-cluster ship-armor" data-hud="lives" role="img" aria-label="Còn 3 mạng">
-        <span class="ship-hud-cap" aria-hidden="true">Giáp</span>
+      <div class="ship-hud-cluster ship-armor" data-hud="lives" role="img" aria-label={fill(t.client.lives, { n: 3 })}>
+        <span class="ship-hud-cap" aria-hidden="true">{t.armor}</span>
         <span class="ship-cells" aria-hidden="true"><i></i><i></i><i></i></span>
       </div>
       <div class="ship-hud-cluster ship-track">
-        <span class="ship-hud-cap" data-hud="progress">Sóng 1 · 0/20</span>
+        <span class="ship-hud-cap" data-hud="progress">{fill(t.client.wave, { wave: 1, n: 0, total: 20 })}</span>
         <span class="ship-segs" aria-hidden="true">
           <span data-seg><b></b></span><span data-seg><b></b></span><span data-seg><b></b></span><span data-seg class="is-boss"><b></b></span>
         </span>
       </div>
       <div class="ship-hud-cluster ship-scorebox">
         <span class="ship-combo" data-hud="combo" aria-live="polite"></span>
-        <span class="ship-score"><span class="ship-hud-cap" aria-hidden="true">Điểm</span><b data-hud="score">0</b></span>
+        <span class="ship-score"><span class="ship-hud-cap" aria-hidden="true">{t.score}</span><b data-hud="score">0</b></span>
       </div>
       <div class="ship-hud-btns">
-        <button type="button" class="ship-hud-btn" data-act="sound" aria-label="Âm thanh" title="Âm thanh (tạm dừng)">
+        <button type="button" class="ship-hud-btn" data-act="sound" aria-label={g.client.sound} title={t.soundTitle}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path data-wave d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none"></path></svg>
         </button>
-        <button type="button" class="ship-hud-btn" data-act="pause" aria-label="Tạm dừng" title="Tạm dừng (Esc)">
+        <button type="button" class="ship-hud-btn" data-act="pause" aria-label={g.client.pause} title={t.pauseTitle}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path></svg>
         </button>
-        <button type="button" class="ship-hud-btn" data-act="quit" aria-label="Kết thúc" title="Kết thúc lượt">
+        <button type="button" class="ship-hud-btn" data-act="quit" aria-label={t.quit} title={t.quitTitle}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
         </button>
       </div>
@@ -196,14 +200,14 @@ const typingKinds = new Set(source.modes.map((m) => m.typing));
       <div class="ship-rocks" data-rocks aria-live="polite"></div>
       <div class="ship-banner" data-banner aria-hidden="true"></div>
       <div class="ship-paused" data-paused hidden>
-        <p class="text-lg font-semibold">⏸️ Tạm dừng</p>
-        <div class="ship-sound-panel" data-sound-panel role="group" aria-label="Âm thanh">
-          <label class="ship-check"><input type="checkbox" data-audio="music" checked /> 🎵 Nhạc nền</label>
-          <label class="ship-check"><input type="checkbox" data-audio="sfx" checked /> 💥 Hiệu ứng</label>
-          <label class="ship-check"><input type="checkbox" data-audio="speak" checked /> 🗣️ Đọc từ</label>
+        <p class="text-lg font-semibold">⏸️ {g.client.pause}</p>
+        <div class="ship-sound-panel" data-sound-panel role="group" aria-label={g.client.sound}>
+          <label class="ship-check"><input type="checkbox" data-audio="music" checked /> 🎵 {t.audio.music}</label>
+          <label class="ship-check"><input type="checkbox" data-audio="sfx" checked /> 💥 {t.audio.sfx}</label>
+          <label class="ship-check"><input type="checkbox" data-audio="speak" checked /> 🗣️ {t.audio.speak}</label>
         </div>
-        <button type="button" class="ship-launch" data-act="pause">▶️ Tiếp tục</button>
-        <button type="button" class="ship-btn" data-act="setup">Thoát · đổi bài</button>
+        <button type="button" class="ship-launch" data-act="pause">▶️ {g.client.resume}</button>
+        <button type="button" class="ship-btn" data-act="setup">{t.exit}</button>
       </div>
     </div>
 
@@ -215,26 +219,26 @@ const typingKinds = new Set(source.modes.map((m) => m.typing));
           id="ship-input"
           lang="ja"
           class="ship-input"
-          aria-label="Gõ cách đọc"
-          placeholder="gõ cách đọc… (gakusei)"
+          aria-label={t.client.kanaLabel}
+          placeholder={t.client.kanaPlaceholder}
           autocomplete="off"
           autocapitalize="off"
           autocorrect="off"
           spellcheck="false"
           enterkeyhint="send"
         />
-        <button type="submit" class="ship-fire">Bắn</button>
+        <button type="submit" class="ship-fire">{t.fire}</button>
       </form>
       <div class="flex items-start gap-2">
         <div class="ship-log min-w-0 flex-1" data-log aria-live="polite"></div>
-        <button type="button" class="ship-hud-btn" data-act="speak" aria-label="Nghe lại (R)" title="Nghe lại (R)" hidden>🔊</button>
+        <button type="button" class="ship-hud-btn" data-act="speak" aria-label={t.replay} title={t.replay} hidden>🔊</button>
       </div>
       <p class="ship-keys">
-        <kbd>Esc</kbd> tạm dừng <kbd>1–4</kbd> chọn đáp án
+        <kbd>Esc</kbd> {t.keys.pause} <kbd>1–4</kbd> {t.keys.choose}
         {
           source.modes.some((m) => m.listen) && (
             <>
-              <kbd>R</kbd> nghe lại
+              <kbd>R</kbd> {t.keys.replay}
             </>
           )
         }
@@ -243,35 +247,39 @@ const typingKinds = new Set(source.modes.map((m) => m.typing));
   </section>
 
   <!-- Tổng kết -->
-  <section data-screen="summary" hidden class="ship-panel text-center" aria-label="Kết quả màn chơi">
+  <section data-screen="summary" hidden class="ship-panel text-center" aria-label={t.resultLabel}>
     <p data-sum-stars class="ship-sum-stars"></p>
     <h2 data-sum-title class="text-2xl font-bold"></h2>
     <p data-sum-text class="ship-dim mt-1"></p>
     <div data-sum-wrong-box class="ship-wrong mt-4 text-left" hidden>
-      <p class="font-semibold">{Unit} cần ôn:</p>
+      <p class="font-semibold">{source.text.review}</p>
       <ul data-sum-wrong class="mt-1 list-disc pl-5 text-sm"></ul>
     </div>
     <p class="ship-dim mt-3 text-sm">
-      Kết quả đã lưu vào <a data-sum-quiz class="ship-link" href={`${base}/${source.quizPath}?on=sai`}>Câu hay sai của {source.quizName}</a>.
+      {t.savedBefore} <a data-sum-quiz class="ship-link" href={`${base}/${source.quizPath}?on=sai`}>{source.text.quiz}</a>.
     </p>
     <div class="mt-5 flex flex-wrap justify-center gap-3">
-      <button type="button" class="ship-launch" data-act="again">🔁 Chơi lại</button>
-      <button type="button" class="ship-launch" data-act="next-level" hidden>Bài tiếp →</button>
-      <button type="button" class="ship-btn" data-act="setup">Đổi bài / chế độ</button>
+      <button type="button" class="ship-launch" data-act="again">🔁 {t.again}</button>
+      <button type="button" class="ship-launch" data-act="next-level" hidden>{t.next}</button>
+      <button type="button" class="ship-btn" data-act="setup">{t.change}</button>
     </div>
   </section>
 </div>
 
-<script type="application/json" id="ship-data" set:html={JSON.stringify(source)} />
+<script type="application/json" id="ship-data" set:html={JSON.stringify({ source, text: shipText(g) })} />
 
 <script>
   import { pageBase } from "../../i18n/locales";
   import { mountShip } from "../../lib/game/ship/controller";
   import type { ShipSourceData } from "../../lib/game/ship/source";
+  import type { ShipText } from "../../lib/game/text";
 
   const root = document.querySelector<HTMLElement>("[data-ship]");
   const raw = document.getElementById("ship-data")?.textContent;
-  if (root && raw) mountShip(root, JSON.parse(raw) as ShipSourceData, pageBase(import.meta.env.BASE_URL, location.pathname), import.meta.env.BASE_URL.replace(/\/$/, ""));
+  if (root && raw) {
+    const { source, text } = JSON.parse(raw) as { source: ShipSourceData; text: ShipText };
+    mountShip(root, source, pageBase(import.meta.env.BASE_URL, location.pathname), import.meta.env.BASE_URL.replace(/\/$/, ""), text);
+  }
 </script>
 
 <style is:global>

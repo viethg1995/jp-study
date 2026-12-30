@@ -67,6 +67,9 @@ const fill = (s: string, vars: Record<string, string>): string => s.replace(/\{(
 /** Hạ chữ cái đầu (nghĩa món "Táo" chèn giữa câu → "táo"); giữ nguyên từ viết tắt ("TV", "CD"). */
 const lowerFirst = (s: string): string => (s.length > 1 && s[1] === s[1]!.toLocaleLowerCase("vi") ? s[0]!.toLocaleLowerCase("vi") + s.slice(1) : s);
 
+/** Món + số lượng cho {item} trong câu dịch: ngôn ngữ có số ít / số nhiều dùng `count` (không rõ số lượng → số nhiều). */
+const itemPhrase = (i: Pick<GameItem, "meaning" | "count">, n?: number): string => (i.count ? i.count[n === 1 ? 0 : 1] : i.meaning);
+
 /** Ghép câu dịch: {item} nằm giữa câu → chữ thường đầu; đầu câu giữ nguyên (plan/cua-hang-dem-v2 Q7). */
 export function fillVi(s: string, vars: Record<string, string>): string {
   return s.replace(/\{([a-z]+)\}/g, (m, k: string, at: number) => {
@@ -115,7 +118,7 @@ function sellOrder(data: GameData, items: readonly GameItem[], item: GameItem, n
     shelf: shuffle([item, ...others], rng).map((i) => i.id),
     quizId: `n-ctr:${item.counter}-${n}`,
     ja: fill(t.ja, { item: itemRuby(item), count: reading }),
-    vi: fillVi(t.vi, { item: item.meaning, n: String(n) }),
+    vi: fillVi(t.vi, { item: itemPhrase(item, n), n: String(n) }),
   };
 }
 
@@ -134,7 +137,7 @@ function stockOrder(data: GameData, item: GameItem, n: number, rng: Rng): StockO
     answer: r.alt.length ? `${r.kana} (${r.alt.join(", ")})` : r.kana,
     quizId: `n-ctr:${item.counter}-${n}`,
     ja: fill(t.ja, { item: itemRuby(item), question: c.question }),
-    vi: fillVi(t.vi, { item: item.meaning }),
+    vi: fillVi(t.vi, { item: itemPhrase(item) }),
   };
 }
 
@@ -154,7 +157,7 @@ function counterOrder(data: GameData, level: LevelDef, item: GameItem, rng: Rng)
     answer: `～${c.char} (${c.kana})`,
     quizId: null,
     ja: `${itemRuby(item)}は？`,
-    vi: fillVi("Đếm {item} bằng trợ số từ nào?", { item: item.meaning }),
+    vi: fillVi(data.askCounter, { item: itemPhrase(item) }),
   };
 }
 

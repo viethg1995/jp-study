@@ -201,7 +201,9 @@ def translation_units(doc: Doc) -> list[Unit]:
 
 
 def shop_units(doc: Doc) -> list[Unit]:
-    return [Unit(t["id"], t["vi"], plain(t["ja"]), "mẫu câu") for t in doc["templates"]]
+    """Mẫu câu + tên món khi đếm: `si-hon/count` = "book ; books" (số ít ; số nhiều, kèm vật chứa: "cup of coffee ; cups of coffee")."""
+    return ([Unit(t["id"], t["vi"], plain(t["ja"]), "mẫu câu") for t in doc["templates"]]
+            + [Unit(f"{i['id']}/count", i["meaning_vi"], i["kanji"] or i["kana"], "món hàng") for i in doc["items"]])
 
 
 def parse_lines(text: str, where: str) -> list[Line]:
@@ -240,6 +242,8 @@ def line_errors(units: Mapping[str, Unit], lines: Iterable[Line]) -> list[str]:
             errors.append(f"{x.where}: {x.key} còn chữ tiếng Việt: {x.text[:60]!r}")
         elif "～" in u.ja and "～" not in x.text and not x.text.startswith("(") and re.fullmatch(r"(mn|n3)-[\d-]+", x.key):
             errors.append(f"{x.where}: {x.key} phải giữ '～' như từ gốc {u.ja!r}: {x.text!r}")
+        elif u.group == "món hàng" and not re.fullmatch(r"[^;]*[^; ] ; [^; ][^;]*", x.text):
+            errors.append(f"{x.where}: {x.key} cần dạng 'số ít ; số nhiều': {x.text!r}")
     return errors
 
 

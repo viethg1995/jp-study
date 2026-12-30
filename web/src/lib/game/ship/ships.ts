@@ -18,9 +18,8 @@ export interface ShipPalette {
 }
 
 export interface ShipModel {
+  /** Tên, mô tả: từ điển i18n, `game.ship.models`. */
   id: ShipModelId;
-  label: string;
-  desc: string;
   /** Tổng sao cần để mở (0 = có sẵn). */
   stars: number;
   shape: ShipShape;
@@ -34,8 +33,6 @@ export interface ShipModel {
 export const SHIP_MODELS: readonly ShipModel[] = [
   {
     id: "tien-phong",
-    label: "Tiên phong",
-    desc: "Tàu thăm dò cân bằng, cánh xanh",
     stars: 0,
     shape: "classic",
     palette: {
@@ -53,8 +50,6 @@ export const SHIP_MODELS: readonly ShipModel[] = [
   },
   {
     id: "chim-ung",
-    label: "Chim ưng",
-    desc: "Cánh tam giác nhọn, một động cơ lớn",
     stars: 10,
     shape: "delta",
     palette: {
@@ -72,8 +67,6 @@ export const SHIP_MODELS: readonly ShipModel[] = [
   },
   {
     id: "tuan-duong",
-    label: "Tuần dương",
-    desc: "Thân đôi bọc giáp, bắn 2 tia",
     stars: 30,
     shape: "twin",
     palette: {
@@ -91,8 +84,6 @@ export const SHIP_MODELS: readonly ShipModel[] = [
   },
   {
     id: "tinh-van",
-    label: "Tinh vân",
-    desc: "Vòng nhẫn năng lượng quanh buồng lái",
     stars: 60,
     shape: "ring",
     palette: {

@@ -29,3 +29,11 @@ Hán-Việt, quiz Hán-Việt, tên bộ thủ Hán-Việt, mẹo nhớ. Quiz l�
 ## Xong khi
 
 Gate pass; e2e riêng cho đổi ngôn ngữ, quiz tiếng Anh, mobile 375px. Kiểm tra bản preview trước khi merge.
+
+## Sai khác so với spec (2026-12-30)
+
+- Q6 và Q7 làm cùng một lần: mở mọi phần học ở tiếng Anh, không chia đợt. User chốt "APPLY cho đến khi hoàn thành Q9"; duyệt bản dịch dời về trước khi merge.
+- Nút đổi ngôn ngữ giữ `?bộ-lọc` và `#neo`. Trang có nút riêng ở header thì trên điện thoại nút nằm trong menu ☰.
+- `check:seo` thêm luật: `hreflang` hai chiều, chữ Việt còn sót ở trang tiếng Anh, link nội bộ hỏng.
+- e2e: `web/e2e/i18n.spec.ts`.
+- Lỗi tràn ngang ở 375px do chữ tiếng Anh dài (bảng quiz, danh sách bộ thủ, tab cặp từ, chọn chiều dịch) đã sửa, chỉ áp dụng cho `html[lang="en"]`.

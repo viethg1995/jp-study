@@ -38,7 +38,7 @@ const typeOf = (q: ShipQuestion): string => q.keys[0]!;
 describe("đề từ deck quiz", () => {
   for (const level of VOCAB_LEVELS) {
     for (const mode of SHIP_MODES) {
-      test(`${level} ${mode.label}: mọi bài có đủ từ cho một màn`, () => {
+      test(`${level} ${mode.id}: mọi bài có đủ từ cho một màn`, () => {
         const items = deck(level, mode.deck as VocabKindSlug);
         assert.ok(items.length > 0);
         for (const lesson of lessonsOf(level)) {

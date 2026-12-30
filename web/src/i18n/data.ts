@@ -93,3 +93,7 @@ export const getPitchPairs = (locale: Locale): PitchPair[] =>
     const { pairs } = pitchPairFile.parse(rawPitchPairs);
     return locale === DEFAULT_LOCALE ? pairs : c.pitchPairs(pairs, tr(locale, "vocabulary"));
   });
+
+/** Tên món của game Cửa hàng 数え khi đếm (số ít / số nhiều); tiếng Việt không cần → rỗng. */
+export const getShopCounts = (locale: Locale): ReadonlyMap<string, readonly [string, string]> =>
+  locale === DEFAULT_LOCALE ? new Map() : c.shopCounts(tr(locale, "shop"));

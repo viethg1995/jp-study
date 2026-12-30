@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { loadCounters, loadShop } from "../../../test/data.ts";
+import { vi } from "../../../i18n/vi.ts";
 import { mulberry32 } from "../../quiz/random.ts";
 import { MODEL_PRICE, buildGameData } from "./data.ts";
 import { LEVELS, MODES, firstLevelOf, levelItems } from "./levels.ts";
@@ -11,7 +12,7 @@ import { type Order, fillVi, generateOrders, yenDistractors, yenKana } from "./o
 import { emptyProgress, isUnlocked, parseProgress, recordRound } from "./progress.ts";
 import { BASE_COINS, COMBO_STEP, MAX_COMBO_BONUS, RUSH_COMBO, ShopSession, summarize } from "./session.ts";
 
-const data = buildGameData(loadShop(), loadCounters());
+const data = buildGameData(loadShop(), loadCounters(), { askCounter: vi.game.shop.askCounter, counts: new Map() });
 
 function allOrders(seed: number): Order[] {
   const out: Order[] = [];
@@ -24,8 +25,8 @@ describe("dữ liệu game", () => {
   test("mọi màn có ≥ 8 món và đủ trợ số từ", () => {
     for (const level of LEVELS) {
       const items = levelItems(data, level);
-      assert.ok(items.length >= 8, `${level.label}: ${items.length} món`);
-      for (const c of level.counters) assert.ok(items.some((i) => i.counter === c), `${level.label}: không có món đếm bằng ${c}`);
+      assert.ok(items.length >= 8, `màn ${level.id}: ${items.length} món`);
+      for (const c of level.counters) assert.ok(items.some((i) => i.counter === c), `màn ${level.id}: không có món đếm bằng ${c}`);
     }
   });
 

@@ -23,3 +23,7 @@ Mỗi đợt: soạn → user duyệt → bật trong `availability.ts` → PR r
 ## Xong khi
 
 `i18n-status` đủ 100% cho phần đã bật; `dist/` dưới 12.000 file và 500 MB.
+
+## Sai khác so với spec (2026-12-30)
+
+Không làm theo đợt và PR riêng, xem [Q6](q06-mo-ban-anh.md). Phần nào chưa duyệt kịp thì tắt lại ở `availability.ts`.

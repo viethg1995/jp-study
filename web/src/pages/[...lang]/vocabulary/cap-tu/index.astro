@@ -466,6 +466,18 @@ const link = "text-primary hover:underline";
       white-space: normal;
     }
   }
+  /* Tiếng Anh: tên loại dài ("Intransitive / transitive") → điện thoại nào cũng cần cách trên */
+  @media (max-width: 47.99rem) {
+    html[lang="en"] .wp-tab-n {
+      display: none;
+    }
+    html[lang="en"] .wp-tab {
+      min-width: 0;
+      padding-inline: 0.5rem;
+      text-align: center;
+      white-space: normal;
+    }
+  }
   @media (min-height: 35rem) and (max-width: 47.99rem) {
     /* Trừ phần tab Loại + Cấp (đệm 0.5 + 2 dòng 2.5 + khe 0.5 = 6rem); khe thứ hai còn lại làm khoảng hở dưới header */
     .wp-bar {

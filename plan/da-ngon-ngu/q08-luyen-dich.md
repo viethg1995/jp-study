@@ -22,3 +22,8 @@ Worker trước, web sau.
 ## Xong khi
 
 Cùng ID và bài làm, hai `lang` cho hai kết quả riêng; chạy thử một bộ bài mẫu, user xem chất lượng chấm tiếng Anh.
+
+## Kết quả (2026-12-30)
+
+- Worker: `src/prompt-en.ts`, `lang` lạ → 400, khóa cache tiếng Việt giữ nguyên; test ở `worker/test/`.
+- **Chưa làm:** thử bộ bài mẫu với AI thật và user xem chất lượng. Test hiện chỉ dùng máy chấm giả.

@@ -1,53 +1,11 @@
 // Luyện dịch: menu con Câu đơn / Đoạn văn N5–N3, trang đoạn văn (chọn chiều, furigana, chấm), trang câu đơn (chấm).
 // Bản build e2e không có PUBLIC_GRADER_URL → test chèn URL máy chấm giả vào HTML trang và trả kết quả giả,
 // không thêm "cửa sau" nào vào code chạy thật.
-import type { Page, Request } from "@playwright/test";
-import { expect, test } from "./fixtures";
+import type { Page } from "@playwright/test";
+import { expect, fakeGrader, test } from "./fixtures";
 
-const GRADER = "https://grader.test";
 const PASSAGE = "dich/doan/p-n5-001/";
 const PASSAGE_SENTENCES = 13;
-
-interface Graded {
-  requests: Record<string, unknown>[];
-}
-
-/** Bật máy chấm giả: sửa HTML (graderUrl + bỏ disabled nút Chấm bài) và trả GradeResult có `count` câu. */
-async function fakeGrader(page: Page, count: number): Promise<Graded> {
-  const graded: Graded = { requests: [] };
-  await page.route(
-    (url) => url.pathname.includes("/dich/"),
-    async (route) => {
-      if (route.request().resourceType() !== "document") return route.fallback();
-      const res = await route.fetch();
-      const html = (await res.text())
-        .replace(/"graderUrl":"[^"]*"/, `"graderUrl":"${GRADER}"`)
-        // thuộc tính disabled (không phải class "disabled:opacity-40")
-        .replace(/(<button[^>]*id="t-submit"[^>]*?)\sdisabled(="")?(?=[\s>])/, "$1");
-      await route.fulfill({ response: res, body: html });
-    },
-  );
-  await page.route(`${GRADER}/grade`, async (route) => {
-    const req: Request = route.request();
-    const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type" };
-    if (req.method() === "OPTIONS") return route.fulfill({ status: 204, headers: cors });
-    graded.requests.push(req.postDataJSON() as Record<string, unknown>);
-    const sentences = Array.from({ length: count }, (_, i) => ({
-      index: i + 1,
-      learner: i === count - 1 ? "" : `câu ${i + 1}`,
-      verdict: i === 0 ? "wrong" : i === count - 1 ? "missing" : "correct",
-      corrected: i === 0 ? "câu sửa" : `câu ${i + 1}`,
-      errors: i === 0 ? [{ type: "meaning", excerpt: "câu 1", explanation_vi: "Hiểu sai ý." }] : [],
-    }));
-    await route.fulfill({
-      status: 200,
-      contentType: "application/json",
-      headers: { "access-control-allow-origin": "*" },
-      body: JSON.stringify({ ok: true, provider: "fake", cached: false, result: { overall: "wrong", summary_vi: "Nhận xét giả.", sentences } }),
-    });
-  });
-  return graded;
-}
 
 async function noHorizontalScroll(page: Page): Promise<void> {
   const [sw, w] = await page.evaluate(() => [document.documentElement.scrollWidth, window.innerWidth]);

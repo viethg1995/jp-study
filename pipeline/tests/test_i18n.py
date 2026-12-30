@@ -85,3 +85,12 @@ def test_committed_translations_match_data() -> None:
     for f in sorted(paths.OUT_I18N.glob("*/*.json")):
         doc = I18nFile.model_validate(json.loads(f.read_text(encoding="utf-8")))
         assert [i.key for i in doc.items if i.stale] == [], f.name
+
+
+def test_shop_items_need_singular_and_plural() -> None:
+    units = {"si-hon/count": Unit("si-hon/count", "quyển sách", "本", "món hàng")}
+    lines = parse_lines("# by: ai\nsi-hon/count|book ; books\n", "x.txt")
+    assert i18n.line_errors(units, lines) == []
+    for bad in ("books", "book; books", "book ; ", "book ; books ; more"):
+        lines = parse_lines(f"# by: ai\nsi-hon/count|{bad}\n", "x.txt")
+        assert len(i18n.line_errors(units, lines)) == 1, bad

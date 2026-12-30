@@ -11,11 +11,11 @@ import { hvKey, hvKeys, inputKey, pickRound, toQuestion } from "./deck.ts";
 import { START_LIVES } from "./levels.ts";
 import { ShipSession } from "./session.ts";
 import { lessonsIn, rangeOf, roundConfig } from "./source.ts";
-import { KANJI_MIN_WORDS, KANJI_MODES, KANJI_READ_PER_CHAR, KANJI_ROUND_WORDS, SHIP_KANJI_LEVELS, SHIP_KANJI_VIEWS, kanjiSay, kanjiShipSource } from "./sources/kanji.ts";
+import { KANJI_MIN_WORDS, KANJI_MODES, KANJI_READ_PER_CHAR, KANJI_ROUND_WORDS, SHIP_KANJI_LEVELS, kanjiSay, kanjiShipSource } from "./sources/kanji.ts";
 
 const src = loadKanjiSource();
 const ranges = kanjiLessonRanges(src);
-const source = kanjiShipSource(ranges);
+const source = kanjiShipSource(ranges, vi.game.ship.kanji, "vi");
 const decks = new Map<string, QuizItem[]>();
 const deck = (view: KanjiView, level: KanjiLevel, slug: string): QuizItem[] => {
   const k = `${view}-${level}-${slug}`;
@@ -28,7 +28,7 @@ describe("nguồn đề Kanji", () => {
   test("cấp / cách xếp chép khớp lib/quiz/kanji.ts", () => {
     assert.deepEqual([...SHIP_KANJI_LEVELS], [...KANJI_LEVELS]);
     assert.deepEqual(
-      SHIP_KANJI_VIEWS.map((v) => [v.id, v.label]),
+      source.views!.map((v) => [v.id, v.label]),
       KANJI_VIEWS.map((v) => [v, vi.kanji.views[v]]),
     );
     for (const m of KANJI_MODES) assert.ok(["hv", "doc", "nghia", "chu"].includes(m.deck), m.deck);
@@ -37,7 +37,7 @@ describe("nguồn đề Kanji", () => {
   for (const view of KANJI_VIEWS) {
     for (const level of KANJI_LEVELS) {
       for (const mode of KANJI_MODES) {
-        test(`${view} ${level} ${mode.label}: mọi bài có đủ câu cho một màn`, () => {
+        test(`${view} ${level} ${mode.id}: mọi bài có đủ câu cho một màn`, () => {
           const items = deck(view, level, mode.deck);
           const r = rangeOf(source, level, view);
           assert.deepEqual(r, ranges[view][level]);

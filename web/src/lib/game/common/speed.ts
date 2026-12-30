@@ -5,11 +5,12 @@
  * chạy của mình. Chậm hơn Vừa → tối đa 2★ (SLOW_MAX_STARS).
  */
 export type GameSpeed = "rat-cham" | "cham" | "vua" | "nhanh";
-export const SPEEDS: readonly { id: GameSpeed; label: string; factor: number }[] = [
-  { id: "rat-cham", label: "Rất chậm", factor: 2 },
-  { id: "cham", label: "Chậm", factor: 1.5 },
-  { id: "vua", label: "Vừa", factor: 1 },
-  { id: "nhanh", label: "Nhanh", factor: 0.75 },
+/** Tên hiển thị: từ điển i18n, `game.client.speeds`. */
+export const SPEEDS: readonly { id: GameSpeed; factor: number }[] = [
+  { id: "rat-cham", factor: 2 },
+  { id: "cham", factor: 1.5 },
+  { id: "vua", factor: 1 },
+  { id: "nhanh", factor: 0.75 },
 ];
 export const DEFAULT_SPEED: GameSpeed = "vua";
 export const SLOW_MAX_STARS = 2;

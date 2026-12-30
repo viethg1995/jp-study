@@ -215,4 +215,15 @@ export function shopItem<T extends ShopItem>(x: T, vocab: Tr): T | null {
   const meaning = vocab.get(x.vocab);
   return meaning === undefined ? null : { ...x, meaning_vi: meaning };
 }
+/** Tên món khi đếm: "si-hon/count" → "book ; books" → ["book", "books"]. */
+export const shopCounts = (tr: Tr): Map<string, readonly [string, string]> =>
+  new Map(
+    [...tr].flatMap(([k, text]) => {
+      const id = /^(.+)\/count$/.exec(k)?.[1];
+      if (id === undefined) return [];
+      const [one, many] = text.split(" ; ");
+      if (!one || !many) throw new Error(`${k}: cần "số ít ; số nhiều"`);
+      return [[id, [one, many]] as const];
+    }),
+  );
 export const shopTemplate = <T extends ShopTemplate>(t: T, tr: Tr): T => ({ ...t, vi: need(tr, t.id) });

@@ -30,7 +30,7 @@ export const OPENED: Readonly<Record<Section, readonly Locale[]>> = {
   connectives: ["en"],
   practice: ["en"],
   translation: ["en"],
-  games: [],
+  games: ["en"],
   info: ["en"],
 };
 

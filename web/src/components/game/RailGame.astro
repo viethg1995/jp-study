@@ -6,9 +6,11 @@ import { Image } from "astro:assets";
 import memeImg from "../../assets/doge-nhac.webp";
 import "../../styles/game-full.css";
 import { pageDict } from "../../i18n";
+import { fill } from "../../i18n/format";
 import { DEFAULT_SPEED, SPEEDS } from "../../lib/game/common/speed";
 import { START_LIVES } from "../../lib/game/rail/session";
-import { RAIL_GROUPS, RAIL_MODES, type RailGroup, type RailMode } from "../../lib/game/rail/stages";
+import { railText } from "../../lib/game/text";
+import { RAIL_GROUPS, RAIL_MODES, type RailGroup } from "../../lib/game/rail/stages";
 
 interface Props {
   /** ID tính từ → nhóm từ; không có = động từ (đếm câu hay sai trước khi tải bảng chia). */
@@ -16,41 +18,37 @@ interface Props {
 }
 const { adj } = Astro.props;
 const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
-const AUDIO = [
-  ["music", "Nhạc nền"],
-  ["sfx", "Hiệu ứng"],
-  ["speak", "Đọc từ"],
-] as const;
-
-const MODE_HINT: Record<RailMode, string> = { chia: "書きます → 書いて", nhan: "書いて → Thể て", nhom: "帰ります → Nhóm I" };
+const g = t.game;
+const r = g.rail;
+const AUDIO = ["music", "sfx", "speak"] as const;
 ---
 
 <div class="rail" data-rail>
   <!-- Thiết lập -->
-  <section data-screen="setup" class="rail-panel" aria-label="Chọn màn và chế độ">
+  <section data-screen="setup" class="rail-panel" aria-label={r.setupLabel}>
     <div class="rail-grid">
       <fieldset class="min-w-0">
-        <legend class="rail-legend">Nhóm từ</legend>
+        <legend class="rail-legend">{r.group}</legend>
         <div class="flex flex-wrap gap-2">
           {
-            RAIL_GROUPS.map((g, i) => (
+            RAIL_GROUPS.map((group, i) => (
               <label class="rail-chip">
-                <input type="radio" name="rail-group" value={g} class="sr-only" checked={i === 0} />
-                {t.quiz.conj.groups[g]}
+                <input type="radio" name="rail-group" value={group} class="sr-only" checked={i === 0} />
+                {t.quiz.conj.groups[group]}
               </label>
             ))
           }
         </div>
       </fieldset>
       <fieldset class="min-w-0">
-        <legend class="rail-legend">Chế độ</legend>
+        <legend class="rail-legend">{r.mode}</legend>
         <div class="flex flex-wrap gap-2">
           {
             RAIL_MODES.map((m, i) => (
               <label class="rail-chip rail-chip-2">
                 <input type="radio" name="rail-mode" value={m.id} class="sr-only" checked={i === 0} />
-                <span class="font-semibold">{m.label}</span>
-                <span class="text-xs text-ink-muted" lang="ja">{MODE_HINT[m.id]}</span>
+                <span class="font-semibold">{r.modes[m.id]}</span>
+                <span class="text-xs text-ink-muted" lang="ja">{r.hints[m.id]}</span>
               </label>
             ))
           }
@@ -59,70 +57,70 @@ const MODE_HINT: Record<RailMode, string> = { chia: "書きます → 書いて"
     </div>
 
     <fieldset class="mt-5 min-w-0">
-      <legend class="rail-legend">Màn</legend>
+      <legend class="rail-legend">{r.stage}</legend>
       <div class="rail-line" data-stages></div>
-      <button type="button" class="rail-link mt-2 text-sm" data-act="unlock">Mở tất cả màn (đã học rồi)</button>
+      <button type="button" class="rail-link mt-2 text-sm" data-act="unlock">{r.unlock}</button>
     </fieldset>
 
     <div class="rail-grid mt-5">
       <fieldset class="min-w-0" data-words>
-        <legend class="rail-legend">Từ vựng</legend>
+        <legend class="rail-legend">{r.words}</legend>
         <div class="flex flex-wrap items-center gap-2">
           <label class="rail-chip"><input type="radio" name="rail-book" value="minna" class="sr-only" checked /> Minna</label>
           <label class="rail-chip"><input type="radio" name="rail-book" value="n3" class="sr-only" /> N3</label>
           <span class="flex items-center gap-2" data-lesson-box>
-            <label for="rail-lesson" class="text-sm text-ink-muted">tới</label>
+            <label for="rail-lesson" class="text-sm text-ink-muted">{r.upTo}</label>
             <select id="rail-lesson" class="rounded-md border border-line bg-surface px-2 py-1 text-ink"></select>
           </span>
         </div>
       </fieldset>
       <fieldset class="min-w-0">
-        <legend class="rail-legend">Tốc độ tàu</legend>
+        <legend class="rail-legend">{r.speed}</legend>
         <div class="flex flex-wrap gap-2">
           {
             SPEEDS.map((s) => (
               <label class="rail-chip">
                 <input type="radio" name="rail-speed" value={s.id} class="sr-only" checked={s.id === DEFAULT_SPEED} />
-                {s.label}
+                {g.client.speeds[s.id]}
               </label>
             ))
           }
         </div>
-        <p class="mt-1 text-xs text-ink-muted">Chậm hơn Vừa: tối đa 2★.</p>
+        <p class="mt-1 text-xs text-ink-muted">{g.slowNote}</p>
       </fieldset>
       <fieldset class="min-w-0">
-        <legend class="rail-legend">Âm thanh</legend>
+        <legend class="rail-legend">{g.client.sound}</legend>
         <div class="rail-audio">
-          {AUDIO.map(([id, label]) => <label><input type="checkbox" data-audio={id} checked /> {label}</label>)}
+          {AUDIO.map((id) => <label><input type="checkbox" data-audio={id} checked /> {r.audio[id]}</label>)}
         </div>
       </fieldset>
       <fieldset class="min-w-0">
-        <legend class="rail-legend">Hình ảnh</legend>
+        <legend class="rail-legend">{r.picture}</legend>
         <div class="rail-audio">
-          <label><input type="checkbox" id="rail-3d" checked /> Cảnh 3D</label>
+          <label><input type="checkbox" id="rail-3d" checked /> {r.scene3d}</label>
         </div>
       </fieldset>
     </div>
 
     <p class="mt-3 text-sm text-danger" data-note role="alert"></p>
     <div class="rail-start mt-3 flex flex-wrap gap-3">
-      <button type="button" class="rail-go" data-act="start">Khởi hành</button>
-      <button type="button" class="rail-btn" data-act="wrong" disabled>Câu hay sai (0)</button>
+      <button type="button" class="rail-go" data-act="start">{r.start}</button>
+      <button type="button" class="rail-btn" data-act="wrong" disabled>{fill(r.client.wrong, { n: 0 })}</button>
     </div>
   </section>
 
   <!-- Màn chơi -->
-  <section data-screen="play" hidden class="rail-play" aria-label="Màn chơi">
+  <section data-screen="play" hidden class="rail-play" aria-label={r.playLabel}>
     <div class="rail-hud">
-      <span class="rail-lives" data-hud="lives" role="img" aria-label={`Còn ${START_LIVES} mạng`}>
+      <span class="rail-lives" data-hud="lives" role="img" aria-label={fill(r.client.lives, { n: START_LIVES, total: START_LIVES })}>
         {Array.from({ length: START_LIVES }, () => <i />)}
       </span>
       <span class="rail-where"><b data-hud="junction"></b> <small data-hud="leg"></small></span>
-      <span class="rail-score"><b class="rail-combo" data-hud="combo"></b> <b data-hud="score">0</b> <small class="rail-unit">điểm</small></span>
-      <button type="button" class="rail-icon" data-act="sound" aria-label="Âm thanh" title="Âm thanh (tạm dừng)">
+      <span class="rail-score"><b class="rail-combo" data-hud="combo"></b> <b data-hud="score">0</b> <small class="rail-unit">{r.points}</small></span>
+      <button type="button" class="rail-icon" data-act="sound" aria-label={g.client.sound} title={r.soundTitle}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path data-wave d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"></path></svg>
       </button>
-      <button type="button" class="rail-icon" data-act="pause" aria-label="Tạm dừng" title="Tạm dừng (Esc)">
+      <button type="button" class="rail-icon" data-act="pause" aria-label={g.client.pause} title={r.pauseTitle}>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path></svg>
       </button>
     </div>
@@ -135,7 +133,7 @@ const MODE_HINT: Record<RailMode, string> = { chia: "書きます → 書いて"
 
     <div class="rail-field" data-field tabindex="-1">
       <div class="rail-view" data-stage-view></div>
-      <div class="rail-signs" data-signs role="group" aria-label="Ba nhánh">
+      <div class="rail-signs" data-signs role="group" aria-label={r.signs}>
         {
           [0, 1, 2].map((i) => (
             <button type="button" class="rail-sign" data-sign={i} aria-pressed="false">
@@ -145,34 +143,34 @@ const MODE_HINT: Record<RailMode, string> = { chia: "書きます → 書いて"
           ))
         }
       </div>
-      <p class="rail-keys" aria-hidden="true"><kbd>←</kbd> <kbd>→</kbd> hoặc <kbd>1</kbd>–<kbd>3</kbd> bẻ ghi, <kbd>Enter</kbd> chốt</p>
-      <p class="rail-keys-touch" aria-hidden="true">Chạm biển để bẻ ghi, chạm lần nữa để chốt</p>
+      <p class="rail-keys" aria-hidden="true"><kbd>←</kbd> <kbd>→</kbd> {r.keys.or} <kbd>1</kbd>–<kbd>3</kbd> {r.keys.switch}, <kbd>Enter</kbd> {r.keys.lock}</p>
+      <p class="rail-keys-touch" aria-hidden="true">{r.keysTouch}</p>
 
-      <div class="rail-sheet" data-derail hidden role="dialog" aria-label="Đáp án đúng">
+      <div class="rail-sheet" data-derail hidden role="dialog" aria-label={r.answerLabel}>
         <p class="text-xl font-bold text-danger" data-derail-title></p>
-        <p class="mt-2 text-sm text-ink-muted" data-derail-chosen-box>Bạn chọn: <span class="rail-struck" data-derail-chosen></span></p>
+        <p class="mt-2 text-sm text-ink-muted" data-derail-chosen-box>{r.chosen} <span class="rail-struck" data-derail-chosen></span></p>
         <p class="rail-answer"><span data-derail-prompt lang="ja"></span> → <small data-derail-form></small> <b data-derail-answer></b>
-          <button type="button" class="rail-say" data-act="say" aria-label="Nghe" title="Nghe">🔊</button>
+          <button type="button" class="rail-say" data-act="say" aria-label={r.listen} title={r.listen}>🔊</button>
         </p>
         <p class="text-sm" data-derail-explain></p>
         <p class="mt-1 text-sm text-ink-muted" data-derail-meaning></p>
-        <button type="button" class="rail-go mt-3" data-act="resume">Tiếp tục</button>
+        <button type="button" class="rail-go mt-3" data-act="resume">{g.client.resume}</button>
       </div>
 
       <!-- Meme khi chọn sai (đâm vào đường cụt): hiện ~1 giây rồi mờ dần, không chặn thao tác (controller: showMeme).
            Ảnh dùng chung với ảnh nhắc luyện viết Kanji (WritingNag); eager để lần đầu hiện đã có ảnh. -->
       <div class="rail-meme" data-meme hidden aria-hidden="true">
         <Image src={memeImg} alt="" class="rail-meme-img" widths={[240, 480]} sizes="min(14rem, 45vw)" loading="eager" />
-        <p class="rail-meme-msg">Đường cụt chứ phải đường vào tim crush đâu mà đâm vào</p>
+        <p class="rail-meme-msg">{r.meme}</p>
       </div>
 
       <div class="rail-cover" data-paused hidden>
         <div class="rail-cover-card">
-          <p class="rail-cover-title">Tạm dừng</p>
-          <button type="button" class="rail-go w-full" data-act="pause">Chạy tiếp</button>
-          <button type="button" class="rail-btn w-full" data-act="setup">Thoát, đổi màn</button>
-          <div class="rail-audio rail-cover-audio" data-sound-panel role="group" aria-label="Âm thanh">
-            {AUDIO.map(([id, label]) => <label><input type="checkbox" data-audio={id} checked /> {label}</label>)}
+          <p class="rail-cover-title">{g.client.pause}</p>
+          <button type="button" class="rail-go w-full" data-act="pause">{r.continueRun}</button>
+          <button type="button" class="rail-btn w-full" data-act="setup">{r.exit}</button>
+          <div class="rail-audio rail-cover-audio" data-sound-panel role="group" aria-label={g.client.sound}>
+            {AUDIO.map((id) => <label><input type="checkbox" data-audio={id} checked /> {r.audio[id]}</label>)}
           </div>
         </div>
       </div>
@@ -181,35 +179,39 @@ const MODE_HINT: Record<RailMode, string> = { chia: "書きます → 書いて"
   </section>
 
   <!-- Tổng kết -->
-  <section data-screen="summary" hidden class="rail-panel text-center" aria-label="Kết quả màn chơi">
+  <section data-screen="summary" hidden class="rail-panel text-center" aria-label={r.resultLabel}>
     <p data-sum-stars class="rail-sum-stars" role="img"></p>
     <h2 data-sum-title class="text-2xl font-bold"></h2>
     <p data-sum-text class="mt-1 text-ink-muted"></p>
     <div data-sum-wrong-box class="mt-4 rounded-lg bg-surface-sunken p-3 text-left" hidden>
-      <p class="font-semibold">Cần ôn:</p>
+      <p class="font-semibold">{r.review}</p>
       <ul data-sum-wrong class="mt-1 list-disc space-y-1 pl-5"></ul>
     </div>
     <p class="mt-3 text-sm text-ink-muted">
-      Kết quả đã lưu vào <a data-sum-quiz class="rail-link" href="#">Câu hay sai của quiz chia thể</a>.
+      {r.savedBefore} <a data-sum-quiz class="rail-link" href="#">{r.savedLink}</a>.
     </p>
     <div class="mt-5 flex flex-wrap justify-center gap-3">
-      <button type="button" class="rail-go" data-act="next" hidden>Màn tiếp</button>
-      <button type="button" class="rail-btn" data-act="again">Chơi lại</button>
-      <button type="button" class="rail-btn" data-act="setup">Đổi tùy chọn</button>
+      <button type="button" class="rail-go" data-act="next" hidden>{r.next}</button>
+      <button type="button" class="rail-btn" data-act="again">{r.again}</button>
+      <button type="button" class="rail-btn" data-act="setup">{r.change}</button>
     </div>
   </section>
 </div>
 
-<script type="application/json" id="rail-data" set:html={JSON.stringify(adj)} />
+<script type="application/json" id="rail-data" set:html={JSON.stringify({ adj, text: railText(g) })} />
 
 <script>
   import { pageBase } from "../../i18n/locales";
   import type { RailGroup } from "../../lib/game/rail/stages";
+  import type { RailText } from "../../lib/game/text";
   import { mountRail } from "../../lib/game/rail/controller";
 
   const root = document.querySelector<HTMLElement>("[data-rail]");
   const raw = document.getElementById("rail-data")?.textContent;
-  if (root && raw) mountRail(root, pageBase(import.meta.env.BASE_URL, location.pathname), JSON.parse(raw) as Record<string, RailGroup>);
+  if (root && raw) {
+    const { adj, text } = JSON.parse(raw) as { adj: Record<string, RailGroup>; text: RailText };
+    mountRail(root, pageBase(import.meta.env.BASE_URL, location.pathname), adj, text);
+  }
 </script>
 
 <style is:global>
