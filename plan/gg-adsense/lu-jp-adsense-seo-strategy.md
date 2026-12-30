@@ -22,12 +22,13 @@ Phần kỹ thuật SEO không còn là nút thắt: phần lớn đã xong (m�
 | Sitemap, robots, canonical, title, description, breadcrumb | Xong, có gate `check:seo` chặn lỗi khi build |
 | Sitemap trên trang thật | HTTP 200, `application/xml`, 2.506 URL |
 | Search Console | Đã gắn mã xác minh; chưa xem số trang được index |
-| Thống kê | Đã gắn Cloudflare Web Analytics; báo cáo ngày 15/12 ghi 0 lượt xem, chưa rõ lý do |
+| Thống kê | Cloudflare Web Analytics, có số liệu từ 2026-12-09; báo cáo hằng tháng đã chạy đúng (PR #42) |
+| Nguồn truy cập | Chủ yếu Facebook và truy cập trực tiếp; **Google gần như chưa có**. Lượt xem giảm nhanh sau đỉnh giữa tháng 12 |
 | Kanji, từ vựng, chia thể, đếm số, từ nối, luyện dịch | Đã có trang |
 | Quiz, flashcard, luyện viết, audio, game | Đã có |
 | Ngữ pháp | **Chưa có trang**; `data/grammar/` trống, mới có 50 file nguồn (bài 1–50) |
 | N2–N1 | Chưa có dữ liệu |
-| Trang chính sách, liên hệ | Đã có; chính sách cần sửa (mục 6) |
+| Trang chính sách, liên hệ | Đã có; chính sách sửa ở PR #41 |
 | Trang giới thiệu, điều khoản | Chưa có |
 
 Số URL theo nhóm: Kanji 1.575, chia thể 776, từ vựng 73, luyện dịch 44, đếm số 31, còn lại 7.
@@ -122,9 +123,11 @@ Cách quyết cho nhóm chia thể, trước khi nộp AdSense:
 
 ## 6. Việc phải sửa ngay
 
-1. **Chính sách quyền riêng tư đang sai thực tế.** Trang viết sẽ cập nhật trước khi bật công cụ thống kê, nhưng Cloudflare Web Analytics đã chạy. Sửa `chinh-sach-quyen-rieng-tu.astro` và `PRIVACY_UPDATED`.
-2. **Báo cáo thống kê ghi 0.** Kiểm tra biến `CF_WEB_ANALYTICS_SITE_TAG` và số trên dashboard Cloudflare. Chưa sửa được thì chưa có baseline.
+1. ✅ **Chính sách quyền riêng tư** (PR #41): đã nêu rõ Cloudflare Web Analytics.
+2. ✅ **Báo cáo thống kê ghi 0** (PR #42): variable `CF_WEB_ANALYTICS_SITE_TAG` bị điền bằng chính tên biến. Đã sửa variable; script giờ chặn mã sai và cảnh báo khi cả tháng bằng 0.
 3. **Ghi baseline Search Console:** số trang được index, impression, click, 20 truy vấn đầu.
+
+Repo công khai nên **không ghi số liệu truy cập vào đây**. Xem ở phần Summary và Artifacts của workflow "Analytics report" (artifact giữ 90 ngày, tải về nếu muốn lưu lâu).
 
 Chưa cần GA4: Cloudflare Web Analytics đủ cho giai đoạn này, còn GA4 thêm cookie và việc xin đồng ý.
 
@@ -205,7 +208,7 @@ Nếu bị từ chối: sửa theo lý do Google nêu rồi nộp lại, không 
 | Chỉ số | Hết tháng 2 | Hết tháng 4 | Hết tháng 6 |
 |---|---:|---:|---:|
 | Trang nội dung mới (tích lũy) | khoảng 12 | khoảng 30 | khoảng 46 |
-| Click từ Google/tháng | Có baseline | Tăng so với baseline | Hướng tới 3.000, chỉnh lại khi có baseline |
+| Click từ Google/tháng | Có baseline | Tăng so với baseline | Hướng tới 3.000 (rất tham vọng, đặt lại sau khi có baseline Search Console) |
 | Tỷ lệ trang được index | Có baseline | Tăng | Tăng |
 | AdSense | – | Đã nộp | Có kết quả |
 
@@ -222,8 +225,8 @@ Câu hỏi hằng tuần:
 
 | ID | Việc | Ưu tiên | Phụ thuộc |
 |---|---|---|---|
-| FIX-01 | Sửa chính sách quyền riêng tư (thống kê) | P0 | – |
-| FIX-02 | Tìm nguyên nhân báo cáo thống kê ghi 0 | P0 | – |
+| FIX-01 | ✅ Sửa chính sách quyền riêng tư (PR #41) | P0 | – |
+| FIX-02 | ✅ Báo cáo thống kê ghi 0 (PR #42) | P0 | – |
 | SEO-01 | Ghi baseline Search Console | P0 | – |
 | CON-01 | Xác nhận nguồn gốc 50 file ngữ pháp | P0 | – |
 | DOM-01 | Mua domain, gắn vào Cloudflare Pages | P0 | – |
