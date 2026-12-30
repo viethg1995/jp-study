@@ -1,6 +1,7 @@
 // 3 công tắc âm thanh riêng Nhạc nền / Hiệu ứng / Đọc từ (tách từ ship/controller.ts — plan/be-ghi-duong-ray Q1).
 // Mọi ô input[data-audio="music|sfx|speak"] trong `root` (thiết lập + màn tạm dừng) luôn đồng bộ; nút 🔊 trên HUD
 // hiện trạng thái tắt hết. Lưu trữ do game lo (`get` / `set`).
+import type { GameText } from "../text.ts";
 import { setMusicEnabled } from "./music.ts";
 import { setSoundEnabled } from "./sfx.ts";
 
@@ -16,6 +17,7 @@ export interface AudioSettingsOptions {
   root: ParentNode;
   /** Nút âm thanh trên HUD: class is-muted + aria-label khi tắt cả ba. */
   button: HTMLElement;
+  text: Pick<GameText, "sound" | "soundOff">;
   get: () => AudioFlags;
   /** Ghi nhận + lưu phần vừa đổi. */
   set: (patch: Partial<AudioFlags>) => void;
@@ -33,7 +35,7 @@ export function mountAudioSettings(o: AudioSettingsOptions): void {
     setSoundEnabled(f.sfx);
     const muted = !f.music && !f.sfx && !f.speakHit;
     o.button.classList.toggle("is-muted", muted);
-    o.button.setAttribute("aria-label", muted ? "Âm thanh (đang tắt hết)" : "Âm thanh");
+    o.button.setAttribute("aria-label", muted ? o.text.soundOff : o.text.sound);
   };
   for (const i of inputs)
     i.addEventListener("change", () => {

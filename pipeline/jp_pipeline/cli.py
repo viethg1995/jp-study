@@ -162,7 +162,8 @@ def cmd_build(_: argparse.Namespace) -> int:
     rc = rc or _build_shop(entries)
     rc = rc or _build_connectives(entries + n3_entries)
     rc = rc or _build_word_pairs(entries + n3_entries)
-    return rc or _build_translation()
+    rc = rc or _build_translation()
+    return rc or _build_i18n()
 
 
 def _load_accent_layers() -> tuple[dict, dict]:  # type: ignore[type-arg]
@@ -346,6 +347,143 @@ def cmd_build_word_pairs(_: argparse.Namespace) -> int:
     vocab = [e for d in (paths.OUT_VOCABULARY, paths.OUT_VOCAB_N3) for f in sorted(d.glob("lesson-*.json"))
              for e in VocabLesson.model_validate(_read_json(f)).entries]
     return _build_word_pairs(vocab)
+
+
+def _i18n_units() -> dict[str, list]:  # type: ignore[type-arg]
+    """Mọi chuỗi cần dịch, đọc từ data/ (output của các bước trước)."""
+    from jp_pipeline.schemas import POS_LABELS
+    from jp_pipeline.transform import i18n
+
+    kanji = _read_json(paths.OUT_KANJI / "kanji.json")["kanji"]  # type: ignore[index,call-overload]
+    radicals = _read_json(paths.OUT_KANJI / "radicals.json")["radicals"]  # type: ignore[index,call-overload]
+    strokes = _read_json(paths.OUT_KANJI / "strokes.json")["kanji"]  # type: ignore[index,call-overload]
+    pictures = _read_json(paths.OUT_KANJI / "pictures.json")["pictures"]  # type: ignore[index,call-overload]
+    return {
+        "vocabulary": i18n.vocabulary_units(_load_data_vocab() + _load_n3_vocab(), POS_LABELS),
+        "kanji": i18n.kanji_units(kanji, radicals, strokes, pictures),
+        "conjugation": i18n.conjugation_units(_read_json(paths.OUT_CONJUGATION)),  # type: ignore[arg-type]
+        "counters": i18n.counter_units(_read_json(paths.OUT_COUNTERS)),  # type: ignore[arg-type]
+        "connectives": i18n.connective_units(_read_json(paths.OUT_CONNECTIVES)),  # type: ignore[arg-type]
+        "word-pairs": i18n.word_pair_units(_read_json(paths.OUT_WORD_PAIRS)),  # type: ignore[arg-type]
+        "translation": i18n.translation_units(_read_json(paths.OUT_TRANSLATION)),  # type: ignore[arg-type]
+        "shop": i18n.shop_units(_read_json(paths.OUT_SHOP)),  # type: ignore[arg-type]
+    }
+
+
+def _i18n_lines(lang: str, part: str) -> list:  # type: ignore[type-arg]
+    from jp_pipeline.transform.i18n import parse_lines
+
+    root = paths.ENRICH_I18N / lang / part
+    return [x for f in sorted(root.glob("*.txt")) for x in parse_lines(f.read_text(encoding="utf-8"), f"{part}/{f.name}")]
+
+
+def _i18n_meta(lang: str, part: str) -> dict:  # type: ignore[type-arg]
+    from jp_pipeline.transform.i18n import Meta
+
+    path = paths.ENRICH_I18N / lang / "_meta" / f"{part}.json"
+    return {k: Meta(*v) for k, v in _read_json(path).items()} if path.exists() else {}  # type: ignore[attr-defined]
+
+
+def _i18n_langs() -> list[str]:
+    return sorted(p.name for p in paths.ENRICH_I18N.iterdir() if p.is_dir()) if paths.ENRICH_I18N.is_dir() else []
+
+
+def _i18n_docs(lang: str, units: dict) -> dict:  # type: ignore[type-arg]
+    """Dựng mọi phần của một ngôn ngữ (chưa ghi). Lỗi → ValueError."""
+    from jp_pipeline.transform import i18n
+
+    docs = {}
+    for part in i18n.PARTS:
+        defaults = None
+        if part == "kanji":
+            kanji = _read_json(paths.OUT_KANJI / "kanji.json")["kanji"]  # type: ignore[index,call-overload]
+            defaults = i18n.kanji_defaults(kanji, {x.key: x for x in docs["vocabulary"].items})
+        docs[part] = i18n.build_part(lang, part, units[part], _i18n_lines(lang, part), _i18n_meta(lang, part), defaults)
+    return docs
+
+
+def _build_i18n() -> int:
+    """enrichment/i18n/<lang>/ + data/ → data/i18n/<lang>/*.json (bản dịch nội dung, plan/da-ngon-ngu Q4)."""
+    from jp_pipeline.schemas import I18nFile
+
+    units = _i18n_units()
+    for lang in _i18n_langs():
+        try:
+            docs = _i18n_docs(lang, units)
+        except ValueError as ex:
+            print(f"BẢN DỊCH FAIL — [{lang}] {ex}\n(không ghi {(paths.OUT_I18N / lang).relative_to(paths.ROOT)}/)")
+            return 1
+        for part, doc in docs.items():
+            _write_json(paths.OUT_I18N / lang / f"{part}.json", doc.model_dump(mode="json"))
+        done = sum(len(d.items) for d in docs.values())
+        stale = sum(i.stale for d in docs.values() for i in d.items)
+        print(f"  bản dịch {lang}: {done}/{sum(map(len, units.values()))} mục | bản gốc đã đổi: {stale}")
+    _write_json(paths.DATA_SCHEMA / "i18n.schema.json", I18nFile.model_json_schema())
+    return 0
+
+
+def cmd_build_i18n(_: argparse.Namespace) -> int:
+    """Chỉ dựng data/i18n/ từ data/ đã có + enrichment/i18n/ (không cần từ điển)."""
+    return _build_i18n()
+
+
+def cmd_i18n_stamp(args: argparse.Namespace) -> int:
+    """Ghi mã băm câu gốc + nguồn cho bản dịch mới. Bản dịch cũ giữ mã băm cũ, trừ khi --refresh (đã soát lại)."""
+    from jp_pipeline.dictionaries import load_jmdict
+    from jp_pipeline.transform import i18n
+
+    units = _i18n_units()
+    jmdict = load_jmdict(paths.DICT_JMDICT, paths.JMDICT_INDEX)
+    vocab = {str(e["id"]): e for e in _load_data_vocab() + _load_n3_vocab()}
+
+    def glosses(key: str) -> list[str]:
+        e = vocab.get(key)
+        kana = re.sub(r"[～。、？！\s]", "", str(e["kana"])) if e else ""
+        return [g for k in {kana, kana.removesuffix("します"), kana.removesuffix("な")} for j in jmdict.get(k, []) for g in j.gloss]
+
+    for part in i18n.PARTS:
+        by_key = {u.key: u for u in units[part]}
+        lines = _i18n_lines(args.lang, part)
+        errors = i18n.line_errors(by_key, lines)
+        if errors:
+            print(f"{part}: {len(errors)} lỗi\n  - " + "\n  - ".join(errors[:20]))
+            return 1
+        old = _i18n_meta(args.lang, part)
+        meta: dict[str, list[str]] = {}
+        for x in lines:
+            keep = old.get(x.key)
+            refresh = args.refresh is not None and x.key.startswith(args.refresh)
+            source = i18n.source_of(x.text, glosses(x.key)) if part == "vocabulary" else "ai-draft"
+            meta[x.key] = [keep.hash if keep and not refresh else i18n.digest(by_key[x.key]), source]
+        if meta or old:
+            _write_json(paths.ENRICH_I18N / args.lang / "_meta" / f"{part}.json", meta)
+        print(f"  {part}: {len(meta)} mục, mới {len(set(meta) - set(old))}")
+    return 0
+
+
+def cmd_i18n_status(args: argparse.Namespace) -> int:
+    """Độ phủ bản dịch theo phần, theo bài; --todo: in mục chưa dịch (khóa|tiếng Nhật|tiếng Việt). Chỉ đọc."""
+    units = _i18n_units()
+    docs = _i18n_docs(args.lang, units)
+    if args.todo:
+        have = {i.key for i in docs[args.todo].items}
+        rows = [u for u in units[args.todo] if (args.all or u.key not in have) and (args.group or "") in u.group]
+        print("\n".join(f"{u.key}|{u.ja}|{u.vi}" for u in rows))
+        return 0
+    for part, doc in docs.items():
+        have = {i.key: i for i in doc.items}
+        groups: dict[str, list] = {}  # type: ignore[type-arg]
+        for u in units[part]:
+            groups.setdefault(u.group, []).append(u.key)
+        print(f"{part}: {len(have)}/{len(units[part])}")
+        for g, keys in groups.items():
+            got = [have[k] for k in keys if k in have]
+            flag = "" if len(got) == len(keys) else "  ← thiếu"
+            print(f"  {g:<18} {len(got):>5}/{len(keys):<5} duyệt {sum(i.reviewed for i in got):>5}{flag}")
+        for i in doc.items:
+            if i.stale:
+                print(f"  ! bản gốc đã đổi: {i.key} = {i.text}")
+    return 0
 
 
 def cmd_build_translation(_: argparse.Namespace) -> int:
@@ -2163,6 +2301,17 @@ def main() -> int:
         func=cmd_build_counters)
     sub.add_parser("build-shop", help="Chỉ dựng data/game/shop.json (game Cửa hàng 数え)").set_defaults(
         func=cmd_build_shop)
+    sub.add_parser("build-i18n", help="Chỉ dựng data/i18n/ (bản dịch nội dung)").set_defaults(func=cmd_build_i18n)
+    p = sub.add_parser("i18n-stamp", help="Ghi mã băm câu gốc cho bản dịch mới → enrichment/i18n/<lang>/_meta/")
+    p.add_argument("--lang", default="en")
+    p.add_argument("--refresh", help="Đã soát lại: cập nhật mã băm cho các khóa bắt đầu bằng chuỗi này")
+    p.set_defaults(func=cmd_i18n_stamp)
+    p = sub.add_parser("i18n-status", help="Độ phủ bản dịch theo phần / bài (chỉ đọc)")
+    p.add_argument("--lang", default="en")
+    p.add_argument("--todo", help="In mục chưa dịch của một phần: khóa|tiếng Nhật|tiếng Việt")
+    p.add_argument("--group", help="Lọc nhóm khi --todo, vd 'minna bài 01'")
+    p.add_argument("--all", action="store_true", help="--todo in cả mục đã dịch")
+    p.set_defaults(func=cmd_i18n_status)
     sub.add_parser("build-translation", help="Chỉ dựng data/translation.json (đề luyện dịch)").set_defaults(
         func=cmd_build_translation)
     sub.add_parser("build-connectives", help="Chỉ dựng data/connectives.json (từ nối)").set_defaults(

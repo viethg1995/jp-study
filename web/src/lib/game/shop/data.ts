@@ -35,6 +35,8 @@ export interface GameItem {
   kanji: string | null;
   display: "kanji" | "kana";
   meaning: string;
+  /** Tên món khi đếm trong câu [số ít, số nhiều] ("cup of coffee", "cups of coffee"); null = dùng `meaning` (tiếng Việt). */
+  count: readonly [string, string] | null;
   lesson: number;
   counter: string;
   also: string[];
@@ -52,10 +54,18 @@ export interface GameData {
   items: GameItem[];
   counters: Record<string, GameCounter>;
   templates: GameTemplate[];
+  /** Câu hỏi quầy Chọn trợ số từ theo ngôn ngữ trang, có {item}. */
+  askCounter: string;
+}
+
+/** Phần theo ngôn ngữ của trang: câu hỏi trợ số từ + tên món khi đếm (khóa = id món; tiếng Việt không có). */
+export interface ShopWords {
+  askCounter: string;
+  counts: ReadonlyMap<string, readonly [string, string]>;
 }
 
 /** Dựng dữ liệu game; thiếu trợ số từ hoặc thiếu cách đọc 1–10 → lỗi build (pipeline đã kiểm, đây là chốt chặn cuối). */
-export function buildGameData(shop: ShopFile, counters: readonly Counter[]): GameData {
+export function buildGameData(shop: ShopFile, counters: readonly Counter[], words: ShopWords): GameData {
   const byId = new Map(counters.map((c) => [c.id, c]));
   const used = new Set(shop.items.flatMap((i) => [i.counter, ...i.also]));
   const out: Record<string, GameCounter> = {};
@@ -77,6 +87,7 @@ export function buildGameData(shop: ShopFile, counters: readonly Counter[]): Gam
       kanji: i.kanji,
       display: i.display,
       meaning: i.meaning_vi,
+      count: words.counts.get(i.id) ?? null,
       lesson: i.vocab_lesson,
       counter: i.counter,
       also: i.also,
@@ -84,6 +95,7 @@ export function buildGameData(shop: ShopFile, counters: readonly Counter[]): Gam
     })),
     counters: out,
     templates: shop.templates.map((t) => ({ id: t.id, mode: t.mode, ja: t.ja, vi: t.vi })),
+    askCounter: words.askCounter,
   };
 }
 

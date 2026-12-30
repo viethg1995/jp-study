@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { checkStroke, pathToPolyline, polylineLength, refStrokes, resample, type Point } from "./writing.ts";
+import { checkStroke, pathToPolyline, polylineLength, refStrokes, resample, writingPrompt, type Point } from "./writing.ts";
 
 // Nét "vẽ tay" giả từ nét chuẩn: lệch một chút + rung nhẹ (xác định, không random)
 const wobble = (pts: readonly Point[], dx = 2.5, dy = -2): Point[] =>
@@ -90,4 +90,9 @@ test("nextPending: chữ chưa xong kế tiếp, quay vòng; hết → -1", asyn
   assert.equal(nextPending([false, true], 0), 0);
   assert.equal(nextPending([true, true], 0), -1);
   assert.equal(nextPending([false, false, false], -1), 0);
+});
+
+test("writingPrompt: Hán-Việt · nghĩa · số nét; thiếu Hán-Việt → —, thiếu nghĩa → bỏ", () => {
+  assert.equal(writingPrompt(["NHẬT", "NHỰT"], "ngày", "4 nét"), "NHẬT / NHỰT · ngày · 4 nét");
+  assert.equal(writingPrompt([], null, "1 stroke"), "— · 1 stroke");
 });

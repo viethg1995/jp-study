@@ -4,6 +4,7 @@
 //   nhiễu máy sinh, chắc chắn sai: biến âm sai/thiếu, bỏ いち trước 万/億, thêm いち trước 十/百, phân số đảo,
 //   thập phân đọc liền;
 //   thiếu thì bù cách đọc của số gần trong cùng mục. Không đổi 4/7/9 (しひゃく…) — cách đọc cũ/hiếm, không chắc sai.
+import type { Dict } from "../../i18n/vi";
 import { numberKana } from "../counters";
 import type { NumberSystem } from "../schemas";
 import type { QuizItem } from "./types";
@@ -67,7 +68,7 @@ export function numberSlips(display: string, kana: string): string[] {
   return out;
 }
 
-export function numberItems(numbers: NumberSystem): QuizItem[] {
+export function numberItems(numbers: NumberSystem, text: Dict): QuizItem[] {
   const items: QuizItem[] = [];
   for (const tab of numbers.tabs) {
     const inTab = tab.sections.flatMap((s) => s.items);
@@ -89,7 +90,7 @@ export function numberItems(numbers: NumberSystem): QuizItem[] {
           kind: NUM_KIND,
           prompt: it.display,
           promptLang: "ja",
-          question: "Đọc thế nào?",
+          question: text.quiz.readHow,
           hint: null,
           info: `${writing}${tab.label}`,
           answer: it.kana,

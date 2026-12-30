@@ -14,7 +14,7 @@ export interface ShipQuestion {
   kind: string;
   /** Đề (ruby được); Nghe: chỉ lộ sau khi trả lời. */
   prompt: string;
-  promptLang: "ja" | "vi";
+  promptLang: QuizItem["promptLang"];
   /** Gợi ý cần để trả lời (nghĩa của từ nhiều cách đọc). */
   hint: string | null;
   answer: string;

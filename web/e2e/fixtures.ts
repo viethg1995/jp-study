@@ -1,7 +1,7 @@
 // Fixture chung cho e2e:
 // - chặn mạng ngoài (Google Fonts…): test không phụ thuộc Internet, sự kiện load không phải chờ font;
 // - mọi test tự fail nếu trang có lỗi JS hoặc console.error.
-import { test as base, expect, type Page } from "@playwright/test";
+import { test as base, expect, type Page, type Request } from "@playwright/test";
 
 export const test = base.extend<{ jsErrors: string[] }>({
   jsErrors: [
@@ -94,4 +94,48 @@ export async function presetTheme(page: Page, theme: "system" | "light" | "dark"
 export async function expectNoHorizontalScroll(page: Page, where = ""): Promise<void> {
   const [sw, cw] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
   expect(sw, `cuộn ngang ${where}`).toBeLessThanOrEqual(cw);
+}
+
+// Bản build e2e không có PUBLIC_GRADER_URL → chèn URL máy chấm giả vào HTML trang luyện dịch.
+const GRADER = "https://grader.test";
+
+interface Graded {
+  requests: Record<string, unknown>[];
+}
+
+/** Bật máy chấm giả: sửa HTML (graderUrl + bỏ disabled nút Chấm bài) và trả GradeResult có `count` câu. */
+export async function fakeGrader(page: Page, count: number): Promise<Graded> {
+  const graded: Graded = { requests: [] };
+  await page.route(
+    (url) => url.pathname.includes("/dich/"),
+    async (route) => {
+      if (route.request().resourceType() !== "document") return route.fallback();
+      const res = await route.fetch();
+      const html = (await res.text())
+        .replace(/"graderUrl":"[^"]*"/, `"graderUrl":"${GRADER}"`)
+        // thuộc tính disabled (không phải class "disabled:opacity-40")
+        .replace(/(<button[^>]*id="t-submit"[^>]*?)\sdisabled(="")?(?=[\s>])/, "$1");
+      await route.fulfill({ response: res, body: html });
+    },
+  );
+  await page.route(`${GRADER}/grade`, async (route) => {
+    const req: Request = route.request();
+    const cors = { "access-control-allow-origin": "*", "access-control-allow-headers": "content-type" };
+    if (req.method() === "OPTIONS") return route.fulfill({ status: 204, headers: cors });
+    graded.requests.push(req.postDataJSON() as Record<string, unknown>);
+    const sentences = Array.from({ length: count }, (_, i) => ({
+      index: i + 1,
+      learner: i === count - 1 ? "" : `câu ${i + 1}`,
+      verdict: i === 0 ? "wrong" : i === count - 1 ? "missing" : "correct",
+      corrected: i === 0 ? "câu sửa" : `câu ${i + 1}`,
+      errors: i === 0 ? [{ type: "meaning", excerpt: "câu 1", explanation_vi: "Hiểu sai ý." }] : [],
+    }));
+    await route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      headers: { "access-control-allow-origin": "*" },
+      body: JSON.stringify({ ok: true, provider: "fake", cached: false, result: { overall: "wrong", summary_vi: "Nhận xét giả.", sentences } }),
+    });
+  });
+  return graded;
 }

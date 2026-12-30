@@ -28,13 +28,13 @@ export function kunReadings(kun: readonly string[]): string[] {
 
 export interface KanjiLessonGroup {
   lesson: number;
-  label: string;
   items: KanjiEntry[];
 }
+type KanjiLevel = "n5" | "n4" | "n3";
+/** Cách xếp bài: gt = giáo trình Kanji, tv = bài từ vựng. Tên hiển thị nằm ở từ điển i18n (`kanji.views`, `kanji.groups`). */
+export type KanjiView = "gt" | "tv";
 export interface KanjiGroup {
-  id: string; // neo trên trang danh sách
-  title: string;
-  subtitle: string;
+  id: `${KanjiView}-${KanjiLevel}`; // neo trên trang danh sách
   lessons: KanjiLessonGroup[];
 }
 
@@ -51,7 +51,7 @@ function byLesson(
   const rank = (k: KanjiEntry): number => order?.(k) ?? 0;
   return [...m.entries()]
     .sort((a, b) => a[0] - b[0])
-    .map(([lesson, items]) => ({ lesson, label: `Bài ${lesson}`, items: [...items].sort((x, y) => rank(x) - rank(y)) }));
+    .map(([lesson, items]) => ({ lesson, items: [...items].sort((x, y) => rank(x) - rank(y)) }));
 }
 
 /** Như byLesson nhưng một chữ có thể thuộc nhiều bài (Kanji N3: 個 ở bài 1 và 21) — mỗi bài kèm thứ tự. */
@@ -67,7 +67,6 @@ function byLessonRefs(
     .sort((a, b) => a[0] - b[0])
     .map(([lesson, xs]) => ({
       lesson,
-      label: `Bài ${lesson}`,
       items: [...xs].sort((x, y) => x.order - y.order).map((x) => x.k),
     }));
 }
@@ -78,9 +77,9 @@ const nonEmpty = (gs: KanjiGroup[]): KanjiGroup[] => gs.filter((g) => count(g) >
 /** Cách xem 1 — theo GIÁO TRÌNH KANJI của từng cấp (thứ tự bài như sách). Một chữ có thể ở nhiều cấp. */
 export function groupByCurriculum(all: KanjiEntry[]): KanjiGroup[] {
   return nonEmpty([
-    { id: "gt-n5", title: "N5", subtitle: "Ebook Kanji N5", lessons: byLesson(all, (k) => k.n5_lesson, (k) => k.n5_order) },
-    { id: "gt-n4", title: "N4", subtitle: "Ebook Kanji N4", lessons: byLesson(all, (k) => k.n4_lesson, (k) => k.n4_order) },
-    { id: "gt-n3", title: "N3", subtitle: "Sách Kanji N3", lessons: byLessonRefs(all, (k) => k.n3_lessons) },
+    { id: "gt-n5", lessons: byLesson(all, (k) => k.n5_lesson, (k) => k.n5_order) },
+    { id: "gt-n4", lessons: byLesson(all, (k) => k.n4_lesson, (k) => k.n4_order) },
+    { id: "gt-n3", lessons: byLessonRefs(all, (k) => k.n3_lessons) },
   ]);
 }
 
@@ -91,20 +90,14 @@ export function groupByVocab(all: KanjiEntry[], n3VocabLesson: Map<string, numbe
   return nonEmpty([
     {
       id: "tv-n5",
-      title: "N5",
-      subtitle: "Từ vựng Minna bài 1–25",
       lessons: byLesson(minna.filter((k) => (k.first_lesson ?? 0) <= 25), (k) => k.first_lesson),
     },
     {
       id: "tv-n4",
-      title: "N4",
-      subtitle: "Từ vựng Minna bài 26–50",
       lessons: byLesson(minna.filter((k) => (k.first_lesson ?? 0) > 25), (k) => k.first_lesson),
     },
     {
       id: "tv-n3",
-      title: "N3",
-      subtitle: "Từ vựng N3 (chữ chưa gặp ở Minna)",
       lessons: byLesson(all.filter((k) => k.first_lesson === null), (k) => n3VocabLesson.get(k.char) ?? null),
     },
   ]);
@@ -149,7 +142,9 @@ export interface KanjiNavLink {
 }
 export interface KanjiNav {
   key: string;
-  label: string; // vd "Kanji N5 · Bài 1", "Từ vựng N5 · Bài 11"
+  view: KanjiView;
+  level: KanjiLevel;
+  lesson: number;
   listHref: string; // tương đối với BASE_URL, vd "kanji/n5/#gt-n5-1"
   prev: KanjiNavLink | null;
   next: KanjiNavLink | null;
@@ -160,15 +155,16 @@ export function kanjiNavs(all: KanjiEntry[], n3VocabLesson: Map<string, number>)
   const out = new Map<string, KanjiNav[]>();
   const groups = [...groupByCurriculum(all), ...groupByVocab(all, n3VocabLesson)];
   for (const g of groups) {
-    const book = g.id.startsWith("gt-");
-    const level = g.id.slice(3);
+    const [view, level] = g.id.split("-") as [KanjiView, KanjiLevel];
     const seq = g.lessons.flatMap((l) => l.items.map((k) => ({ char: k.char, lesson: l.lesson })));
     const link = (p: { char: string; lesson: number } | undefined): KanjiNavLink | null =>
       p ? { char: p.char, key: `${g.id}.${p.lesson}` } : null;
     seq.forEach((p, i) => {
       const nav: KanjiNav = {
         key: `${g.id}.${p.lesson}`,
-        label: `${book ? "Kanji" : "Từ vựng"} ${g.title} · Bài ${p.lesson}`,
+        view,
+        level,
+        lesson: p.lesson,
         listHref: `kanji/${level}/#${g.id}-${p.lesson}`,
         prev: link(seq[i - 1]),
         next: link(seq[i + 1]),
@@ -181,12 +177,10 @@ export function kanjiNavs(all: KanjiEntry[], n3VocabLesson: Map<string, number>)
 
 /** Một trang flashcard Kanji = một bài của một cách xếp (gt/tv) ở một cấp. URL `kanji/<cấp>/<gt|tv>-<bài>/`. */
 export interface KanjiDeckPage {
-  level: "n5" | "n4" | "n3";
-  view: "gt" | "tv";
+  level: KanjiLevel;
+  view: KanjiView;
   lesson: number;
   slug: string; // "gt-3"
-  title: string; // "Kanji N5 · Bài 3"
-  viewLabel: string; // "Giáo trình Kanji" | "Bài từ vựng"
   items: KanjiEntry[];
   listHref: string; // tương đối với BASE_URL, vd "kanji/n5/#gt-n5-3"
   quizHref: string; // quiz lọc đúng bài, vd "kanji/quiz/?cap=n5&xep=gt&tu=3&den=3"
@@ -217,8 +211,6 @@ export function kanjiDeckPages(all: KanjiEntry[], n3VocabLesson: Map<string, num
           view,
           lesson: l.lesson,
           slug: `${view}-${l.lesson}`,
-          title: `${view === "gt" ? "Kanji" : "Từ vựng"} ${g.title} · Bài ${l.lesson}`,
-          viewLabel: view === "gt" ? "Giáo trình Kanji" : "Bài từ vựng",
           items: l.items,
           listHref: `kanji/${level}/#${g.id}-${l.lesson}`,
           quizHref: `kanji/quiz/?cap=${level}&xep=${view}&tu=${l.lesson}&den=${l.lesson}`,
@@ -240,7 +232,6 @@ export function deckExamples(k: KanjiEntry, max = 3): KanjiEntry["examples"] {
 export type DeckReadingType = "on" | "kun" | "other";
 export interface DeckExampleGroup {
   type: DeckReadingType;
-  title: string; // "Âm On" | "Âm Kun" | "Cách đọc đặc biệt"
   readings: string; // "ニン", "まか(せる)、まか(す)", "" (nhóm đặc biệt)
   items: KanjiEntry["examples"];
 }
@@ -263,12 +254,12 @@ export function deckExampleGroups(k: KanjiEntry, max = 8, minPerGroup = 2): Deck
   const types: DeckReadingType[] = ["on", "kun", "other"];
   for (const t of types) for (const x of ranked.filter((e) => typeOf(e) === t).slice(0, minPerGroup)) if (picked.size < max) picked.add(x);
   for (const x of ranked) if (picked.size < max) picked.add(x);
-  const meta: Record<DeckReadingType, { title: string; readings: string }> = {
-    on: { title: "Âm On", readings: k.on.join("、") },
-    kun: { title: "Âm Kun", readings: kunReadings(k.kun).join("、") },
-    other: { title: "Cách đọc đặc biệt", readings: "" },
+  const readings: Record<DeckReadingType, string> = {
+    on: k.on.join("、"),
+    kun: kunReadings(k.kun).join("、"),
+    other: "",
   };
   return types
-    .map((t) => ({ type: t, ...meta[t], items: ranked.filter((x) => picked.has(x) && typeOf(x) === t) }))
+    .map((t) => ({ type: t, readings: readings[t], items: ranked.filter((x) => picked.has(x) && typeOf(x) === t) }))
     .filter((g) => g.items.length > 0);
 }

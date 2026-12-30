@@ -8,6 +8,7 @@ import { loadConjugation, loadKanjiSource, loadVocab } from "../../test/data.ts"
 import { chunkFile, chunkPaths, chunkStart, chunkStarts, conjPath, splitByChunk, uniqueById } from "./chunks.ts";
 import { CONJ_GROUP_SLUG, CONJ_GROUPS, buildConjTable } from "./conjugation.ts";
 import { matches } from "./core.ts";
+import { vi } from "../../i18n/vi.ts";
 import { KANJI_KINDS, KANJI_LEVELS, KANJI_VIEWS, type KanjiKindSlug, buildKanjiDeck, kanjiLessonRanges } from "./kanji.ts";
 import { MIX_PARTS, mixFiles } from "./mix.ts";
 import type { QuizItem } from "./types.ts";
@@ -68,10 +69,10 @@ function sameAsFull(name: string, items: readonly QuizItem[], level: string, ran
 describe("deck từ vựng: chunk = deck đầy đủ, trong mốc dung lượng", () => {
   const vocab = loadVocab();
   const conj = loadConjugation();
-  const tables = CONJ_GROUPS.map((g) => buildConjTable(g, conj.entries, conj.forms));
+  const tables = CONJ_GROUPS.map((g) => buildConjTable(g, conj.entries, conj.forms, vi.quiz.conj));
   for (const level of VOCAB_LEVELS)
     for (const slug of Object.keys(VOCAB_KINDS) as VocabKindSlug[])
-      test(`${level}-${slug}`, () => sameAsFull(`${level}-${slug}`, buildVocabDeck(vocab, level, slug, tables, loadListenableIds()).items, level, LEVEL_LESSONS[level]));
+      test(`${level}-${slug}`, () => sameAsFull(`${level}-${slug}`, buildVocabDeck(vocab, level, slug, tables, loadListenableIds(), vi).items, level, LEVEL_LESSONS[level]));
 });
 
 describe("deck Kanji: chunk = deck đầy đủ, trong mốc dung lượng", () => {
@@ -80,14 +81,14 @@ describe("deck Kanji: chunk = deck đầy đủ, trong mốc dung lượng", () 
   for (const view of KANJI_VIEWS)
     for (const level of KANJI_LEVELS)
       for (const slug of Object.keys(KANJI_KINDS) as KanjiKindSlug[])
-        test(`${view}-${level}-${slug}`, () => sameAsFull(`${view}-${level}-${slug}`, buildKanjiDeck(src, view, level, slug).items, level, ranges[view][level]));
+        test(`${view}-${level}-${slug}`, () => sameAsFull(`${view}-${level}-${slug}`, buildKanjiDeck(src, view, level, slug, vi).items, level, ranges[view][level]));
 });
 
 describe("bảng chia gọn tách theo sách", () => {
   test("mỗi file trong mốc; hai sách đủ mọi hàng", () => {
     const conj = loadConjugation();
     for (const g of CONJ_GROUPS) {
-      const t = buildConjTable(g, conj.entries, conj.forms);
+      const t = buildConjTable(g, conj.entries, conj.forms, vi.quiz.conj);
       let rows = 0;
       for (const book of ["minna", "n3"] as const) {
         const part = { ...t, rows: t.rows.filter((r) => r.book === book) };
@@ -114,5 +115,5 @@ test("trang tổng: mọi đường dẫn mixFiles đều được endpoint sinh
   ]);
   for (let from = 1; from <= 50; from += 7)
     for (const to of [from, Math.min(50, from + 4), 50])
-      for (const f of mixFiles({ from, to, parts: MIX_PARTS })) assert.ok(built.has(f.path), `${f.path} (bài ${from}–${to})`);
+      for (const f of mixFiles({ lang: "vi", from, to, parts: MIX_PARTS })) assert.ok(built.has(f.path), `${f.path} (bài ${from}–${to})`);
 });

@@ -2,9 +2,9 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { parseLastLesson } from "./last-lesson.ts";
 
-test("parseLastLesson: bài Minna và N3 → link + tên bài", () => {
-  assert.deepEqual(parseLastLesson("vocabulary/12", 14), { href: "vocabulary/12/", label: "Bài 12" });
-  assert.deepEqual(parseLastLesson("vocabulary/n3/3", 14), { href: "vocabulary/n3/3/", label: "N3 · Bài 3" });
+test("parseLastLesson: bài Minna và N3 → link + sách, số bài", () => {
+  assert.deepEqual(parseLastLesson("vocabulary/12", 14), { href: "vocabulary/12/", book: "minna", lesson: 12 });
+  assert.deepEqual(parseLastLesson("vocabulary/n3/3", 14), { href: "vocabulary/n3/3/", book: "n3", lesson: 3 });
 });
 
 test("parseLastLesson: thiếu / hỏng / ngoài phạm vi → null", () => {

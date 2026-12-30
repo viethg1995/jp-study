@@ -1,0 +1,166 @@
+---
+// Trọng âm (plan/trong-am Q3 + Q5): cách đọc ký hiệu trên thẻ từ, 4 kiểu nhấn, thể ます, các cặp dễ nhầm có nút nghe,
+// quiz "Nghe phân biệt" (v-pair). Giấy phép dữ liệu ở /chinh-sach-quyen-rieng-tu/#giay-phep.
+import { pageDict } from "../../../i18n";
+import { localeOfPath, pageBase } from "../../../i18n/locales";
+import { withLocales } from "../../../i18n/availability";
+import { getData, getPitchPairs } from "../../../i18n/data";
+import JaText from "../../../components/jp/JaText.astro";
+import PitchAccent from "../../../components/jp/PitchAccent.astro";
+import QuizRunner from "../../../components/quiz/QuizRunner.astro";
+import SpeakButton from "../../../components/ui/SpeakButton.astro";
+import Base from "../../../layouts/Base.astro";
+import { audioUrl } from "../../../lib/audio";
+import { audioCredit, hasAudio } from "../../../lib/audio-index";
+import { pitchType, splitMoras } from "../../../lib/pitch";
+import { buildPairDeck, PAIR_KIND } from "../../../lib/quiz/pair";
+import { vocabHref } from "../../../lib/quiz/vocab";
+
+export const getStaticPaths = withLocales("pitch");
+
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const p = t.pitchPage;
+const baseUrl = import.meta.env.BASE_URL;
+const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
+const words = new Map(
+  [...(await getData(locale, "vocabulary")), ...(await getData(locale, "vocabularyN3"))].flatMap((l) => l.data.entries.map((e) => [e.id, e] as const)),
+);
+// Ví dụ lấy từ dữ liệu thật; từ mất trọng âm hoặc đổi kiểu → build dừng để sửa trang, không hiện sai
+const wordOf = (id: string) => {
+  const e = words.get(id);
+  const pitch = e?.pitch?.items[0];
+  if (!e || !pitch) throw new Error(`/vocabulary/trong-am/: ${id} không có trọng âm`);
+  return { e, p: pitch, dict: e.pitch!.dict_form };
+};
+const TYPES = ([
+  { id: "mn-16-026", name: "平板" },
+  { id: "mn-07-011", name: "頭高" },
+  { id: "mn-06-021", name: "中高" },
+  { id: "mn-07-025", name: "尾高" },
+] as const).map((x) => {
+  const w = wordOf(x.id);
+  const real = pitchType(splitMoras(w.p.kana).length, w.p.accents[0]!);
+  if (real !== x.name) throw new Error(`/vocabulary/trong-am/: ${x.id} là ${real}, không phải ${x.name}`);
+  return { ...x, ...w };
+});
+const VERBS = ["mn-06-002", "mn-06-001", "mn-06-008"].map((id) => wordOf(id));
+const pairs = getPitchPairs(locale);
+const deck = buildPairDeck(pairs, (id) => vocabHref(words.get(id)!), hasAudio, t);
+const src = (id: string): string | null => (hasAudio(id) ? audioUrl(baseUrl, id) : null);
+const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
+const h2 = "text-lg font-bold text-ink";
+const box = "rounded-lg border border-line bg-surface";
+---
+
+<Base
+  title={p.title} breadcrumb={[{ name: t.nav.vocabulary.label, path: "/vocabulary/" }, { name: t.nav.vocabulary.pitch, path: "/vocabulary/trong-am/" }]}
+  description={p.description}
+>
+  <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
+    <a href={`${base}/vocabulary/`} class={navLink}>{t.nav.vocabulary.label}</a>
+    <a href="#luyen-nghe" class={navLink}>{p.listenLink}</a>
+  </nav>
+
+  <div class="mx-auto max-w-2xl text-ink-muted">
+    <h1 class="text-2xl font-bold text-ink">{p.heading}</h1>
+    <p class="mt-2">
+      <JaText text={p.intro} />
+    </p>
+
+    <section class="mt-8">
+      <h2 class={h2}>{p.symbols}</h2>
+      <p class={`${box} mt-3 px-4 py-5 text-center text-3xl text-ink`}><PitchAccent kana={TYPES[2]!.p.kana} accents={TYPES[2]!.p.accents} particle /></p>
+      <ul class="mt-3 list-disc space-y-1.5 pl-5">
+        {p.symbolList.map((x) => <li><JaText text={x} /></li>)}
+      </ul>
+      <p class="mt-3">
+        <JaText text={p.mora} />
+      </p>
+    </section>
+
+    <section class="mt-8">
+      <h2 class={h2}>{p.types}</h2>
+      <ul class={`${box} mt-3 divide-y divide-line`} data-pitch-types>
+        {
+          TYPES.map((x) => (
+            <li class="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3">
+              <span class="w-44 shrink-0 text-xl text-ink">
+                <PitchAccent kana={x.p.kana} accents={x.p.accents} particle />
+              </span>
+              <span class="min-w-0 flex-1 basis-60 text-sm">
+                <b class="text-ink"><span class="jp" lang="ja">{x.name}</span> · {p.typeNames[x.name]}</b>
+                <span class="block">{p.typeRules[x.name]}</span>
+                <span class="block text-ink-faint">{p.example} <span class="jp" lang="ja">{x.e.kanji}</span>, {x.e.meaning_vi.toLowerCase()}</span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-3">
+        <JaText text={p.noseFlower} />
+      </p>
+    </section>
+
+    <section class="mt-8">
+      <h2 class={h2}><JaText text={p.verbs} /></h2>
+      <p class="mt-2">
+        <JaText text={p.verbsText} />
+      </p>
+      <ul class={`${box} mt-3 divide-y divide-line`}>
+        {
+          VERBS.map((v) => (
+            <li class="flex flex-wrap items-baseline gap-x-6 gap-y-1 px-4 py-2.5 text-lg text-ink">
+              <span class="w-36"><PitchAccent kana={v.p.kana} accents={v.p.accents} /></span>
+              {v.dict && <span class="w-28"><PitchAccent kana={v.dict.kana} accents={v.dict.accents} /></span>}
+              <span class="text-sm text-ink-muted">{v.e.meaning_vi}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="mt-8">
+      <h2 class={h2}>{p.pairs}</h2>
+      <p class="mt-2">{p.pairsText(pairs.length)}</p>
+      <ul class="mt-3 grid gap-3 sm:grid-cols-2" data-pitch-pairs>
+        {
+          pairs.map((g) => (
+            <li class={`${box} px-4 py-2`}>
+              {g.members.map((m) => (
+                <div class="flex items-center gap-3 py-1.5">
+                  <SpeakButton say={m.kana + (g.particle ?? "")} src={src(m.audio_id)} label={p.listen(m.word)} />
+                  <span class="min-w-0">
+                    <span class="text-lg text-ink"><PitchAccent kana={m.kana} accents={[m.accent]} particle={g.particle !== null} /></span>
+                    <span class="block text-sm">
+                      <a href={`${base}/${vocabHref(words.get(m.vocab_id)!)}`} class="jp text-primary hover:underline" lang="ja">{m.word}</a> · {m.meaning_vi}
+                    </span>
+                  </span>
+                </div>
+              ))}
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="mt-8 scroll-mt-20" id="luyen-nghe">
+      <h2 class={h2}>{p.practice}</h2>
+      <p class="mt-2 mb-3">
+        {p.practiceText} <a href={`${base}/vocabulary/quiz/?loai=nhan`} class="text-primary hover:underline">{p.practiceLink}</a>.
+      </p>
+      <QuizRunner items={deck.items} question={t.quiz.deck.ask.pair} linkLabel={p.wordLink} kindLabels={{ [PAIR_KIND]: t.quiz.kinds.pair }} />
+    </section>
+
+    <p class="mt-10 border-t border-line pt-4 text-xs text-ink-faint">
+      {p.creditBefore} {audioCredit}{p.creditAfter}{" "}
+      <a href={`${base}/chinh-sach-quyen-rieng-tu/#giay-phep`} class="text-primary hover:underline">{p.sources}</a>
+    </p>
+  </div>
+</Base>
+
+<script>
+  import { mountQuiz } from "../../../lib/quiz/runner";
+
+  mountQuiz(document.querySelector<HTMLElement>("[data-quiz]")!).setFilter({});
+</script>

@@ -5,6 +5,7 @@ import { describe, test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { loadVocab, loadWordPairs } from "../test/data.ts";
 import { audioManifest } from "./schemas.ts";
+import { vi } from "../i18n/vi.ts";
 import { groupPairs, LESSON_GROUP_MAX, memberAudio, memberCard, PAIR_ENDINGS, PAIR_KINDS, pairLines, splitByLesson } from "./word-pairs.ts";
 
 const file = loadWordPairs();
@@ -16,7 +17,7 @@ const files = new Set(manifest.items.map((i) => i.id));
 const members = file.pairs.flatMap((p) => [p.a, p.b]);
 
 describe("link cặp trên thẻ từ", () => {
-  const lines = pairLines(file);
+  const lines = pairLines(file, vi.pairs.otherSide);
   const links = (id: string) => (lines.get(id) ?? []).flatMap((l) => l.links.map((k) => ({ label: l.label, ...k })));
 
   test("hai chiều: mọi mục của vế này (kể cả also) có đúng một link tới cặp, nhãn và chữ là của vế kia", () => {
@@ -51,7 +52,7 @@ describe("cặp từ", () => {
   });
 
   test("tự / tha tách theo bài: đủ cặp, đúng thứ tự, mỗi nhóm một cấp, nhóm gộp không quá dài, id không trùng", () => {
-    const groups = splitByLesson(groupPairs(file));
+    const groups = splitByLesson(groupPairs(file), vi.pairs);
     const ids = (gs: { pairs: { id: string }[] }[]): string[] => gs.flatMap((g) => g.pairs.map((p) => p.id));
     assert.deepEqual(ids(groups), ids(groupPairs(file)));
     assert.equal(new Set(groups.map((g) => g.id)).size, groups.length);
@@ -91,13 +92,13 @@ describe("cặp từ", () => {
   test("link thẻ từ trỏ đúng bài của từ", () => {
     const lessonOf = new Map(vocab.map((e) => [e.id, e.lesson] as const));
     for (const m of members) {
-      const { href, label } = memberCard(m, n3Lesson);
+      const { href, label } = memberCard(m, n3Lesson, vi.pairs);
       const lesson = lessonOf.get(m.vocab_id)!;
       const n3 = m.vocab_id.startsWith("n3-");
       assert.equal(href, `vocabulary/${n3 ? "n3/" : ""}${lesson}/#${m.vocab_id}`);
       assert.equal(label, `${n3 ? "N3 bài" : "Bài"} ${lesson}`);
     }
-    assert.throws(() => memberCard({ vocab_id: "n3-999" }, n3Lesson));
+    assert.throws(() => memberCard({ vocab_id: "n3-999" }, n3Lesson, vi.pairs));
   });
 
   test("audio đọc đúng chữ đang hiện; chỉ mục gộp nhiều từ phải dùng Web Speech", () => {

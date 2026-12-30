@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { loadAudioManifest } from "../../test/audio-data.ts";
 import { loadPitchPairs, loadVocab } from "../../test/data.ts";
+import { vi } from "../../i18n/vi.ts";
 import { buildPairDeck } from "./pair.ts";
 
 const pairs = loadPitchPairs();
@@ -9,7 +10,7 @@ const href = (id: string): string => `x/#${id}`;
 
 describe("v-pair: nghe phân biệt trọng âm", () => {
   test("mỗi từ một câu; nhiễu là từ khác trọng âm cùng nhóm; đọc kèm が với danh từ", () => {
-    const { items, dropped } = buildPairDeck(pairs, href, () => true);
+    const { items, dropped } = buildPairDeck(pairs, href, () => true, vi);
     assert.deepEqual(dropped, []);
     assert.equal(items.length, pairs.reduce((n, p) => n + p.members.length, 0));
     const hashi = items.find((x) => x.id === "v-pair:mn-07-011")!;
@@ -20,7 +21,7 @@ describe("v-pair: nghe phân biệt trọng âm", () => {
   });
 
   test("thiếu file của một từ → bỏ cả nhóm", () => {
-    const { items } = buildPairDeck(pairs, href, (id) => id !== "mn-07-011-p");
+    const { items } = buildPairDeck(pairs, href, (id) => id !== "mn-07-011-p", vi);
     assert.ok(!items.some((x) => x.prompt === "はしが"));
     assert.ok(items.length > 0);
   });

@@ -1,0 +1,46 @@
+---
+// Chính sách quyền riêng tư — mô tả đúng những gì site đang làm (không backend, localStorage, Worker chấm bài).
+// Nội dung từng ngôn ngữ ở components/info/Privacy*.astro.
+// Mục 7 (#giay-phep): nguồn dữ liệu + thông báo bản quyền BSD của UniDic — chân trang mọi trang trỏ về đây, không được bỏ.
+// Thêm dịch vụ bên thứ ba (quảng cáo, analytics…) → cập nhật trang này + PRIVACY_UPDATED ở lib/contact.ts.
+import PrivacyEn from "../../components/info/PrivacyEn.astro";
+import PrivacyVi from "../../components/info/PrivacyVi.astro";
+import { pageDict } from "../../i18n";
+import { DEFAULT_LOCALE, localeOfPath, pageBase } from "../../i18n/locales";
+import { withLocales } from "../../i18n/availability";
+import Base from "../../layouts/Base.astro";
+
+export const getStaticPaths = withLocales("info");
+
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
+---
+
+<Base
+  title={t.privacy.title}
+  description={t.privacy.description}
+>
+  <article class="prose-policy mx-auto max-w-2xl text-ink">
+    {locale === DEFAULT_LOCALE ? <PrivacyVi base={base} /> : <PrivacyEn base={base} />}
+  </article>
+</Base>
+
+<style>
+  .prose-policy :global(h2) {
+    margin-top: 1.75rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+  .prose-policy :global(p),
+  .prose-policy :global(ul) {
+    margin-top: 0.75rem;
+  }
+  .prose-policy :global(ul) {
+    list-style: disc;
+    padding-left: 1.5rem;
+  }
+  .prose-policy :global(li + li) {
+    margin-top: 0.25rem;
+  }
+</style>

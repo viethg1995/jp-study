@@ -1,0 +1,323 @@
+# by: ai
+c-fun-e03|It is 8:06 now.
+c-fun-e04|It takes 40 minutes to the office by train.
+c-fun-e05|I study Japanese for 10 minutes every day.
+c-fun-e06|How many minutes does it take from your home to school?
+c-fun-e07|The bus comes at 7:08.
+c-fun-e08|The ramen will be ready in 5 minutes.
+c-fun-e09|The movie is about 100 minutes long.
+c-fun-e10|The meeting starts at 2:15.
+c-jikan/name|Hours (length of time)
+c-jikan/use|Counts hours.
+c-jikan/sound|Same as ～時: no sound changes, 4 → よ, 9 → く (よじかん, くじかん).
+c-jikan/item/0|hours
+c-jikan/item/1|hours of class
+c-jikan/item/2|hours of work
+c-jikan/large/0|Tens just join on; only numbers ending in 4 are read よ: 24時間 にじゅうよじかん (all day).
+c-jikan/large/1|100時間 ひゃくじかん, 1000時間 せんじかん — no sound changes.
+c-jikan/note/0|Different from ～時: 3時 = 3 o'clock (point in time), 3時間 = 3 hours (length of time).
+c-jikan/note/1|Half an hour = 30分; an hour and a half = 1時間半 いちじかんはん.
+c-jikan-e01|I work 8 hours every day.
+c-jikan-e02|How many hours does it take to Tokyo?
+c-jikan-e03|I studied for 4 hours yesterday.
+c-jikan-e04|I sleep 7 hours every night.
+c-jikan-e05|It took 9 hours by plane.
+c-jikan-e06|I waited at the station for 1 hour.
+c-jikan-e07|This convenience store is open 24 hours.
+c-jikan-e08|The meeting takes about 2 hours.
+c-jikan-e09|I have studied Japanese for 100 hours.
+c-jikan-e10|It takes 3 hours by Shinkansen.
+c-nichi/name|Days, dates
+c-nichi/use|Days of the month and number of days.
+c-nichi/sound|Days 1–10, 14, 20 and 24 use native Japanese readings — they have to be memorized.
+c-nichi/item/0|birthdays
+c-nichi/item/1|exam dates
+c-nichi/item/2|days off
+c-nichi/item/3|days of a stay
+c-nichi/large/0|From the 11th on: number + にち, except 14 じゅうよっか, 20 はつか and 24 にじゅうよっか.
+c-nichi/large/1|Counting days (a length of time) uses the same readings as dates, except 1 day = いちにち. 間 is often added: 3日間 みっかかん.
+c-nichi/large/2|Large numbers of days just join on: 100日 ひゃくにち, 1000日 せんにち.
+c-nichi/note/0|Order of a date: 2026年11月11日 (year → month → day).
+c-nichi/note/1|To ask the date: 何日 なんにち; to ask the day of the week: 何曜日 なんようび.
+c-nichi/reading/1|The 1st of the month = ついたち; "one day" (length of time) = いちにち.
+c-nichi-e01|I start working at a company on April 1.
+c-nichi-e02|What is the date today?
+c-nichi-e03|My birthday is May 20.
+c-nichi-e04|The trip starts on the 3rd.
+c-nichi-e05|The vacation lasts until the 4th.
+c-nichi-e06|I take medicine three times a day.
+c-nichi-e07|I am going back to my country on the 8th of next month.
+c-nichi-e08|The exam is on July 14.
+c-nichi-e09|A friend is coming on the 10th.
+c-nichi-e10|I was in Kyoto for two days.
+c-gatsu/name|Months (names)
+c-gatsu/use|Names the months of the year.
+c-gatsu/sound|No sound changes, but 4, 7 and 9 are read し, しち and く: しがつ, しちがつ, くがつ.
+c-gatsu/item/0|January … December
+c-gatsu/large/0|There are only 12 months, so there are no hundreds or thousands.
+c-gatsu/large/1|To count months (a length of time), use ～か月: 3か月 さんかげつ; 100か月 is rare.
+c-gatsu/note/0|Do not confuse it with ～か月: 3月 = March, 3か月 = 3 months.
+c-gatsu-e01|I will be a university student from April.
+c-gatsu-e02|What month is your birthday?
+c-gatsu-e03|The summer vacation starts in July.
+c-gatsu-e04|I came to Japan in September.
+c-gatsu-e05|January is very cold.
+c-gatsu-e06|I will graduate in March.
+c-gatsu-e07|It rains a lot in June.
+c-gatsu-e08|I am going back to my country in August.
+c-gatsu-e09|I went to Kyoto in November.
+c-gatsu-e10|December is busy.
+c-kagetsu/name|Number of months
+c-kagetsu/use|Counts months (a length of time).
+c-kagetsu/sound|K-group: 1, 6, 8, 10 → っかげつ.
+c-kagetsu/item/0|months (length of time)
+c-kagetsu/large/0|Tens follow the last digit: 11か月 じゅういっかげつ, 18か月 じゅうはっかげつ, 20か月 にじゅっかげつ.
+c-kagetsu/large/1|Longer periods are usually given in years (～年), so hundreds or thousands of months are rare.
+c-kagetsu/note/0|Other spellings: ヶ月, カ月, ケ月, 箇月 — all read かげつ.
+c-kagetsu/note/1|Half a year: 6か月 ろっかげつ = 半年 はんとし.
+c-kagetsu-e01|I was in Japan for one month.
+c-kagetsu-e02|How many months have you studied Japanese?
+c-kagetsu-e03|I moved three months ago.
+c-kagetsu-e04|I lived in Tokyo for six months.
+c-kagetsu-e05|I worked for eight months.
+c-kagetsu-e06|In ten months my Japanese became good.
+c-kagetsu-e07|I call home to my country once every two months.
+c-kagetsu-e08|The baby is four months old.
+c-kagetsu-e09|This work takes eighteen months.
+c-kagetsu-e10|I came to Japan eleven months ago.
+c-shuukan/name|Number of weeks
+c-shuukan/use|Counts weeks (a length of time).
+c-shuukan/sound|S-group: 1, 8, 10 → っしゅうかん.
+c-shuukan/item/0|weeks
+c-shuukan/large/0|11週間 じゅういっしゅうかん, 20週間 にじゅっしゅうかん. Longer periods are usually given in months or years.
+c-shuukan/note/0|This week / next week: 今週 こんしゅう, 来週 らいしゅう (without 間).
+c-shuukan-e01|I go to the pool twice a week.
+c-shuukan-e02|How many weeks is the summer vacation?
+c-shuukan-e03|I traveled for three weeks.
+c-shuukan-e04|I came from my country two weeks ago.
+c-shuukan-e05|I was off sick for six weeks.
+c-shuukan-e06|The Japanese course lasts eight weeks.
+c-shuukan-e07|I ran every day for ten weeks.
+c-shuukan-e08|I borrowed the book for four weeks.
+c-shuukan-e09|There are five weeks until the exam.
+c-shuukan-e10|The construction will take twenty weeks.
+c-nen/name|Years
+c-nen/use|Calendar years (2026年) and number of years (3年 = 3 years).
+c-nen/sound|No sound changes; 4 → よねん, 9 → きゅうねん (or くねん).
+c-nen/item/0|years
+c-nen/large/0|Calendar years are read as ordinary numbers + ねん: 1998年 せんきゅうひゃくきゅうじゅうはちねん, 2026年 にせんにじゅうろくねん.
+c-nen/large/1|Numbers ending in 4 are read よ: 2024年 にせんにじゅうよねん, 14年 じゅうよねん.
+c-nen/large/2|100年 ひゃくねん, 1000年 せんねん — no sound changes.
+c-nen/note/0|For a length of time, 間 is often added: 3年間 さんねんかん.
+c-nen/note/1|School year: 1年生 いちねんせい = a first-year student.
+c-nen-e01|This year is 2026.
+c-nen-e02|How many years have you lived in Japan?
+c-nen-e03|I studied Japanese for 4 years.
+c-nen-e04|I go back to my country once a year.
+c-nen-e05|I have worked at this company for 3 years.
+c-nen-e06|I got married in 2024.
+c-nen-e07|This temple was built a thousand years ago.
+c-nen-e08|I came to Tokyo ten years ago.
+c-nen-e09|This shop has been here for a hundred years.
+c-nen-e10|I graduated from university seven years ago.
+c-sai/name|Age
+c-sai/use|Tells someone's age.
+c-sai/sound|S-group: 1, 8, 10 → っさい. 20 years old has a special reading, はたち.
+c-sai/question|To ask politely: おいくつですか.
+c-sai/item/0|years old
+c-sai/large/0|Follow the last digit: 11歳 じゅういっさい, 18歳 じゅうはっさい, 30歳 さんじゅっさい, 48歳 よんじゅうはっさい.
+c-sai/large/1|100歳 ひゃくさい (or ひゃっさい).
+c-sai/note/0|歳 is also written with the simpler 才.
+c-sai/note/1|To ask a small child's age in a friendly way: いくつ？
+c-sai/reading/20|20 years old = はたち (二十歳).
+c-sai-e01|My younger brother is 8 years old.
+c-sai-e02|How old is your child?
+c-sai-e03|In Japan you may drink alcohol from the age of 20.
+c-sai-e04|My daughter is one year old.
+c-sai-e05|My older brother came to Japan when he was 10.
+c-sai-e06|My son will start elementary school at the age of 6.
+c-sai-e07|My grandmother is 100 years old.
+c-sai-e08|I entered university at the age of 18.
+c-sai-e09|My younger sister is 3 years old.
+c-sai-e10|My father is 48 years old.
+c-en/name|Yen (money)
+c-en/use|The Japanese unit of money.
+c-en/sound|No sound changes; only 4 is read よえん.
+c-en/question|To ask a price, use いくら; なんえん only asks "how many yen" (for example, the value of a coin).
+c-en/item/0|money
+c-en/item/1|prices
+c-en/large/0|Prices are read as large numbers + えん: 300円 さんびゃくえん, 3,500円 さんぜんごひゃくえん, 10,000円 いちまんえん.
+c-en/large/1|Numbers ending in 4: 4円 よえん, 14円 じゅうよえん; but 40円 よんじゅうえん, 400円 よんひゃくえん.
+c-en/note/0|The symbol is ¥; in English it is called "yen."
+c-en/note/1|Bills: 千円札 せんえんさつ, 一万円札 いちまんえんさつ.
+c-en-e01|This apple is 100 yen.
+c-en-e02|This bag is 3,500 yen.
+c-en-e03|How much is this candy? … It is 84 yen.
+c-en-e04|The coffee is 400 yen.
+c-en-e05|I bought a book for 1,000 yen.
+c-en-e06|I have 10,000 yen in my wallet.
+c-en-e07|The train ticket was 300 yen.
+c-en-e08|This shirt is 1,800 yen.
+c-en-e09|Your change is 4 yen.
+c-en-e10|Lunch was 650 yen.
+c-ban/name|Number in order
+c-ban/use|Position or identifying number (number 1, number 2…).
+c-ban/sound|No sound changes.
+c-ban/item/0|rankings
+c-ban/item/1|ID numbers
+c-ban/item/2|platform and gate numbers
+c-ban/large/0|Just join them at every size: 20番 にじゅうばん, 100番 ひゃくばん, 1000番 せんばん.
+c-ban/note/0|いちばん is also an adverb meaning "most": いちばん好きです.
+c-ban/note/1|For position in a series, use ～目: 3番目 さんばんめ = the third, 2人目 ふたりめ = the second person.
+c-ban-e01|Mr. Yamada is first in the class.
+c-ban-e02|What number are you?
+c-ban-e03|Number 3, please.
+c-ban-e04|The train leaves from track number 2.
+c-ban-e05|The answer is number 4.
+c-ban-e06|Please take the number 7 bus.
+c-ban-e07|My seat is number 9.
+c-ban-e08|I do not understand question number 8.
+c-ban-e09|My number is 20.
+c-ban-e10|The room key is number 100.
+c-bai/name|Times (as much)
+c-bai/use|How many times as much.
+c-bai/sound|No sound changes.
+c-bai/item/0|double
+c-bai/item/1|triple
+c-bai/large/0|Just join them: 20倍 にじゅうばい, 100倍 ひゃくばい, 1000倍 せんばい.
+c-bai/note/0|"Double" is usually 2倍 にばい or just 倍 ばい.
+c-bai/note/1|Same reading as 3杯 さんばい, but a different meaning.
+c-bai-e01|Rent in Tokyo is twice as high as in my town.
+c-bai-e02|My older brother eats three times as much as I do.
+c-bai-e03|How many times more is it than last year?
+c-bai-e04|It has rained four times as much this year as last year.
+c-bai-e05|This room is five times as big as mine.
+c-bai-e06|The price has gone up ten times.
+c-bai-e07|The Shinkansen is six times as fast as a bus.
+c-bai-e08|The population of this town is 20 times what it was ten years ago.
+c-bai-e09|My older brother's salary is eight times mine.
+c-bai-e10|This medicine is diluted 100 times with water before use.
+sound/h/name|H sounds (は・ひ・ふ・へ・ほ)
+sound/h/summary|1, 6, 8, 10, 100 → っ + p · 3, 1000, 10000, 何 → b or p
+sound/h/rule/0|1 いち → いっ, 6 ろく → ろっ, 8 はち → はっ, 10 じゅう → じゅっ (or じっ), 100 ひゃく → ひゃっ, and h becomes p: いっぽん, ろっぴき, はっぱい, じゅっぷん, ひゃっぽん.
+sound/h/rule/1|After ん (3 さん, 1000 せん, 10000 まん, 何 なん), h becomes b or p depending on the word. 本, 匹, 杯 → b (さんぼん, さんびき, さんばい); 分 → p (さんぷん, なんぷん).
+sound/h/rule/2|4 よん keeps h (よんほん, よんひき, よんはい); only 分 → よんぷん.
+sound/h/rule/3|2, 5, 7 and 9 do not change: にほん, ごひき, ななはい, きゅうふん.
+sound/k/name|K sounds (か・き・く・け・こ)
+sound/k/summary|1, 6, 8, 10, 100 → っ · 3 and 何: keep k or become g (階, 軒)
+sound/k/rule/0|1, 6, 8, 10 and 100 end in a small っ and k stays the same: いっこ, ろっかい, はっかげつ, じゅっこ, ひゃっかい.
+sound/k/rule/1|After さん and なん, k usually stays (さんこ, さんかい, なんかい); only 階 and 軒 become g: さんがい, なんがい, さんげん, なんげん.
+sound/k/rule/2|In speech, 8 is also read はち: はちかい, はちこ.
+sound/s/name|S sounds (さ・し・す・せ・そ)
+sound/s/summary|1, 8, 10 → っ · 6 stays ろく
+sound/s/rule/0|1, 8 and 10 become っ: いっさつ, はっさい, じゅっしゅうかん. 6 does not change: ろくさつ, ろくさい.
+sound/s/rule/1|After さん, s usually stays (さんさつ, さんさい); only 足 becomes z: さんぞく, なんぞく.
+sound/s/rule/2|100: both ひゃくさつ and ひゃっさつ are used.
+sound/t/name|T sounds (た・ち・つ・て・と)
+sound/t/summary|1, 8, 10 → っ
+sound/t/rule/0|1, 8 and 10 become っ: いっちゃく, はっちゃく, じゅっちゃく. Other numbers stay the same: さんちゃく, ろくちゃく.
+sound/none/name|No sound changes
+sound/none/summary|Number + counter just join; only choose the right reading of 4, 7 and 9
+sound/none/rule/0|Counters that begin with m, n, d, b, j, g, e, y… (枚, 人, 台, 番, 倍, 時, 月, 円, 年) do not change the number: いちまい, ろくだい, はちばん.
+sound/none/rule/1|Learn how each counter reads 4, 7 and 9 (marked ★ in the tables): 4人 よにん, 4時 よじ, 4月 しがつ, 4年 よねん, 4円 よえん; 7時 しちじ, 7月 しちがつ; 9時 くじ, 9月 くがつ.
+sound/native/name|Native Japanese numbers
+sound/native/summary|ひとつ … とお: memorize 1–10
+sound/native/rule/0|～つ uses native Japanese numbers: ひとつ, ふたつ, みっつ, よっつ, いつつ, むっつ, ななつ, やっつ, ここのつ, とお.
+sound/native/rule/1|They only go up to 10; from 11 on, use Sino-Japanese numbers (じゅういち…) or switch to ～個.
+sound/native/rule/2|The same native roots appear in ひとり, ふたり (～人) and ふつか, みっか… (～日).
+sound/special/name|Days of the month
+sound/special/summary|1–10, 14, 20 and 24 have special readings (ついたち, ふつか… はつか)
+sound/special/rule/0|Days 1–10 use native Japanese roots: ついたち, ふつか, みっか, よっか, いつか, むいか, なのか, ようか, ここのか, とおか.
+sound/special/rule/1|The 14th じゅうよっか, 20th はつか and 24th にじゅうよっか also have special readings. Other days: number + にち (じゅういちにち, さんじゅうにち).
+sound/special/rule/2|The 17th and 19th use しち and く: じゅうしちにち, じゅうくにち.
+num/intro/0|Japanese numbers are written as in English: 3,500 (comma for thousands) and 2.5 (decimal point).
+num/basic/label|0 – 99
+num-e14|I am 25 years old.
+num-e15|The next bus is number 73.
+num/basic/basic/title|Basic numbers 0–10
+num/basic/basic/intro/0|4, 7 and 9 have two readings. When a number stands alone or you are counting, use よん, なな and きゅう by default.
+num/basic/basic/intro/1|し (4), しち (7) and く (9) are only used in certain fixed words such as 4月 しがつ, 7時 しちじ and 9時 くじ, so learn them with each counter.
+num/basic/basic/item/0|れい is used in writing, temperatures and math; ゼロ in phone numbers and scores (also read まる).
+num/basic/basic/item/4|The default is よん (し sounds the same as 死 "death"). し: 4月 しがつ; よ: 4人 よにん, 4時 よじ, 4年 よねん, 4円 よえん.
+num/basic/basic/item/7|The default is なな. しち: 7時 しちじ, 7月 しちがつ (the 7th of the month is なのか, not しち).
+num/basic/basic/item/9|The default is きゅう. く: 9時 くじ, 9月 くがつ, 9時間 くじかん.
+num/basic/tens/title|Tens, 11–99
+num/basic/tens/intro/0|Pattern: [tens] + じゅう + [ones]. 10 is じゅう, not いちじゅう.
+num/basic/tens/intro/1|40, 70 and 90 use the default readings of 4, 7 and 9: よんじゅう, ななじゅう, きゅうじゅう.
+num/basic/tens/item/20|20 years old has a special reading, はたち.
+num/basic/tens/item/40|Not read しじゅう (an old reading).
+num/hundreds/label|Hundreds · thousands
+num-e01|This bag is 3,500 yen.
+num-e02|My room is room 805.
+num-e03|This book was 1,800 yen.
+num-e06|Mt. Fuji is 3,776 meters high.
+num-e12|This year is 2026.
+num-e13|The school has 600 students in all.
+num/hundreds/hundreds/title|Hundreds 百 (ひゃく)
+num/hundreds/hundreds/intro/0|100 is ひゃく, not いちひゃく.
+num/hundreds/hundreds/intro/1|Sound changes: 300 さんびゃく, 600 ろっぴゃく, 800 はっぴゃく. "How many hundred" is 何百 なんびゃく (same change as 3).
+num/hundreds/hundreds/item/300|ひゃく → びゃく
+num/hundreds/hundreds/item/600|ろく + ひゃく → ろっぴゃく
+num/hundreds/hundreds/item/800|はち + ひゃく → はっぴゃく
+num/hundreds/hundreds/item/105|A zero in the tens place is simply skipped; nothing is said for it.
+num/hundreds/thousands/title|Thousands 千 (せん)
+num/hundreds/thousands/intro/0|1,000 is せん. いっせん is only used to make "one thousand" clear inside a large number, for example 1000万 いっせんまん.
+num/hundreds/thousands/intro/1|Sound changes: 3000 さんぜん, 8000 はっせん. "How many thousand" is 何千 なんぜん.
+num/hundreds/thousands/item/3,000|せん → ぜん
+num/hundreds/thousands/item/6,000|No sound change (unlike 600 ろっぴゃく).
+num/hundreds/thousands/item/8,000|はち + せん → はっせん
+num/hundreds/thousands/item/3,800|Two sound changes in one number.
+num/large/label|Ten thousands · hundred millions
+num-e04|The new computer is 98,000 yen.
+num-e05|The population of Japan is about 120 million.
+num-e07|I save 60,000 yen every month.
+num-e08|This car is about 3 million yen.
+num-e10|15,000 people live in this town.
+num-e11|The plane ticket was 120,000 yen.
+num/large/large/title|Ten thousands 万 (まん) and hundred millions 億 (おく)
+num/large/large/intro/0|English groups numbers by 3 digits (thousand, million, billion); Japanese groups them by 4 digits: 万 = 10,000, 億 = 100,000,000.
+num/large/large/intro/1|万 and 億 must have いち: いちまん, いちおく (unlike 十, 百 and 千, which are read without いち).
+num/large/large/item/10,000|いち is required: いちまん, not まん.
+num/large/large/item/100,000|100 thousand = 10 × 万.
+num/large/large/item/1,000,000|1 million = 100 × 万.
+num/large/large/item/10,000,000|10 million = 1000 × 万; usually said いっせんまん.
+num/large/large/item/100,000,000|100 million. いち is required.
+num/large/large/item/1,000,000,000|1 billion = 10 × 億.
+num/large/big/title|How to read large numbers
+num/large/big/intro/0|Split the number into groups of 4 digits from the right and give each group 万 or 億: 12,345,678 → 1234万 5678.
+num/large/big/intro/1|Quick conversion: 10 thousand = 1万 · 100 thousand = 10万 · 1 million = 100万 · 10 million = 1000万 · 100 million = 1億 · 1 billion = 10億.
+num/large/big/intro/2|A 0 in the middle is not read: 105 = ひゃくご, 10,050 = いちまんごじゅう.
+num/large/big/item/12,345,678|1234万 + 5678
+num/fraction/label|Decimals · %
+num-e09|The answer is 2.5.
+num-e16|I have a fever of 37.5 degrees.
+num-e17|I bought 1.5 kilos of sugar.
+num-e18|I ate a third of the cake.
+num-e19|The consumption tax in Japan is 10%.
+num-e20|80% of the students in the class passed.
+num/fraction/decimal/title|Decimals
+num/fraction/decimal/intro/0|The decimal point is read 点 (てん). Read the part before it as an ordinary number and the part after it digit by digit.
+num/fraction/decimal/intro/1|As in English, Japanese uses a point for decimals (2.5) and a comma for thousands (2,500).
+num/fraction/decimal/intro/2|Before てん, 1, 8 and 10 usually end in a small っ: いってん, はってん, じゅってん.
+num/fraction/decimal/item/3.14|Digits after the point are read one by one: いち・よん, not じゅうよん.
+num/fraction/fraction/title|Fractions
+num/fraction/fraction/intro/0|Read the denominator first, then the numerator: [denominator] + 分の + [numerator]. 3/4 is written 4分の3 and read よんぶんのさん.
+num/fraction/fraction/intro/1|分 in fractions is always read ぶん; it does not change like ～分 (minutes).
+num/fraction/fraction/item/1/2|A half — often said 半分 (はんぶん).
+num/fraction/percent/title|Percent
+num/fraction/percent/intro/0|% is read パーセント. Before パ, 1, 8, 10 and 100 usually end in a small っ.
+num/fraction/percent/intro/1|Other common expressions: 割 (わり) = 10%: 3割 さんわり = 30%; 半額 はんがく = half price.
+num/other/label|Other numbers
+num-e21|It was minus 3 degrees this morning.
+num-e22|Please turn right at the second corner.
+num-e23|The phone number is 090-1234-5678.
+num/other/negative/title|Negative numbers
+num/other/negative/intro/0|Say マイナス + number. Temperatures below zero can also be 零下 (れいか): 零下3度 = minus 3 degrees.
+num/other/ordinal/title|Ordinal numbers
+num/other/ordinal/intro/0|Add 目 (め) after number + counter: 2つ目 = the second (thing), 3人目 = the third person, 2番目 = the second.
+num/other/ordinal/intro/1|Or put 第 (だい) before the number: 第1 = the first (in writing, for chapters and sessions).
+num/other/ordinal/item/2つ目|Follows the readings of ～つ.
+num/other/ordinal/item/第1|第1課 is read だいいっか (課 changes like the k-group).
+num/other/digits/title|Digit by digit
+num/other/digits/intro/0|Phone numbers, account numbers and codes are read digit by digit. The hyphen is read の.
+num/other/digits/intro/1|2 and 5 are often lengthened to にい and ごう to keep the rhythm; 0 is read ゼロ (also まる).

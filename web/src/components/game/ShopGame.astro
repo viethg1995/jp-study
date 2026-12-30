@@ -5,12 +5,18 @@
 import type { GameData } from "../../lib/game/shop/data";
 import { LEVELS, MODES } from "../../lib/game/shop/levels";
 import "../../styles/game-full.css";
+import { shopText } from "../../lib/game/text";
+import { pageDict } from "../../i18n";
+import { pageBase } from "../../i18n/locales";
 
 interface Props {
   data: GameData;
 }
 const { data } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
+const g = pageDict(import.meta.env.BASE_URL, Astro.url.pathname).game;
+const t = g.shop;
+const [nameBefore, nameAfter] = t.name.split("数え");
 const MODE_ICON: Record<string, string> = { sell: "🛒", stock: "📦", counter: "🏷️", pay: "💴" };
 const btn = "rounded-md bg-primary px-4 py-2 font-semibold text-on-primary hover:bg-primary-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:opacity-50";
 const btn2 = "rounded-md border border-line bg-surface px-3 py-2 text-ink hover:border-primary-line hover:bg-primary-soft disabled:opacity-50";
@@ -20,16 +26,16 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
 <div class="shop" data-shop>
   <!-- Thiết lập: mặt tiền cửa hàng (plan/cua-hang-dem-v2 Q6) — 4 quầy = 4 chế độ, đường đi 4 màn, tùy chọn trong ⚙.
        Radio thật (ẩn) giữ cho bàn phím, trình đọc màn hình, ?che-do= / ?man= -->
-  <section data-screen="setup" class="shop-front" aria-label="Chọn chế độ và màn">
+  <section data-screen="setup" class="shop-front" aria-label={t.setupLabel}>
     <div class="shop-awning" aria-hidden="true"></div>
     <div class="shop-front-body">
       <div class="shop-sign">
-        <span class="shop-sign-name">🏪 Cửa hàng <span lang="ja">数え</span></span>
-        <span class="shop-sign-coins" title="Tổng xu">🪙 <b data-total-coins>0</b></span>
+        <span class="shop-sign-name">🏪 {nameBefore}<span lang="ja">数え</span>{nameAfter}</span>
+        <span class="shop-sign-coins" title={t.totalCoins}>🪙 <b data-total-coins>0</b></span>
       </div>
 
       <fieldset class="min-w-0">
-        <legend class="shop-legend">Chọn quầy</legend>
+        <legend class="shop-legend">{t.pickCounter}</legend>
         <div class="shop-counters">
           {
             MODES.map((m, i) => (
@@ -38,8 +44,8 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
                 <span class="shop-counter-icon" aria-hidden="true">
                   {MODE_ICON[m.id]}
                 </span>
-                <span class="font-semibold">{m.label}</span>
-                <span class="shop-counter-hint">{m.hint}</span>
+                <span class="font-semibold">{t.modes[m.id].label}</span>
+                <span class="shop-counter-hint">{t.modes[m.id].hint}</span>
                 <span class="shop-stars" data-mode-stars />
               </label>
             ))
@@ -48,7 +54,7 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
       </fieldset>
 
       <fieldset class="mt-4 min-w-0">
-        <legend class="shop-legend">Chọn màn</legend>
+        <legend class="shop-legend">{t.pickLevel}</legend>
         <ol class="shop-path">
           {
             LEVELS.map((l, i) => (
@@ -58,9 +64,9 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
                   <span class="shop-step-dot" aria-hidden="true">
                     {l.id}
                   </span>
-                  <span class="shop-step-label">{l.label}</span>
+                  <span class="shop-step-label">{t.levels[l.id].label}</span>
                   <span class="shop-step-note" lang="ja">
-                    {l.note} · {l.customers} khách
+                    {t.levels[l.id].note} · {t.customers(l.customers)}
                   </span>
                   <span data-stars class="shop-stars" />
                 </label>
@@ -68,20 +74,20 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
             ))
           }
         </ol>
-        <button type="button" class="mt-2 text-sm text-primary hover:underline" data-act="unlock">Mở tất cả màn (đã học hết bài)</button>
+        <button type="button" class="mt-2 text-sm text-primary hover:underline" data-act="unlock">{t.unlock}</button>
       </fieldset>
 
       <div class="shop-front-actions">
-        <button type="button" class={`${btn} shop-open`} data-act="start">🏪 Mở cửa hàng</button>
+        <button type="button" class={`${btn} shop-open`} data-act="start">🏪 {t.start}</button>
         <details class="shop-opts" data-opts>
-          <summary class="shop-opts-btn">⚙ Tùy chọn</summary>
+          <summary class="shop-opts-btn">⚙ {t.options}</summary>
           <div class="shop-opts-body">
             <label class={check}><input type="checkbox" id="shop-furi" checked /> Furigana</label>
-            <label class={check}><input type="checkbox" id="shop-timer" checked /> Giới hạn thời gian</label>
-            <label class={check}><input type="checkbox" id="shop-3d" checked /> Cảnh 3D</label>
-            <label class={check}><input type="checkbox" id="shop-sound" checked /> Âm thanh</label>
-            <label class={check}><input type="checkbox" id="shop-music" checked /> Nhạc nền</label>
-            <label class={check} data-listen-row><input type="checkbox" id="shop-listen" /> Chỉ nghe (Bán hàng: ẩn chữ, nghe khách nói)</label>
+            <label class={check}><input type="checkbox" id="shop-timer" checked /> {t.timer}</label>
+            <label class={check}><input type="checkbox" id="shop-3d" checked /> {t.scene3d}</label>
+            <label class={check}><input type="checkbox" id="shop-sound" checked /> {t.sound}</label>
+            <label class={check}><input type="checkbox" id="shop-music" checked /> {t.music}</label>
+            <label class={check} data-listen-row><input type="checkbox" id="shop-listen" /> {t.listenOnly}</label>
           </div>
         </details>
       </div>
@@ -90,7 +96,7 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
   </section>
 
   <!-- Ca làm: khung một màn hình = khu cảnh (HUD đè góc trên, bong bóng thoại cạnh khách) + khay đáp án ở đáy -->
-  <section data-screen="play" hidden aria-label="Ca làm" class="shop-arena">
+  <section data-screen="play" hidden aria-label={t.playLabel} class="shop-arena">
     <div class="shop-view" data-view>
       <div class="shop-hud">
         <div class="shop-hud-cluster">
@@ -102,10 +108,10 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
           <span class="shop-coins">🪙 <b data-hud="coins">0</b></span>
         </div>
         <div class="shop-hud-btns">
-          <button type="button" class="shop-hud-btn" data-act="pause" aria-label="Tạm dừng · cài đặt" title="Tạm dừng · cài đặt (Esc)">
+          <button type="button" class="shop-hud-btn" data-act="pause" aria-label={t.pauseLabel} title={t.pauseTitle}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"></path></svg>
           </button>
-          <button type="button" class="shop-hud-btn" data-act="quit" aria-label="Kết thúc ca" title="Kết thúc ca">
+          <button type="button" class="shop-hud-btn" data-act="quit" aria-label={t.quit} title={t.quit}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none"></path></svg>
           </button>
         </div>
@@ -115,20 +121,20 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
       <div class="shop-scene" data-scene>
         <div class="shop-stage" data-stage hidden></div>
         <div class="shop-bubble" data-bubble data-mood="happy">
-          <div class="shop-patience" data-patience title="Kiên nhẫn của khách"><div data-hud="patience"></div></div>
+          <div class="shop-patience" data-patience title={t.patience}><div data-hud="patience"></div></div>
           <span class="shop-avatar" data-avatar aria-hidden="true">🙂</span>
           <div class="min-w-0 flex-1">
             <p data-say lang="ja" class="shop-say" aria-live="polite"></p>
             <p data-say-vi class="text-sm text-ink-muted" hidden></p>
           </div>
-          <button type="button" class="shop-speak" data-act="speak" aria-label="Nghe lại" title="Nghe lại (R)" hidden>🔊</button>
+          <button type="button" class="shop-speak" data-act="speak" aria-label={t.replay} title={t.replayTitle} hidden>🔊</button>
           <p class="sr-only" aria-live="polite" data-mood-live></p>
         </div>
       </div>
 
       <div class="shop-content">
         <div data-panel="sell" hidden>
-          <div class="shop-shelf" data-shelf aria-label="Kệ hàng (phím 1–6)"></div>
+          <div class="shop-shelf" data-shelf aria-label={t.shelf}></div>
         </div>
         <div data-panel="stock" hidden>
           <p class="shop-count" data-count></p>
@@ -145,74 +151,79 @@ const check = "inline-flex cursor-pointer items-center gap-1.5 has-disabled:curs
         <p data-fb-title class="font-semibold"></p>
         <p data-fb-detail lang="ja"></p>
         <p class="mt-2 flex flex-wrap items-center gap-3">
-          <a data-fb-link class="text-sm text-primary hover:underline" href={`${base}/dem-so/`}>Xem bảng cách đọc →</a>
-          <button type="button" class={`${btn} ml-auto`} data-act="next">Khách tiếp →</button>
+          <a data-fb-link class="text-sm text-primary hover:underline" href={`${base}/dem-so/`}>{t.readings}</a>
+          <button type="button" class={`${btn} ml-auto`} data-act="next">{t.client.nextCustomer}</button>
         </p>
       </div>
     </div>
 
     <div class="shop-tray" tabindex="-1">
       <div class="shop-basket" data-panel="sell" hidden>
-        <span class="font-semibold">🧺 Giỏ:</span>
+        <span class="font-semibold">🧺 {t.basket}</span>
         <span data-basket class="flex flex-wrap gap-1.5"></span>
         <span class="ml-auto flex gap-2">
-          <button type="button" class={btn2} data-act="clear">Bỏ hết</button>
-          <button type="button" class={btn} data-act="submit">Giao hàng</button>
+          <button type="button" class={btn2} data-act="clear">{t.clear}</button>
+          <button type="button" class={btn} data-act="submit">{t.deliver}</button>
         </span>
       </div>
       <div class="shop-options" data-options hidden></div>
       <p class="shop-keys" aria-hidden="true">
-        <kbd>Esc</kbd> tạm dừng
-        <span data-keys="sell"><kbd>1–6</kbd> lấy hàng <kbd>⌫</kbd> bỏ bớt <kbd>Enter</kbd> giao</span>
-        <span data-keys="choice"><kbd>1–4</kbd> chọn đáp án</span>
-        <kbd>R</kbd> nghe lại
+        <kbd>Esc</kbd> {t.keys.pause}
+        <span data-keys="sell"><kbd>1–6</kbd> {t.keys.take} <kbd>⌫</kbd> {t.keys.drop} <kbd>Enter</kbd> {t.keys.deliver}</span>
+        <span data-keys="choice"><kbd>1–4</kbd> {t.keys.choose}</span>
+        <kbd>R</kbd> {t.keys.replay}
       </p>
     </div>
 
     <div class="shop-paused" data-paused hidden role="dialog" aria-modal="true" aria-labelledby="shop-paused-title">
       <div class="shop-paused-panel">
-        <p id="shop-paused-title" class="text-lg font-semibold">⏸️ Tạm dừng</p>
-        <div class="shop-settings" role="group" aria-label="Cài đặt">
+        <p id="shop-paused-title" class="text-lg font-semibold">⏸️ {g.client.pause}</p>
+        <div class="shop-settings" role="group" aria-label={t.settings}>
           <label class={check}><input type="checkbox" data-mirror="shop-furi" /> Furigana</label>
-          <label class={check}><input type="checkbox" data-mirror="shop-sound" /> Âm thanh (hiệu ứng + giọng khách)</label>
-          <label class={check}><input type="checkbox" data-mirror="shop-music" /> Nhạc nền</label>
-          <label class={check} data-listen-row><input type="checkbox" data-mirror="shop-listen" /> Chỉ nghe (Bán hàng)</label>
+          <label class={check}><input type="checkbox" data-mirror="shop-sound" /> {t.soundLong}</label>
+          <label class={check}><input type="checkbox" data-mirror="shop-music" /> {t.music}</label>
+          <label class={check} data-listen-row><input type="checkbox" data-mirror="shop-listen" /> {t.listenShort}</label>
         </div>
-        <button type="button" class={btn} data-act="resume">▶️ Tiếp tục</button>
-        <button type="button" class={btn2} data-act="exit">Thoát · đổi chế độ / màn</button>
+        <button type="button" class={btn} data-act="resume">▶️ {g.client.resume}</button>
+        <button type="button" class={btn2} data-act="exit">{t.exit}</button>
       </div>
     </div>
   </section>
 
   <!-- Tổng kết -->
-  <section data-screen="summary" hidden class="shop-card text-center" aria-label="Kết quả ca làm">
+  <section data-screen="summary" hidden class="shop-card text-center" aria-label={t.resultLabel}>
     <p data-sum-stars class="shop-sum-stars"></p>
     <h2 data-sum-title class="text-xl font-bold"></h2>
     <p data-sum-text class="mt-1 text-ink-muted"></p>
     <div data-sum-wrong-box class="mt-4 text-left" hidden>
-      <p class="font-semibold">Cần ôn lại:</p>
+      <p class="font-semibold">{t.review}</p>
       <ul data-sum-wrong class="mt-1 list-disc pl-5 text-sm"></ul>
       <p class="mt-2 text-sm">
-        Các ô đếm sai đã lưu vào <a class="text-primary hover:underline" href={`${base}/dem-so/quiz/?on=sai`}>Câu hay sai của quiz đếm số</a>.
+        {t.savedBefore} <a class="text-primary hover:underline" href={`${base}/dem-so/quiz/?on=sai`}>{t.savedLink}</a>.
       </p>
     </div>
     <div class="mt-5 flex flex-wrap justify-center gap-3">
-      <button type="button" class={btn} data-act="again">Chơi lại</button>
-      <button type="button" class={btn} data-act="next-level" hidden>Màn tiếp →</button>
-      <button type="button" class={btn2} data-act="setup">Đổi chế độ / màn</button>
+      <button type="button" class={btn} data-act="again">{t.again}</button>
+      <button type="button" class={btn} data-act="next-level" hidden>{t.next}</button>
+      <button type="button" class={btn2} data-act="setup">{t.change}</button>
     </div>
   </section>
 </div>
 
-<script type="application/json" id="shop-data" set:html={JSON.stringify(data)} />
+<script type="application/json" id="shop-data" set:html={JSON.stringify({ data, text: shopText(g) })} />
 
 <script>
+  import { pageBase } from "../../i18n/locales";
   import { mountShop } from "../../lib/game/shop/controller";
   import type { GameData } from "../../lib/game/shop/data";
+  import type { ShopText } from "../../lib/game/text";
 
   const root = document.querySelector<HTMLElement>("[data-shop]");
   const raw = document.getElementById("shop-data")?.textContent;
-  if (root && raw) mountShop(root, JSON.parse(raw) as GameData, import.meta.env.BASE_URL.replace(/\/$/, ""));
+  if (root && raw) {
+    const { data, text } = JSON.parse(raw) as { data: GameData; text: ShopText };
+    mountShop(root, data, pageBase(import.meta.env.BASE_URL, location.pathname), text);
+  }
 </script>
 
 <style is:global>

@@ -1,7 +1,9 @@
 // Điều khiển khung luyện viết (plan/luyen-viet Q1, Q4): nhận nét vẽ bằng pointer events trên SVG của
 // components/kanji/WritingCanvas.astro, chấm bằng lib/writing.ts, vẽ nét chuẩn / nét sai / gợi ý.
 // Bọc bởi lib/writing-card.ts (thẻ 2 mặt: viết / cách viết) — dùng ở modal trang chữ và trang luyện viết theo bài.
-import { checkStroke, HINT_AFTER, NAG_AFTER, NAG_MISTAKES, refStrokes, VERDICT_MESSAGE, type Point, type RefStroke } from "./writing";
+import { fill } from "../i18n/format";
+import type { Dict } from "../i18n/vi";
+import { checkStroke, HINT_AFTER, NAG_AFTER, NAG_MISTAKES, refStrokes, type Point, type RefStroke } from "./writing";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -33,6 +35,7 @@ export class WritingPadController {
   constructor(
     private readonly pad: SVGSVGElement,
     private readonly events: PadEvents,
+    private readonly labels: Dict["writing"]["pad"],
   ) {
     const q = <T extends Element>(sel: string): T => {
       const el = pad.querySelector<T>(sel);
@@ -103,7 +106,7 @@ export class WritingPadController {
     this.ink.classList.remove("is-bad");
     this.hint.classList.remove("is-on");
     this.emit();
-    this.events.status(`Viết nét 1/${this.total} — đặt bút đúng điểm đầu, vẽ theo thứ tự nét.`);
+    this.events.status(fill(this.labels.start, { total: this.total }));
   }
 
   /** Người học bấm nút "Gợi ý nét": gợi ý nét kế; từ lần thứ NAG_AFTER của chữ này → hiện ảnh nhắc. */
@@ -206,11 +209,11 @@ export class WritingPadController {
       this.emit();
       if (this.index >= total) {
         this.events.status(
-          this.mistakes === 0 ? `Hoàn thành ✓ — đúng cả ${total} nét!` : `Hoàn thành ✓ — sai ${this.mistakes} lần.`,
+          this.mistakes === 0 ? fill(this.labels.doneClean, { total }) : fill(this.labels.doneMissed, { n: this.mistakes }),
         );
         this.events.complete?.(this.mistakes);
       } else {
-        this.events.status(`Đúng ✓ — viết nét ${this.index + 1}/${total}.`);
+        this.events.status(fill(this.labels.correct, { n: this.index + 1, total }));
       }
       return;
     }
@@ -225,7 +228,7 @@ export class WritingPadController {
       this.ink.classList.remove("is-bad");
       this.setInk([]);
     }, 600);
-    this.events.status(`Nét ${this.index + 1}/${total}: ${VERDICT_MESSAGE[verdict]}.`);
+    this.events.status(fill(this.labels.wrongStroke, { n: this.index + 1, total, reason: this.labels[verdict] }));
     if (this.missHere >= HINT_AFTER) this.showHint();
     if (this.mistakes >= NAG_MISTAKES) this.nag();
   }

@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { loadConjugation, loadCounters, loadKanjiSource, loadNumbers, loadVocab } from "../../test/data.ts";
 import { buildQuizItems, toQuizItems } from "../counter-quiz.ts";
+import { vi } from "../../i18n/vi.ts";
 import { buildConjTable, CONJ_GROUPS, conjItems } from "./conjugation.ts";
 import { buildKanjiDeck } from "./kanji.ts";
 import { numberItems } from "./numbers.ts";
@@ -56,13 +57,13 @@ describe("dữ liệu thật: đáp án 5 loại câu gõ được đều là ka
   const KANA = /^[ぁ-ゟー0-9]+$/u; // sau typingForm: hiragana (katakana đã đổi) + chữ số, không khoảng trắng / ký hiệu
   const vocab = loadVocab();
   const conj = loadConjugation();
-  const tables = CONJ_GROUPS.map((g) => buildConjTable(g, conj.entries, conj.forms));
+  const tables = CONJ_GROUPS.map((g) => buildConjTable(g, conj.entries, conj.forms, vi.quiz.conj));
   const groups: [string, QuizItem[]][] = [
-    ["v-read", (["n5", "n4", "n3"] as const).flatMap((l) => buildVocabDeck(vocab, l, "doc").items)],
-    ["k-read", (["n5", "n4", "n3"] as const).flatMap((l) => buildKanjiDeck(loadKanjiSource(), "tv", l, "doc").items)],
+    ["v-read", (["n5", "n4", "n3"] as const).flatMap((l) => buildVocabDeck(vocab, l, "doc", [], new Set(), vi).items)],
+    ["k-read", (["n5", "n4", "n3"] as const).flatMap((l) => buildKanjiDeck(loadKanjiSource(), "tv", l, "doc", vi).items)],
     ["c-to", tables.flatMap((t) => conjItems(t, { book: "minna", upTo: 50, kinds: ["chia"] }))],
     ["n-ctr", toQuizItems(buildQuizItems(loadCounters()))],
-    ["n-num", numberItems(loadNumbers())],
+    ["n-num", numberItems(loadNumbers(), vi)],
   ];
   test("đủ 5 loại", () => assert.deepEqual(groups.map(([k]) => k), [...TYPABLE_KINDS]));
   for (const [kind, items] of groups) {

@@ -1,0 +1,44 @@
+---
+// Game Bẻ ghi đường ray (plan/be-ghi-duong-ray): luyện chia thể — tàu chạy tới ngã rẽ, bẻ ghi vào nhánh có dạng đúng.
+// Câu sinh trên trình duyệt từ bảng chia gọn của quiz chia thể (/chia-the/quiz/<nhóm>-<sách>.json), không có dữ liệu riêng.
+import { pageDict } from "../../../../i18n";
+import { localeOfPath, pageBase } from "../../../../i18n/locales";
+import { withLocales } from "../../../../i18n/availability";
+import { getData } from "../../../../i18n/data";
+import RailGame from "../../../../components/game/RailGame.astro";
+import Base from "../../../../layouts/Base.astro";
+import type { RailGroup } from "../../../../lib/game/rail/stages";
+
+export const getStaticPaths = withLocales("games");
+
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const adj: Record<string, RailGroup> = Object.fromEntries(
+  (await getData(locale, "conjEntries"))
+    .map((e) => e.data)
+    .filter((e) => e.kind === "Ai" || e.kind === "An")
+    .map((e) => [e.vocab_id, e.kind === "Ai" ? "adj-i" : "adj-na"] as const),
+);
+
+const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
+const dict = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const g = dict.game.rail;
+const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
+---
+
+<Base
+  title={g.title} breadcrumb={[{ name: dict.nav.conjugation.label, path: "/chia-the/" }, { name: g.name, path: "/chia-the/duong-ray/" }]}
+  description={g.description}
+>
+  <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
+    <a href={`${base}/chia-the/`} class={navLink}>{dict.nav.conjugation.label}</a>
+    <a href={`${base}/chia-the/quiz/`} class={navLink}>{dict.nav.conjugation.practice}</a>
+  </nav>
+
+  <div class="rail-page mx-auto max-w-3xl">
+    <h1 class="rail-chrome text-2xl font-bold">🚂 {g.name}</h1>
+    <p class="rail-chrome mt-1 mb-4 text-sm text-ink-muted">
+      {g.intro}
+    </p>
+    <RailGame adj={adj} />
+  </div>
+</Base>

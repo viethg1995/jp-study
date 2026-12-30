@@ -2,6 +2,9 @@
 // Trang cần: .word-list[data-lesson] chứa các .word-card#id (checkbox #flip-<id>, .card-pos, CardNav),
 // radio #view-grid/#view-single, #order-seq/#order-random, name="part" (#part-all, #part-unknown, tùy chọn #part-N),
 // khung [data-known-done] + nút [data-known-reset]; tùy chọn: [data-lesson-quiz], [data-display-summary], #toggle-*.
+// Chữ theo ngôn ngữ do trang truyền: .word-list[data-unknown-label] (mẫu "Chưa thuộc ({n})"), giá trị của data-part-quiz
+// (chữ trên nút quiz khi đang chọn một phần).
+import { fill } from "../../i18n/format";
 import { keepOnLoad, nextAfterRemoval, parseKnown, serializeKnown, unknownIds } from "../../lib/known";
 import { KEYS, readSession, writeSession } from "../../lib/storage";
 // 1) Chế độ Lưới: click một thẻ → chuyển sang "Từng thẻ" và mở đúng thẻ đó (không lật).
@@ -43,13 +46,14 @@ let order = inPart();
 // Nút quiz: đang chọn một phần → "Luyện tập phần này" (quiz lọc &phan=N)
 const quizLink = document.querySelector<HTMLAnchorElement>("[data-lesson-quiz]");
 const quizBase = quizLink?.getAttribute("href") ?? "";
+const quizText = quizLink?.textContent?.trim() ?? "";
 const syncQuizLink = (): void => {
   if (!quizLink) return;
   const p = selectedPart();
   // Chưa thuộc: quiz vẫn nạp cả bài như bình thường. Chỉ quiz hỗ trợ &phan=N (từ vựng) mới gắn data-part-quiz.
   const isPart = p !== null && p !== "unknown" && quizLink.hasAttribute("data-part-quiz");
   quizLink.setAttribute("href", isPart ? `${quizBase}&phan=${p}` : quizBase);
-  quizLink.textContent = isPart ? "Luyện tập phần này →" : "Luyện tập bài này →";
+  quizLink.textContent = isPart ? (quizLink.dataset.partQuiz ?? quizText) : quizText;
 };
 syncQuizLink();
 
@@ -350,7 +354,7 @@ const renderKnown = (): void => {
   }
   // Nhãn radio = <input> + chữ → chỉ thay nút chữ, giữ nguyên input
   const text = [...(unknownLabel?.childNodes ?? [])].find((x) => x.nodeType === Node.TEXT_NODE && x.textContent?.trim());
-  if (text) text.textContent = `Chưa thuộc (${ids.length - known.size})`;
+  if (text) text.textContent = fill(list?.dataset.unknownLabel ?? "", { n: ids.length - known.size });
   if (knownDone) knownDone.hidden = !(selectedPart() === "unknown" && order.length === 0);
   updateCounter();
   syncSummary();

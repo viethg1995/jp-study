@@ -11,16 +11,17 @@ import type { QuizItem } from "./types.ts";
 import { checkDeck, rubyForms } from "./validate.ts";
 import { partCount, partNumbers } from "../vocab-parts.ts";
 import { optionHtml, splitMoras } from "../pitch.ts";
+import { vi } from "../../i18n/vi.ts";
 import { VOCAB_KINDS, VOCAB_LEVELS, type VocabKindSlug, type VocabLevel, buildVocabDeck, cleanMeaning, levelOf, meaningKeys } from "./vocab.ts";
 
 const all = loadVocab();
 const conjData = loadConjugation();
-const conj = CONJ_GROUPS.map((g) => buildConjTable(g, conjData.entries, conjData.forms));
+const conj = CONJ_GROUPS.map((g) => buildConjTable(g, conjData.entries, conjData.forms, vi.quiz.conj));
 const audioIds = loadListenableIds();
 const decks = new Map<string, ReturnType<typeof buildVocabDeck>>();
 const deck = (level: VocabLevel, slug: VocabKindSlug): QuizItem[] => {
   const k = `${level}-${slug}`;
-  if (!decks.has(k)) decks.set(k, buildVocabDeck(all, level, slug, conj, audioIds));
+  if (!decks.has(k)) decks.set(k, buildVocabDeck(all, level, slug, conj, audioIds, vi));
   return decks.get(k)!.items;
 };
 const SLUGS = Object.keys(VOCAB_KINDS) as VocabKindSlug[];
@@ -104,8 +105,8 @@ describe("v-mean / v-word (nghĩa)", () => {
   test("nhiễu không trùng ý nghĩa với đáp án (vd 道 'đường' không có 砂糖 'đường')", () => {
     for (const level of VOCAB_LEVELS) {
       for (const q of deck(level, "nghia")) {
-        const keys = meaningKeys(q.answer);
-        for (const p of q.pool) assert.ok(![...meaningKeys(p)].some((k) => keys.has(k)), `${q.id}: ${q.answer} ~ ${p}`);
+        const keys = meaningKeys(q.answer, "vi");
+        for (const p of q.pool) assert.ok(![...meaningKeys(p, "vi")].some((k) => keys.has(k)), `${q.id}: ${q.answer} ~ ${p}`);
       }
     }
   });
@@ -364,7 +365,7 @@ describe("v-pitch (trọng âm, plan/trong-am Q5)", () => {
       const ask = p.dict_form ?? p.items[0]!;
       assert.ok(ask.source === "unidic+kanjium" || p.review === "user", q.id);
       for (const s of [q.answer, ...q.accepted, ...q.pool]) {
-        assert.ok(optionHtml(s), `${q.id}: ${s}`);
+        assert.ok(optionHtml(s, vi.pitch), `${q.id}: ${s}`);
         assert.ok(num(s) <= splitMoras(ask.kana).length, q.id);
       }
     }

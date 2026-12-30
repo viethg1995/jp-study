@@ -111,5 +111,9 @@ export function isUnlocked(
   return lessonStars(p, level, lesson - 1, view) >= 1;
 }
 
-/** Tổng sao mọi màn của game này — mở khóa mẫu tàu (ships.ts). */
-export const totalStars = (p: ShipProgress): number => Object.values(p.stars).reduce((a, b) => a + b, 0);
+/**
+ * Tổng sao mọi màn của game này — mở khóa mẫu tàu (ships.ts). `modes`: chỉ tính các chế độ này (tiến độ dùng chung mọi
+ * ngôn ngữ, bản tiếng Anh không tính sao của chế độ Hán-Việt); thiếu = mọi chế độ.
+ */
+export const totalStars = (p: ShipProgress, modes?: readonly string[]): number =>
+  Object.entries(p.stars).reduce((a, [k, n]) => (modes && !modes.includes(k.slice(k.lastIndexOf("-") + 1)) ? a : a + n), 0);

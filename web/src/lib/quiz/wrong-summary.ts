@@ -18,9 +18,10 @@ export interface WrongGroup {
   count: number;
 }
 
+export type WrongSection = "vocab" | "word-pair" | "kanji" | "radical" | "conj" | "counter" | "number" | "pair";
+
 interface Section {
-  key: string;
-  label: string;
+  key: WrongSection;
   path: string;
   /** loại câu → slug của tham số `loai` trên trang (null = trang không có tham số loại câu cho loại này). */
   kinds: Readonly<Record<string, string>> | null;
@@ -33,16 +34,16 @@ interface Section {
 const invert = (o: Readonly<Record<string, string>>): Record<string, string> => Object.fromEntries(Object.entries(o).map(([slug, kind]) => [kind, slug]));
 
 const SECTIONS: readonly Section[] = [
-  { key: "vocab", label: "Từ vựng", path: "vocabulary/quiz/", kinds: invert(VOCAB_KINDS) },
-  { key: "word-pair", label: "Cặp từ", path: "vocabulary/cap-tu/quiz/", kinds: invert(WORD_PAIR_KINDS) },
-  { key: "kanji", label: "Kanji", path: "kanji/quiz/", kinds: invert(KANJI_KINDS) },
-  { key: "radical", label: "Bộ thủ", path: "kanji/bo-thu/quiz/", kinds: invert(RADICAL_KINDS) },
-  { key: "conj", label: "Chia thể", path: "chia-the/quiz/", kinds: invert(CONJ_KINDS) },
+  { key: "vocab", path: "vocabulary/quiz/", kinds: invert(VOCAB_KINDS) },
+  { key: "word-pair", path: "vocabulary/cap-tu/quiz/", kinds: invert(WORD_PAIR_KINDS) },
+  { key: "kanji", path: "kanji/quiz/", kinds: invert(KANJI_KINDS) },
+  { key: "radical", path: "kanji/bo-thu/quiz/", kinds: invert(RADICAL_KINDS) },
+  { key: "conj", path: "chia-the/quiz/", kinds: invert(CONJ_KINDS) },
   // Đếm số: mặc định chỉ hỏi ô "Cần nhớ" → o=tat-ca để câu sai ở ô thường vẫn vào lượt
-  { key: "counter", label: "Đếm số", path: "dem-so/quiz/", kinds: null, kindIds: ["n-ctr"], extra: { o: "tat-ca" } },
-  { key: "number", label: "Số đếm", path: "dem-so/quiz/", kinds: null, kindIds: ["n-num"], extra: { loai: "so" } },
+  { key: "counter", path: "dem-so/quiz/", kinds: null, kindIds: ["n-ctr"], extra: { o: "tat-ca" } },
+  { key: "number", path: "dem-so/quiz/", kinds: null, kindIds: ["n-num"], extra: { loai: "so" } },
   // Cặp đồng âm khác trọng âm (plan/trong-am Q5): quiz nằm ngay trên trang giải thích
-  { key: "pair", label: "Nghe trọng âm", path: "vocabulary/trong-am/", kinds: null, kindIds: [PAIR_KIND] },
+  { key: "pair", path: "vocabulary/trong-am/", kinds: null, kindIds: [PAIR_KIND] },
 ];
 
 const LEVEL_LABEL: Record<VocabLevel, string> = { n5: "N5", n4: "N4", n3: "N3" };
@@ -59,13 +60,14 @@ export function vocabLevelOfId(id: string): VocabLevel | null {
 const sectionOf = (kind: string): Section | undefined =>
   SECTIONS.find((s) => (s.kinds ? kind in s.kinds : (s.kindIds ?? []).includes(kind)));
 
-/** Gom câu sai theo trang quiz (thứ tự cố định: Từ vựng N5/N4/N3, Kanji, Bộ thủ, Chia thể, Đếm số, Số đếm); bỏ nhóm 0 câu. */
-export function summarizeWrong(store: WrongStore): WrongGroup[] {
+/** Gom câu sai theo trang quiz, tên trang lấy từ `labels` (từ điển, nhánh wrongSections) (thứ tự cố định: Từ vựng N5/N4/N3, Kanji, Bộ thủ, Chia thể, Đếm số, Số đếm); bỏ nhóm 0 câu và câu không có ở ngôn ngữ `lang`. */
+export function summarizeWrong(store: WrongStore, labels: Readonly<Record<WrongSection, string>>, lang: "vi" | "en" = "vi"): WrongGroup[] {
   const groups = new Map<string, { section: Section; level: VocabLevel | null; kinds: Set<string>; count: number }>();
   for (const id of Object.keys(store.items)) {
     const kind = kindOfId(id);
     const section = sectionOf(kind);
     if (!section) continue;
+    if (lang !== "vi" && kind.endsWith("-hv")) continue; // câu Hán-Việt chỉ có ở bản tiếng Việt (plan/da-ngon-ngu D4)
     const level = section.key === "vocab" ? vocabLevelOfId(id) : null;
     if (section.key === "vocab" && !level) continue;
     const key = `${section.key}|${level ?? ""}`;
@@ -91,7 +93,7 @@ export function summarizeWrong(store: WrongStore): WrongGroup[] {
       for (const [k, v] of Object.entries(g.section.extra ?? {})) q.set(k, v);
       q.set("on", "sai");
       return {
-        label: g.level ? `${g.section.label} ${LEVEL_LABEL[g.level]}` : g.section.label,
+        label: g.level ? `${labels[g.section.key]} ${LEVEL_LABEL[g.level]}` : labels[g.section.key],
         href: `${g.section.path}?${q.toString().replaceAll("%2C", ",")}`,
         count: g.count,
       };

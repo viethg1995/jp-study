@@ -1,0 +1,4620 @@
+{
+  "items": [
+    {
+      "key": "group/action",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Verbs"
+    },
+    {
+      "key": "group/adjective",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Adjectives"
+    },
+    {
+      "key": "group/family-other",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Someone else's family"
+    },
+    {
+      "key": "group/family-own",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "One's own family"
+    },
+    {
+      "key": "group/noun",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Other words"
+    },
+    {
+      "key": "group/people",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "People"
+    },
+    {
+      "key": "group/position",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Position and direction"
+    },
+    {
+      "key": "group/pronoun",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Pronouns"
+    },
+    {
+      "key": "group/time",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Time"
+    },
+    {
+      "key": "group/verb-pair",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Intransitive – transitive verbs"
+    },
+    {
+      "key": "wp-agaru-ageru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The price goes up."
+    },
+    {
+      "key": "wp-agaru-ageru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "We raise the price."
+    },
+    {
+      "key": "wp-agaru-ageru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to go up, to rise"
+    },
+    {
+      "key": "wp-agaru-ageru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to raise (something)"
+    },
+    {
+      "key": "wp-agaru-sagaru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to go up, to rise"
+    },
+    {
+      "key": "wp-agaru-sagaru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to go down, to fall"
+    },
+    {
+      "key": "wp-ageru-morau/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to give"
+    },
+    {
+      "key": "wp-ageru-morau/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to receive"
+    },
+    {
+      "key": "wp-ageru-sageru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to raise"
+    },
+    {
+      "key": "wp-ageru-sageru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to lower"
+    },
+    {
+      "key": "wp-akarui-kurai/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "bright, light"
+    },
+    {
+      "key": "wp-akarui-kurai/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "dark"
+    },
+    {
+      "key": "wp-akeru-shimeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to open (a door)"
+    },
+    {
+      "key": "wp-akeru-shimeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to close (a door)"
+    },
+    {
+      "key": "wp-aku-akeru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The window opens."
+    },
+    {
+      "key": "wp-aku-akeru-ana-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "A hole has opened up."
+    },
+    {
+      "key": "wp-aku-akeru-ana-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I made a hole."
+    },
+    {
+      "key": "wp-aku-akeru-ana/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to have a hole, to become empty"
+    },
+    {
+      "key": "wp-aku-akeru-ana/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to make (a hole), to leave empty"
+    },
+    {
+      "key": "wp-aku-akeru-ana/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "For doors, write 開く / 開ける."
+    },
+    {
+      "key": "wp-aku-akeru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I open the window."
+    },
+    {
+      "key": "wp-aku-akeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "(a door, a window) opens"
+    },
+    {
+      "key": "wp-aku-akeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to open (a door, a window)"
+    },
+    {
+      "key": "wp-aku-shimaru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "(a door) opens"
+    },
+    {
+      "key": "wp-aku-shimaru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "(a door) closes"
+    },
+    {
+      "key": "wp-ane-imouto/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "older sister (one's own)"
+    },
+    {
+      "key": "wp-ane-imouto/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "younger sister (one's own)"
+    },
+    {
+      "key": "wp-ani-ane/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "older brother (one's own)"
+    },
+    {
+      "key": "wp-ani-ane/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "older sister (one's own)"
+    },
+    {
+      "key": "wp-ani-otouto/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "older brother (one's own)"
+    },
+    {
+      "key": "wp-ani-otouto/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "younger brother (one's own)"
+    },
+    {
+      "key": "wp-anzen-kiken/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "safe"
+    },
+    {
+      "key": "wp-anzen-kiken/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "dangerous"
+    },
+    {
+      "key": "wp-appu-daun/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "increase"
+    },
+    {
+      "key": "wp-appu-daun/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "decrease"
+    },
+    {
+      "key": "wp-asa-ban/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "morning"
+    },
+    {
+      "key": "wp-asa-ban/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "evening, night"
+    },
+    {
+      "key": "wp-atarashii-furui/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "new"
+    },
+    {
+      "key": "wp-atarashii-furui/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "old"
+    },
+    {
+      "key": "wp-ataru-ateru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The ball hit the window."
+    },
+    {
+      "key": "wp-ataru-ateru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I hit the window with the ball."
+    },
+    {
+      "key": "wp-ataru-ateru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to hit, to strike"
+    },
+    {
+      "key": "wp-ataru-ateru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to hit (a target) with, to hold against"
+    },
+    {
+      "key": "wp-atatakai-suzushii/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "warm (weather)"
+    },
+    {
+      "key": "wp-atatakai-suzushii/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "cool (weather)"
+    },
+    {
+      "key": "wp-atsui-samui/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "hot (weather)"
+    },
+    {
+      "key": "wp-atsui-samui/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "cold (weather)"
+    },
+    {
+      "key": "wp-atsui-tsumetai/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "hot (to the touch)"
+    },
+    {
+      "key": "wp-atsui-tsumetai/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "cold (to the touch)"
+    },
+    {
+      "key": "wp-atsui-usui/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "thick (book, paper)"
+    },
+    {
+      "key": "wp-atsui-usui/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "thin (book, paper)"
+    },
+    {
+      "key": "wp-atsumaru-atsumeru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "People gather."
+    },
+    {
+      "key": "wp-atsumaru-atsumeru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I gather people together."
+    },
+    {
+      "key": "wp-atsumaru-atsumeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "(people) gather"
+    },
+    {
+      "key": "wp-atsumaru-atsumeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to gather, to collect (things, people)"
+    },
+    {
+      "key": "wp-au-awaseru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The clock is right."
+    },
+    {
+      "key": "wp-au-awaseru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I set the clock."
+    },
+    {
+      "key": "wp-au-awaseru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to fit, to be correct"
+    },
+    {
+      "key": "wp-au-awaseru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to adjust, to set"
+    },
+    {
+      "key": "wp-au-awaseru/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "For meeting a person, write 会う."
+    },
+    {
+      "key": "wp-au-wakareru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to meet"
+    },
+    {
+      "key": "wp-au-wakareru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to part, to separate"
+    },
+    {
+      "key": "wp-benri-fuben/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "convenient"
+    },
+    {
+      "key": "wp-benri-fuben/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "inconvenient"
+    },
+    {
+      "key": "wp-boku-kimi/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I (used by men)"
+    },
+    {
+      "key": "wp-boku-kimi/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "you (informal)"
+    },
+    {
+      "key": "wp-boku-kimi/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Informal; 君 is used with people of the same age or younger."
+    },
+    {
+      "key": "wp-butsukaru-butsukeru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The car hit something."
+    },
+    {
+      "key": "wp-butsukaru-butsukeru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I hit something with the car."
+    },
+    {
+      "key": "wp-butsukaru-butsukeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to bump into, to collide"
+    },
+    {
+      "key": "wp-butsukaru-butsukeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to hit (something) against"
+    },
+    {
+      "key": "wp-chichi-haha/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "father (one's own)"
+    },
+    {
+      "key": "wp-chichi-haha/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "mother (one's own)"
+    },
+    {
+      "key": "wp-chikai-tooi/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "near, close"
+    },
+    {
+      "key": "wp-chikai-tooi/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "far"
+    },
+    {
+      "key": "wp-chikazuku-chikazukeru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The boat came closer."
+    },
+    {
+      "key": "wp-chikazuku-chikazukeru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I brought the boat closer."
+    },
+    {
+      "key": "wp-chikazuku-chikazukeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to get closer"
+    },
+    {
+      "key": "wp-chikazuku-chikazukeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to bring closer"
+    },
+    {
+      "key": "wp-chiru-chirasu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The blossoms fell."
+    },
+    {
+      "key": "wp-chiru-chirasu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The wind scattered the blossoms."
+    },
+    {
+      "key": "wp-chiru-chirasu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "(flowers, leaves) fall"
+    },
+    {
+      "key": "wp-chiru-chirasu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to scatter (something)"
+    },
+    {
+      "key": "wp-danbou-reibou/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "heating"
+    },
+    {
+      "key": "wp-danbou-reibou/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "air conditioning (cooling)"
+    },
+    {
+      "key": "wp-deru-dasu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Water comes out."
+    },
+    {
+      "key": "wp-deru-dasu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I turn on the water."
+    },
+    {
+      "key": "wp-deru-dasu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to come out"
+    },
+    {
+      "key": "wp-deru-dasu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to take out, to let out"
+    },
+    {
+      "key": "wp-deru-dasu/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "For a person leaving a place, use を: 部屋を出ます."
+    },
+    {
+      "key": "wp-fueru-heru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to increase (in number)"
+    },
+    {
+      "key": "wp-fueru-heru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to decrease (in number)"
+    },
+    {
+      "key": "wp-futoi-hosoi/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "thick (string, legs, pen strokes)"
+    },
+    {
+      "key": "wp-futoi-hosoi/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "thin, slender"
+    },
+    {
+      "key": "wp-futoi-hosoi/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "For a fat / thin person, say 太っている / やせている."
+    },
+    {
+      "key": "wp-futoru-yaseru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to gain weight"
+    },
+    {
+      "key": "wp-futoru-yaseru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to lose weight"
+    },
+    {
+      "key": "wp-genin-kekka/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "cause"
+    },
+    {
+      "key": "wp-genin-kekka/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "result"
+    },
+    {
+      "key": "wp-goshujin-okusan/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "husband (someone else's)"
+    },
+    {
+      "key": "wp-goshujin-okusan/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "wife (someone else's)"
+    },
+    {
+      "key": "wp-goshujin-okusan/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "For one's own husband / wife: 夫 / 妻."
+    },
+    {
+      "key": "wp-gozen-gogo/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "a.m. (before noon)"
+    },
+    {
+      "key": "wp-gozen-gogo/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "p.m. (after noon)"
+    },
+    {
+      "key": "wp-hade-jimi/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "flashy, showy"
+    },
+    {
+      "key": "wp-hade-jimi/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "plain, subdued"
+    },
+    {
+      "key": "wp-haeru-hayasu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "A beard has grown."
+    },
+    {
+      "key": "wp-haeru-hayasu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "He has a beard."
+    },
+    {
+      "key": "wp-haeru-hayasu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to grow (hair, grass)"
+    },
+    {
+      "key": "wp-haeru-hayasu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to let (a beard, hair) grow"
+    },
+    {
+      "key": "wp-hairu-deru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to enter, to go in"
+    },
+    {
+      "key": "wp-hairu-deru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to leave, to go out"
+    },
+    {
+      "key": "wp-hairu-ireru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "There is a book in the bag."
+    },
+    {
+      "key": "wp-hairu-ireru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I put a book in my bag."
+    },
+    {
+      "key": "wp-hairu-ireru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to enter, to be inside"
+    },
+    {
+      "key": "wp-hairu-ireru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to put in"
+    },
+    {
+      "key": "wp-hairu-ireru/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "For a person entering a place, use に: 部屋に入ります."
+    },
+    {
+      "key": "wp-hajimaru-hajimeru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The meeting starts."
+    },
+    {
+      "key": "wp-hajimaru-hajimeru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "We start the meeting."
+    },
+    {
+      "key": "wp-hajimaru-hajimeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "(a meeting) starts"
+    },
+    {
+      "key": "wp-hajimaru-hajimeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to start (something)"
+    },
+    {
+      "key": "wp-hajimaru-owaru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to begin, to start"
+    },
+    {
+      "key": "wp-hajimaru-owaru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to end, to finish"
+    },
+    {
+      "key": "wp-hajime-owari/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "beginning, start"
+    },
+    {
+      "key": "wp-hajime-owari/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "end, ending"
+    },
+    {
+      "key": "wp-haku-nugu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to put on (shoes, pants)"
+    },
+    {
+      "key": "wp-haku-nugu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to take off"
+    },
+    {
+      "key": "wp-hanareru-hanasu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Our hands came apart."
+    },
+    {
+      "key": "wp-hanareru-hanasu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I let go of the hand."
+    },
+    {
+      "key": "wp-hanareru-hanasu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to come apart, to move away"
+    },
+    {
+      "key": "wp-hanareru-hanasu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to let go of, to separate"
+    },
+    {
+      "key": "wp-hareru-kumoru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be sunny, to clear up"
+    },
+    {
+      "key": "wp-hareru-kumoru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to become cloudy"
+    },
+    {
+      "key": "wp-haru-aki/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "spring"
+    },
+    {
+      "key": "wp-haru-aki/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "autumn, fall"
+    },
+    {
+      "key": "wp-hataraku-yasumu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to work"
+    },
+    {
+      "key": "wp-hataraku-yasumu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to rest, to take time off"
+    },
+    {
+      "key": "wp-hayai-osoi-jikan/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "early"
+    },
+    {
+      "key": "wp-hayai-osoi-jikan/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "late"
+    },
+    {
+      "key": "wp-hayai-osoi/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "fast"
+    },
+    {
+      "key": "wp-hayai-osoi/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "slow"
+    },
+    {
+      "key": "wp-hazureru-hazusu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The button came undone."
+    },
+    {
+      "key": "wp-hazureru-hazusu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I undid the button."
+    },
+    {
+      "key": "wp-hazureru-hazusu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to come undone"
+    },
+    {
+      "key": "wp-hazureru-hazusu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to undo, to take off"
+    },
+    {
+      "key": "wp-hieru-hiyasu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The beer is cold now."
+    },
+    {
+      "key": "wp-hieru-hiyasu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I chilled the beer."
+    },
+    {
+      "key": "wp-hieru-hiyasu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to get cold"
+    },
+    {
+      "key": "wp-hieru-hiyasu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to chill, to cool"
+    },
+    {
+      "key": "wp-higashi-nishi/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "east"
+    },
+    {
+      "key": "wp-higashi-nishi/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "west"
+    },
+    {
+      "key": "wp-hiroi-semai/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "spacious, wide"
+    },
+    {
+      "key": "wp-hiroi-semai/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "narrow, cramped"
+    },
+    {
+      "key": "wp-hirou-suteru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to pick up"
+    },
+    {
+      "key": "wp-hirou-suteru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to throw away"
+    },
+    {
+      "key": "wp-homeru-shikaru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to praise"
+    },
+    {
+      "key": "wp-homeru-shikaru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to scold"
+    },
+    {
+      "key": "wp-hontou-uso/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "truth"
+    },
+    {
+      "key": "wp-hontou-uso/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "lie"
+    },
+    {
+      "key": "wp-ii-warui/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "good"
+    },
+    {
+      "key": "wp-ii-warui/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "bad"
+    },
+    {
+      "key": "wp-ijou-ika/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "… or more"
+    },
+    {
+      "key": "wp-ijou-ika/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "… or less"
+    },
+    {
+      "key": "wp-iku-kuru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to go"
+    },
+    {
+      "key": "wp-iku-kuru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to come"
+    },
+    {
+      "key": "wp-ireru-dasu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to put in"
+    },
+    {
+      "key": "wp-ireru-dasu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to take out"
+    },
+    {
+      "key": "wp-ireru-kiru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to turn on (the power, a switch)"
+    },
+    {
+      "key": "wp-ireru-kiru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to turn off (the power, a switch)"
+    },
+    {
+      "key": "wp-iriguchi-deguchi/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "entrance"
+    },
+    {
+      "key": "wp-iriguchi-deguchi/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "exit"
+    },
+    {
+      "key": "wp-isogashii-hima/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "busy"
+    },
+    {
+      "key": "wp-isogashii-hima/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "free (not busy)"
+    },
+    {
+      "key": "wp-jouzu-heta/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "good at, skillful"
+    },
+    {
+      "key": "wp-jouzu-heta/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "bad at, poor at"
+    },
+    {
+      "key": "wp-kaeru-kaesu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The money was returned."
+    },
+    {
+      "key": "wp-kaeru-kaesu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I gave back the money."
+    },
+    {
+      "key": "wp-kaeru-kaesu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be returned"
+    },
+    {
+      "key": "wp-kaeru-kaesu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to return, to give back"
+    },
+    {
+      "key": "wp-kaeru-kaesu/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "For a person going home, write 帰る."
+    },
+    {
+      "key": "wp-kakaru-kakeru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The door is locked."
+    },
+    {
+      "key": "wp-kakaru-kakeru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I lock the door."
+    },
+    {
+      "key": "wp-kakaru-kakeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "(a lock) is locked"
+    },
+    {
+      "key": "wp-kakaru-kakeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to lock"
+    },
+    {
+      "key": "wp-kakaru-kakeru/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Both words have many other meanings (to hang, to cost, to pour…)."
+    },
+    {
+      "key": "wp-kakureru-kakusu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The cat hid."
+    },
+    {
+      "key": "wp-kakureru-kakusu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I hid the cat."
+    },
+    {
+      "key": "wp-kakureru-kakusu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to hide (oneself)"
+    },
+    {
+      "key": "wp-kakureru-kakusu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to hide (something)"
+    },
+    {
+      "key": "wp-kantan-fukuzatsu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "simple"
+    },
+    {
+      "key": "wp-kantan-fukuzatsu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "complicated"
+    },
+    {
+      "key": "wp-kare-kanojo/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "he, boyfriend"
+    },
+    {
+      "key": "wp-kare-kanojo/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "she, girlfriend"
+    },
+    {
+      "key": "wp-kasanaru-kasaneru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The sheets of paper are piled up."
+    },
+    {
+      "key": "wp-kasanaru-kasaneru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I piled up the sheets of paper."
+    },
+    {
+      "key": "wp-kasanaru-kasaneru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be piled up, to overlap"
+    },
+    {
+      "key": "wp-kasanaru-kasaneru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to pile up (things)"
+    },
+    {
+      "key": "wp-kasu-kariru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to lend"
+    },
+    {
+      "key": "wp-kasu-kariru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to borrow"
+    },
+    {
+      "key": "wp-katai-yawarakai/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "hard"
+    },
+    {
+      "key": "wp-katai-yawarakai/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "soft"
+    },
+    {
+      "key": "wp-katazuku-katazukeru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The room is tidy now."
+    },
+    {
+      "key": "wp-katazuku-katazukeru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I tidied up the room."
+    },
+    {
+      "key": "wp-katazuku-katazukeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be tidied up"
+    },
+    {
+      "key": "wp-katazuku-katazukeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to tidy up"
+    },
+    {
+      "key": "wp-katsu-makeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to win"
+    },
+    {
+      "key": "wp-katsu-makeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to lose, to be beaten"
+    },
+    {
+      "key": "wp-kau-uru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to buy"
+    },
+    {
+      "key": "wp-kau-uru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to sell"
+    },
+    {
+      "key": "wp-kawaku-kawakasu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "My hair is dry."
+    },
+    {
+      "key": "wp-kawaku-kawakasu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I dried my hair."
+    },
+    {
+      "key": "wp-kawaku-kawakasu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to get dry"
+    },
+    {
+      "key": "wp-kawaku-kawakasu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to dry (something)"
+    },
+    {
+      "key": "wp-kawaru-kaeru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The color changes."
+    },
+    {
+      "key": "wp-kawaru-kaeru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I change the color."
+    },
+    {
+      "key": "wp-kawaru-kaeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "(something) changes"
+    },
+    {
+      "key": "wp-kawaru-kaeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to change (something)"
+    },
+    {
+      "key": "wp-kekkon-rikon/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to get married"
+    },
+    {
+      "key": "wp-kekkon-rikon/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to get divorced"
+    },
+    {
+      "key": "wp-kibun-ii-warui/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "(a person) feels well"
+    },
+    {
+      "key": "wp-kibun-ii-warui/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "(a person) feels unwell"
+    },
+    {
+      "key": "wp-kieru-kesu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The light goes off."
+    },
+    {
+      "key": "wp-kieru-kesu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I turn off the light."
+    },
+    {
+      "key": "wp-kieru-kesu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "(a light) goes off"
+    },
+    {
+      "key": "wp-kieru-kesu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to turn off (a light, a machine)"
+    },
+    {
+      "key": "wp-kimaru-kimeru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The schedule has been decided."
+    },
+    {
+      "key": "wp-kimaru-kimeru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I decided on the schedule."
+    },
+    {
+      "key": "wp-kimaru-kimeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be decided"
+    },
+    {
+      "key": "wp-kimaru-kimeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to decide"
+    },
+    {
+      "key": "wp-kimochi-ii-warui/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "pleasant, refreshing"
+    },
+    {
+      "key": "wp-kimochi-ii-warui/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "unpleasant, disgusting"
+    },
+    {
+      "key": "wp-kinou-ashita/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "yesterday"
+    },
+    {
+      "key": "wp-kinou-ashita/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "tomorrow"
+    },
+    {
+      "key": "wp-kirei-kitanai/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "clean"
+    },
+    {
+      "key": "wp-kirei-kitanai/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "dirty"
+    },
+    {
+      "key": "wp-kirei-kitanai/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "きれい also means \"beautiful\"; 汚い is only the opposite of \"clean.\""
+    },
+    {
+      "key": "wp-kireru-kiru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The string snapped."
+    },
+    {
+      "key": "wp-kireru-kiru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I cut the string."
+    },
+    {
+      "key": "wp-kireru-kiru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "(a string) snaps"
+    },
+    {
+      "key": "wp-kireru-kiru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to cut"
+    },
+    {
+      "key": "wp-kiru-nugu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to put on (a shirt, a jacket)"
+    },
+    {
+      "key": "wp-kiru-nugu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to take off"
+    },
+    {
+      "key": "wp-koboreru-kobosu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The water spilled."
+    },
+    {
+      "key": "wp-koboreru-kobosu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I spilled the water."
+    },
+    {
+      "key": "wp-koboreru-kobosu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to spill, to overflow"
+    },
+    {
+      "key": "wp-koboreru-kobosu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to spill (something)"
+    },
+    {
+      "key": "wp-koi-usui/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "strong, thick (taste, color)"
+    },
+    {
+      "key": "wp-koi-usui/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "weak, light (taste, color)"
+    },
+    {
+      "key": "wp-kowareru-kowasu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The chair broke."
+    },
+    {
+      "key": "wp-kowareru-kowasu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I broke the chair."
+    },
+    {
+      "key": "wp-kowareru-kowasu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be broken, to break down"
+    },
+    {
+      "key": "wp-kowareru-kowasu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to break (something), to destroy"
+    },
+    {
+      "key": "wp-kyonen-rainen/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "last year"
+    },
+    {
+      "key": "wp-kyonen-rainen/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "next year"
+    },
+    {
+      "key": "wp-mae-ushiro/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "front"
+    },
+    {
+      "key": "wp-mae-ushiro/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "back, behind"
+    },
+    {
+      "key": "wp-magaru-mageru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The branch is bent."
+    },
+    {
+      "key": "wp-magaru-mageru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I bent the branch."
+    },
+    {
+      "key": "wp-magaru-mageru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be bent, to turn"
+    },
+    {
+      "key": "wp-magaru-mageru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to bend (something)"
+    },
+    {
+      "key": "wp-magaru-mageru/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "In the sense of \"turn,\" it is a verb of movement and takes に / を: 右に曲がります, 角を曲がります."
+    },
+    {
+      "key": "wp-mamoru-yaburu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to keep (a promise), to obey"
+    },
+    {
+      "key": "wp-mamoru-yaburu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to break (a promise, a rule)"
+    },
+    {
+      "key": "wp-manzoku-fuman/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "satisfied"
+    },
+    {
+      "key": "wp-manzoku-fuman/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "dissatisfied"
+    },
+    {
+      "key": "wp-mazaru-mazeru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The colors mixed together."
+    },
+    {
+      "key": "wp-mazaru-mazeru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I mixed the colors."
+    },
+    {
+      "key": "wp-mazaru-mazeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "(things) mix together"
+    },
+    {
+      "key": "wp-mazaru-mazeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to mix (things)"
+    },
+    {
+      "key": "wp-migi-hidari/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "right"
+    },
+    {
+      "key": "wp-migi-hidari/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "left"
+    },
+    {
+      "key": "wp-minami-kita/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "south"
+    },
+    {
+      "key": "wp-minami-kita/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "north"
+    },
+    {
+      "key": "wp-mitsukaru-mitsukeru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The key was found."
+    },
+    {
+      "key": "wp-mitsukaru-mitsukeru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I found the key."
+    },
+    {
+      "key": "wp-mitsukaru-mitsukeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be found"
+    },
+    {
+      "key": "wp-mitsukaru-mitsukeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to find"
+    },
+    {
+      "key": "wp-modoru-modosu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The book is back in its place."
+    },
+    {
+      "key": "wp-modoru-modosu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I put the book back in its place."
+    },
+    {
+      "key": "wp-modoru-modosu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to go back, to return"
+    },
+    {
+      "key": "wp-modoru-modosu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to put back"
+    },
+    {
+      "key": "wp-moeru-moyasu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The paper is burning."
+    },
+    {
+      "key": "wp-moeru-moyasu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I burned the paper."
+    },
+    {
+      "key": "wp-moeru-moyasu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to burn, to be on fire"
+    },
+    {
+      "key": "wp-moeru-moyasu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to burn (something)"
+    },
+    {
+      "key": "wp-mukeru-muku-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The peel came off."
+    },
+    {
+      "key": "wp-mukeru-muku-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I peeled off the skin."
+    },
+    {
+      "key": "wp-mukeru-muku/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to peel off, to come off"
+    },
+    {
+      "key": "wp-mukeru-muku/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to peel"
+    },
+    {
+      "key": "wp-muku-mukeru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The face is turned to the right."
+    },
+    {
+      "key": "wp-muku-mukeru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I turned my face to the right."
+    },
+    {
+      "key": "wp-muku-mukeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to face, to turn toward"
+    },
+    {
+      "key": "wp-muku-mukeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to turn (something) toward"
+    },
+    {
+      "key": "wp-musuko-musume/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "son (one's own)"
+    },
+    {
+      "key": "wp-musuko-musume/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "daughter (one's own)"
+    },
+    {
+      "key": "wp-musukosan-musumesan/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "son (someone else's)"
+    },
+    {
+      "key": "wp-musukosan-musumesan/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "daughter (someone else's)"
+    },
+    {
+      "key": "wp-muzukashii-yasashii/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "difficult"
+    },
+    {
+      "key": "wp-muzukashii-yasashii/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "easy"
+    },
+    {
+      "key": "wp-nagai-mijikai/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "long"
+    },
+    {
+      "key": "wp-nagai-mijikai/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "short"
+    },
+    {
+      "key": "wp-nagareru-nagasu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Water is flowing."
+    },
+    {
+      "key": "wp-nagareru-nagasu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I let the water run."
+    },
+    {
+      "key": "wp-nagareru-nagasu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to flow"
+    },
+    {
+      "key": "wp-nagareru-nagasu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to let flow, to flush"
+    },
+    {
+      "key": "wp-naka-soto/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "inside"
+    },
+    {
+      "key": "wp-naka-soto/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "outside"
+    },
+    {
+      "key": "wp-naku-warau/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to cry"
+    },
+    {
+      "key": "wp-naku-warau/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to laugh, to smile"
+    },
+    {
+      "key": "wp-nakunaru-nakusu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The key is gone."
+    },
+    {
+      "key": "wp-nakunaru-nakusu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I lost the key."
+    },
+    {
+      "key": "wp-nakunaru-nakusu-hito-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "My grandfather passed away."
+    },
+    {
+      "key": "wp-nakunaru-nakusu-hito-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I lost my grandfather."
+    },
+    {
+      "key": "wp-nakunaru-nakusu-hito/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to pass away"
+    },
+    {
+      "key": "wp-nakunaru-nakusu-hito/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to lose (a family member)"
+    },
+    {
+      "key": "wp-nakunaru-nakusu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be lost, to run out"
+    },
+    {
+      "key": "wp-nakunaru-nakusu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to lose (something)"
+    },
+    {
+      "key": "wp-nakunaru-nakusu/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "When speaking of someone who has died, write 亡くなる / 亡くす."
+    },
+    {
+      "key": "wp-naoru-naosu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The bicycle has been fixed."
+    },
+    {
+      "key": "wp-naoru-naosu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I fixed the bicycle."
+    },
+    {
+      "key": "wp-naoru-naosu-byouki-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The illness was cured."
+    },
+    {
+      "key": "wp-naoru-naosu-byouki-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I got over my illness."
+    },
+    {
+      "key": "wp-naoru-naosu-byouki/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to get well, to be cured"
+    },
+    {
+      "key": "wp-naoru-naosu-byouki/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to cure (an illness)"
+    },
+    {
+      "key": "wp-naoru-naosu-byouki/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "For things and mistakes, write 直る / 直す."
+    },
+    {
+      "key": "wp-naoru-naosu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be repaired"
+    },
+    {
+      "key": "wp-naoru-naosu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to repair"
+    },
+    {
+      "key": "wp-naoru-naosu/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "For illness, write 治る / 治す."
+    },
+    {
+      "key": "wp-narabu-naraberu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The chairs are lined up."
+    },
+    {
+      "key": "wp-narabu-naraberu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I line up the chairs."
+    },
+    {
+      "key": "wp-narabu-naraberu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be lined up, to stand in line"
+    },
+    {
+      "key": "wp-narabu-naraberu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to line (things) up"
+    },
+    {
+      "key": "wp-natsu-fuyu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "summer"
+    },
+    {
+      "key": "wp-natsu-fuyu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "winter"
+    },
+    {
+      "key": "wp-nieru-niru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The vegetables are cooked."
+    },
+    {
+      "key": "wp-nieru-niru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I simmered the vegetables."
+    },
+    {
+      "key": "wp-nieru-niru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "(food) is cooked, is boiled"
+    },
+    {
+      "key": "wp-nieru-niru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to boil, to simmer"
+    },
+    {
+      "key": "wp-nobiru-nobasu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "My hair has grown."
+    },
+    {
+      "key": "wp-nobiru-nobasu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I am growing my hair."
+    },
+    {
+      "key": "wp-nobiru-nobasu-jikan-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The departure was postponed."
+    },
+    {
+      "key": "wp-nobiru-nobasu-jikan-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I postponed my departure."
+    },
+    {
+      "key": "wp-nobiru-nobasu-jikan/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be postponed, to be extended"
+    },
+    {
+      "key": "wp-nobiru-nobasu-jikan/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to postpone, to extend"
+    },
+    {
+      "key": "wp-nobiru-nobasu-jikan/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "For the length of things, write 伸びる / 伸ばす."
+    },
+    {
+      "key": "wp-nobiru-nobasu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to grow longer"
+    },
+    {
+      "key": "wp-nobiru-nobasu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to lengthen, to let grow"
+    },
+    {
+      "key": "wp-nobiru-nobasu/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "For time and appointments, write 延びる / 延ばす."
+    },
+    {
+      "key": "wp-nokoru-nokosu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "There was rice left over."
+    },
+    {
+      "key": "wp-nokoru-nokosu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I left some rice."
+    },
+    {
+      "key": "wp-nokoru-nokosu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to remain, to be left over"
+    },
+    {
+      "key": "wp-nokoru-nokosu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to leave (uneaten)"
+    },
+    {
+      "key": "wp-noru-noseru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The photo appeared in the newspaper."
+    },
+    {
+      "key": "wp-noru-noseru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I put the photo in the newspaper."
+    },
+    {
+      "key": "wp-noru-noseru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be published, to appear"
+    },
+    {
+      "key": "wp-noru-noseru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to publish, to put in"
+    },
+    {
+      "key": "wp-noru-noseru/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "For getting on a train or bus, write 乗る."
+    },
+    {
+      "key": "wp-noru-oriru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to get on (a train, a bus)"
+    },
+    {
+      "key": "wp-noru-oriru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to get off (a train, a bus)"
+    },
+    {
+      "key": "wp-nureru-kawaku/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to get wet"
+    },
+    {
+      "key": "wp-nureru-kawaku/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to get dry"
+    },
+    {
+      "key": "wp-nureru-nurasu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "My hair got wet."
+    },
+    {
+      "key": "wp-nureru-nurasu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I wet my hair."
+    },
+    {
+      "key": "wp-nureru-nurasu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to get wet"
+    },
+    {
+      "key": "wp-nureru-nurasu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to make (something) wet"
+    },
+    {
+      "key": "wp-nyuugaku-sotsugyou/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to enter (a school)"
+    },
+    {
+      "key": "wp-nyuugaku-sotsugyou/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to graduate"
+    },
+    {
+      "key": "wp-nyuuin-taiin/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be hospitalized"
+    },
+    {
+      "key": "wp-nyuuin-taiin/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to leave the hospital"
+    },
+    {
+      "key": "wp-oboeru-wasureru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to memorize"
+    },
+    {
+      "key": "wp-oboeru-wasureru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to forget"
+    },
+    {
+      "key": "wp-ochiru-otosu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The wallet fell."
+    },
+    {
+      "key": "wp-ochiru-otosu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I dropped my wallet."
+    },
+    {
+      "key": "wp-ochiru-otosu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to fall, to drop"
+    },
+    {
+      "key": "wp-ochiru-otosu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to drop (something)"
+    },
+    {
+      "key": "wp-oishii-mazui/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "delicious, tasty"
+    },
+    {
+      "key": "wp-oishii-mazui/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "bad-tasting"
+    },
+    {
+      "key": "wp-oji-oba/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "uncle (one's own)"
+    },
+    {
+      "key": "wp-oji-oba/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "aunt (one's own)"
+    },
+    {
+      "key": "wp-ojiisan-obaasan/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "grandfather (someone else's)"
+    },
+    {
+      "key": "wp-ojiisan-obaasan/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "grandmother (someone else's)"
+    },
+    {
+      "key": "wp-ojiisan-obaasan/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Also used to address one's own grandparents and elderly people."
+    },
+    {
+      "key": "wp-ojisan-obasan/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "uncle (someone else's)"
+    },
+    {
+      "key": "wp-ojisan-obasan/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "aunt (someone else's)"
+    },
+    {
+      "key": "wp-okiru-neru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to get up"
+    },
+    {
+      "key": "wp-okiru-neru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to go to bed, to sleep"
+    },
+    {
+      "key": "wp-okiru-okosu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The child woke up."
+    },
+    {
+      "key": "wp-okiru-okosu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I woke the child up."
+    },
+    {
+      "key": "wp-okiru-okosu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to wake up"
+    },
+    {
+      "key": "wp-okiru-okosu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to wake (someone) up"
+    },
+    {
+      "key": "wp-omoi-karui/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "heavy"
+    },
+    {
+      "key": "wp-omoi-karui/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "light (in weight)"
+    },
+    {
+      "key": "wp-omoshiroi-tsumaranai/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "interesting"
+    },
+    {
+      "key": "wp-omoshiroi-tsumaranai/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "boring"
+    },
+    {
+      "key": "wp-omote-ura/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "front (side)"
+    },
+    {
+      "key": "wp-omote-ura/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "back (side)"
+    },
+    {
+      "key": "wp-oniisan-oneesan/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "older brother (someone else's)"
+    },
+    {
+      "key": "wp-oniisan-oneesan/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "older sister (someone else's)"
+    },
+    {
+      "key": "wp-ooi-sukunai/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "many, much"
+    },
+    {
+      "key": "wp-ooi-sukunai/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "few, little"
+    },
+    {
+      "key": "wp-ookii-chiisai/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "big, large"
+    },
+    {
+      "key": "wp-ookii-chiisai/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "small, little"
+    },
+    {
+      "key": "wp-oreru-oru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The branch broke."
+    },
+    {
+      "key": "wp-oreru-oru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I broke the branch."
+    },
+    {
+      "key": "wp-oreru-oru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to break, to snap"
+    },
+    {
+      "key": "wp-oreru-oru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to break (something), to fold"
+    },
+    {
+      "key": "wp-oriru-orosu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I get off the train."
+    },
+    {
+      "key": "wp-oriru-orosu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I unload the luggage."
+    },
+    {
+      "key": "wp-oriru-orosu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to get off (a train, a bus)"
+    },
+    {
+      "key": "wp-oriru-orosu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to unload, to let off"
+    },
+    {
+      "key": "wp-oriru-orosu/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "降ります is an intransitive verb of movement, but the vehicle still takes を: 電車を降ります."
+    },
+    {
+      "key": "wp-oshieru-narau/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to teach"
+    },
+    {
+      "key": "wp-oshieru-narau/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to learn (from someone)"
+    },
+    {
+      "key": "wp-osu-hiku/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to push, to press"
+    },
+    {
+      "key": "wp-osu-hiku/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to pull"
+    },
+    {
+      "key": "wp-otokonohito-onnanohito/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "man"
+    },
+    {
+      "key": "wp-otokonohito-onnanohito/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "woman"
+    },
+    {
+      "key": "wp-otokonoko-onnanoko/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "boy"
+    },
+    {
+      "key": "wp-otokonoko-onnanoko/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "girl"
+    },
+    {
+      "key": "wp-otousan-okaasan/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "father (someone else's)"
+    },
+    {
+      "key": "wp-otousan-okaasan/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "mother (someone else's)"
+    },
+    {
+      "key": "wp-otousan-okaasan/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Within the family, also used to address one's own father and mother."
+    },
+    {
+      "key": "wp-otouto-imouto/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "younger brother (one's own)"
+    },
+    {
+      "key": "wp-otouto-imouto/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "younger sister (one's own)"
+    },
+    {
+      "key": "wp-otoutosan-imoutosan/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "younger brother (someone else's)"
+    },
+    {
+      "key": "wp-otoutosan-imoutosan/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "younger sister (someone else's)"
+    },
+    {
+      "key": "wp-otto-tsuma/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "husband (one's own)"
+    },
+    {
+      "key": "wp-otto-tsuma/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "wife (one's own)"
+    },
+    {
+      "key": "wp-otto-tsuma/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "For someone else's husband / wife: ご主人 / 奥さん."
+    },
+    {
+      "key": "wp-sagaru-sageru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The temperature goes down."
+    },
+    {
+      "key": "wp-sagaru-sageru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I lower the temperature."
+    },
+    {
+      "key": "wp-sagaru-sageru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to go down, to fall"
+    },
+    {
+      "key": "wp-sagaru-sageru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to lower (something)"
+    },
+    {
+      "key": "wp-saisho-saigo/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "first"
+    },
+    {
+      "key": "wp-saisho-saigo/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "last"
+    },
+    {
+      "key": "wp-sameru-samasu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The tea has gone cold."
+    },
+    {
+      "key": "wp-sameru-samasu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I let the tea cool."
+    },
+    {
+      "key": "wp-sameru-samasu-me-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I woke up."
+    },
+    {
+      "key": "wp-sameru-samasu-me-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I opened my eyes and woke up."
+    },
+    {
+      "key": "wp-sameru-samasu-me/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to wake up, to become awake"
+    },
+    {
+      "key": "wp-sameru-samasu-me/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to wake (oneself) up"
+    },
+    {
+      "key": "wp-sameru-samasu-me/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Often used with 目; to wake someone else, use 起こす. For something hot getting cold, write 冷める / 冷ます."
+    },
+    {
+      "key": "wp-sameru-samasu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "(something hot) cools down"
+    },
+    {
+      "key": "wp-sameru-samasu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to let (something hot) cool"
+    },
+    {
+      "key": "wp-sansei-hantai/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "agreement, approval"
+    },
+    {
+      "key": "wp-sansei-hantai/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "opposition, disapproval"
+    },
+    {
+      "key": "wp-seikou-shippai/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to succeed"
+    },
+    {
+      "key": "wp-seikou-shippai/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to fail"
+    },
+    {
+      "key": "wp-seisan-shouhi/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "production"
+    },
+    {
+      "key": "wp-seisan-shouhi/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "consumption"
+    },
+    {
+      "key": "wp-sekkyokuteki-shoukyokuteki/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "active, assertive"
+    },
+    {
+      "key": "wp-sekkyokuteki-shoukyokuteki/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "passive"
+    },
+    {
+      "key": "wp-sengetsu-raigetsu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "last month"
+    },
+    {
+      "key": "wp-sengetsu-raigetsu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "next month"
+    },
+    {
+      "key": "wp-senpai-kouhai/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "senior (at school or work)"
+    },
+    {
+      "key": "wp-senpai-kouhai/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "junior (at school or work)"
+    },
+    {
+      "key": "wp-sensei-gakusei/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "teacher"
+    },
+    {
+      "key": "wp-sensei-gakusei/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "student"
+    },
+    {
+      "key": "wp-senshuu-raishuu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "last week"
+    },
+    {
+      "key": "wp-senshuu-raishuu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "next week"
+    },
+    {
+      "key": "wp-sensou-heiwa/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "war"
+    },
+    {
+      "key": "wp-sensou-heiwa/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "peace"
+    },
+    {
+      "key": "wp-shimaru-shimeru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The door closes."
+    },
+    {
+      "key": "wp-shimaru-shimeru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I close the door."
+    },
+    {
+      "key": "wp-shimaru-shimeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "(a door) closes"
+    },
+    {
+      "key": "wp-shimaru-shimeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to close (a door)"
+    },
+    {
+      "key": "wp-shinpai-anshin/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to worry"
+    },
+    {
+      "key": "wp-shinpai-anshin/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be relieved"
+    },
+    {
+      "key": "wp-shiroi-kuroi/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "white"
+    },
+    {
+      "key": "wp-shiroi-kuroi/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "black"
+    },
+    {
+      "key": "wp-shitsumon-kotaeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to ask a question"
+    },
+    {
+      "key": "wp-shitsumon-kotaeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to answer"
+    },
+    {
+      "key": "wp-shizuka-nigiyaka/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "quiet"
+    },
+    {
+      "key": "wp-shizuka-nigiyaka/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "lively, bustling"
+    },
+    {
+      "key": "wp-shuppatsu-touchaku/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to depart"
+    },
+    {
+      "key": "wp-shuppatsu-touchaku/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to arrive"
+    },
+    {
+      "key": "wp-shusseki-kesseki/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "attendance, being present"
+    },
+    {
+      "key": "wp-shusseki-kesseki/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "absence, being absent"
+    },
+    {
+      "key": "wp-shuushoku-taishoku/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "getting a job"
+    },
+    {
+      "key": "wp-shuushoku-taishoku/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "leaving a job, retirement"
+    },
+    {
+      "key": "wp-sodatsu-sodateru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The vegetables grew."
+    },
+    {
+      "key": "wp-sodatsu-sodateru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I grew vegetables."
+    },
+    {
+      "key": "wp-sodatsu-sodateru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to grow, to grow up"
+    },
+    {
+      "key": "wp-sodatsu-sodateru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to raise, to grow (plants)"
+    },
+    {
+      "key": "wp-sofu-sobo/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "grandfather (one's own)"
+    },
+    {
+      "key": "wp-sofu-sobo/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "grandmother (one's own)"
+    },
+    {
+      "key": "wp-suki-kirai/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "liked, favorite"
+    },
+    {
+      "key": "wp-suki-kirai/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "disliked, hated"
+    },
+    {
+      "key": "wp-sumu-sumaseru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The work is finished."
+    },
+    {
+      "key": "wp-sumu-sumaseru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I finished the work."
+    },
+    {
+      "key": "wp-sumu-sumaseru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be finished"
+    },
+    {
+      "key": "wp-sumu-sumaseru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to finish (something)"
+    },
+    {
+      "key": "wp-takai-hikui/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "high, tall"
+    },
+    {
+      "key": "wp-takai-hikui/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "low"
+    },
+    {
+      "key": "wp-takai-yasui/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "expensive"
+    },
+    {
+      "key": "wp-takai-yasui/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "cheap"
+    },
+    {
+      "key": "wp-takeru-taku-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The rice is ready."
+    },
+    {
+      "key": "wp-takeru-taku-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I cooked rice."
+    },
+    {
+      "key": "wp-takeru-taku/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "(rice) is cooked"
+    },
+    {
+      "key": "wp-takeru-taku/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to cook (rice)"
+    },
+    {
+      "key": "wp-takusan-sukoshi/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "a lot, many"
+    },
+    {
+      "key": "wp-takusan-sukoshi/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "a little, a few"
+    },
+    {
+      "key": "wp-tamaru-tameru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The money has built up."
+    },
+    {
+      "key": "wp-tamaru-tameru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I saved up money."
+    },
+    {
+      "key": "wp-tamaru-tameru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to build up, to accumulate"
+    },
+    {
+      "key": "wp-tamaru-tameru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to save up"
+    },
+    {
+      "key": "wp-tamaru-tameru/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "For money, 貯まる / 貯める is the usual spelling."
+    },
+    {
+      "key": "wp-taoreru-taosu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The tree fell over."
+    },
+    {
+      "key": "wp-taoreru-taosu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I brought the tree down."
+    },
+    {
+      "key": "wp-taoreru-taosu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to fall over"
+    },
+    {
+      "key": "wp-taoreru-taosu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to knock over, to bring down"
+    },
+    {
+      "key": "wp-tasukaru-tasukeru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The child was saved."
+    },
+    {
+      "key": "wp-tasukaru-tasukeru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I saved the child."
+    },
+    {
+      "key": "wp-tasukaru-tasukeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be saved, to be rescued"
+    },
+    {
+      "key": "wp-tasukaru-tasukeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to save, to help"
+    },
+    {
+      "key": "wp-tatsu-suwaru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to stand up"
+    },
+    {
+      "key": "wp-tatsu-suwaru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to sit down"
+    },
+    {
+      "key": "wp-tatsu-tateru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "There is a tent standing in the garden."
+    },
+    {
+      "key": "wp-tatsu-tateru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I put up a tent in the garden."
+    },
+    {
+      "key": "wp-tatsu-tateru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to stand"
+    },
+    {
+      "key": "wp-tatsu-tateru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to put up, to set up"
+    },
+    {
+      "key": "wp-todoku-todokeru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The package arrived."
+    },
+    {
+      "key": "wp-todoku-todokeru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I delivered the package."
+    },
+    {
+      "key": "wp-todoku-todokeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be delivered, to arrive"
+    },
+    {
+      "key": "wp-todoku-todokeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to deliver"
+    },
+    {
+      "key": "wp-tokeru-tokasu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The snow melted."
+    },
+    {
+      "key": "wp-tokeru-tokasu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I melted the snow."
+    },
+    {
+      "key": "wp-tokeru-tokasu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to melt"
+    },
+    {
+      "key": "wp-tokeru-tokasu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to melt (something)"
+    },
+    {
+      "key": "wp-tokeru-tokasu/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "For \"melt,\" write 溶ける; 解ける is used when a problem is solved."
+    },
+    {
+      "key": "wp-tokui-nigate/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "good at, one's strong point"
+    },
+    {
+      "key": "wp-tokui-nigate/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "weak at, one's weak point"
+    },
+    {
+      "key": "wp-tomaru-tomeru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The car stops."
+    },
+    {
+      "key": "wp-tomaru-tomeru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I stop the car."
+    },
+    {
+      "key": "wp-tomaru-tomeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "(a car) stops"
+    },
+    {
+      "key": "wp-tomaru-tomeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to stop, to park (a car)"
+    },
+    {
+      "key": "wp-toreru-toru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The button came off."
+    },
+    {
+      "key": "wp-toreru-toru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I took the button off."
+    },
+    {
+      "key": "wp-toreru-toru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to come off"
+    },
+    {
+      "key": "wp-toreru-toru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to take off, to remove"
+    },
+    {
+      "key": "wp-tsukamaru-tsukamaeru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The thief was caught."
+    },
+    {
+      "key": "wp-tsukamaru-tsukamaeru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I caught the thief."
+    },
+    {
+      "key": "wp-tsukamaru-tsukamaeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be caught"
+    },
+    {
+      "key": "wp-tsukamaru-tsukamaeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to catch"
+    },
+    {
+      "key": "wp-tsukeru-kesu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to turn on (a light, a machine)"
+    },
+    {
+      "key": "wp-tsukeru-kesu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to turn off (a light, a machine)"
+    },
+    {
+      "key": "wp-tsuku-kieru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "(a light) comes on"
+    },
+    {
+      "key": "wp-tsuku-kieru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "(a light) goes off"
+    },
+    {
+      "key": "wp-tsuku-tsukeru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "There is sauce on the meat."
+    },
+    {
+      "key": "wp-tsuku-tsukeru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I put sauce on the meat."
+    },
+    {
+      "key": "wp-tsuku-tsukeru-denki-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The light comes on."
+    },
+    {
+      "key": "wp-tsuku-tsukeru-denki-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I turn on the light."
+    },
+    {
+      "key": "wp-tsuku-tsukeru-denki/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "(a light) comes on"
+    },
+    {
+      "key": "wp-tsuku-tsukeru-denki/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to turn on (a light, a machine)"
+    },
+    {
+      "key": "wp-tsuku-tsukeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be attached, to stick"
+    },
+    {
+      "key": "wp-tsuku-tsukeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to attach, to put on, to dip in"
+    },
+    {
+      "key": "wp-tsumaru-tsumeru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The box is packed with books."
+    },
+    {
+      "key": "wp-tsumaru-tsumeru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I packed the box with books."
+    },
+    {
+      "key": "wp-tsumaru-tsumeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be packed, to be clogged"
+    },
+    {
+      "key": "wp-tsumaru-tsumeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to pack, to stuff"
+    },
+    {
+      "key": "wp-tsunagaru-tsunageru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The lines were joined."
+    },
+    {
+      "key": "wp-tsunagaru-tsunageru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I joined the lines."
+    },
+    {
+      "key": "wp-tsunagaru-tsunageru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be connected, to be joined"
+    },
+    {
+      "key": "wp-tsunagaru-tsunageru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to join (into one)"
+    },
+    {
+      "key": "wp-tsunagaru-tsunagu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The call went through."
+    },
+    {
+      "key": "wp-tsunagaru-tsunagu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I connect the call."
+    },
+    {
+      "key": "wp-tsunagaru-tsunagu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be connected"
+    },
+    {
+      "key": "wp-tsunagaru-tsunagu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to connect, to tie"
+    },
+    {
+      "key": "wp-tsutawaru-tsutaeru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The meaning got across."
+    },
+    {
+      "key": "wp-tsutawaru-tsutaeru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I conveyed the meaning."
+    },
+    {
+      "key": "wp-tsutawaru-tsutaeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be conveyed, to get across"
+    },
+    {
+      "key": "wp-tsutawaru-tsutaeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to convey, to tell"
+    },
+    {
+      "key": "wp-tsuyoi-yowai/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "strong"
+    },
+    {
+      "key": "wp-tsuyoi-yowai/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "weak"
+    },
+    {
+      "key": "wp-tsuzuku-tsuzukeru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The talk continues."
+    },
+    {
+      "key": "wp-tsuzuku-tsuzukeru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I continue the talk."
+    },
+    {
+      "key": "wp-tsuzuku-tsuzukeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "(something) continues"
+    },
+    {
+      "key": "wp-tsuzuku-tsuzukeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to continue (something)"
+    },
+    {
+      "key": "wp-ue-shita/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "on, above"
+    },
+    {
+      "key": "wp-ue-shita/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "under, below"
+    },
+    {
+      "key": "wp-ugoku-ugokasu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The desk moved."
+    },
+    {
+      "key": "wp-ugoku-ugokasu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I moved the desk."
+    },
+    {
+      "key": "wp-ugoku-ugokasu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to move, to work (machine)"
+    },
+    {
+      "key": "wp-ugoku-ugokasu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to move (something)"
+    },
+    {
+      "key": "wp-umareru-shinu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be born"
+    },
+    {
+      "key": "wp-umareru-shinu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to die"
+    },
+    {
+      "key": "wp-umareru-shinu/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "To speak politely of someone's death, use 亡くなります."
+    },
+    {
+      "key": "wp-umareru-umu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "A child was born."
+    },
+    {
+      "key": "wp-umareru-umu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "She gave birth to a child."
+    },
+    {
+      "key": "wp-umareru-umu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be born"
+    },
+    {
+      "key": "wp-umareru-umu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to give birth to"
+    },
+    {
+      "key": "wp-umaru-umeru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The hole was filled in."
+    },
+    {
+      "key": "wp-umaru-umeru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I filled in the hole."
+    },
+    {
+      "key": "wp-umaru-umeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be filled in, to be buried"
+    },
+    {
+      "key": "wp-umaru-umeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to fill in, to bury"
+    },
+    {
+      "key": "wp-ureshii-kanashii/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "happy, glad"
+    },
+    {
+      "key": "wp-ureshii-kanashii/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "sad"
+    },
+    {
+      "key": "wp-utsuru-utsusu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The head office has moved."
+    },
+    {
+      "key": "wp-utsuru-utsusu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The company moved its head office."
+    },
+    {
+      "key": "wp-utsuru-utsusu-shashin-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "There is a mountain in the photo."
+    },
+    {
+      "key": "wp-utsuru-utsusu-shashin-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I took a picture of the mountain with my camera."
+    },
+    {
+      "key": "wp-utsuru-utsusu-shashin/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be in (a photo)"
+    },
+    {
+      "key": "wp-utsuru-utsusu-shashin/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to take (a photo), to copy"
+    },
+    {
+      "key": "wp-utsuru-utsusu-shashin/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "For moving to another place, write 移る / 移す."
+    },
+    {
+      "key": "wp-utsuru-utsusu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to move (to another place)"
+    },
+    {
+      "key": "wp-utsuru-utsusu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to move (something), to transfer"
+    },
+    {
+      "key": "wp-utsuru-utsusu/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "For photos and copying, write 写る / 写す."
+    },
+    {
+      "key": "wp-wakareru-wakeru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The class was divided."
+    },
+    {
+      "key": "wp-wakareru-wakeru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I divided the class."
+    },
+    {
+      "key": "wp-wakareru-wakeru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be divided"
+    },
+    {
+      "key": "wp-wakareru-wakeru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to divide"
+    },
+    {
+      "key": "wp-waku-wakasu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The water has boiled."
+    },
+    {
+      "key": "wp-waku-wakasu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I boiled the water."
+    },
+    {
+      "key": "wp-waku-wakasu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "(water) boils"
+    },
+    {
+      "key": "wp-waku-wakasu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to boil (water)"
+    },
+    {
+      "key": "wp-wareru-waru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The plate broke."
+    },
+    {
+      "key": "wp-wareru-waru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I broke the plate."
+    },
+    {
+      "key": "wp-wareru-waru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to break, to crack"
+    },
+    {
+      "key": "wp-wareru-waru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to break, to crack (something)"
+    },
+    {
+      "key": "wp-washoku-youshoku/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Japanese food"
+    },
+    {
+      "key": "wp-washoku-youshoku/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Western food"
+    },
+    {
+      "key": "wp-wataru-watasu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I cross the bridge."
+    },
+    {
+      "key": "wp-wataru-watasu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I hand over the documents."
+    },
+    {
+      "key": "wp-wataru-watasu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to cross (a bridge, a road)"
+    },
+    {
+      "key": "wp-wataru-watasu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to hand over"
+    },
+    {
+      "key": "wp-wataru-watasu/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "渡ります is an intransitive verb of movement, but the place you cross still takes を: 橋を渡ります."
+    },
+    {
+      "key": "wp-watashi-anata/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I, me"
+    },
+    {
+      "key": "wp-watashi-anata/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "you"
+    },
+    {
+      "key": "wp-watashi-anata/note",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Japanese people usually say the person's name + さん instead of あなた."
+    },
+    {
+      "key": "wp-yabureru-yaburu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The paper tore."
+    },
+    {
+      "key": "wp-yabureru-yaburu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I tore the paper."
+    },
+    {
+      "key": "wp-yabureru-yaburu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be torn"
+    },
+    {
+      "key": "wp-yabureru-yaburu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to tear, to break (a promise)"
+    },
+    {
+      "key": "wp-yakeru-yaku-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The meat is done."
+    },
+    {
+      "key": "wp-yakeru-yaku-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I grilled the meat."
+    },
+    {
+      "key": "wp-yakeru-yaku/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to be grilled, to be baked"
+    },
+    {
+      "key": "wp-yakeru-yaku/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to grill, to bake"
+    },
+    {
+      "key": "wp-yasashii-kibishii/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "gentle, kind"
+    },
+    {
+      "key": "wp-yasashii-kibishii/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "strict"
+    },
+    {
+      "key": "wp-yogoreru-yogosu-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The clothes got dirty."
+    },
+    {
+      "key": "wp-yogoreru-yogosu-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I got the clothes dirty."
+    },
+    {
+      "key": "wp-yogoreru-yogosu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to get dirty"
+    },
+    {
+      "key": "wp-yogoreru-yogosu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to make (something) dirty"
+    },
+    {
+      "key": "wp-yoru-yoseru-a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The car pulled over to the right."
+    },
+    {
+      "key": "wp-yoru-yoseru-b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I pulled the car over to the right."
+    },
+    {
+      "key": "wp-yoru-yoseru/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to move closer, to stop by"
+    },
+    {
+      "key": "wp-yoru-yoseru/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to bring closer, to move aside"
+    },
+    {
+      "key": "wp-yushutsu-yunyuu/a",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to export"
+    },
+    {
+      "key": "wp-yushutsu-yunyuu/b",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "to import"
+    }
+  ],
+  "lang": "en",
+  "part": "word-pairs",
+  "schema_version": 1
+}

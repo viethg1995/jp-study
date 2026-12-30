@@ -2,6 +2,7 @@
 // Từ ví dụ của một chữ Hán, chia 3 nhóm: Âm On (音) · Âm Kun (訓) · Đặc biệt (熟字訓, không tách được âm).
 // Từ giáo trình: link về thẻ + nhãn bài. Từ bổ sung (JMdict): nghĩa tiếng Việt, chưa dịch → nghĩa tiếng Anh.
 import type { KanjiExample } from "../../content.config";
+import { pageDict } from "../../i18n";
 import { kunReadings } from "../../lib/kanji";
 
 export interface ExampleRow extends KanjiExample {
@@ -15,21 +16,22 @@ interface Props {
   rows: ExampleRow[];
 }
 const { char, on, kun, rows } = Astro.props;
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
 
 const groups = [
-  { key: "on", title: "Âm On", jp: "音", readings: on.join("、"), items: rows.filter((r) => r.reading_type === "on") },
-  { key: "kun", title: "Âm Kun", jp: "訓", readings: kunReadings(kun).join("、"), items: rows.filter((r) => r.reading_type === "kun") },
-  { key: "other", title: "Cách đọc đặc biệt", jp: "", readings: "", items: rows.filter((r) => r.reading_type === null) },
+  { key: "on", title: t.kanji.readings.on, jp: "音", readings: on.join("、"), items: rows.filter((r) => r.reading_type === "on") },
+  { key: "kun", title: t.kanji.readings.kun, jp: "訓", readings: kunReadings(kun).join("、"), items: rows.filter((r) => r.reading_type === "kun") },
+  { key: "other", title: t.kanji.readings.other, jp: "", readings: "", items: rows.filter((r) => r.reading_type === null) },
 ].filter((g) => g.items.length > 0);
 
 // Tô màu chữ đang xét trong từ: 会社員 → [会]社員
 const parts = (w: string): { t: string; hit: boolean }[] =>
-  w.split(new RegExp(`(${char})`)).filter(Boolean).map((t) => ({ t, hit: t === char }));
+  w.split(new RegExp(`(${char})`)).filter(Boolean).map((x) => ({ t: x, hit: x === char }));
 ---
 
 <section>
   <h2 class="text-lg font-bold">
-    Ví dụ <span class="text-sm font-normal text-ink-faint">· {rows.length} từ</span>
+    {t.kanji.detail.examples} <span class="text-sm font-normal text-ink-faint">· {t.study.wordCount(rows.length)}</span>
   </h2>
   <div class="grid gap-x-6 lg:grid-cols-2">
   {

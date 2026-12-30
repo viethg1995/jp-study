@@ -1,0 +1,40 @@
+---
+// Game Phi thuyền Kanji (plan/phi-thuyen-kanji): engine của Phi thuyền chữ + nguồn đề Kanji — bắn thiên thạch mang
+// chữ Hán / từ / âm + nghĩa. Đề tải lười từ deck quiz Kanji (/kanji/quiz/<xếp>-<cấp>-<loại>-<bài đầu>.json);
+// trang chỉ nhúng khoảng bài theo cách xếp × cấp (tính lúc build). Credit KANJIDIC2 / KanjiVG: link "Nguồn dữ liệu" ở chân trang Base.
+import { pageDict } from "../../../../i18n";
+import { localeOfPath, pageBase } from "../../../../i18n/locales";
+import { withLocales } from "../../../../i18n/availability";
+import ShipGame from "../../../../components/game/ShipGame.astro";
+import Base from "../../../../layouts/Base.astro";
+import { kanjiShipSource } from "../../../../lib/game/ship/sources/kanji";
+import { kanjiLessonRanges } from "../../../../lib/quiz/kanji";
+import { loadKanjiSource } from "../quiz/_source";
+
+export const getStaticPaths = withLocales("games");
+
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
+const dict = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const g = dict.game.ship.kanji;
+const source = kanjiShipSource(kanjiLessonRanges(await loadKanjiSource(locale)), g, locale);
+const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
+---
+
+<Base
+  title={g.title} breadcrumb={[{ name: dict.nav.kanji.label, path: "/kanji/" }, { name: g.name, path: "/kanji/phi-thuyen/" }]}
+  description={g.description}
+>
+  <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
+    <a href={`${base}/kanji/`} class={navLink}>{dict.nav.kanji.label}</a>
+    <a href={`${base}/kanji/quiz/`} class={navLink}>{dict.nav.kanji.practice}</a>
+  </nav>
+
+  <div class="ship-page mx-auto max-w-3xl">
+    <h1 class="ship-chrome text-2xl font-bold">🚀 {g.name}</h1>
+    <p class="ship-chrome mt-1 mb-4 text-sm text-ink-muted">
+      {g.intro}
+    </p>
+    <ShipGame source={source} />
+  </div>
+</Base>

@@ -9,8 +9,10 @@ Web trên GitHub Pages là trang tĩnh, nên không giữ được API key. Work
 ```
 
 - API: `POST /grade` với `{ exerciseId, answer }` cho câu đơn (`t-LL-NN`, Việt/Anh → Nhật), hoặc `{ exerciseId, direction, answer }` cho đoạn văn (`p-nX-NNN`, `direction` là `"ja-vi"` hoặc `"vi-ja"`). Đoạn văn thiếu `direction` → 400.
-- Đề và bản dịch mẫu lấy từ `data/translation.json` (output pipeline), được đóng gói vào worker lúc deploy. **Sửa đề → chạy `build-translation` → deploy lại worker và push web.**
-- Prompt chấm bài nằm ở `src/prompt.ts`: `SYSTEM_PROMPT` (dịch sang tiếng Nhật) và `SYSTEM_PROMPT_JA_VI` (dịch tiếng Nhật sang tiếng Việt — chấm sự hiểu, không chấm văn phong tiếng Việt). Đổi prompt thì tăng `PROMPT_VERSION`, để cache cũ không còn khớp.
+- `lang` (tùy chọn): `"vi"` (mặc định, web cũ không gửi) hoặc `"en"`; giá trị lạ → 400. Với `"en"`, đề, bản mẫu và lời nhận xét là tiếng Anh, chiều `"ja-vi"` nghĩa là Nhật → Anh. Tên trường `explanation_vi`, `summary_vi` giữ nguyên. Cache tách theo `lang`, khóa cache tiếng Việt không đổi.
+- Lỗi trả mã ở `error`; web tự hiện câu theo ngôn ngữ trang (`message_vi` chỉ để bản web cũ dùng).
+- Đề và bản dịch mẫu lấy từ `data/translation.json` (output pipeline), và bản dịch tiếng Anh từ `data/i18n/en/translation.json`, được đóng gói vào worker lúc deploy. **Sửa đề → chạy `build-translation` (bản tiếng Anh: `build-i18n`) → deploy lại worker và push web.**
+- Prompt chấm bài nằm ở `src/prompt.ts`: `SYSTEM_PROMPT` (dịch sang tiếng Nhật) và `SYSTEM_PROMPT_JA_VI` (dịch tiếng Nhật sang tiếng Việt — chấm sự hiểu, không chấm văn phong tiếng Việt). Đổi prompt thì tăng `PROMPT_VERSION`, để cache cũ không còn khớp. Bản tiếng Anh ở `src/prompt-en.ts` (`PROMPT_VERSION_EN`), cùng luật chấm nên sửa luật thì sửa cả hai.
 - Kết quả chấm: `src/result.ts` (zod). Web giữ một bản interface tương ứng ở `web/src/lib/translation.ts`, hai bên phải sửa cùng nhau.
 - Mỗi nhà cung cấp chỉ dùng **một tài khoản chính chủ**, trong hạn mức của nhà đó. Không xoay vòng nhiều key của cùng một nhà để cộng dồn hạn mức free, vì như vậy vi phạm điều khoản sử dụng.
 
@@ -53,6 +55,8 @@ Push `main` (hoặc chạy lại workflow Deploy) để web build với URL máy
 2. Site key đặt vào GitHub Variable `TURNSTILE_SITE_KEY`; secret key đặt vào worker: `npx wrangler secret put TURNSTILE_SECRET`.
 3. Khi worker có `TURNSTILE_SECRET`, mọi yêu cầu chấm phải kèm token hợp lệ.
 
+**Đổi API thì deploy worker trước, web sau**: web mới gửi `lang` tới worker cũ sẽ nhận lời chấm tiếng Việt cho bài tiếng Anh.
+
 ## Chạy thử ở máy
 
 ```bash
@@ -63,7 +67,7 @@ cd ../web
 PUBLIC_GRADER_URL=http://localhost:8787 npm run dev   # PowerShell: $env:PUBLIC_GRADER_URL="http://localhost:8787"; npm run dev
 ```
 
-Kiểm tra kiểu dữ liệu: `npm run check` (`wrangler types` + `tsc`).
+Kiểm tra kiểu dữ liệu: `npm run check` (`wrangler types` + `tsc`). Test: `npm run test` (AI giả, không gọi mạng).
 
 ## Cấu hình (`wrangler.jsonc` → `vars`)
 

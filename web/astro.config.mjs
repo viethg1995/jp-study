@@ -1,5 +1,5 @@
 // @ts-check
-import { cpSync, createReadStream, existsSync, readFileSync, readdirSync, statSync, unlinkSync, writeFileSync } from "node:fs";
+import { cpSync, createReadStream, existsSync, readFileSync, readdirSync, renameSync, rmdirSync, statSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "astro/config";
@@ -30,7 +30,7 @@ function sitemap() {
         const esc = (/** @type {string} */ s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
         const urls = pages
           .map((p) => p.pathname.replace(/^\//, ""))
-          .filter((p) => !/^404\/?$/.test(p) && !/\.[a-z0-9]+\/?$/i.test(p))
+          .filter((p) => !/^(?:\w+\/)?404\/?$/.test(p) && !/\.[a-z0-9]+\/?$/i.test(p))
           .filter((p) => !isRedirect(new URL(`${p}${p === "" || p.endsWith("/") ? "" : "/"}index.html`, dir)))
           .map((p) => new URL(p === "" || p.endsWith("/") ? p : `${p}/`, root).href)
           .sort();
@@ -40,6 +40,25 @@ function sitemap() {
           "\n</urlset>\n";
         writeFileSync(new URL("sitemap.xml", dir), xml, "utf-8");
         logger.info(`sitemap.xml: ${urls.length} URL`);
+      },
+    },
+  };
+}
+
+/**
+ * /en/404/index.html → /en/404.html: Cloudflare Pages tìm file 404.html ở thư mục gần nhất, Astro chỉ ghi đúng tên đó ở gốc.
+ * Chạy trước sitemap() để trang này không vào sitemap.
+ * @returns {import("astro").AstroIntegration}
+ */
+function nestedNotFound() {
+  return {
+    name: "jp-nested-404",
+    hooks: {
+      "astro:build:done": ({ dir }) => {
+        const from = new URL("en/404/index.html", dir);
+        if (!existsSync(from)) return;
+        renameSync(from, new URL("en/404.html", dir));
+        rmdirSync(new URL("en/404/", dir));
       },
     },
   };
@@ -124,7 +143,7 @@ export default defineConfig({
   // Tải trước trang đích khi rê chuột/focus vào link nội bộ → chuyển trang gần như tức thì.
   // "hover" (không dùng "viewport"): sidebar có nhiều link, tải hết sẽ tốn băng thông trên mobile.
   prefetch: { prefetchAll: true, defaultStrategy: "hover" },
-  integrations: [sitemap(), fontsWoff2Only(), vocabAudio()],
+  integrations: [nestedNotFound(), sitemap(), fontsWoff2Only(), vocabAudio()],
   vite: {
     plugins: [tailwindcss()],
   },

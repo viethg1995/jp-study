@@ -3,23 +3,27 @@
 // Mặt viết (mở trước): đề Hán-Việt · nghĩa · số nét — KHÔNG hiện chữ, không có chữ mờ; Gợi ý nét, Viết lại, ⇄ Xem cách viết.
 // Mặt cách viết: hình động + từng nét một màu (JS vẽ theo chữ đang luyện), ↻ Xem lại, ⇄ Quay lại viết.
 // Lật 3D (rotateY); prefers-reduced-motion → đổi mặt tức thì. Hai mặt chồng cùng ô grid → thẻ cao bằng mặt cao hơn.
+// data-labels: mẫu câu báo khi viết (từ điển `writing.pad`) cho script.
 // Slot "nav": nút phụ dưới khung viết (Chữ trước / Chữ sau ở trang theo bài).
+import { pageDict } from "../../i18n";
 import WritingCanvas from "./WritingCanvas.astro";
 
 interface Props {
   label: string;
 }
 const { label } = Astro.props;
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const c = t.writing.card;
 ---
 
-<div class="wp wf" data-wf data-wf-face="write" data-wp-state="writing" data-wp-index="0" data-wp-mistakes="0">
+<div class="wp wf" data-wf data-wf-face="write" data-wp-state="writing" data-wp-index="0" data-wp-mistakes="0" data-labels={JSON.stringify(t.writing.pad)}>
   <div class="wf-inner">
-    <div class="wf-face wf-front" aria-label={`${label} — mặt viết`} role="group">
+    <div class="wf-face wf-front" aria-label={c.front(label)} role="group">
       <p class="font-semibold tracking-wide text-ink" data-wf-prompt></p>
       <div class="mt-3 flex flex-wrap gap-2 text-sm">
-        <button type="button" class="wp-btn" data-wp-hint>Gợi ý nét</button>
-        <button type="button" class="wp-btn" data-wp-reset>↻ Viết lại</button>
-        <button type="button" class="wp-btn" data-wf-flip>⇄ Xem cách viết</button>
+        <button type="button" class="wp-btn" data-wp-hint>{c.hint}</button>
+        <button type="button" class="wp-btn" data-wp-reset>{c.reset}</button>
+        <button type="button" class="wp-btn" data-wf-flip>{c.showOrder}</button>
       </div>
       <div class="mt-3">
         <WritingCanvas label={label} />
@@ -27,19 +31,19 @@ const { label } = Astro.props;
       <p class="mt-2 min-h-[3em] text-sm text-ink-muted" aria-live="polite" data-wp-status></p>
       <slot name="nav" />
     </div>
-    <div class="wf-face wf-back" aria-label={`${label} — cách viết`} role="group" aria-hidden="true">
+    <div class="wf-face wf-back" aria-label={c.back(label)} role="group" aria-hidden="true">
       <div class="flex flex-wrap gap-2 text-sm">
-        <button type="button" class="wp-btn" data-wf-unflip>⇄ Quay lại viết</button>
-        <button type="button" class="wp-btn" data-wf-replay>↻ Xem lại hình động</button>
+        <button type="button" class="wp-btn" data-wf-unflip>{c.backToWriting}</button>
+        <button type="button" class="wp-btn" data-wf-replay>{c.replay}</button>
       </div>
       <div class="mt-3 grid grid-cols-2 gap-3">
         <figure>
-          <svg viewBox="0 0 109 109" class="wf-box wf-anim" role="img" aria-label="Hình động thứ tự nét" data-wf-anim></svg>
-          <figcaption class="mt-1 text-center text-xs text-ink-faint">Hình động</figcaption>
+          <svg viewBox="0 0 109 109" class="wf-box wf-anim" role="img" aria-label={c.animationAlt} data-wf-anim></svg>
+          <figcaption class="mt-1 text-center text-xs text-ink-faint">{t.kanji.strokeOrder.animation}</figcaption>
         </figure>
         <figure>
-          <svg viewBox="0 0 109 109" class="wf-box" role="img" aria-label="Từng nét một màu" data-wf-color></svg>
-          <figcaption class="mt-1 text-center text-xs text-ink-faint">Từng nét một màu</figcaption>
+          <svg viewBox="0 0 109 109" class="wf-box" role="img" aria-label={t.kanji.strokeOrder.colored} data-wf-color></svg>
+          <figcaption class="mt-1 text-center text-xs text-ink-faint">{t.kanji.strokeOrder.colored}</figcaption>
         </figure>
       </div>
     </div>

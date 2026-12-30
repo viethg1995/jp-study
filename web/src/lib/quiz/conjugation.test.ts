@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { gzipSync } from "node:zlib";
 import { loadConjugation } from "../../test/data.ts";
+import { vi } from "../../i18n/vi.ts";
 import {
   CONJ_GROUPS,
   type ConjGroupId,
@@ -20,7 +21,7 @@ import type { QuizItem } from "./types.ts";
 import { checkDeck, rubyForms } from "./validate.ts";
 
 const data = loadConjugation();
-const tables = Object.fromEntries(CONJ_GROUPS.map((g) => [g, buildConjTable(g, data.entries, data.forms)])) as Record<ConjGroupId, ConjTable>;
+const tables = Object.fromEntries(CONJ_GROUPS.map((g) => [g, buildConjTable(g, data.entries, data.forms, vi.quiz.conj)])) as Record<ConjGroupId, ConjTable>;
 const ALL: ConjOptions["kinds"] = ["chia", "the", "nhom"];
 const gen = (g: ConjGroupId, o: Partial<ConjOptions> = {}): QuizItem[] => conjItems(tables[g], { book: "minna", upTo: 50, kinds: ALL, ...o });
 const both = (g: ConjGroupId, o: Partial<ConjOptions> = {}): QuizItem[] => [...gen(g, o), ...gen(g, { ...o, book: "n3", from: 1, to: 14 })];

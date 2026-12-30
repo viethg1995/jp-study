@@ -1,0 +1,197 @@
+---
+// Trang chủ: banner + lời giới thiệu + nút học (tiếp) → câu chào ngẫu nhiên → phần học.
+import { dict } from "../../i18n";
+import { DEFAULT_LOCALE, localeOfPath, pageBase } from "../../i18n/locales";
+import { withLocales } from "../../i18n/availability";
+import { getData } from "../../i18n/data";
+import Furigana from "../../components/jp/Furigana.astro";
+import Base from "../../layouts/Base.astro";
+import { buildNav } from "../../lib/nav";
+import { QUOTES } from "../../lib/quotes";
+import { SITE_NAME } from "../../lib/seo";
+
+export const getStaticPaths = withLocales("home");
+
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const t = dict(locale);
+const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
+const assets = import.meta.env.BASE_URL.replace(/\/$/, ""); // file tĩnh không theo ngôn ngữ
+const sections = buildNav(t.nav, locale).filter((n) => !n.home && !n.extra);
+const featured = sections.filter((s) => s.featured);
+const others = sections.filter((s) => !s.featured);
+const n3Last = (await getData(locale, "vocabularyN3")).length;
+---
+
+<Base title={`${SITE_NAME} · ${t.site.tagline}`} fullTitle pattern jsonLd={{ "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, alternateName: t.site.alternateName, description: t.site.description, inLanguage: locale, url: Astro.site ? new URL(`${base}/`, Astro.site).href : undefined }}>
+  <section class="grid items-center gap-5 sm:gap-6 lg:grid-cols-[3fr_2fr] lg:gap-8">
+    <!-- Banner nhận diện; điện thoại dùng logo vì chữ trong banner thu nhỏ không đọc được -->
+    <picture>
+      {/* Banner có khẩu hiệu tiếng Việt; bản ngôn ngữ khác dùng logo ở mọi cỡ màn hình */}
+      {locale === DEFAULT_LOCALE && <source media="(min-width: 40rem)" srcset={`${assets}/brand/banner.webp`} width="1600" height="595" />}
+      <img
+        src={`${assets}/brand/logo.webp`}
+        alt={t.home.logoAlt}
+        width="720"
+        height="517"
+        fetchpriority="high"
+        class:list={["mx-auto h-auto w-full max-w-52", locale === DEFAULT_LOCALE ? "sm:max-w-none sm:rounded-lg" : "sm:max-w-72"]}
+        data-brand-hero
+      />
+    </picture>
+    <div class="text-center lg:text-left">
+      <h1 class="text-3xl leading-tight font-bold text-balance text-ink">{t.home.heading}</h1>
+      <p class="mt-3 text-balance text-ink-muted">
+        {t.home.introBefore} <span class="jp whitespace-nowrap" lang="ja">みんなの日本語</span> {t.home.introAfter}
+      </p>
+      <div class="mt-5 flex flex-wrap items-center justify-center gap-x-5 gap-y-3 lg:justify-start">
+        <a
+          href={`${base}/vocabulary/1/`}
+          class="inline-flex min-h-11 items-center rounded-md bg-primary px-5 py-2.5 font-medium text-on-primary transition hover:bg-primary-strong"
+          data-continue
+          data-base={base}
+          data-n3-last={n3Last}
+          data-continue-minna={t.home.continueMinna}
+          data-continue-n3={t.home.continueN3}
+        >
+          {t.home.start}
+        </a>
+        <a href={`${base}/vocabulary/`} class="inline-flex min-h-11 items-center font-medium text-primary underline-offset-4 hover:underline">{t.home.otherLesson}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Câu chào ngẫu nhiên: ngay dưới banner để thấy lúc vừa vào trang -->
+  <section class="py-8 text-center" aria-label={t.home.greeting} data-greeting>
+    {
+      QUOTES.map((q, i) => (
+        <figure data-quote hidden={i !== 0}>
+          {q[locale].slogan && <blockquote class="font-semibold text-ink">“{q[locale].slogan}”</blockquote>}
+          <p class="mt-1 text-xl font-bold text-balance text-ink sm:text-2xl">
+            <Furigana ruby={q.jp} />
+          </p>
+          <figcaption class="mt-1 text-sm text-ink-muted">{q[locale].meaning}</figcaption>
+        </figure>
+      ))
+    }
+  </section>
+
+  <!-- Câu hay sai (Q10): chỉ hiện khi đã lưu câu sai trên trình duyệt này (script dưới) -->
+  <section class="pb-8" data-wrong hidden>
+    <h2 class="text-lg font-bold">{t.home.wrongHeading}</h2>
+    <p class="mt-1 text-sm text-ink-muted">{t.home.wrongNote}</p>
+    <ul class="mt-3 flex flex-wrap gap-2" data-wrong-list data-base={base} data-labels={JSON.stringify(t.wrongSections)}></ul>
+  </section>
+
+  <section>
+    <h2 class="text-lg font-bold">{t.home.sections}</h2>
+    <ul class="mt-4 grid gap-3 lg:grid-cols-2">
+      {
+        featured.map((s) => (
+          <li class="rounded-lg border border-line bg-surface p-5" data-section={s.id}>
+            <a href={`${base}/${s.href}`} class="group flex gap-4">
+              <span class="jp inline-flex size-14 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-3xl text-primary" aria-hidden="true">
+                {s.glyph}
+              </span>
+              <span class="min-w-0">
+                <span class="block text-lg font-semibold text-ink group-hover:text-primary">{s.label}</span>
+                <span class="mt-0.5 block text-sm text-ink-muted">{s.description}</span>
+              </span>
+            </a>
+            <ul class="mt-4 flex flex-wrap gap-2">
+              {s.children?.map((c) => (
+                <li>
+                  <a
+                    href={`${base}/${c.href}`}
+                    class="inline-flex min-h-9 items-center rounded-md border border-line px-3 py-1 text-sm text-ink transition hover:border-primary hover:text-primary"
+                  >
+                    {c.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))
+      }
+    </ul>
+    {/* 5 thẻ nhỏ: 3 thẻ hàng đầu, 2 thẻ hàng sau rộng hơn → không lẻ ô */}
+    <ul class="mt-3 grid gap-3 lg:grid-cols-6">
+      {
+        others.map((s, i) => {
+          const inner = (
+            <>
+              <span class="jp inline-flex size-10 shrink-0 items-center justify-center rounded-lg border border-line text-xl text-ink" aria-hidden="true">
+                {s.glyph}
+              </span>
+              <span class="min-w-0">
+                <span class="flex items-center gap-2 font-semibold text-ink">
+                  {s.label}
+                  {s.href === null && <span class="rounded border border-line px-1 text-[0.625rem] font-normal text-ink-faint">{t.sidebar.soon}</span>}
+                </span>
+                <span class="mt-0.5 block text-sm text-ink-muted">{s.description}</span>
+              </span>
+            </>
+          );
+          return (
+            <li class={i < 3 ? "lg:col-span-2" : "lg:col-span-3"} data-section={s.id}>
+              {s.href === null ? (
+                <div class="flex h-full gap-3 rounded-lg border border-line bg-surface p-4 opacity-60">{inner}</div>
+              ) : (
+                <a href={`${base}/${s.href}`} class="flex h-full gap-3 rounded-lg border border-line bg-surface p-4 transition hover:border-primary">
+                  {inner}
+                </a>
+              )}
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+</Base>
+
+<script>
+  import { fill } from "../../i18n/format";
+  import { localeOfPath } from "../../i18n/locales";
+  import { getLastLesson } from "../../lib/last-lesson";
+  import { KEYS, readString } from "../../lib/storage";
+  import { type WrongSection, summarizeWrong } from "../../lib/quiz/wrong-summary";
+  import { parseStore } from "../../lib/quiz/wrong";
+
+  // Đã mở một bài từ vựng trên trình duyệt này → nút chính dẫn về đúng bài đó.
+  const cta = document.querySelector<HTMLAnchorElement>("[data-continue]");
+  const last = cta && getLastLesson(Number(cta.dataset.n3Last));
+  if (cta && last) {
+    cta.href = `${cta.dataset.base ?? ""}/${last.href}`;
+    cta.textContent = fill((last.book === "n3" ? cta.dataset.continueN3 : cta.dataset.continueMinna) ?? "", { n: last.lesson });
+  }
+
+  // Lối vào "Câu hay sai": mỗi trang quiz một nút (Từ vựng tách theo cấp) → mở trang đó ở chế độ ôn (?on=sai).
+  // localStorage bị chặn / chưa có câu sai → giữ ẩn.
+  const wrongList = document.querySelector<HTMLElement>("[data-wrong-list]");
+  const labels = JSON.parse(wrongList?.dataset.labels ?? "{}") as Record<WrongSection, string>;
+  const groups = summarizeWrong(parseStore(readString(KEYS.quizWrong)), labels, localeOfPath(import.meta.env.BASE_URL, location.pathname));
+  if (wrongList && groups.length > 0) {
+    const base = wrongList.dataset.base ?? "";
+    for (const g of groups) {
+      const a = document.createElement("a");
+      a.href = `${base}/${g.href}`;
+      a.className = "inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-ink transition hover:border-primary";
+      const label = document.createElement("span");
+      label.textContent = g.label;
+      const count = document.createElement("span");
+      count.className = "font-semibold text-primary";
+      count.textContent = String(g.count);
+      a.append(label, count);
+      const li = document.createElement("li");
+      li.append(a);
+      wrongList.append(li);
+    }
+    wrongList.closest<HTMLElement>("[data-wrong]")!.hidden = false;
+  }
+
+  // Mỗi lần vào trang hiện ngẫu nhiên một câu chào (không JS → câu đầu tiên).
+  const quotes = document.querySelectorAll<HTMLElement>("[data-quote]");
+  const pick = Math.floor(Math.random() * quotes.length);
+  quotes.forEach((q, i) => {
+    q.hidden = i !== pick;
+  });
+</script>

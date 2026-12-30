@@ -5,12 +5,13 @@ import { loadConjugation, loadVocab, loadWordPairs } from "../../test/data.ts";
 import { makeOptions } from "./core.ts";
 import { mulberry32 } from "./random.ts";
 import { checkDeck, rubyForms } from "./validate.ts";
+import { vi } from "../../i18n/vi.ts";
 import { buildWordPairDeck, inflect, SAME_SENSE, tooClose } from "./word-pairs.ts";
 
 const file = loadWordPairs();
 const posOf = new Map(loadVocab().map((e) => [e.id, e.pos.code] as const));
 const teOf = new Map(loadConjugation().entries.flatMap((e) => e.forms.filter((f) => f.form === "te").map((f) => [e.vocab_id, f.kana] as const)));
-const { items, dropped } = buildWordPairDeck(file, posOf, teOf);
+const { items, dropped } = buildWordPairDeck(file, posOf, teOf, vi);
 const byId = new Map(items.map((q) => [q.id, q]));
 const get = (id: string) => byId.get(id) ?? assert.fail(id);
 const text = (s: string): string => rubyForms(s).text;
@@ -41,7 +42,7 @@ describe("quiz cặp từ trên dữ liệu thật", () => {
     for (const q of items.filter((x) => x.kind === "v-anto" || x.kind === "v-mate")) {
       const [, pid, side] = q.id.split(":");
       const right = pair(pid!)[side === "a" ? "b" : "a"];
-      for (const w of q.pool) if (w !== q.pin) for (const m of members.filter((x) => x.ruby === w)) assert.ok(!tooClose(m, right), `${q.id}: ${w}`);
+      for (const w of q.pool) if (w !== q.pin) for (const m of members.filter((x) => x.ruby === w)) assert.ok(!tooClose(m, right, "vi"), `${q.id}: ${w}`);
     }
   });
 

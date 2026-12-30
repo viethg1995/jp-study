@@ -1,16 +1,10 @@
 // Tiện ích chia thể dùng chung cho các trang /chia-the/ — chỉ nhận dữ liệu, không gọi getCollection.
 import type { ConjEntry, ConjFormDef, ConjGroup, ConjKind } from "../content.config";
+import type { Dict } from "../i18n/vi";
 import { clip, plainRuby } from "./seo";
 
-export const KIND_LABEL: Record<ConjKind | "V", string> = {
-  V: "Cả 3 nhóm",
-  V1: "Nhóm 1",
-  V2: "Nhóm 2",
-  V3: "Nhóm 3",
-  Ai: "Tính từ い",
-  An: "Tính từ な",
-  N: "Danh từ",
-};
+/** Chữ theo ngôn ngữ (từ điển `conjugation`): tên loại từ ở `kinds`, tiêu đề các nhóm thể ở `sections`… */
+type ConjDict = Dict["conjugation"];
 
 export const GROUP_OF_KIND: Record<ConjKind, ConjGroup> = {
   V1: "verb",
@@ -40,17 +34,23 @@ export function vocabPath(e: Pick<ConjEntry, "book" | "lesson" | "vocab_id">): s
   return e.book === "n3" ? `vocabulary/n3/${e.lesson}/#${e.vocab_id}` : `vocabulary/${e.lesson}/#${e.vocab_id}`;
 }
 
-export function sourceLabel(e: Pick<ConjEntry, "book" | "lesson">): string {
-  return e.book === "n3" ? `N3 · Bài ${e.lesson}` : `Bài ${e.lesson}`;
+export function sourceLabel(e: Pick<ConjEntry, "book" | "lesson">, text: Pick<ConjDict, "source">): string {
+  return text.source(e.book === "n3", e.lesson);
+}
+
+export interface SourceSection {
+  id: string;
+  book: ConjEntry["book"];
+  lesson: number;
+  items: ConjEntry[];
 }
 
 /** Nhóm theo nguồn: Minna bài 1–50 rồi N3 bài 1–14 (giữ thứ tự trong data). */
-export function bySource(entries: ConjEntry[]): { id: string; title: string; items: ConjEntry[] }[] {
-  const out = new Map<string, { id: string; title: string; items: ConjEntry[] }>();
+export function bySource(entries: ConjEntry[]): SourceSection[] {
+  const out = new Map<string, SourceSection>();
   for (const e of entries) {
     const id = e.book === "n3" ? `n3-${e.lesson}` : `mn-${e.lesson}`;
-    const title = e.book === "n3" ? `N3 · Bài ${e.lesson}` : `Minna · Bài ${e.lesson}`;
-    const g = out.get(id) ?? { id, title, items: [] };
+    const g = out.get(id) ?? { id, book: e.book, lesson: e.lesson, items: [] };
     g.items.push(e);
     out.set(id, g);
   }
@@ -82,12 +82,12 @@ export const rootForms = <T extends Pick<ConjFormDef, "parent">>(defs: readonly 
 export const childForms = <T extends Pick<ConjFormDef, "parent" | "id">>(defs: readonly T[], id: string): T[] =>
   defs.filter((f) => f.parent === id);
 
-/** Bảng 2×2 của thể lịch sự: hàng thời (hiện tại / quá khứ) × cột khẳng định / phủ định. */
+/** Bảng 2×2 của thể lịch sự: hàng thời (hiện tại / quá khứ) × cột khẳng định / phủ định; chữ ở từ điển `conjugation.grid`. */
 export const POLITE_GRID = {
-  cols: ["Khẳng định", "Phủ định"],
+  cols: ["affirmative", "negative"],
   rows: [
-    { label: "Hiện tại, tương lai", ids: ["masu", "masen"] },
-    { label: "Quá khứ", ids: ["mashita", "masendeshita"] },
+    { label: "present", ids: ["masu", "masen"] },
+    { label: "past", ids: ["mashita", "masendeshita"] },
   ],
 } as const;
 
@@ -119,27 +119,24 @@ export function ruleLines(text: string): { head: string | null; items: string[] 
     });
 }
 
-/** Nhóm hiển thị các thể động từ: dùng cho trang chi tiết từ và dropdown chọn thể. Nhóm khác: một nhóm duy nhất. */
-export const VERB_FORM_SECTIONS: { title: string; ids: string[] }[] = [
-  { title: "Thể lịch sự (ます)", ids: ["masu", "masen", "mashita", "masendeshita", "mashou"] },
-  { title: "Thể thường", ids: ["dict", "nai", "ta", "nakatta", "te"] },
-  { title: "Điều kiện", ids: ["tara", "ba"] },
-  { title: "Thể khác", ids: ["tai", "potential", "volitional", "imperative", "prohibitive", "passive", "causative", "causative_passive"] },
+/** Nhóm hiển thị các thể động từ: dùng cho trang chi tiết từ và dropdown chọn thể. Nhóm khác: một nhóm duy nhất.
+ *  `title` = khóa trong từ điển `conjugation.sections`. */
+export const VERB_FORM_SECTIONS: { title: keyof ConjDict["sections"]; ids: string[] }[] = [
+  { title: "polite", ids: ["masu", "masen", "mashita", "masendeshita", "mashou"] },
+  { title: "plain", ids: ["dict", "nai", "ta", "nakatta", "te"] },
+  { title: "conditional", ids: ["tara", "ba"] },
+  { title: "other", ids: ["tai", "potential", "volitional", "imperative", "prohibitive", "passive", "causative", "causative_passive"] },
 ];
 
-/** Các thể nêu trong meta description của trang một từ (nhãn ngắn + id thể) — chỉ lấy thể từ đó thật sự có. */
-const SEO_FORMS: Record<ConjGroup, [id: string, label: string][]> = {
-  verb: [["dict", "thể từ điển"], ["te", "thể て"], ["nai", "thể ない"], ["ta", "thể た"], ["potential", "khả năng"], ["passive", "bị động"]],
-  "adj-i": [["neg", "phủ định"], ["past", "quá khứ"], ["past_neg", "quá khứ phủ định"], ["te", "thể て"], ["ba", "điều kiện"]],
-  "adj-na": [["neg", "phủ định"], ["past", "quá khứ"], ["past_neg", "quá khứ phủ định"], ["te", "thể て"], ["nara", "điều kiện"]],
-  noun: [["neg", "phủ định"], ["past", "quá khứ"], ["past_neg", "quá khứ phủ định"], ["te", "thể て"], ["nara", "điều kiện"]],
+/** Các thể nêu trong meta description của trang một từ (tên ngắn ở từ điển `conjugation.word.forms`) — chỉ lấy thể từ đó thật sự có. */
+const SEO_FORMS: Record<ConjGroup, string[]> = {
+  verb: ["dict", "te", "nai", "ta", "potential", "passive"],
+  "adj-i": ["neg", "past", "past_neg", "te", "ba"],
+  "adj-na": ["neg", "past", "past_neg", "te", "nara"],
+  noun: ["neg", "past", "past_neg", "te", "nara"],
 };
 
 type SeoEntry = Pick<ConjEntry, "ruby" | "meaning_vi" | "kind" | "forms">;
-
-/** "Động từ nhóm 1" / "Tính từ い"… — KIND_LABEL của động từ chỉ ghi "Nhóm 1", đứng riêng thì khó hiểu. */
-const seoKind = (kind: ConjKind): string =>
-  GROUP_OF_KIND[kind] === "verb" ? `Động từ ${KIND_LABEL[kind].toLowerCase()}` : KIND_LABEL[kind];
 
 /** Nghĩa đầu tiên (các nghĩa ngăn bằng " / "), cắt ngắn cho vừa tiêu đề; nằm trong ngoặc nên viết thường chữ đầu. */
 function seoMeaning(meaning: string): string {
@@ -148,16 +145,15 @@ function seoMeaning(meaning: string): string {
 }
 
 /** Tiêu đề trang chia của một từ: "Cách chia 重い (nặng) · Tính từ い". */
-export const entryTitle = (e: SeoEntry): string =>
-  `Cách chia ${plainRuby(e.ruby)} (${seoMeaning(e.meaning_vi)}) · ${seoKind(e.kind)}`;
+export const entryTitle = (e: SeoEntry, text: ConjDict["word"]): string =>
+  text.title({ word: plainRuby(e.ruby), meaning: seoMeaning(e.meaning_vi), kind: text.kinds[e.kind] });
 
 /** Meta description: kết quả chia thật của từ, vd "phủ định 重くない, quá khứ 重かった…". */
-export function entryDescription(e: SeoEntry): string {
+export function entryDescription(e: SeoEntry, text: ConjDict["word"]): string {
   const ruby = new Map(e.forms.map((f) => [f.form, f.ruby]));
-  const parts = SEO_FORMS[GROUP_OF_KIND[e.kind]].flatMap(([id, label]) => {
+  const forms = SEO_FORMS[GROUP_OF_KIND[e.kind]].flatMap((id) => {
     const r = ruby.get(id);
-    return r ? [`${label} ${plainRuby(r)}`] : [];
+    return r ? [`${text.forms[id]} ${plainRuby(r)}`] : [];
   });
-  const word = `${plainRuby(e.ruby)} (${seoMeaning(e.meaning_vi)})`;
-  return clip(`Cách chia ${word}, ${seoKind(e.kind).toLowerCase()}: ${parts.join(", ")}. Có furigana và quy tắc chia.`);
+  return clip(text.description({ word: plainRuby(e.ruby), meaning: seoMeaning(e.meaning_vi), kind: text.kinds[e.kind], forms: forms.join(", ") }));
 }

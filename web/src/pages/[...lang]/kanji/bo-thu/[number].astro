@@ -1,0 +1,173 @@
+---
+// Một bộ thủ: thông tin bộ + chữ Hán theo giáo trình Kanji (N5/N4/N3), chia 2 nhóm:
+// "Bộ chính của" (KANJIDIC2) và "Có mặt trong" (cây thành phần KanjiVG, tính sẵn ở pipeline: radical_parts).
+// Chữ chỉ có trong từ vựng xếp riêng, thu gọn. Lọc cấp bằng CSS :has() — không JS.
+import { pageDict } from "../../../../i18n";
+import { pageBase } from "../../../../i18n/locales";
+import { withLocales } from "../../../../i18n/availability";
+import type { GetStaticPaths } from "astro";
+import { getData } from "../../../../i18n/data";
+import type { Radical } from "../../../../content.config";
+import KanjiTile from "../../../../components/kanji/KanjiTile.astro";
+import Segmented from "../../../../components/ui/Segmented.astro";
+import Base from "../../../../layouts/Base.astro";
+import {
+  CURRICULUM_LEVELS,
+  LEVEL_LABEL,
+  type LevelGroup,
+  type RadicalKanji,
+  hasRadicalPage,
+  radicalKanji,
+  radicalNeighbors,
+  radicalQuizHref,
+} from "../../../../lib/radicals";
+import { clip } from "../../../../lib/seo";
+
+export const getStaticPaths = withLocales("radicals", async (locale) => {
+  const radicals = (await getData(locale, "radicals")).map((r) => r.data);
+  const kanji = (await getData(locale, "kanji")).map((k) => k.data);
+  const pages = radicals.map((r) => ({ r, data: radicalKanji(r.number, kanji) })).filter((x) => hasRadicalPage(x.data));
+  const byNumber = new Map(pages.map((x) => [x.r.number, x.r]));
+  const numbers = [...byNumber.keys()];
+  return pages.map((x) => {
+    const nb = radicalNeighbors(x.r.number, numbers);
+    const link = (n: number | null): Radical | null => (n === null ? null : (byNumber.get(n) ?? null));
+    return { params: { number: String(x.r.number) }, props: { ...x, prev: link(nb.prev), next: link(nb.next) } };
+  });
+}) satisfies GetStaticPaths;
+
+interface Props {
+  r: Radical;
+  data: RadicalKanji;
+  prev: Radical | null;
+  next: Radical | null;
+}
+const { r, data, prev, next } = Astro.props;
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const p = t.radicals.page;
+const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
+const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
+const levels = CURRICULUM_LEVELS.filter((lv) => [...data.primary, ...data.parts].some((g) => g.level === lv));
+const count = (groups: LevelGroup[]) => groups.reduce((n, g) => n + g.items.length, 0);
+const sample = [...data.primary, ...data.parts].flatMap((g) => g.items).slice(0, 12).map((k) => k.char).join(" ");
+const sections = [
+  { key: "primary", title: p.primary, note: p.primaryNote, groups: data.primary },
+  { key: "parts", title: p.parts, note: p.partsNote, groups: data.parts },
+].filter((s) => s.groups.length > 0);
+---
+
+<Base
+  title={p.title(r.name_vi, r.char)}
+  breadcrumb={[{ name: t.nav.kanji.label, path: "/kanji/" }, { name: t.nav.kanji.radicals, path: "/kanji/bo-thu/" }, { name: `${t.radicals.name(r.name_vi)} ${r.char}`, path: `/kanji/bo-thu/${r.number}/` }]}
+  description={clip(p.description({ char: r.char, name: r.name_vi, meaning: r.meaning_vi, number: r.number, strokes: r.strokes, total: data.total, sample }))}
+>
+  <!-- Trước / sau theo số bộ, bỏ qua bộ không có trang -->
+  <nav slot="header" class="ml-auto flex items-center gap-2 text-sm" aria-label={t.radicals.navLabel}>
+    {
+      prev && (
+        <a href={`${base}/kanji/bo-thu/${prev.number}/`} class={navLink} rel="prev" data-rad-prev title={t.radicals.name(prev.name_vi)}>
+          ← {prev.number} <span class="jp" lang="ja">{prev.char}</span>
+        </a>
+      )
+    }
+    <a href={`${base}/kanji/bo-thu/#net-${r.strokes}`} class={navLink} title={t.radicals.backToList}>{t.nav.kanji.radicals}</a>
+    {
+      next && (
+        <a href={`${base}/kanji/bo-thu/${next.number}/`} class={navLink} rel="next" data-rad-next title={t.radicals.name(next.name_vi)}>
+          {next.number} <span class="jp" lang="ja">{next.char}</span> →
+        </a>
+      )
+    }
+  </nav>
+
+  <header class="flex items-center gap-5 rounded-lg border border-line bg-surface p-5">
+    <div class="jp flex size-24 shrink-0 items-center justify-center rounded-lg border border-line text-6xl text-ink" lang="ja">
+      {r.char}
+    </div>
+    <div>
+      <h1 class="text-2xl font-bold text-ink">{t.radicals.name(r.name_vi)}</h1>
+      {r.meaning_vi && <p class="mt-1 text-ink">{r.meaning_vi}</p>}
+      <p class="mt-1 text-sm text-ink-faint">
+        {p.info(r.number, r.strokes)}
+        {r.variants.length > 0 && <> · {p.variants} <span class="jp" lang="ja">{r.variants.join(" ")}</span></>}
+      </p>
+      <a href={`${base}/${radicalQuizHref(r.strokes)}`} class="mt-2 inline-block text-sm text-primary hover:underline" data-group-quiz>
+        {p.practice(r.strokes)}
+      </a>
+    </div>
+  </header>
+
+  <div id="rad-root">
+    {
+      data.total > 0 && (
+        <>
+          <p class="mt-6 text-sm text-ink-muted">
+            {p.total(data.total)} <span class="jp" lang="ja">{r.char}</span>.
+          </p>
+          {levels.length > 1 && (
+            <div class="mt-3 text-sm">
+              <Segmented
+                name="rad-level"
+                label={t.study.level}
+                checked="rl-all"
+                options={[{ id: "rl-all", label: t.study.all }, ...levels.map((lv) => ({ id: `rl-${lv}`, label: LEVEL_LABEL[lv] }))]}
+              />
+            </div>
+          )}
+        </>
+      )
+    }
+
+    {
+      sections.map((s) => (
+        <section class="rsec mt-6" aria-label={s.title}>
+          <h2 class="text-lg font-bold">
+            {s.title} <span class="text-sm font-normal text-ink-faint">· {t.study.charCount(count(s.groups))} · {s.note}</span>
+          </h2>
+          {s.groups.map((g) => (
+            <div class="lvg mt-3" data-lv={g.level}>
+              <h3 class="text-sm font-semibold text-ink-muted">
+                {LEVEL_LABEL[g.level]} <span class="font-normal text-ink-faint">· {t.study.charCount(g.items.length)}</span>
+              </h3>
+              <ul class="mt-2 grid grid-cols-[repeat(auto-fill,minmax(4.25rem,1fr))] gap-2">
+                {g.items.map((k) => (
+                  <li>
+                    <KanjiTile kanji={k} href={`${base}/kanji/${k.char}/`} />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </section>
+      ))
+    }
+
+    {
+      data.other.length > 0 && (
+        <details class="mt-8 rounded-lg border border-line bg-surface p-4">
+          <summary class="cursor-pointer text-sm font-semibold text-ink-muted">
+            {p.others(data.other.length)}
+          </summary>
+          <ul class="mt-3 grid grid-cols-[repeat(auto-fill,minmax(4.25rem,1fr))] gap-2">
+            {data.other.map((k) => (
+              <li>
+                <KanjiTile kanji={k} href={`${base}/kanji/${k.char}/`} />
+              </li>
+            ))}
+          </ul>
+        </details>
+      )
+    }
+  </div>
+</Base>
+
+<style is:global>
+  #rad-root:has(#rl-n5:checked) .lvg:not([data-lv="n5"]),
+  #rad-root:has(#rl-n4:checked) .lvg:not([data-lv="n4"]),
+  #rad-root:has(#rl-n3:checked) .lvg:not([data-lv="n3"]),
+  #rad-root:has(#rl-n5:checked) .rsec:not(:has([data-lv="n5"])),
+  #rad-root:has(#rl-n4:checked) .rsec:not(:has([data-lv="n4"])),
+  #rad-root:has(#rl-n3:checked) .rsec:not(:has([data-lv="n3"])) {
+    display: none;
+  }
+</style>

@@ -5,6 +5,7 @@ import { gzipSync } from "node:zlib";
 import { loadKanjiSource } from "../../test/data.ts";
 import { filterItems } from "./core.ts";
 import { frameCheck, realReadings } from "./kana.ts";
+import { vi } from "../../i18n/vi.ts";
 import {
   KANJI_KINDS,
   KANJI_LEVELS,
@@ -30,7 +31,7 @@ const src = loadKanjiSource();
 const cache = new Map<string, ReturnType<typeof buildKanjiDeck>>();
 const built = (view: KanjiView, level: KanjiLevel, slug: KanjiKindSlug): ReturnType<typeof buildKanjiDeck> => {
   const k = `${view}-${level}-${slug}`;
-  if (!cache.has(k)) cache.set(k, buildKanjiDeck(src, view, level, slug));
+  if (!cache.has(k)) cache.set(k, buildKanjiDeck(src, view, level, slug, vi));
   return cache.get(k)!;
 };
 const deck = (view: KanjiView, level: KanjiLevel, slug: KanjiKindSlug): QuizItem[] => built(view, level, slug).items;
@@ -223,7 +224,7 @@ describe("k-read (Q5-3)", () => {
 });
 
 describe("bộ thủ (r-name, r-char)", () => {
-  const radical = (slug: RadicalKindSlug) => buildRadicalDeck(src, slug);
+  const radical = (slug: RadicalKindSlug) => buildRadicalDeck(src, slug, vi);
   test("2 deck × 214 câu, checkDeck 0 lỗi", () => {
     for (const slug of Object.keys(RADICAL_KINDS) as RadicalKindSlug[]) {
       const { items, dropped } = radical(slug);

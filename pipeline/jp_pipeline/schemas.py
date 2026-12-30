@@ -1056,3 +1056,34 @@ class ShopFile(_Strict):
             if ids != sorted(set(ids)):
                 raise ValueError(f"{name} phải sắp theo id và không trùng")
         return self
+
+
+# ── Bản dịch giao diện nội dung (plan/da-ngon-ngu Q4) ─────────────────────────────────────────────
+I18N_SCHEMA_VERSION = 1
+
+I18nLang = Literal["en"]
+I18nPart = Literal["vocabulary", "kanji", "conjugation", "counters", "connectives", "word-pairs", "translation", "shop"]
+
+
+class I18nText(_Strict):
+    key: str = Field(min_length=1, description="ID sẵn có (mn-01-001, mn-01-001-e1, k-日…) hoặc đường dẫn ngắn trong phần — "
+                                               "xem transform/i18n.py")
+    text: str = Field(min_length=1)
+    source: Literal["jmdict", "kanjidic2", "ai-draft", "user"] = Field(
+        description="jmdict / kanjidic2 = mọi nghĩa đều có trong từ điển; ai-draft = AI dịch; user = người viết")
+    reviewed: bool = Field(description="Người đã duyệt (file dịch có '# by: user')")
+    stale: bool = Field(description="Bản gốc đã đổi sau khi dịch → cần soát lại")
+
+
+class I18nFile(_Strict):
+    schema_version: int = I18N_SCHEMA_VERSION
+    lang: I18nLang
+    part: I18nPart
+    items: list[I18nText] = Field(description="Sắp theo key, không trùng")
+
+    @model_validator(mode="after")
+    def _unique(self) -> I18nFile:
+        keys = [i.key for i in self.items]
+        if keys != sorted(set(keys)):
+            raise ValueError("items phải sắp theo key và không trùng")
+        return self

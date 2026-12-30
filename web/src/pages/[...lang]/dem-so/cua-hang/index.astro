@@ -1,0 +1,42 @@
+---
+// Game Cửa hàng 数え (plan/cua-hang-dem): luyện trợ số từ + biến âm bằng 4 chế độ, cảnh 3D tùy chọn.
+// Dữ liệu: data/game/shop.json (món hàng, mẫu câu) + data/counters.json (cách đọc, nhiễu) → nhúng JSON gọn.
+import { pageDict } from "../../../../i18n";
+import { localeOfPath, pageBase } from "../../../../i18n/locales";
+import { withLocales } from "../../../../i18n/availability";
+import { getData, getShopCounts } from "../../../../i18n/data";
+import ShopGame from "../../../../components/game/ShopGame.astro";
+import Base from "../../../../layouts/Base.astro";
+import { SHOP_SCHEMA_VERSION } from "../../../../lib/schemas";
+import { buildGameData } from "../../../../lib/game/shop/data";
+
+export const getStaticPaths = withLocales("games");
+
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const dict = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const g = dict.game.shop;
+const counters = (await getData(locale, "counterItems")).map((c) => c.data);
+const items = (await getData(locale, "shopItems")).map((e) => e.data).sort((a, b) => a.order - b.order).map(({ order: _o, ...i }) => i);
+const templates = (await getData(locale, "shopTemplates")).map((e) => e.data).sort((a, b) => a.order - b.order).map(({ order: _o, ...t }) => t);
+const data = buildGameData({ schema_version: SHOP_SCHEMA_VERSION, items, templates }, counters, { askCounter: dict.game.shop.askCounter, counts: getShopCounts(locale) });
+const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
+const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
+---
+
+<Base title={g.title} breadcrumb={[{ name: dict.nav.counters.label, path: "/dem-so/" }, { name: g.name, path: "/dem-so/cua-hang/" }]} description={g.description}>
+  <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
+    <a href={`${base}/dem-so/`} class={navLink}>{dict.nav.counters.label}</a>
+    <a href={`${base}/dem-so/quiz/`} class={navLink}>{dict.nav.counters.practice}</a>
+  </nav>
+
+  <div class="shop-page mx-auto max-w-3xl">
+    <h1 class="shop-chrome text-2xl font-bold">🏪 {g.name}</h1>
+    <p class="shop-chrome mt-1 mb-4 text-sm text-ink-muted">
+      {g.introBefore}<span lang="ja">本・枚・台・匹…</span>{g.introAfter}
+    </p>
+    <ShopGame data={data} />
+    <p class="shop-chrome mt-6 text-xs text-ink-faint">
+      {g.creditBefore} <a href="https://threejs.org/" class="underline hover:text-primary" rel="noopener">three.js</a> {g.creditAfter}
+    </p>
+  </div>
+</Base>

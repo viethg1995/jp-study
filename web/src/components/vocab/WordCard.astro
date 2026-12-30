@@ -15,6 +15,8 @@ import { hasAudio } from "../../lib/audio-index";
 import { headParts, takesParticle } from "../../lib/pitch";
 import type { PairLine } from "../../lib/word-pairs";
 import RubyText from "../jp/RubyText.astro";
+import { dict } from "../../i18n";
+import { localeOfPath, pageBase } from "../../i18n/locales";
 
 interface Props {
   word: VocabEntry;
@@ -28,14 +30,15 @@ interface Props {
   part?: number; // phần của bài (lib/vocab-parts.ts) — LessonView lọc theo data-part
 }
 const { word, index, total, prev, next, conjHref, counterHref = null, pairs = [], part = 1 } = Astro.props;
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const t = dict(locale);
 const ex = word.examples[0];
 // Thông tin phụ (chủ yếu sách N3): tự/tha động từ, trợ từ đi kèm, cách viết khác.
 // Không hiện word.antonyms: nhiều giá trị là chữ rác từ PDF; trái nghĩa lấy từ cặp từ đã soạn (pairs).
-const TRANS: Record<string, string> = { 自: "tự động từ", 他: "tha động từ", "自/他": "tự / tha động từ" };
 const meta: { k: string; v: string }[] = [
-  ...(word.transitivity ? [{ k: "Loại:", v: TRANS[word.transitivity] ?? word.transitivity }] : []),
-  ...(word.particle ? [{ k: "Đi với:", v: word.particle }] : []),
-  ...(word.variants.length ? [{ k: "Cách viết khác:", v: word.variants.join("、") }] : []),
+  ...(word.transitivity ? [{ k: t.vocab.card.kind, v: t.vocab.card.transitivity[word.transitivity] ?? word.transitivity }] : []),
+  ...(word.particle ? [{ k: t.vocab.card.particle, v: word.particle }] : []),
+  ...(word.variants.length ? [{ k: t.vocab.card.variants, v: word.variants.join("、") }] : []),
 ];
 // Trọng âm (plan/trong-am Q3): kana chia đoạn, đoạn có trọng âm vẽ đường; null → kana như cũ
 const head = headParts(word.kana, word.pitch?.items ?? []);
@@ -43,7 +46,7 @@ const dictForm = word.pitch?.dict_form ?? null;
 const ghost = takesParticle(word.pos.code);
 const flipId = `flip-${word.id}`;
 const base = import.meta.env.BASE_URL;
-const root = base.replace(/\/$/, "");
+const root = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const wordSrc = hasAudio(word.id) ? audioUrl(base, word.id) : null;
 ---
 
@@ -52,7 +55,7 @@ const wordSrc = hasAudio(word.id) ? audioUrl(base, word.id) : null;
   id={word.id}
   data-part={part}
 >
-  <input type="checkbox" id={flipId} class="flip-toggle sr-only" aria-label="Lật thẻ" />
+  <input type="checkbox" id={flipId} class="flip-toggle sr-only" aria-label={t.study.flipCard} />
 
   <label for={flipId} class="card-faces">
     <div class="card-front relative">
@@ -74,12 +77,12 @@ const wordSrc = hasAudio(word.id) ? audioUrl(base, word.id) : null;
       {
         dictForm && (
           <p class="pitch-dict jp" lang="ja">
-            <span class="pitch-dict-label" lang="vi">Từ điển:</span> <PitchAccent kana={dictForm.kana} accents={dictForm.accents} />
+            <span class="pitch-dict-label" lang={locale}>{t.vocab.card.dictionaryForm}</span> <PitchAccent kana={dictForm.kana} accents={dictForm.accents} />
           </p>
         )
       }
       <SpeakButton say={speechFromKana(word.kana)} src={wordSrc} primary class="speak-word" />
-      <p class="flip-hint text-xs text-ink-faint">Nhấn để xem nghĩa</p>
+      <p class="flip-hint text-xs text-ink-faint">{t.study.flipToMeaning}</p>
     </div>
 
     <div class="card-back">
@@ -96,7 +99,7 @@ const wordSrc = hasAudio(word.id) ? audioUrl(base, word.id) : null;
       </p>
       {
         word.han_viet && (
-          <p class="back-hv mt-1.5 text-xs tracking-wider text-ink-faint" title="Âm Hán-Việt">
+          <p class="back-hv mt-1.5 text-xs tracking-wider text-ink-faint" title={t.vocab.card.hanViet}>
             {word.han_viet}
           </p>
         )
@@ -107,7 +110,7 @@ const wordSrc = hasAudio(word.id) ? audioUrl(base, word.id) : null;
             href={conjHref}
             class="back-conj mt-2 self-center inline-flex items-center gap-1 rounded border border-line px-1.5 py-0.5 text-xs text-primary hover:border-primary-line hover:bg-primary-soft"
           >
-            <span class="jp" lang="ja">活</span> Chia thể →
+            <span class="jp" lang="ja">活</span> {t.vocab.card.conjugation}
           </a>
         )
       }
@@ -117,7 +120,7 @@ const wordSrc = hasAudio(word.id) ? audioUrl(base, word.id) : null;
             href={counterHref}
             class="back-conj mt-2 self-center inline-flex items-center gap-1 rounded border border-line px-1.5 py-0.5 text-xs text-primary hover:border-primary-line hover:bg-primary-soft"
           >
-            <span class="jp" lang="ja">数</span> Cách đếm →
+            <span class="jp" lang="ja">数</span> {t.vocab.card.counting}
           </a>
         )
       }
@@ -150,10 +153,10 @@ const wordSrc = hasAudio(word.id) ? audioUrl(base, word.id) : null;
         ex ? (
           <ExampleBlock example={ex} src={hasAudio(ex.id) ? audioUrl(base, ex.id) : null} />
         ) : word.book === "minna" ? (
-          <p class="mt-3 border-t border-line pt-3 text-xs text-ink-faint">Cụm hội thoại — không có câu ví dụ</p>
+          <p class="mt-3 border-t border-line pt-3 text-xs text-ink-faint">{t.vocab.card.noExample}</p>
         ) : null
       }
-      <p class="flip-hint text-xs text-ink-faint">Nhấn để xem từ</p>
+      <p class="flip-hint text-xs text-ink-faint">{t.vocab.card.flipToWord}</p>
     </div>
   </label>
 

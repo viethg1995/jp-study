@@ -8,6 +8,8 @@
 //              "Chi tiết →" luôn ở góc phải trên
 import type { KanjiEntry, KanjiStroke } from "../../lib/schemas";
 import { deckExampleGroups, deckExamples, kunReadings, shortMeaning } from "../../lib/kanji";
+import { pageDict } from "../../i18n";
+import { DEFAULT_LOCALE, localeOfPath } from "../../i18n/locales";
 import CardNav, { type NavLink } from "../ui/CardNav.astro";
 import StrokeAnim from "./StrokeAnim.astro";
 
@@ -22,6 +24,8 @@ interface Props {
   detailHref: string;
 }
 const { kanji: k, strokes, index, total, prev, next, part, detailHref } = Astro.props;
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const isVi = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname) === DEFAULT_LOCALE; // chỉ bản tiếng Việt có âm Hán-Việt
 const id = `k-${k.char}`;
 const flipId = `flip-${id}`;
 const examples = deckExamples(k);
@@ -29,19 +33,19 @@ const groups = deckExampleGroups(k);
 const on = k.on.join("、");
 const kun = kunReadings(k.kun).join("、");
 // Tô chữ đang học trong từ ví dụ: 会社員 → [会]社員
-const split = (w: string): { t: string; hit: boolean }[] => w.split(new RegExp(`(${k.char})`)).filter(Boolean).map((t) => ({ t, hit: t === k.char }));
+const split = (w: string): { t: string; hit: boolean }[] => w.split(new RegExp(`(${k.char})`)).filter(Boolean).map((x) => ({ t: x, hit: x === k.char }));
 ---
 
 <article class="word-card kanji-card relative flex scroll-mt-20 flex-col rounded-lg border border-line bg-surface p-4 sm:p-5" id={id} data-part={part}>
-  <input type="checkbox" id={flipId} class="flip-toggle sr-only" aria-label="Lật thẻ" />
+  <input type="checkbox" id={flipId} class="flip-toggle sr-only" aria-label={t.study.flipCard} />
 
   <label for={flipId} class="card-faces">
     <div class="card-front relative">
-      {k.strokes !== null && <span class="absolute top-0 right-0 text-xs text-ink-faint">{k.strokes} nét</span>}
+      {k.strokes !== null && <span class="absolute top-0 right-0 text-xs text-ink-faint">{t.study.strokeCount(k.strokes)}</span>}
       <h2 class="headword jp flex flex-col" lang="ja">
         <span class="hw-kanji kanji-char">{k.char}</span>
       </h2>
-      <p class="flip-hint text-xs text-ink-faint">Nhấn để xem nghĩa</p>
+      <p class="flip-hint text-xs text-ink-faint">{t.study.flipToMeaning}</p>
     </div>
 
     <div class="card-back relative">
@@ -59,17 +63,17 @@ const split = (w: string): { t: string; hit: boolean }[] => w.split(new RegExp(`
                     type="button"
                     data-so-replay
                     class="absolute -right-9 bottom-0 rounded-md border border-line px-1.5 py-0.5 text-sm text-primary hover:bg-primary-soft"
-                    title="Viết lại"
-                    aria-label="Viết lại hình động cách viết"
+                    title={t.kanji.card.replay}
+                    aria-label={t.kanji.card.replayLabel}
                   >
                     ↻
                   </button>
                 </div>
-                <p class="kanji-anim-count mt-1 text-xs text-ink-faint">{strokes.length} nét</p>
+                <p class="kanji-anim-count mt-1 text-xs text-ink-faint">{t.study.strokeCount(strokes.length)}</p>
               </div>
             )
           }
-          <p class="kanji-hv text-base text-ink">{k.han_viet.length ? k.han_viet.join(", ") : "—"}</p>
+          {(isVi || k.han_viet.length > 0) && <p class="kanji-hv text-base text-ink">{k.han_viet.join(", ") || "—"}</p>}
           {k.meaning_vi && <p class="kanji-mean text-sm text-ink-muted">{k.meaning_vi}</p>}
         </div>
         <div class="kanji-info mt-3 text-sm">
@@ -96,7 +100,7 @@ const split = (w: string): { t: string; hit: boolean }[] => w.split(new RegExp(`
             )
           }
         </div>
-        <a href={detailHref} class="kanji-detail absolute top-0 right-0 text-xs text-primary hover:underline">Chi tiết →</a>
+        <a href={detailHref} class="kanji-detail absolute top-0 right-0 text-xs text-primary hover:underline">{t.kanji.card.detail}</a>
       </div>
       {/* Cột phải (chỉ PC Từng thẻ): ≤ 8 ví dụ nhóm theo âm */}
       {
@@ -105,7 +109,7 @@ const split = (w: string): { t: string; hit: boolean }[] => w.split(new RegExp(`
             {groups.map((g) => (
               <section class="kanji-group" data-reading={g.type}>
                 <h3 class="kanji-group-title text-ink-faint">
-                  {g.title}
+                  {t.kanji.readings[g.type]}
                   {g.readings && (
                     <span class="jp ml-2 text-ink-muted" lang="ja">
                       {g.readings}
@@ -131,7 +135,7 @@ const split = (w: string): { t: string; hit: boolean }[] => w.split(new RegExp(`
           </div>
         )
       }
-      <p class="flip-hint text-xs text-ink-faint">Nhấn để xem chữ</p>
+      <p class="flip-hint text-xs text-ink-faint">{t.kanji.card.flipToChar}</p>
     </div>
   </label>
 

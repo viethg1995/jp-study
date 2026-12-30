@@ -2,10 +2,11 @@
 // nhưng không đi qua astro:content nên chạy được bằng `node --test`.
 import { readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { trMap, type Part, type Tr } from "../i18n/content.ts";
 import { type KanjiSource, kanjiSource } from "../lib/quiz/kanji.ts";
 import { type ConjugationFile, conjugationFile, type ConnectiveFile, connectiveFile, type Counter, counterFile, type NumberSystem, kanjiFile, radicalFile, strokeFile, type TranslationFile, translationFile, type VocabEntry, vocabLesson } from "../lib/schemas.ts";
 
-import { type PitchPair, pitchPairFile, type ShopFile, shopFile, type WordPairFile, wordPairFile } from "../lib/schemas.ts";
+import { i18nFile, type PitchPair, pitchPairFile, type ShopFile, shopFile, type WordPairFile, wordPairFile } from "../lib/schemas.ts";
 
 const DATA = fileURLToPath(new URL("../../../data/", import.meta.url));
 
@@ -83,3 +84,13 @@ export function loadStrokes(): ReturnType<typeof strokeFile.parse>["kanji"] {
 export function loadShop(): ShopFile {
   return shopFile.parse(readJson("game/shop.json"));
 }
+
+/** Bảng dịch tiếng Anh data/i18n/en/<phần>.json. */
+export const loadTr = (part: Part): Tr => trMap(i18nFile.parse(readJson(`i18n/en/${part}.json`)));
+/** Dữ liệu thô (đã qua zod) cho test lớp dịch. */
+export const loadRawKanji = () => ({
+  kanji: kanjiFile.parse(readJson("kanji/kanji.json")).kanji,
+  radicals: radicalFile.parse(readJson("kanji/radicals.json")).radicals,
+  strokes: strokeFile.parse(readJson("kanji/strokes.json")).kanji,
+});
+export const loadSoundRules = () => counterFile.parse(readJson("counters.json")).sound_rules;

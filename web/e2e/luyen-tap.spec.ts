@@ -104,7 +104,7 @@ test("menu và thẻ trang chủ dẫn tới /luyen-tap/; link luyện sâu từ
   await expect(page).toHaveURL(/\/luyen-tap\//);
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /từ vựng, Kanji, chia thể, đếm số/);
-  await expect(page.locator('#sidebar a[href$="/luyen-tap/"]')).toHaveCount(1);
+  await expect(page.locator('#sidebar a[href$="/luyen-tap/"]:not([data-lang-switch])')).toHaveCount(1);
   await page.locator('[data-part-page="kanji"]').click();
   await expect(page).toHaveURL(/\/kanji\/quiz\//);
 });

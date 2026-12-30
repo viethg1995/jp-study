@@ -3,6 +3,8 @@
 // Chọn một mục → cập nhật <input type="hidden" id={id}> rồi phát sự kiện "change" (bubbles) trên input đó,
 // nên trang chỉ cần nghe "change" như với <select>: đọc event.target.id / .value.
 // Tìm kiếm không phân biệt dấu tiếng Việt, khớp cả nhãn lẫn `keywords`. Bàn phím: ↑ ↓ Enter Esc.
+import { pageDict } from "../../i18n";
+
 export interface ComboOption {
   value: string;
   label: string;
@@ -23,7 +25,8 @@ interface Props {
   class?: string; // độ rộng nút, vd "w-60"
   align?: "left" | "right"; // mép bám của danh sách xổ ra (right khi nút nằm sát mép phải)
 }
-const { id, label, groups, value = "", placeholder = "Chọn…", searchPlaceholder = "Tìm…", class: cls, align = "left" } = Astro.props;
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const { id, label, groups, value = "", placeholder = t.study.choose, searchPlaceholder = t.study.search, class: cls, align = "left" } = Astro.props;
 const selected = groups.flatMap((g) => g.options).find((o) => o.value === value);
 const listId = `${id}-list`;
 ---
@@ -81,7 +84,7 @@ const listId = `${id}-list`;
           </>
         ))
       }
-      <li class="combo-empty hidden px-3 py-2 text-sm text-ink-faint" role="presentation">Không tìm thấy</li>
+      <li class="combo-empty hidden px-3 py-2 text-sm text-ink-faint" role="presentation">{t.study.notFound}</li>
     </ul>
   </div>
 </div>

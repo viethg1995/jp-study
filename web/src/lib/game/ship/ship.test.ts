@@ -7,6 +7,7 @@ import { mulberry32 } from "../../quiz/random.ts";
 import { toKana } from "../../quiz/romaji.ts";
 import { typedKey } from "../../quiz/typing.ts";
 import type { QuizItem } from "../../quiz/types.ts";
+import { vi } from "../../../i18n/vi.ts";
 import { type VocabKindSlug, buildVocabDeck } from "../../quiz/vocab.ts";
 import { emptyStore, recordAnswer } from "../../quiz/wrong.ts";
 import { pickRound, pickWrong, type ShipQuestion, toQuestion, typingKeys } from "./deck.ts";
@@ -27,7 +28,7 @@ const audioIds = loadListenableIds();
 const decks = new Map<string, QuizItem[]>();
 const deck = (level: (typeof VOCAB_LEVELS)[number], slug: VocabKindSlug): QuizItem[] => {
   const k = `${level}-${slug}`;
-  if (!decks.has(k)) decks.set(k, buildVocabDeck(all, level, slug, [], audioIds).items);
+  if (!decks.has(k)) decks.set(k, buildVocabDeck(all, level, slug, [], audioIds, vi).items);
   return decks.get(k)!;
 };
 
@@ -37,7 +38,7 @@ const typeOf = (q: ShipQuestion): string => q.keys[0]!;
 describe("đề từ deck quiz", () => {
   for (const level of VOCAB_LEVELS) {
     for (const mode of SHIP_MODES) {
-      test(`${level} ${mode.label}: mọi bài có đủ từ cho một màn`, () => {
+      test(`${level} ${mode.id}: mọi bài có đủ từ cho một màn`, () => {
         const items = deck(level, mode.deck as VocabKindSlug);
         assert.ok(items.length > 0);
         for (const lesson of lessonsOf(level)) {

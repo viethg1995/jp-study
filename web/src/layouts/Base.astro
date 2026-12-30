@@ -1,17 +1,22 @@
 ---
 // Khung trang: header (logo + ☰ trên điện thoại + slot "header") · menu trái (Sidebar) · nội dung.
 // <head> gồm thẻ SEO: description, canonical (bỏ query ?ds=…), Open Graph/Twitter, JSON-LD (tùy chọn).
+// global.css import đầu tiên: Astro xếp thứ tự file CSS theo vị trí import, CSS riêng của trang phải đứng sau.
+import "../styles/global.css";
 import Sidebar from "../components/layout/Sidebar.astro";
 import CornerDock from "../components/layout/CornerDock.astro";
-import { DEFAULT_DESCRIPTION, SITE_NAME, clip } from "../lib/seo";
+import LanguageSwitch from "../components/layout/LanguageSwitch.astro";
+import { SITE_NAME, clip } from "../lib/seo";
 import { FONT_SCALE_BOOT, THEME_BOOT } from "../lib/storage";
-import "../styles/global.css";
 // CSS @font-face của Noto Sans JP (~200 KB) tách thành file riêng, nạp KHÔNG chặn render.
 // Nếu gộp vào bundle chung thì trình duyệt phải tải xong mới vẽ trang. Lý do dùng font tĩnh: xem fonts.css.
 import fontsHref from "../styles/fonts.css?url";
 // Preload file font chữ Việt thường (400) để nó về cùng lúc với CSS font → gần như không thấy chữ đổi font.
 import viLatin400 from "@fontsource/noto-sans/files/noto-sans-latin-400-normal.woff2?url";
 import viViet400 from "@fontsource/noto-sans/files/noto-sans-vietnamese-400-normal.woff2?url";
+import { dict } from "../i18n";
+import { hasPage } from "../i18n/availability";
+import { DEFAULT_LOCALE, LOCALES, localeBase, localeHref, localeOfPath, pathOf } from "../i18n/locales";
 
 interface Props {
   title: string;
@@ -26,13 +31,26 @@ interface Props {
 const { title, description, pattern = false, fullTitle = false, jsonLd, breadcrumb, forceLight = false } = Astro.props;
 // PUBLIC_NOINDEX=1 (bản GitHub Pages trong deploy.yml): noindex toàn site, chỉ bản Cloudflare lên Google.
 const noindex = Astro.props.noindex === true || import.meta.env.PUBLIC_NOINDEX === "1";
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const assets = import.meta.env.BASE_URL.replace(/\/$/, ""); // file tĩnh, sitemap và trang chỉ có tiếng Việt
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const base = localeBase(import.meta.env.BASE_URL, locale);
+const t = dict(locale);
 const pageTitle = fullTitle ? title : `${title} · ${SITE_NAME}`;
-const desc = clip(description ?? DEFAULT_DESCRIPTION);
+const desc = clip(description ?? t.site.description);
 // Thư mục build dạng /a/b/ → canonical luôn có "/" cuối (trừ file có đuôi, vd 404.html)
 const path = /\/$|\.[a-z0-9]+$/i.test(Astro.url.pathname) ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonical = Astro.site ? new URL(path, Astro.site).href : null;
-const ogImage = Astro.site ? new URL(`${base}/brand/og.jpg`, Astro.site).href : null;
+// hreflang: mọi ngôn ngữ có trang này + x-default (tiếng Việt); chỉ có một ngôn ngữ → không ghi
+const pagePath = pathOf(import.meta.env.BASE_URL, Astro.url.pathname);
+const versions = LOCALES.filter((l) => l === locale || hasPage(pagePath, l));
+const alternates =
+  Astro.site && !noindex && versions.length > 1
+    ? [...versions.map((l) => ({ lang: l as string, locale: l })), { lang: "x-default", locale: DEFAULT_LOCALE }].map((a) => ({
+        lang: a.lang,
+        href: new URL(localeHref(import.meta.env.BASE_URL, a.locale, pagePath), Astro.site).href,
+      }))
+    : [];
+const ogImage = Astro.site ? new URL(`${assets}/brand/og.jpg`, Astro.site).href : null;
 const breadcrumbLd =
   breadcrumb && Astro.site
     ? {
@@ -50,7 +68,7 @@ const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION as string | undefined;
 ---
 
 <!doctype html>
-<html lang="vi" data-theme-lock={forceLight ? "light" : undefined}>
+<html lang={locale} data-theme-lock={forceLight ? "light" : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -62,9 +80,10 @@ const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION as string | undefined;
     <meta name="description" content={desc} />
     {noindex && <meta name="robots" content="noindex" />}
     {canonical && !noindex && <link rel="canonical" href={canonical} />}
-    <link rel="icon" href={`${base}/favicon.png`} type="image/png" sizes="96x96" />
-    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
-    <link rel="sitemap" href={`${base}/sitemap.xml`} />
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    <link rel="icon" href={`${assets}/favicon.png`} type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href={`${assets}/apple-touch-icon.png`} />
+    <link rel="sitemap" href={`${assets}/sitemap.xml`} />
     <link rel="preload" href={viLatin400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={viViet400} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={fontsHref} as="style" />
@@ -72,7 +91,7 @@ const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION as string | undefined;
     <noscript><link rel="stylesheet" href={fontsHref} /></noscript>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_NAME} />
-    <meta property="og:locale" content="vi_VN" />
+    <meta property="og:locale" content={t.ogLocale} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={desc} />
     {canonical && <meta property="og:url" content={canonical} />}
@@ -81,7 +100,7 @@ const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION as string | undefined;
         <meta property="og:image" content={ogImage} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="Lu-JP: mèo đeo băng đầu 日本語 đọc sách trước núi Phú Sĩ" />
+        <meta property="og:image:alt" content={t.layout.ogImageAlt} />
       </>
     )}
     <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
@@ -90,19 +109,21 @@ const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION as string | undefined;
     {breadcrumbLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbLd)} />}
   </head>
   <body class="min-h-screen">
-    <input type="checkbox" id="nav-open" class="sr-only" aria-label="Mở menu" />
+    <input type="checkbox" id="nav-open" class="sr-only" aria-label={t.layout.openMenu} />
     <header class="sticky top-0 z-30 border-b border-line bg-surface/95 backdrop-blur">
       <div class="flex h-14 items-center gap-3 px-4">
         <label for="nav-open" class="nav-burger" title="Menu">
           <span aria-hidden="true">☰</span>
-          <span class="sr-only">Mở menu</span>
+          <span class="sr-only">{t.layout.openMenu}</span>
         </label>
         <!-- Trang có nút ở header (Bài trước/sau…): điện thoại chỉ hiện đầu mèo, nhường chỗ cho nút -->
         <a href={`${base}/`} class="flex shrink-0 items-center gap-2 font-bold text-ink">
-          <img src={`${base}/brand/cat.webp`} alt="" width="40" height="40" class="size-10 rounded-full" />
+          <img src={`${assets}/brand/cat.webp`} alt="" width="40" height="40" class="size-10 rounded-full" />
           <span class:list={["text-xl leading-none font-extrabold italic", { "max-sm:sr-only": Astro.slots.has("header") }]}>Lu-<span class="text-brand">JP</span></span>
         </a>
         <slot name="header" />
+        {/* Trang có nút ở header: điện thoại không đủ chỗ → nút đổi ngôn ngữ nằm trong menu ☰ */}
+        <LanguageSwitch short class={`shrink-0 rounded border border-line px-2 py-1 text-xs font-semibold text-ink-muted hover:border-primary hover:text-primary ${Astro.slots.has("header") ? "max-sm:hidden" : "ml-auto"}`} />
       </div>
     </header>
     <div class="app-shell">
@@ -111,12 +132,12 @@ const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION as string | undefined;
         <div class="relative mx-auto max-w-5xl">
           <slot />
           <footer class="mt-12 border-t border-line pt-4 text-sm text-ink-muted">
-            <nav aria-label="Thông tin trang" class="flex flex-wrap gap-x-4 gap-y-1">
-              <a href={`${base}/lien-he/`} class="hover:text-primary">Liên hệ</a>
-              <a href={`${base}/chinh-sach-quyen-rieng-tu/`} class="hover:text-primary">Chính sách quyền riêng tư</a>
-              <a href={`${base}/moi-ca-phe/`} class="hover:text-primary">Mời cà phê</a>
+            <nav aria-label={t.layout.siteInfo} class="flex flex-wrap gap-x-4 gap-y-1">
+              <a href={`${base}/lien-he/`} class="hover:text-primary">{t.layout.contact}</a>
+              <a href={`${base}/chinh-sach-quyen-rieng-tu/`} class="hover:text-primary">{t.layout.privacy}</a>
+              {locale === DEFAULT_LOCALE && <a href={`${assets}/moi-ca-phe/`} class="hover:text-primary">{t.layout.donate}</a>}
               <!-- Ghi công bắt buộc theo giấy phép dữ liệu: danh sách đầy đủ ở mục 7 trang chính sách, mọi trang phải có link này -->
-              <a href={`${base}/chinh-sach-quyen-rieng-tu/#giay-phep`} class="hover:text-primary" data-credits>Nguồn dữ liệu</a>
+              <a href={`${base}/chinh-sach-quyen-rieng-tu/#giay-phep`} class="hover:text-primary" data-credits>{t.layout.dataSources}</a>
             </nav>
           </footer>
         </div>

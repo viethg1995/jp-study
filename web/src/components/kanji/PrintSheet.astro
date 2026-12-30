@@ -7,11 +7,14 @@
 //   hàng 7–10 chữ mẫu + ô trống.
 // layout "lesson" (trang luyện viết theo bài): mỗi chữ 2 hàng — chữ mẫu + 9 chữ mờ; chữ mẫu + 9 ô trống (~5 chữ / A4).
 import type { KanjiStroke } from "../../content.config";
+import { writingPrompt } from "../../lib/writing";
+import { dict } from "../../i18n";
+import { localeOfPath } from "../../i18n/locales";
 
 export interface PrintItem {
   char: string;
   strokes: KanjiStroke[];
-  hanViet: string[];
+  hanViet: string[] | null; // null = trang không phải tiếng Việt
   meaning: string | null;
 }
 interface Props {
@@ -20,7 +23,9 @@ interface Props {
   title?: string; // tiêu đề trang in (layout lesson)
   label?: string;
 }
-const { items, layout, title, label = "🖨 In giấy luyện" } = Astro.props;
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const t = dict(locale);
+const { items, layout, title, label = t.writing.print.button } = Astro.props;
 const COLS = 10;
 type Cell = "model" | "faint" | "blank";
 const row = (faint: number): Cell[] =>
@@ -30,12 +35,12 @@ const lessonRows: Cell[][] = [row(COLS - 1), row(0)];
 const site = Astro.site ? new URL(import.meta.env.BASE_URL, Astro.site).host + import.meta.env.BASE_URL.replace(/\/$/, "") : "";
 const sid = (ci: number, i: number): string => `ws-${ci}-s${i}`;
 const info = (it: PrintItem): string =>
-  [it.hanViet.join(" / ") || "—", it.meaning, `${it.strokes.length} nét`].filter(Boolean).join(" · ");
+  writingPrompt(it.hanViet, it.meaning, t.study.strokeCount(it.strokes.length));
 ---
 
 <button type="button" class="wp-btn" data-ws-print>{label}</button>
 <template data-ws-tpl>
-  <div class="ws-sheet" lang="vi" data-ws-layout={layout}>
+  <div class="ws-sheet" lang={locale} data-ws-layout={layout}>
     <svg width="0" height="0" class="ws-defs" aria-hidden="true">
       <defs>
         {
@@ -55,7 +60,7 @@ const info = (it: PrintItem): string =>
             <header class="ws-head">
               <span class="ws-char" lang="ja">{it.char}</span>
               <span class="ws-info">{info(it)}</span>
-              <span class="ws-name">Họ tên: ……………………… Ngày: …………</span>
+              <span class="ws-name">{t.writing.print.nameDate}</span>
             </header>
             <ol class="ws-steps">
               {it.strokes.map((_, i) => (
@@ -81,7 +86,7 @@ const info = (it: PrintItem): string =>
         <>
           <header class="ws-head">
             <span class="ws-title">{title}</span>
-            <span class="ws-name">Họ tên: ……………………… Ngày: …………</span>
+            <span class="ws-name">{t.writing.print.nameDate}</span>
           </header>
           {items.map((it, ci) => (
             <section class="ws-block">
@@ -110,7 +115,7 @@ const info = (it: PrintItem): string =>
         </>
       )
     }
-    <p class="ws-foot">Nét chữ: KanjiVG © Ulrich Apel, CC BY-SA 3.0 · {site}</p>
+    <p class="ws-foot">{t.writing.print.credit} · {site}</p>
   </div>
 </template>
 

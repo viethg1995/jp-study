@@ -11,56 +11,62 @@ import { partNumbers } from "../../lib/vocab-parts";
 import type { NavLink } from "../ui/CardNav.astro";
 import Segmented from "../ui/Segmented.astro";
 import KanjiCard from "./KanjiCard.astro";
+import { pageDict } from "../../i18n";
+import { fill } from "../../i18n/format";
+import { pageBase } from "../../i18n/locales";
 
 interface Props {
   page: KanjiDeckPage;
   strokes: Record<string, KanjiStroke[]>; // nét KanjiVG theo chữ (hình động cách viết, PC)
 }
 const { page: p, strokes } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const items = p.items;
 const idOf = (i: number): string => `k-${items[(i + items.length) % items.length]?.char}`;
 const navOf = (i: number): { prev: NavLink; next: NavLink } => ({
-  prev: { href: `#${idOf(i - 1)}`, label: "Trước" },
-  next: { href: `#${idOf(i + 1)}`, label: "Sau" },
+  prev: { href: `#${idOf(i - 1)}`, label: t.study.previous },
+  next: { href: `#${idOf(i + 1)}`, label: t.study.next },
 });
 // Bài dài (bài từ vựng N5 tới 39 chữ) chia phần như từ vựng: ≤ 20 giữ nguyên, 21–35 → 2, > 35 → 3
 const parts = partNumbers(items);
 const partSizes = parts.reduce<number[]>((acc, n) => ((acc[n - 1] = (acc[n - 1] ?? 0) + 1), acc), []);
 const partOptions = [
-  { id: "part-all", label: "Tất cả" },
-  ...(partSizes.length > 1 ? partSizes.map((size, i) => ({ id: `part-${i + 1}`, label: `Phần ${i + 1} (${size})` })) : []),
-  { id: "part-unknown", label: `Chưa thuộc (${items.length})` },
+  { id: "part-all", label: t.study.all },
+  ...(partSizes.length > 1 ? partSizes.map((size, i) => ({ id: `part-${i + 1}`, label: t.study.part(i + 1, size) })) : []),
+  { id: "part-unknown", label: fill(t.study.unknown, { n: items.length }) },
 ];
 const navLink = "rounded px-2 py-1 whitespace-nowrap text-primary hover:bg-primary-soft";
-// "Từ vựng N5 · Bài 1" đứng một mình dễ nhầm với trang từ vựng → nói rõ đây là Kanji
-const seoTitle = p.view === "gt" ? p.title : `Kanji theo từ vựng ${p.level.toUpperCase()} · Bài ${p.lesson}`;
-const breadcrumb = [{ name: "Kanji", path: "/kanji/" }, { name: `Kanji ${p.level.toUpperCase()}`, path: `/kanji/${p.level}/` }, { name: p.title, path: `/${kanjiDeckHref(p.level, p.slug)}` }];
+const level = p.level.toUpperCase();
+const deckTitle = t.kanji.deckTitle(p.view, level, p.lesson);
+const seoTitle = t.kanji.deckSeoTitle(p.view, level, p.lesson);
+const breadcrumb = [{ name: t.nav.kanji.label, path: "/kanji/" }, { name: `Kanji ${level}`, path: `/kanji/${p.level}/` }, { name: deckTitle, path: `/${kanjiDeckHref(p.level, p.slug)}` }];
 const description = clip(
-  `Flashcard ${seoTitle}: ${items.length} chữ Hán — ${items
-    .slice(0, 10)
-    .map((k) => `${k.char}${k.han_viet[0] ? ` ${k.han_viet[0]}` : ""}`)
-    .join(", ")}. Lật thẻ xem âm Hán-Việt, nghĩa, âm On/Kun, từ ví dụ.`,
+  t.kanji.deck.description(
+    seoTitle,
+    items.length,
+    items.slice(0, 10).map((k) => ({ char: k.char, hanViet: k.han_viet[0] })),
+  ),
 );
 ---
 
-<Base title={`Flashcard ${seoTitle}`} description={description} breadcrumb={breadcrumb}>
+<Base title={t.kanji.deck.title(seoTitle)} description={description} breadcrumb={breadcrumb}>
   <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
-    {p.prev && <a href={`${base}/${kanjiDeckHref(p.level, p.prev)}`} class={navLink}>← Bài {p.prev.split("-")[1]}</a>}
-    <a href={`${base}/${p.listHref}`} class={navLink} title="Về danh sách Kanji">Danh sách</a>
-    {p.next && <a href={`${base}/${kanjiDeckHref(p.level, p.next)}`} class={navLink}>Bài {p.next.split("-")[1]} →</a>}
+    {p.prev && <a href={`${base}/${kanjiDeckHref(p.level, p.prev)}`} class={navLink}>← {t.study.lesson(p.prev.split("-")[1]!)}</a>}
+    <a href={`${base}/${p.listHref}`} class={navLink} title={t.kanji.backToKanjiList}>{t.kanji.list}</a>
+    {p.next && <a href={`${base}/${kanjiDeckHref(p.level, p.next)}`} class={navLink}>{t.study.lesson(p.next.split("-")[1]!)} →</a>}
   </nav>
 
   <div class="flex flex-wrap items-baseline justify-between gap-2">
     <h1 class="text-2xl font-bold">
-      {p.title} <span class="text-base font-normal text-ink-faint">· {p.viewLabel} · {items.length} chữ</span>
+      {deckTitle} <span class="text-base font-normal text-ink-faint">· {t.kanji.views[p.view]} · {t.study.charCount(items.length)}</span>
     </h1>
     <span class="flex flex-wrap gap-2">
       <a href={`${base}/${kanjiWritingHref(p.level, p.slug)}`} class="rounded-md border border-primary px-3 py-1 text-sm font-semibold text-primary hover:bg-primary-soft" data-lesson-writing>
-        Luyện viết bài này →
+        {t.kanji.deck.writing}
       </a>
       <a href={`${base}/${p.quizHref}`} class="rounded-md border border-primary px-3 py-1 text-sm font-semibold text-primary hover:bg-primary-soft" data-lesson-quiz>
-        Luyện tập bài này →
+        {t.study.practiceLesson}
       </a>
       <!-- game Phi thuyền Kanji mở sẵn bài này (plan/phi-thuyen-kanji Q4) -->
       <a
@@ -68,37 +74,37 @@ const description = clip(
         class="rounded-md border border-line px-3 py-1 text-sm text-primary hover:border-primary hover:bg-primary-soft"
         data-ship-link
       >
-        🚀 Bắn chữ bài này
+        {t.kanji.deck.ship}
       </a>
     </span>
   </div>
 
   <fieldset class="mt-3 flex min-w-0 flex-wrap gap-x-6 gap-y-2 rounded-lg border border-line bg-surface px-4 py-3 text-sm text-ink-muted">
-    <legend class="px-1 text-xs text-ink-faint">Hiển thị</legend>
+    <legend class="px-1 text-xs text-ink-faint">{t.display.title}</legend>
     <div id="display-opts" class="flex w-full flex-wrap items-center gap-x-6 gap-y-2">
       <Segmented
         name="view"
-        label="Chế độ xem"
+        label={t.study.view}
         checked="view-grid"
         options={[
-          { id: "view-grid", label: "Lưới" },
-          { id: "view-single", label: "Từng thẻ" },
+          { id: "view-grid", label: t.study.viewGrid },
+          { id: "view-single", label: t.study.viewSingle },
         ]}
       />
       <Segmented
         name="order"
-        label="Thứ tự"
+        label={t.study.order}
         checked="order-seq"
         options={[
-          { id: "order-seq", label: "Tuần tự" },
-          { id: "order-random", label: "Ngẫu nhiên" },
+          { id: "order-seq", label: t.study.orderSequential },
+          { id: "order-random", label: t.study.orderRandom },
         ]}
       />
-      <Segmented name="part" label="Học theo phần" checked="part-all" options={partOptions} wrap />
+      <Segmented name="part" label={t.study.parts} checked="part-all" options={partOptions} wrap />
     </div>
   </fieldset>
 
-  <div class="word-list kanji-list mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-lesson={kanjiDeckHref(p.level, p.slug).replace(/\/$/, "")}>
+  <div class="word-list kanji-list mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-lesson={kanjiDeckHref(p.level, p.slug).replace(/\/$/, "")} data-unknown-label={t.study.unknown}>
     {
       items.map((k, i) => (
         <KanjiCard kanji={k} strokes={strokes[k.char] ?? []} index={i + 1} total={items.length} part={parts[i] ?? 1} detailHref={`${base}/kanji/${k.char}/?ds=${p.view}-${p.level}.${p.lesson}`} {...navOf(i)} />
@@ -106,10 +112,10 @@ const description = clip(
     }
   </div>
   <div data-known-done hidden class="known-done mx-auto mt-4 max-w-3xl rounded-lg border border-line bg-surface px-4 py-10 text-center">
-    <p class="text-lg font-semibold text-ink">Đã thuộc hết bài này</p>
-    <p class="mt-1 text-sm text-ink-muted">Không còn chữ nào chưa thuộc.</p>
+    <p class="text-lg font-semibold text-ink">{t.study.allKnown}</p>
+    <p class="mt-1 text-sm text-ink-muted">{t.kanji.deck.nothingLeft}</p>
     <button type="button" data-known-reset class="mt-4 rounded-md border border-primary px-4 py-2 text-sm font-semibold text-primary hover:bg-primary-soft">
-      Học lại tất cả
+      {t.study.restart}
     </button>
   </div>
 </Base>

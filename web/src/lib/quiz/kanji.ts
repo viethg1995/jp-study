@@ -9,25 +9,23 @@
 //   r-name  氵 → Thủy · nước         (trang bộ thủ) nhiễu: bộ có số nét gần
 //   r-char  Thủy · nước → 水 氵      (trang bộ thủ) chiều ngược
 // Đóng gói: chữ theo [xếp theo × cấp × loại] (Q5-2), bộ thủ theo loại (Q5-1).
+import type { Dict } from "../../i18n/vi";
 import { kunReadings, n3VocabLessonMap } from "../kanji";
 import type { KanjiComponent, KanjiEntry, KanjiExample, Radical, VocabEntry } from "../schemas";
 import { borrowStems, frameCheck, misreadings, realReadings, stemSources } from "./kana";
 import type { QuizItem } from "./types";
 import { type DeckIssue, finalizeDeck, leaks, MIN_POOL } from "./validate";
-import { meaningKeys } from "./vocab";
+import { type DeckText, meaningKeys } from "./vocab";
 
 export type KanjiLevel = "n5" | "n4" | "n3";
 export const KANJI_LEVELS: readonly KanjiLevel[] = ["n5", "n4", "n3"];
 /** Cách xếp bài (Q5-2): gt = giáo trình Kanji của cấp, tv = bài từ vựng có chữ lần đầu. */
 export type KanjiView = "gt" | "tv";
 export const KANJI_VIEWS: readonly KanjiView[] = ["gt", "tv"];
-export const KANJI_VIEW_LABEL: Record<KanjiView, string> = { gt: "Giáo trình Kanji", tv: "Bài từ vựng" };
 export const KANJI_KINDS = { hv: "k-hv", nghia: "k-mean", chu: "k-char", doc: "k-read" } as const;
 export type KanjiKindSlug = keyof typeof KANJI_KINDS;
-export const KANJI_KIND_LABEL: Record<KanjiKindSlug, string> = { hv: "Hán-Việt", nghia: "Nghĩa", chu: "Chữ", doc: "Cách đọc" };
 export const RADICAL_KINDS = { ten: "r-name", chu: "r-char" } as const;
 export type RadicalKindSlug = keyof typeof RADICAL_KINDS;
-export const RADICAL_KIND_LABEL: Record<RadicalKindSlug, string> = { ten: "Tên bộ", chu: "Chữ của bộ" };
 /** Phạm vi bộ thủ: bộ có trong Kanji tới cấp X (tag `scope`: 1 = N5, 2 = N4, 3 = N3, 4 = không có chữ nào). */
 export const RADICAL_SCOPES = { n5: 1, n4: 2, n3: 3, "tat-ca": 4 } as const;
 export type RadicalScope = keyof typeof RADICAL_SCOPES;
@@ -128,11 +126,6 @@ export function kanjiHref(char: string): string {
   return `kanji/${char}/`;
 }
 
-function lessonLabel(view: KanjiView, level: KanjiLevel, lessons: number[]): string {
-  const where = view === "gt" ? `Kanji ${level.toUpperCase()}` : level === "n3" ? "Từ vựng N3" : "Từ vựng";
-  return `${where} · Bài ${lessons.join(", ")}`;
-}
-
 function explainOf(k: KanjiEntry): string {
   const parts = [k.char];
   if (k.han_viet.length) parts.push(k.han_viet.join(", "));
@@ -143,6 +136,7 @@ function explainOf(k: KanjiEntry): string {
 }
 
 interface Ctx {
+  text: DeckText;
   src: KanjiSource;
   view: KanjiView;
   level: KanjiLevel;
@@ -200,7 +194,7 @@ function base(ctx: Ctx, kind: string, k: KanjiEntry): Omit<QuizItem, "prompt" | 
     id: `${kind}:${k.id}`,
     kind,
     hint: null,
-    info: lessonLabel(ctx.view, ctx.level, lessons),
+    info: ctx.text.kanjiLesson({ curriculum: ctx.view === "gt", level: ctx.level.toUpperCase(), lessons: lessons.join(", ") }),
     explain: explainOf(k),
     href: kanjiHref(k.char),
     tags: { level: ctx.level, lesson: lessons },
@@ -215,9 +209,9 @@ function upperSet(xs: readonly string[]): Set<string> {
 }
 const overlap = (a: Set<string>, b: Set<string>): boolean => [...a].some((x) => b.has(x));
 const keysCache = new WeakMap<KanjiEntry, Set<string>>();
-function keysOf(k: KanjiEntry): Set<string> {
+function keysOf(k: KanjiEntry, lang: DeckText["lang"]): Set<string> {
   let s = keysCache.get(k);
-  if (!s) keysCache.set(k, (s = meaningKeys(kanjiMeaning(k.meaning_vi))));
+  if (!s) keysCache.set(k, (s = meaningKeys(kanjiMeaning(k.meaning_vi), lang)));
   return s;
 }
 const meaningOk = (k: KanjiEntry): boolean => {
@@ -234,7 +228,7 @@ function hvItems(ctx: Ctx): QuizItem[] {
         ...base(ctx, "k-hv", k),
         prompt: k.char,
         promptLang: "ja",
-        question: "Âm Hán-Việt là gì?",
+        question: ctx.text.ask.hanViet,
         answer: k.han_viet[0]!,
         accepted: k.han_viet.slice(1),
         pool: nearest(ctx, k, (x) => x.han_viet[0] ?? null, (x) => overlap(upperSet(x.han_viet), mine), mine),
@@ -245,35 +239,58 @@ function hvItems(ctx: Ctx): QuizItem[] {
 function meanItems(ctx: Ctx): QuizItem[] {
   return ctx.mine.filter(meaningOk).map((k) => {
     const answer = kanjiMeaning(k.meaning_vi);
-    const keys = keysOf(k);
+    const keys = keysOf(k, ctx.text.lang);
     return {
       ...base(ctx, "k-mean", k),
       prompt: k.char,
       promptLang: "ja",
-      question: "Nghĩa là gì?",
+      question: ctx.text.ask.meaning,
       answer,
       accepted: [],
-      pool: nearest(ctx, k, (x) => (meaningOk(x) ? kanjiMeaning(x.meaning_vi) : null), (x) => overlap(keysOf(x), keys), new Set([answer])),
+      pool: nearest(ctx, k, (x) => (meaningOk(x) ? kanjiMeaning(x.meaning_vi) : null), (x) => overlap(keysOf(x, ctx.text.lang), keys), new Set([answer])),
     };
   });
 }
 
+/** Chiều nghĩa → chữ khi không có âm Hán-Việt: nghĩa thôi thì nhiều chữ hợp, nên gợi ý kèm âm On / Kun. */
+function charItemsByReading(ctx: Ctx): QuizItem[] {
+  const read = (k: KanjiEntry): string =>
+    [k.on.length ? `On: ${k.on.slice(0, 3).join("、")}` : "", k.kun.length ? `Kun: ${kunReadings(k.kun).slice(0, 3).join("、")}` : ""].filter(Boolean).join(" · ");
+  return ctx.mine
+    .filter((k) => meaningOk(k) && read(k) !== "")
+    .map((k) => {
+      const keys = keysOf(k, ctx.text.lang);
+      const accepted = ctx.mine.filter((x) => x !== k && kanjiMeaning(x.meaning_vi) === kanjiMeaning(k.meaning_vi) && read(x) === read(k)).map((x) => x.char);
+      return {
+        ...base(ctx, "k-char", k),
+        prompt: kanjiMeaning(k.meaning_vi),
+        promptLang: ctx.text.lang,
+        question: ctx.text.ask.char,
+        hint: read(k),
+        answer: k.char,
+        accepted,
+        pool: nearest(ctx, k, (x) => x.char, (x) => overlap(keysOf(x, ctx.text.lang), keys), new Set([k.char, ...accepted])),
+      };
+    });
+}
+
 function charItems(ctx: Ctx): QuizItem[] {
+  if (ctx.text.lang !== "vi") return charItemsByReading(ctx);
   return ctx.mine
     .filter((k) => k.han_viet.length > 0 && meaningOk(k))
     .map((k) => {
       const hv = upperSet(k.han_viet);
-      const keys = keysOf(k);
+      const keys = keysOf(k, ctx.text.lang);
       // cùng âm VÀ cùng ý nghĩa → đề không phân biệt được: không làm nhiễu; nghĩa trùng hệt → cũng đúng
-      const twin = (x: KanjiEntry): boolean => overlap(upperSet(x.han_viet), hv) && overlap(keysOf(x), keys);
+      const twin = (x: KanjiEntry): boolean => overlap(upperSet(x.han_viet), hv) && overlap(keysOf(x, ctx.text.lang), keys);
       const accepted = ctx.mine
         .filter((x) => x !== k && overlap(upperSet(x.han_viet), hv) && kanjiMeaning(x.meaning_vi) === kanjiMeaning(k.meaning_vi))
         .map((x) => x.char);
       return {
         ...base(ctx, "k-char", k),
         prompt: `${k.han_viet.join(", ")} · ${kanjiMeaning(k.meaning_vi)}`,
-        promptLang: "vi",
-        question: "Chữ nào?",
+        promptLang: ctx.text.lang,
+        question: ctx.text.ask.char,
         answer: k.char,
         accepted,
         pool: nearest(ctx, k, (x) => x.char, twin, new Set([k.char, ...accepted])),
@@ -339,32 +356,32 @@ function readItems(ctx: Ctx): QuizItem[] {
     const i = ex.word.indexOf(k.char);
     const prompt = `${ex.word.slice(0, i)}[[${k.char}]]${ex.word.slice(i + 1)}`;
     const meaning = ex.meaning_vi ?? ex.meaning_en;
-    const type = ex.reading_type === "on" ? "âm On" : ex.reading_type === "kun" ? "âm Kun" : "cách đọc đặc biệt";
     const b = base(ctx, "k-read", k);
     out.push({
       ...b,
       id: `k-read:${k.id}:${ex.word}`,
       prompt,
       promptLang: "ja",
-      question: "Đọc thế nào?",
-      hint: meaning ? `nghĩa: ${kanjiMeaning(meaning)}` : null,
+      question: ctx.text.ask.read,
+      hint: meaning ? ctx.text.meaning(kanjiMeaning(meaning)) : null,
       answer: ex.kana,
       accepted: [...ok].filter((x) => x !== ex.kana),
       pool,
       // nghĩa đã ở gợi ý — giải thích chỉ nói chữ đọc thế nào (deck này lớn nhất, ~1.300 câu)
-      explain: `${k.char} đọc ${ex.reading ?? "—"} (${type})`,
+      explain: ctx.text.kanjiReading(k.char, ex.reading ?? "—", ex.reading_type === "on" || ex.reading_type === "kun" ? ex.reading_type : "special"),
     });
   }
   return out;
 }
 
-function ctxOf(src: KanjiSource, view: KanjiView, level: KanjiLevel): Ctx {
+function ctxOf(src: KanjiSource, view: KanjiView, level: KanjiLevel, text: DeckText): Ctx {
   const lessons = new Map<string, number[]>();
   for (const k of src.kanji) {
     const ls = lessonsOf(k, view, level, src.n3VocabLesson);
     if (ls.length) lessons.set(k.char, ls);
   }
   return {
+    text,
     src,
     view,
     level,
@@ -375,8 +392,8 @@ function ctxOf(src: KanjiSource, view: KanjiView, level: KanjiLevel): Ctx {
 }
 
 /** Một deck chữ (cách xếp × cấp × loại). Câu thiếu nhiễu bị bỏ (dropped); lỗi khác → throw (finalizeDeck). */
-export function buildKanjiDeck(src: KanjiSource, view: KanjiView, level: KanjiLevel, slug: KanjiKindSlug): { items: QuizItem[]; dropped: DeckIssue[] } {
-  const ctx = ctxOf(src, view, level);
+export function buildKanjiDeck(src: KanjiSource, view: KanjiView, level: KanjiLevel, slug: KanjiKindSlug, text: Dict): { items: QuizItem[]; dropped: DeckIssue[] } {
+  const ctx = ctxOf(src, view, level, text.quiz.deck);
   const items =
     slug === "hv" ? hvItems(ctx) : slug === "nghia" ? meanItems(ctx) : slug === "chu" ? charItems(ctx) : readItems(ctx);
   return finalizeDeck(items.filter((it) => !leaks(it)).sort((a, b) => a.id.localeCompare(b.id)));
@@ -403,7 +420,7 @@ export function radicalHref(r: Radical, hasKanji: boolean): string {
   return hasKanji ? `kanji/bo-thu/${r.number}/` : `kanji/bo-thu/#net-${r.strokes}`;
 }
 
-export function buildRadicalDeck(src: KanjiSource, slug: RadicalKindSlug): { items: QuizItem[]; dropped: DeckIssue[] } {
+export function buildRadicalDeck(src: KanjiSource, slug: RadicalKindSlug, { quiz: { deck: text } }: Dict): { items: QuizItem[]; dropped: DeckIssue[] } {
   const scopes = radicalScopes(src);
   const kind = RADICAL_KINDS[slug];
   const items: QuizItem[] = src.radicals.map((r) => {
@@ -418,14 +435,14 @@ export function buildRadicalDeck(src: KanjiSource, slug: RadicalKindSlug): { ite
       id: `${kind}:${r.number}`,
       kind,
       prompt: slug === "ten" ? radChars(r) : name,
-      promptLang: slug === "ten" ? "ja" : "vi",
-      question: slug === "ten" ? "Tên bộ thủ này là gì?" : "Bộ thủ nào?",
+      promptLang: slug === "ten" ? "ja" : text.lang,
+      question: slug === "ten" ? text.ask.radicalName : text.ask.radicalChar,
       hint: null,
-      info: `${r.strokes} nét`,
+      info: text.strokes(r.strokes),
       answer: slug === "ten" ? name : radChars(r),
       accepted: [],
       pool: near.map((x) => (slug === "ten" ? radName(x) : radChars(x))),
-      explain: `${radChars(r)} — bộ ${r.name_vi.toUpperCase()}${r.meaning_vi ? ` (${r.meaning_vi})` : ""}, bộ số ${r.number}, ${r.strokes} nét`,
+      explain: text.radical({ chars: radChars(r), name: r.name_vi, meaning: r.meaning_vi, number: r.number, strokes: r.strokes }),
       href: radicalHref(r, scopes.has(r.number)),
       tags: { strokes: r.strokes, scope: scopes.get(r.number) ?? 4 },
     };

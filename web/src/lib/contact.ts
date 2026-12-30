@@ -22,7 +22,7 @@ export const CONTACT_LINKS: ContactLink[] = [
     qr: null,
   },
   // Chỉ QR, không đặt link wa.me: link chứa số điện thoại, không muốn lộ trong HTML
-  { id: "whatsapp", label: "WhatsApp", url: null, handle: "Quét mã để nhắn", qr: "lien-he/whatsapp-qr.png" },
+  { id: "whatsapp", label: "WhatsApp", url: null, handle: null, qr: "lien-he/whatsapp-qr.png" },
 ];
 
 export interface DonateMethod {
@@ -39,4 +39,4 @@ export const DONATE_METHODS: DonateMethod[] = [
 ];
 
 /** Ngày cập nhật chính sách quyền riêng tư (hiện cuối trang). */
-export const PRIVACY_UPDATED = "16/12/2026";
+export const PRIVACY_UPDATED = { vi: "16/12/2026", en: "December 16, 2026" } as const;

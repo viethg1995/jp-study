@@ -1,0 +1,43 @@
+---
+// Link sang cùng trang ở ngôn ngữ kia; trang chưa có bản kia → trang chủ ngôn ngữ đó (plan/da-ngon-ngu Q6).
+// Header: nhãn ngắn "EN" / "VI"; menu trượt trên điện thoại: tên đầy đủ. Không tự chuyển theo trình duyệt (D7).
+import { hasPage } from "../../i18n/availability";
+import { LOCALES, LOCALE_NAMES, localeHref, localeOfPath, pathOf } from "../../i18n/locales";
+
+interface Props {
+  short?: boolean;
+  class?: string;
+}
+const { short = false, class: cls } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const here = localeOfPath(base, Astro.url.pathname);
+const path = pathOf(base, Astro.url.pathname);
+const others = LOCALES.filter((l) => l !== here && hasPage("", l));
+---
+
+{
+  others.map((l) => (
+    <a
+      href={localeHref(base, l, hasPage(path, l) ? path : "")}
+      class={cls}
+      lang={l}
+      hreflang={l}
+      title={LOCALE_NAMES[l]}
+      aria-label={short ? LOCALE_NAMES[l] : undefined}
+      data-lang-switch={hasPage(path, l) ? "page" : "home"}
+    >
+      {short ? l.toUpperCase() : LOCALE_NAMES[l]}
+    </a>
+  ))
+}
+
+<script>
+  // Giữ bộ lọc / vị trí khi đổi ngôn ngữ (?cap=n5&loai=nghia, #mn-01-001): tham số trên URL giống nhau ở mọi ngôn ngữ.
+  document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch="page"]').forEach((a) => {
+    const plain = a.href;
+    const sync = (): void => {
+      a.href = plain + location.search + location.hash;
+    };
+    for (const ev of ["pointerdown", "click", "focus"] as const) a.addEventListener(ev, sync);
+  });
+</script>

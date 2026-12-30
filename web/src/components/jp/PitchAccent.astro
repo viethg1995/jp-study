@@ -1,5 +1,6 @@
 ---
 // Kana kèm đường trọng âm, số [n] (plan/trong-am Q3). Vẽ bằng CSS `.pitch` (global.css), không JS.
+import { pageDict } from "../../i18n";
 import { pitchHtml } from "../../lib/pitch";
 
 interface Props {
@@ -8,6 +9,7 @@ interface Props {
   particle?: boolean; // thêm が mờ (danh từ) để phân biệt 平板 / 尾高
 }
 const { kana, accents, particle = false } = Astro.props;
+const text = pageDict(import.meta.env.BASE_URL, Astro.url.pathname).pitch;
 ---
 
-<Fragment set:html={pitchHtml(kana, accents, particle)} />
+<Fragment set:html={pitchHtml(kana, accents, particle, text)} />

@@ -1,0 +1,26 @@
+---
+// Bài từ vựng N3 (sách N3 準備 文字語彙, 14 bài).
+import { withLocales } from "../../../../i18n/availability";
+import { localeOfPath } from "../../../../i18n/locales";
+import type { GetStaticPaths } from "astro";
+import { getData, getWordPairs } from "../../../../i18n/data";
+import { conjLinks } from "../../../../lib/conjugation";
+import { counterLinks } from "../../../../lib/counters";
+import { pageDict } from "../../../../i18n";
+import { pairLines } from "../../../../lib/word-pairs";
+import LessonView from "../../../../components/vocab/LessonView.astro";
+
+export const getStaticPaths = withLocales("vocabulary", async (locale) => {
+  const lessons = await getData(locale, "vocabularyN3");
+  return lessons.map((l) => ({ params: { lesson: String(l.data.lesson) }, props: { data: l.data } }));
+}) satisfies GetStaticPaths;
+
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const { data } = Astro.props;
+const conj = conjLinks((await getData(locale, "conjEntries")).map((e) => e.data));
+const pairs = pairLines(getWordPairs(locale), pageDict(import.meta.env.BASE_URL, Astro.url.pathname).pairs.otherSide);
+const counters = counterLinks((await getData(locale, "counterItems")).map((c) => c.data));
+const last = (await getData(locale, "vocabularyN3")).length;
+---
+
+<LessonView lesson={data.lesson} entries={data.entries} route="vocabulary/n3" lastLesson={last} conj={conj} pairs={pairs} counters={counters} />

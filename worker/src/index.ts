@@ -1,12 +1,15 @@
 // Cloudflare Worker chấm bài luyện dịch. Web tĩnh (GitHub Pages) gọi POST /grade.
 //   { exerciseId: "t-LL-NN", answer }                          — câu đơn (Việt/Anh → Nhật)
 //   { exerciseId: "p-nX-NNN", direction: "ja-vi"|"vi-ja", answer } — đoạn văn 2 chiều
+// Thêm lang: "vi" (mặc định) | "en" = ngôn ngữ của người học: đề, bản mẫu và lời nhận xét theo ngôn ngữ đó; giá trị lạ → 400.
+// Lỗi: web hiện câu theo mã `error`; `message_vi` giữ cho bản web cũ.
 // Giữ API key ở đây (secret) — không bao giờ đưa key ra trình duyệt.
 //
 // Luồng: CORS → giới hạn tần suất (theo IP) → Turnstile (nếu bật) → cache KV → lần lượt từng
 // nhà cung cấp trong PROVIDERS (lỗi / hết quota / JSON sai → thử nhà kế tiếp) → lưu cache.
-import { DIRECTIONS, type Direction, getExercise, getPassage } from "./exercises";
+import { DIRECTIONS, type Direction, LANGS, type Lang, getExercise, getPassage } from "./exercises";
 import { PROMPT_VERSION, SYSTEM_PROMPT, SYSTEM_PROMPT_JA_VI, passageUserPrompt, userPrompt } from "./prompt";
+import { PROMPT_VERSION_EN, SYSTEM_PROMPT_EN, SYSTEM_PROMPT_JA_EN, passageUserPromptEn, userPromptEn } from "./prompt-en";
 import { anthropic } from "./providers/anthropic";
 import { gemini } from "./providers/gemini";
 import { openaiCompat } from "./providers/openai-compat";
@@ -62,6 +65,7 @@ const PASSAGE_TIMEOUT_MS = 60_000; // đoạn văn dài hơn → AI trả lời 
 /** Việc chấm đã chuẩn hóa — câu đơn hay đoạn văn đều về dạng này. */
 interface Job {
   id: string;
+  lang: Lang;
   direction: Direction | null; // null = câu đơn
   system: string;
   user: string;
@@ -93,17 +97,19 @@ export default {
       if (!success) return fail("rate_limited");
     }
 
-    let body: { exerciseId?: unknown; answer?: unknown; direction?: unknown; turnstileToken?: unknown };
+    let body: { exerciseId?: unknown; answer?: unknown; direction?: unknown; lang?: unknown; turnstileToken?: unknown };
     try {
       body = await request.json();
     } catch {
       return fail("bad_request");
     }
     if (typeof body.exerciseId !== "string" || typeof body.answer !== "string") return fail("bad_request");
+    const lang = body.lang ?? "vi"; // web cũ không gửi lang
+    if (!LANGS.includes(lang as Lang)) return fail("bad_request");
     const answer = normalize(body.answer);
     if (!answer) return fail("bad_request");
     if (answer.length > Number(env.MAX_ANSWER_CHARS ?? 1000)) return fail("too_long");
-    const job = makeJob(body.exerciseId, body.direction, answer);
+    const job = makeJob(body.exerciseId, body.direction, lang as Lang, answer);
     if (job === "bad_request" || job === "unknown_exercise") return fail(job);
 
     if (env.TURNSTILE_SECRET) {
@@ -134,28 +140,31 @@ export default {
 } satisfies ExportedHandler<Env>;
 
 /** id + chiều → đề cần chấm. Đoạn văn bắt buộc direction hợp lệ; câu đơn bỏ qua direction. */
-function makeJob(id: string, direction: unknown, answer: string): Job | "bad_request" | "unknown_exercise" {
+function makeJob(id: string, direction: unknown, lang: Lang, answer: string): Job | "bad_request" | "unknown_exercise" {
+  const en = lang === "en";
   if (id.startsWith("p-")) {
     if (!DIRECTIONS.includes(direction as Direction)) return "bad_request";
     const dir = direction as Direction;
-    const p = getPassage(id);
+    const p = getPassage(id, lang);
     if (!p) return "unknown_exercise";
     return {
       id,
+      lang,
       direction: dir,
-      system: dir === "ja-vi" ? SYSTEM_PROMPT_JA_VI : SYSTEM_PROMPT,
-      user: passageUserPrompt(p, dir, answer),
+      system: dir === "ja-vi" ? (en ? SYSTEM_PROMPT_JA_EN : SYSTEM_PROMPT_JA_VI) : en ? SYSTEM_PROMPT_EN : SYSTEM_PROMPT,
+      user: (en ? passageUserPromptEn : passageUserPrompt)(p, dir, answer),
       sentenceCount: p.sentences.length,
       timeoutMs: PASSAGE_TIMEOUT_MS,
     };
   }
-  const ex = getExercise(id);
+  const ex = getExercise(id, lang);
   if (!ex) return "unknown_exercise";
   return {
     id,
+    lang,
     direction: null,
-    system: SYSTEM_PROMPT,
-    user: userPrompt(ex, answer),
+    system: en ? SYSTEM_PROMPT_EN : SYSTEM_PROMPT,
+    user: (en ? userPromptEn : userPrompt)(ex, answer),
     sentenceCount: ex.sentences.length,
     timeoutMs: PROVIDER_TIMEOUT_MS,
   };
@@ -183,12 +192,14 @@ function normalize(s: string): string {
     .trim();
 }
 
+/** Khóa tiếng Việt giữ nguyên dạng cũ (cache đang có vẫn dùng được); ngôn ngữ khác thêm lang. */
 async function cacheKey(job: Job, answer: string): Promise<string> {
   const dir = job.direction ?? "";
-  const data = new TextEncoder().encode(`${PROMPT_VERSION}|${job.id}|${dir}|${answer}`);
+  const version = job.lang === "vi" ? `${PROMPT_VERSION}` : `${job.lang}${PROMPT_VERSION_EN}`;
+  const data = new TextEncoder().encode(`${version}|${job.id}|${dir}|${answer}`);
   const hash = await crypto.subtle.digest("SHA-256", data);
   const hex = [...new Uint8Array(hash)].map((b) => b.toString(16).padStart(2, "0")).join("");
-  return `grade:${job.id}:${dir ? `${dir}:` : ""}${hex}`;
+  return `grade:${job.lang === "vi" ? "" : `${job.lang}:`}${job.id}:${dir ? `${dir}:` : ""}${hex}`;
 }
 
 async function verifyTurnstile(secret: string, token: string, ip: string): Promise<boolean> {

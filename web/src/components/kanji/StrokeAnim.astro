@@ -6,6 +6,7 @@
 //               Đặt "none" rồi bỏ đi (JS) cũng chạy lại.
 //   --so-nums : "inline" để hiện số thứ tự nét (mặc định ẩn).
 import type { KanjiStroke } from "../../content.config";
+import { pageDict } from "../../i18n";
 
 interface Props {
   char: string;
@@ -13,10 +14,11 @@ interface Props {
   class?: string;
 }
 const { char, strokes, class: cls } = Astro.props;
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
 const STEP = 0.7; // giây giữa 2 nét
 ---
 
-<svg viewBox="0 0 109 109" class:list={["so-anim", cls]} role="img" aria-label={`Hình động thứ tự viết chữ ${char}`} style={`--step:${STEP}s`}>
+<svg viewBox="0 0 109 109" class:list={["so-anim", cls]} role="img" aria-label={t.kanji.strokeOrder.animationAlt(char)} style={`--step:${STEP}s`}>
   <path d="M54.5 0V109M0 54.5H109" class="so-anim-guide" />
   <g class="so-anim-ghost">{strokes.map((s) => <path d={s.d} />)}</g>
   <g class="so-anim-ink">{strokes.map((s, i) => <path d={s.d} pathLength="1" style={`--i:${i}`} />)}</g>

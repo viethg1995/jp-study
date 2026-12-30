@@ -500,6 +500,22 @@ export const wordPair = z.object({
   source: z.enum(["ai-draft", "user"]),
   review: reviewStatus,
 });
+/** Bản dịch nội dung: data/i18n/<lang>/<phần>.json (plan/da-ngon-ngu Q4). */
+export const i18nText = z.object({
+  key: z.string(),
+  text: z.string(),
+  source: z.enum(["jmdict", "kanjidic2", "ai-draft", "user"]),
+  reviewed: z.boolean(),
+  stale: z.boolean(),
+});
+export const i18nFile = z.object({
+  schema_version: z.literal(1),
+  lang: z.literal("en"),
+  part: z.enum(["vocabulary", "kanji", "conjugation", "counters", "connectives", "word-pairs", "translation", "shop"]),
+  items: z.array(i18nText),
+});
+export type I18nFile = z.infer<typeof i18nFile>;
+
 export const wordPairFile = z.object({
   schema_version: z.literal(WORD_PAIR_SCHEMA_VERSION),
   groups: z.array(z.object({ id: wordPairGroup, kind: wordPairKind, name_vi: z.string() })),

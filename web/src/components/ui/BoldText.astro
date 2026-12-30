@@ -1,0 +1,9 @@
+---
+// Chuỗi từ điển có phần đậm: "dịch rồi bấm *Chấm bài*" → <b>Chấm bài</b>. Không nhận HTML.
+interface Props {
+  text: string;
+}
+const parts = Astro.props.text.split("*"); // vị trí lẻ = phần đậm
+---
+
+{parts.map((s, i) => (i % 2 === 1 ? <b class="font-semibold text-ink">{s}</b> : s))}

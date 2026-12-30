@@ -1,6 +1,16 @@
 // Trọng âm (plan/trong-am Q3): hàm thuần — tách mora, cao / thấp, HTML hình trọng âm (dùng lúc build và ở quiz).
 // Kiểu nhấn [n]: mora cuối còn cao giọng; 0 = không hạ giọng. Khớp split_moras ở pipeline transform/accent.py.
 
+import { fill } from "../i18n/format";
+
+/** Chữ mô tả theo ngôn ngữ (từ điển `pitch`): mẫu {tên}, truyền được sang trình duyệt. */
+export interface PitchText {
+  describe: string;
+  flat: string;
+  drop: string;
+  also: string;
+}
+
 const SMALL = new Set("ゃゅょぁぃぅぇぉゎャュョァィゥェォヮ");
 
 /** きょう → ["きょ", "う"]; っ, ん, ー tính một mora. */
@@ -29,10 +39,10 @@ export function pitchType(moras: number, accent: number): PitchType {
 }
 
 /** Lời mô tả cho tooltip / trình đọc màn hình. */
-export function describePitch(kana: string, accent: number): string {
+export function describePitch(kana: string, accent: number, text: PitchText): string {
   const n = splitMoras(kana).length;
-  const where = accent === 0 ? "không hạ giọng" : `hạ giọng sau mora thứ ${accent}`;
-  return `Trọng âm [${accent}] ${pitchType(n, accent)}: ${where}`;
+  const where = accent === 0 ? text.flat : fill(text.drop, { n: accent });
+  return fill(text.describe, { n: accent, type: pitchType(n, accent), where });
 }
 
 /** Từ loại đọc kèm trợ từ が để phân biệt 平板 / 尾高. */
@@ -44,7 +54,7 @@ const escape = (s: string): string => s.replace(/&/g, "&amp;").replace(/</g, "&l
  * HTML hình trọng âm. Số [n] và が mờ nằm ở ::after (data-*) → textContent chỉ là kana, tắt công tắc không xê dịch chữ.
  * `accents`: kiểu đầu vẽ đường, các kiểu còn lại chỉ ghi số. CSS: `.pitch` ở global.css.
  */
-export function pitchHtml(kana: string, accents: readonly number[], ghost = false): string {
+export function pitchHtml(kana: string, accents: readonly number[], ghost: boolean, text: PitchText): string {
   const main = accents[0] ?? 0;
   const moras = splitMoras(kana);
   const body = moras
@@ -55,7 +65,7 @@ export function pitchHtml(kana: string, accents: readonly number[], ghost = fals
     .join("");
   const tail = ghost ? `<span class="pg${isHigh(moras.length, main) ? " hi" : ""}" data-g="が"></span>` : "";
   const nums = accents.map((a) => `[${a}]`).join("");
-  return `<span class="pitch" lang="ja" title="${escape(accents.map((a) => describePitch(kana, a)).join(" · cũng đọc: "))}">${body}${tail}<span class="pn" data-n="${nums}"></span></span>`;
+  return `<span class="pitch" lang="ja" title="${escape(accents.map((a) => describePitch(kana, a, text)).join(text.also))}">${body}${tail}<span class="pn" data-n="${nums}"></span></span>`;
 }
 
 // ---------------------------------------------------------------- lựa chọn quiz v-pitch
@@ -66,9 +76,9 @@ const OPTION = /^([ぁ-ゖァ-ヺー]+)(（が）)? \[(\d+)\]$/u;
 export const pitchOption = (kana: string, accent: number, ghost: boolean): string => `${kana}${ghost ? "（が）" : ""} [${accent}]`;
 
 /** HTML của lựa chọn trọng âm; không phải dạng này → null (hiện chữ thường). */
-export function optionHtml(s: string): string | null {
+export function optionHtml(s: string, text: PitchText): string | null {
   const m = OPTION.exec(s);
-  return m ? pitchHtml(m[1]!, [Number(m[3])], Boolean(m[2])) : null;
+  return m ? pitchHtml(m[1]!, [Number(m[3])], Boolean(m[2]), text) : null;
 }
 
 // ---------------------------------------------------------------- tiêu đề thẻ từ
