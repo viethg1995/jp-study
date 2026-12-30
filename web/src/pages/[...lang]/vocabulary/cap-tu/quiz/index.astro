@@ -3,6 +3,7 @@
 // (/vocabulary/cap-tu/quiz.json), lọc cấp / bài / loại câu trên trình duyệt.
 // Bộ lọc ghi lên URL: ?cap=n4&tu=26&den=40&loai=trai-nghia,tro-tu — không localStorage. Mọi cấp → không có khoảng bài
 // (bài N3 đánh số riêng 1–14).
+import { pageDict } from "../../../../../i18n";
 import { pageBase } from "../../../../../i18n/locales";
 import { withLocales } from "../../../../../i18n/availability";
 import QuizRunner from "../../../../../components/quiz/QuizRunner.astro";
@@ -10,7 +11,7 @@ import Segmented from "../../../../../components/ui/Segmented.astro";
 import Base from "../../../../../layouts/Base.astro";
 import type { ParamDef } from "../../../../../lib/quiz/params";
 import { LEVEL_LESSONS, VOCAB_LEVELS } from "../../../../../lib/quiz/vocab";
-import { WORD_PAIR_KIND_LABEL, WORD_PAIR_KINDS, type WordPairKindSlug } from "../../../../../lib/quiz/word-pairs";
+import { WORD_PAIR_KINDS, type WordPairKindSlug } from "../../../../../lib/quiz/word-pairs";
 
 export const getStaticPaths = withLocales("word-pairs");
 
@@ -27,7 +28,9 @@ const KIND_HINT: Record<WordPairKindSlug, string> = {
   "tro-tu": "ドア＿閉まります → が",
   "dong-tu": "ドアを＿ → 閉めます",
 };
-const kindLabels = Object.fromEntries(slugs.map((s) => [WORD_PAIR_KINDS[s], WORD_PAIR_KIND_LABEL[s]]));
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const q = t.quiz;
+const kindLabels = Object.fromEntries(slugs.map((s) => [WORD_PAIR_KINDS[s], q.kinds.wordPair[s]]));
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const select = "rounded-md border border-line bg-surface px-2 py-1 text-ink";
 // Chọn nhiều: nền nhạt + ✓ (quy ước ở .claude/rules/web.md)
@@ -35,30 +38,30 @@ const chip =
   "group relative inline-flex cursor-pointer items-center gap-1 rounded-full border border-line bg-surface px-3 py-1 whitespace-nowrap text-ink hover:border-primary-line has-checked:border-primary has-checked:bg-primary-soft has-checked:font-semibold has-checked:text-primary has-focus-visible:outline-2 has-focus-visible:outline-primary";
 ---
 
-<Base title="Luyện tập cặp từ tiếng Nhật: trái nghĩa, tự / tha động từ" breadcrumb={[{ name: "Từ vựng", path: "/vocabulary/" }, { name: "Cặp từ", path: "/vocabulary/cap-tu/" }, { name: "Luyện tập", path: "/vocabulary/cap-tu/quiz/" }]} description="Luyện cặp từ tiếng Nhật N5–N3: chọn từ trái nghĩa, từ đi cặp, điền が / を và chọn đúng tự động từ hay tha động từ.">
+<Base title={q.pairPage.title} breadcrumb={[{ name: t.nav.vocabulary.label, path: "/vocabulary/" }, { name: t.nav.vocabulary.pairs, path: "/vocabulary/cap-tu/" }, { name: q.practice, path: "/vocabulary/cap-tu/quiz/" }]} description={q.pairPage.description}>
   <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
-    <a href={`${base}/vocabulary/cap-tu/`} class="rounded px-2 py-1 text-primary hover:bg-primary-soft">Cặp từ</a>
+    <a href={`${base}/vocabulary/cap-tu/`} class="rounded px-2 py-1 text-primary hover:bg-primary-soft">{t.nav.vocabulary.pairs}</a>
   </nav>
 
   <div class="mx-auto max-w-2xl">
-    <h1 class="text-2xl font-bold">Luyện tập cặp từ</h1>
+    <h1 class="text-2xl font-bold">{q.pairPage.heading}</h1>
 
     <div class="mt-4">
-      <QuizRunner question="Chọn đáp án đúng" linkLabel="Xem cặp từ →" kindLabels={kindLabels} balanceKinds furiganaToggle>
+      <QuizRunner question={q.chooseAnswer} linkLabel={q.pairPage.details} kindLabels={kindLabels} balanceKinds furiganaToggle>
         <Fragment slot="filters">
-          <Segmented name="q-level" label="Cấp" options={[{ id: "cap-all", label: "Tất cả" }, ...VOCAB_LEVELS.map((l) => ({ id: `cap-${l}`, label: LEVEL_LESSONS[l].label }))]} checked="cap-all" />
+          <Segmented name="q-level" label={q.filter.level} options={[{ id: "cap-all", label: q.filter.all }, ...VOCAB_LEVELS.map((l) => ({ id: `cap-${l}`, label: LEVEL_LESSONS[l].label }))]} checked="cap-all" />
           <div id="q-lesson-row" hidden>
             <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <label for="q-from" class="seg-label shrink-0">Bài:</label>
+              <label for="q-from" class="seg-label shrink-0">{q.filter.lesson}</label>
               <div class="flex items-center gap-2">
-                <select id="q-from" class={select} aria-label="Từ bài"></select>
+                <select id="q-from" class={select} aria-label={q.filter.fromLesson}></select>
                 <span>–</span>
-                <select id="q-to" class={select} aria-label="Đến bài"></select>
+                <select id="q-to" class={select} aria-label={q.filter.toLesson}></select>
               </div>
             </div>
           </div>
-          <div class="flex items-baseline gap-3" role="group" aria-label="Loại câu (chọn nhiều để trộn)">
-            <span class="seg-label shrink-0">Loại câu:</span>
+          <div class="flex items-baseline gap-3" role="group" aria-label={q.filter.kinds}>
+            <span class="seg-label shrink-0">{q.filter.kindsLabel}</span>
             <div>
               <div class="flex flex-wrap gap-1.5">
                 {
@@ -66,12 +69,12 @@ const chip =
                     <label class={chip} title={KIND_HINT[s]}>
                       <input type="checkbox" name="q-kind" value={s} id={`loai-${s}`} class="sr-only" checked />
                       <span class="hidden group-has-[:checked]:inline" aria-hidden="true">✓</span>
-                      {WORD_PAIR_KIND_LABEL[s]}
+                      {q.kinds.wordPair[s]}
                     </label>
                   ))
                 }
               </div>
-              <p class="mt-1.5 text-xs text-ink-faint">Chọn nhiều để trộn — mỗi lượt chia đều số câu cho các loại.</p>
+              <p class="mt-1.5 text-xs text-ink-faint">{q.filter.kindsNote}</p>
             </div>
           </div>
         </Fragment>

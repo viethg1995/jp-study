@@ -7,6 +7,7 @@ import { mulberry32 } from "../../quiz/random.ts";
 import { toKana } from "../../quiz/romaji.ts";
 import { typedKey } from "../../quiz/typing.ts";
 import type { QuizItem } from "../../quiz/types.ts";
+import { vi } from "../../../i18n/vi.ts";
 import { type VocabKindSlug, buildVocabDeck } from "../../quiz/vocab.ts";
 import { emptyStore, recordAnswer } from "../../quiz/wrong.ts";
 import { pickRound, pickWrong, type ShipQuestion, toQuestion, typingKeys } from "./deck.ts";
@@ -27,7 +28,7 @@ const audioIds = loadListenableIds();
 const decks = new Map<string, QuizItem[]>();
 const deck = (level: (typeof VOCAB_LEVELS)[number], slug: VocabKindSlug): QuizItem[] => {
   const k = `${level}-${slug}`;
-  if (!decks.has(k)) decks.set(k, buildVocabDeck(all, level, slug, [], audioIds).items);
+  if (!decks.has(k)) decks.set(k, buildVocabDeck(all, level, slug, [], audioIds, vi).items);
   return decks.get(k)!;
 };
 

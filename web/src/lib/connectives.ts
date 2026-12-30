@@ -1,11 +1,8 @@
 // Từ nối (STATUS mục 8, plan/quiz/q11-conjunctions.md) — hàm thuần cho trang /tu-noi/ (và quiz Q11 sau này).
 import type { Connective, ConnectiveFunctionDef } from "../content.config";
+import type { Dict } from "../i18n/vi";
 
-export const TYPE_LABEL: Record<Connective["type"], string> = { sentence: "Nối câu", clause: "Nối mệnh đề" };
-export const TYPE_HINT: Record<Connective["type"], string> = {
-  sentence: "Đứng đầu câu sau, nối hai câu: ～。そして、～。",
-  clause: "Gắn sau động từ / tính từ / danh từ, nối hai vế trong một câu: ～のに、～。",
-};
+type ConnectiveText = Dict["connectives"];
 
 /** Neo của từ nối trên trang /tu-noi/ (quiz trỏ về đây). */
 export function connectiveHref(id: string): string {
@@ -13,15 +10,15 @@ export function connectiveHref(id: string): string {
 }
 
 /** "Minna bài 28" · "N3 bài 14" · "Ngoài giáo trình". */
-export function sourceLabel(c: Pick<Connective, "book" | "lesson">): string {
-  if (c.book === null || c.lesson === null) return "Ngoài giáo trình";
-  return c.book === "n3" ? `N3 bài ${c.lesson}` : `Minna bài ${c.lesson}`;
+export function sourceLabel(c: Pick<Connective, "book" | "lesson">, text: Pick<ConnectiveText, "outside" | "source">): string {
+  if (c.book === null || c.lesson === null) return text.outside;
+  return text.source(c.book === "n3", c.lesson);
 }
 
 /** Bài của mục ngữ pháp g-LL-N → "Ngữ pháp bài LL". */
-export function grammarLabel(ref: string): string {
+export function grammarLabel(ref: string, text: Pick<ConnectiveText, "grammar">): string {
   const m = /^g-(\d{2})-(\d+)$/.exec(ref);
-  return m ? `Ngữ pháp bài ${Number(m[1])}` : ref;
+  return m ? text.grammar(Number(m[1])) : ref;
 }
 
 /** Cấu trúc "khung câu · quy tắc gắn" → phần khung (in đậm) + quy tắc; null khi không có. */

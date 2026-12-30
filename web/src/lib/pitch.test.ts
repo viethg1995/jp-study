@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
+import { vi } from "../i18n/vi.ts";
 import { describePitch, headParts, isHigh, optionHtml, pitchHtml, pitchOption, pitchType, splitMoras } from "./pitch.ts";
 
 const shape = (kana: string, a: number): string => {
@@ -27,15 +28,15 @@ describe("pitch", () => {
   });
   test("tên kiểu", () => {
     assert.deepEqual([pitchType(2, 0), pitchType(2, 1), pitchType(2, 2), pitchType(4, 3)], ["平板", "頭高", "尾高", "中高"]);
-    assert.match(describePitch("はな", 2), /尾高: hạ giọng sau mora thứ 2/);
+    assert.match(describePitch("はな", 2, vi.pitch), /尾高: hạ giọng sau mora thứ 2/);
   });
   test("HTML: chữ chỉ là kana, số và が nằm ở data-*", () => {
-    const h = pitchHtml("はな", [2, 0], true);
+    const h = pitchHtml("はな", [2, 0], true, vi.pitch);
     assert.equal(h.replace(/<[^>]+>/g, ""), "はな");
     assert.match(h, /data-n="\[2\]\[0\]"/);
     assert.match(h, /class="pm hi drop">な/);
     assert.match(h, /class="pg" data-g="が"/);
-    assert.match(pitchHtml("はな", [0], true), /class="pg hi"/);
+    assert.match(pitchHtml("はな", [0], true, vi.pitch), /class="pg hi"/);
   });
   test("đoạn tiêu đề", () => {
     assert.deepEqual(headParts("この～", [{ kana: "この", accents: [0] }]).map((p) => p.text), ["この", "～"]);
@@ -48,7 +49,7 @@ describe("pitch", () => {
   });
   test("lựa chọn quiz vẽ được, chữ khác → null", () => {
     assert.equal(pitchOption("はな", 2, true), "はな（が） [2]");
-    assert.equal(optionHtml("はな（が） [2]"), pitchHtml("はな", [2], true));
-    assert.equal(optionHtml("hút [thuốc lá]"), null);
+    assert.equal(optionHtml("はな（が） [2]", vi.pitch), pitchHtml("はな", [2], true, vi.pitch));
+    assert.equal(optionHtml("hút [thuốc lá]", vi.pitch), null);
   });
 });

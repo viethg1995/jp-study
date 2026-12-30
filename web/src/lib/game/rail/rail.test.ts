@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { loadConjugation } from "../../../test/data.ts";
+import { vi } from "../../../i18n/vi.ts";
 import { buildConjTable, CONJ_GROUPS, type ConjGroupId, type ConjTable, conjItems, shownText } from "../../quiz/conjugation.ts";
 import { isCorrect } from "../../quiz/core.ts";
 import { mulberry32 } from "../../quiz/random.ts";
@@ -13,7 +14,7 @@ import { ARRIVE_MS, type Branch, LOCK_AT, PASS_MS, type RailEvent, RailSession, 
 import { clampLesson, modesOf, type RailBook, type RailMode, type RailStage, RAIL_GROUPS, RAIL_MODES, stageOfForm, stagesOf } from "./stages.ts";
 
 const data = loadConjugation();
-const tables = Object.fromEntries(CONJ_GROUPS.map((g) => [g, buildConjTable(g, data.entries, data.forms)])) as Record<ConjGroupId, ConjTable>;
+const tables = Object.fromEntries(CONJ_GROUPS.map((g) => [g, buildConjTable(g, data.entries, data.forms, vi.quiz.conj)])) as Record<ConjGroupId, ConjTable>;
 const stage = (g: ConjGroupId, mode: RailMode, id: string): RailStage => stagesOf(g, mode).find((s) => s.id === id)!;
 const BOOKS: readonly RailBook[] = ["minna", "n3"];
 

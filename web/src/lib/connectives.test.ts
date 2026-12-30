@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { loadConnectives, loadVocab } from "../test/data.ts";
 import { parseRuby } from "./ruby.ts";
+import { vi } from "../i18n/vi.ts";
 import { connectiveHref, grammarLabel, groupByFunction, indexLabel, sourceLabel, splitStructure, vocabHref } from "./connectives.ts";
 
 test("splitStructure: tách khung câu và quy tắc gắn", () => {
@@ -58,10 +59,10 @@ describe("từ nối", () => {
     }
   });
   test("nhãn", () => {
-    assert.equal(sourceLabel({ book: "minna", lesson: 28 }), "Minna bài 28");
-    assert.equal(sourceLabel({ book: "n3", lesson: 14 }), "N3 bài 14");
-    assert.equal(sourceLabel({ book: null, lesson: null }), "Ngoài giáo trình");
-    assert.equal(grammarLabel("g-09-7"), "Ngữ pháp bài 9");
+    assert.equal(sourceLabel({ book: "minna", lesson: 28 }, vi.connectives), "Minna bài 28");
+    assert.equal(sourceLabel({ book: "n3", lesson: 14 }, vi.connectives), "N3 bài 14");
+    assert.equal(sourceLabel({ book: null, lesson: null }, vi.connectives), "Ngoài giáo trình");
+    assert.equal(grammarLabel("g-09-7", vi.connectives), "Ngữ pháp bài 9");
     assert.equal(connectiveHref("cn-noni"), "tu-noi/#cn-noni");
     assert.equal(vocabHref("mn-08-046", n3Lesson), "vocabulary/8/#mn-08-046");
     assert.equal(vocabHref("n3-687", n3Lesson), "vocabulary/n3/14/#n3-687");

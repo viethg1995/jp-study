@@ -1,13 +1,13 @@
 // Quiz "nghe phân biệt" (plan/trong-am Q5): hai từ cùng kana khác trọng âm (箸 / 橋) — nghe rồi chọn từ.
 //   v-pair  audio <id>-p (từ + が với danh từ; thể từ điển với động từ) → từ + nghĩa; nhiễu: từ còn lại của nhóm
 // Chỉ 9 nhóm nên nhúng thẳng vào trang /vocabulary/trong-am/, không chia file và không lọc theo bài.
+import type { Dict } from "../../i18n/vi";
 import { describePitch } from "../pitch";
 import type { PitchPair } from "../schemas";
 import type { QuizItem } from "./types";
 import { finalizeDeck, type DeckIssue } from "./validate";
 
 export const PAIR_KIND = "v-pair";
-export const PAIR_KIND_LABEL = "Nghe phân biệt";
 
 type Member = PitchPair["members"][number];
 
@@ -19,6 +19,7 @@ export function buildPairDeck(
   pairs: readonly PitchPair[],
   hrefOf: (vocabId: string) => string,
   hasAudio: (audioId: string) => boolean,
+  text: Dict,
 ): { items: QuizItem[]; dropped: DeckIssue[] } {
   const items = pairs
     .filter((p) => p.members.every((m) => hasAudio(m.audio_id)))
@@ -32,11 +33,11 @@ export function buildPairDeck(
           prompt: said,
           promptLang: "ja",
           hint: null,
-          question: "Nghe và chọn từ đúng",
+          question: text.quiz.deck.ask.pair,
           answer: pairOption(m),
           accepted: others.filter((x) => x.accent === m.accent).map(pairOption),
           pool: others.filter((x) => x.accent !== m.accent).map(pairOption),
-          explain: [m, ...others].map((x) => `${x.word}: ${describePitch(x.kana, x.accent)}`).join("\n"),
+          explain: [m, ...others].map((x) => `${x.word}: ${describePitch(x.kana, x.accent, text.pitch)}`).join("\n"),
           href: hrefOf(m.vocab_id),
           tags: {},
           audio: { src: `audio/vocab/${m.audio_id}.mp3`, say: said },

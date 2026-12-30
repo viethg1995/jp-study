@@ -3,13 +3,14 @@
 // Câu hỏi sinh lúc build thành file /kanji/quiz/<xếp>-<cấp>-<loại>-<bài đầu>.json (lib/quiz/kanji.ts, chia chunk lib/quiz/chunks.ts), trang chỉ tải chunk của khoảng bài đang chọn.
 // Bộ lọc ghi lên URL (D6): ?cap=n5&xep=gt&tu=1&den=5&loai=hv,nghia — không localStorage.
 // Không có dòng Furigana: đề và đáp án các loại câu ở đây không có furigana.
+import { pageDict } from "../../../../i18n";
 import { pageBase } from "../../../../i18n/locales";
 import { withLocales } from "../../../../i18n/availability";
 import QuizRunner from "../../../../components/quiz/QuizRunner.astro";
 import Segmented from "../../../../components/ui/Segmented.astro";
 import Base from "../../../../layouts/Base.astro";
 import type { ParamDef } from "../../../../lib/quiz/params";
-import { KANJI_KIND_LABEL, KANJI_KINDS, KANJI_LEVELS, KANJI_VIEW_LABEL, KANJI_VIEWS, type KanjiKindSlug, kanjiLessonRanges } from "../../../../lib/quiz/kanji";
+import { KANJI_KINDS, KANJI_LEVELS, KANJI_VIEWS, type KanjiKindSlug, kanjiLessonRanges } from "../../../../lib/quiz/kanji";
 import { loadKanjiSource } from "./_source";
 
 export const getStaticPaths = withLocales("kanji");
@@ -30,59 +31,55 @@ const params: ParamDef[] = [
   { param: "den", tag: "lesson", type: "max", lo: 1, hi: 50 },
   { param: "loai", tag: "kind", type: "enum", options: { ...KANJI_KINDS }, multi: true },
 ];
-const KIND_HINT: Record<KanjiKindSlug, string> = {
-  hv: "学 → HỌC",
-  nghia: "学 → học",
-  chu: "HỌC · học → 学",
-  doc: "大学 → だいがく",
-};
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const q = t.quiz;
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
 const select = "rounded-md border border-line bg-surface px-2 py-1 text-ink";
 // Chọn nhiều: nền nhạt + ✓ (quy ước ở .claude/rules/web.md — như quiz từ vựng)
 const chip =
   "group relative inline-flex cursor-pointer items-center gap-1 rounded-full border border-line bg-surface px-3 py-1 whitespace-nowrap text-ink hover:border-primary-line has-checked:border-primary has-checked:bg-primary-soft has-checked:font-semibold has-checked:text-primary has-focus-visible:outline-2 has-focus-visible:outline-primary";
-const kindLabels = Object.fromEntries(slugs.map((s) => [KANJI_KINDS[s], KANJI_KIND_LABEL[s]]));
+const kindLabels = Object.fromEntries(slugs.map((s) => [KANJI_KINDS[s], q.kinds.kanji[s]]));
 ---
 
-<Base title="Luyện tập Kanji N5, N4, N3: âm Hán-Việt, cách đọc, nghĩa" breadcrumb={[{ name: "Kanji", path: "/kanji/" }, { name: "Luyện tập", path: "/kanji/quiz/" }]} description="Luyện Kanji N5–N3: âm Hán-Việt, nghĩa, nhận mặt chữ, cách đọc trong từ — chọn theo bài giáo trình Kanji hoặc bài từ vựng.">
+<Base title={q.kanjiPage.title} breadcrumb={[{ name: t.nav.kanji.label, path: "/kanji/" }, { name: q.practice, path: "/kanji/quiz/" }]} description={q.kanjiPage.description}>
   <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
-    <a href={`${base}/kanji/`} class={navLink}>Kanji</a>
-    <a href={`${base}/kanji/bo-thu/quiz/`} class={navLink}>Luyện bộ thủ</a>
-    <a href={`${base}/kanji/phi-thuyen/`} class={navLink} data-ship-kanji-entry>🚀 Game</a>
+    <a href={`${base}/kanji/`} class={navLink}>{t.nav.kanji.label}</a>
+    <a href={`${base}/kanji/bo-thu/quiz/`} class={navLink}>{q.kanjiPage.radicalsLink}</a>
+    <a href={`${base}/kanji/phi-thuyen/`} class={navLink} data-ship-kanji-entry>{q.game}</a>
   </nav>
 
   <div class="mx-auto max-w-2xl">
-    <h1 class="text-2xl font-bold">Luyện tập Kanji</h1>
+    <h1 class="text-2xl font-bold">{q.kanjiPage.heading}</h1>
 
     <div class="mt-4">
-      <QuizRunner question="Chọn đáp án đúng" linkLabel="Xem trang chữ →" kindLabels={kindLabels} balanceKinds typing>
+      <QuizRunner question={q.chooseAnswer} linkLabel={q.kanjiPage.details} kindLabels={kindLabels} balanceKinds typing>
         <Fragment slot="filters">
-          <Segmented name="q-level" label="Cấp" options={KANJI_LEVELS.map((l) => ({ id: `cap-${l}`, label: l.toUpperCase() }))} checked="cap-n5" />
-          <Segmented name="q-view" label="Xếp theo" options={KANJI_VIEWS.map((v) => ({ id: `xep-${v}`, label: KANJI_VIEW_LABEL[v] }))} checked="xep-gt" />
+          <Segmented name="q-level" label={q.filter.level} options={KANJI_LEVELS.map((l) => ({ id: `cap-${l}`, label: l.toUpperCase() }))} checked="cap-n5" />
+          <Segmented name="q-view" label={q.kanjiPage.orderBy} options={KANJI_VIEWS.map((v) => ({ id: `xep-${v}`, label: t.kanji.views[v] }))} checked="xep-gt" />
           <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <label for="q-from" class="seg-label shrink-0">Bài:</label>
+            <label for="q-from" class="seg-label shrink-0">{q.filter.lesson}</label>
             <div class="flex items-center gap-2">
-              <select id="q-from" class={select} aria-label="Từ bài"></select>
+              <select id="q-from" class={select} aria-label={q.filter.fromLesson}></select>
               <span>–</span>
-              <select id="q-to" class={select} aria-label="Đến bài"></select>
+              <select id="q-to" class={select} aria-label={q.filter.toLesson}></select>
             </div>
           </div>
-          <div class="flex items-baseline gap-3" role="group" aria-label="Loại câu (chọn nhiều để trộn)">
-            <span class="seg-label shrink-0">Loại câu:</span>
+          <div class="flex items-baseline gap-3" role="group" aria-label={q.filter.kinds}>
+            <span class="seg-label shrink-0">{q.filter.kindsLabel}</span>
             <div>
               <div class="flex flex-wrap gap-1.5">
                 {
                   slugs.map((s) => (
-                    <label class={chip} title={KIND_HINT[s]}>
+                    <label class={chip} title={q.kanjiPage.hints[s]}>
                       <input type="checkbox" name="q-kind" value={s} id={`loai-${s}`} class="sr-only" checked={s === "hv"} />
                       <span class="hidden group-has-[:checked]:inline" aria-hidden="true">✓</span>
-                      {KANJI_KIND_LABEL[s]}
+                      {q.kinds.kanji[s]}
                     </label>
                   ))
                 }
               </div>
-              <p class="mt-1.5 text-xs text-ink-faint">Chọn nhiều để trộn — mỗi lượt chia đều số câu cho các loại.</p>
+              <p class="mt-1.5 text-xs text-ink-faint">{q.filter.kindsNote}</p>
             </div>
           </div>
         </Fragment>

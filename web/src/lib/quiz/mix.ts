@@ -1,16 +1,16 @@
 // Trang tổng /luyen-tap/ (Q8, plan/quiz/q08-luyen-tap.md): trộn câu của nhiều phần theo khoảng bài Minna 1–50.
 // Không sinh deck mới: dùng lại đúng file của trang từng phần (nhớ đệm chung, Q8-4), gộp + lọc bài ở đây (hàm thuần).
+import type { Dict } from "../../i18n/vi";
 import { chunkPaths, conjPath, uniqueById } from "./chunks";
-import { CONJ_GROUPS, CONJ_GROUP_SLUG, CONJ_KINDS, CONJ_KIND_LABEL, type ConjTable, conjItems } from "./conjugation";
+import { CONJ_GROUPS, CONJ_GROUP_SLUG, CONJ_KINDS, type ConjTable, conjItems } from "./conjugation";
 import { matches } from "./core";
-import { KANJI_KINDS, KANJI_KIND_LABEL } from "./kanji";
+import { KANJI_KINDS } from "./kanji";
 import type { Deck, QuizItem } from "./types";
-import { LEVEL_LESSONS, VOCAB_KINDS, VOCAB_KIND_LABEL } from "./vocab";
-import { WORD_PAIR_KIND_LABEL, WORD_PAIR_KINDS, type WordPairKindSlug } from "./word-pairs";
+import { LEVEL_LESSONS, VOCAB_KINDS } from "./vocab";
+import { WORD_PAIR_KINDS, type WordPairKindSlug } from "./word-pairs";
 
 export type MixPart = "tu-vung" | "kanji" | "chia-the" | "dem-so";
 export const MIX_PARTS: readonly MixPart[] = ["tu-vung", "kanji", "chia-the", "dem-so"];
-export const MIX_PART_LABEL: Record<MixPart, string> = { "tu-vung": "Từ vựng", kanji: "Kanji", "chia-the": "Chia thể", "dem-so": "Đếm số" };
 
 /** Loại câu cố định mỗi phần (Q8-2); muốn loại khác → trang từng phần. */
 const VOCAB_SLUGS = ["doc", "nghia", "dien"] as const;
@@ -83,11 +83,14 @@ export function mixItems(o: MixOptions, files: readonly MixFile[], data: readonl
 }
 
 /** Nhãn góc thẻ: "Từ vựng · Đọc", "Kanji · Hán-Việt"… */
-export const MIX_KIND_LABELS: Record<string, string> = {
-  ...Object.fromEntries(VOCAB_SLUGS.map((s) => [VOCAB_KINDS[s], `Từ vựng · ${VOCAB_KIND_LABEL[s]}`])),
-  ...Object.fromEntries((Object.keys(WORD_PAIR_KINDS) as WordPairKindSlug[]).map((s) => [WORD_PAIR_KINDS[s], `Từ vựng · ${WORD_PAIR_KIND_LABEL[s]}`])),
-  ...Object.fromEntries(KANJI_SLUGS.map((s) => [KANJI_KINDS[s], `Kanji · ${KANJI_KIND_LABEL[s]}`])),
-  ...Object.fromEntries(CONJ_SLUGS.map((s) => [CONJ_KINDS[s], `Chia thể · ${CONJ_KIND_LABEL[s]}`])),
-  "n-ctr": "Đếm số · Đồ vật",
-  "n-num": "Đếm số · Số",
-};
+export function mixKindLabels({ quiz: { mix, kinds, conjPage } }: Dict): Record<string, string> {
+  const vocab = mix.parts["tu-vung"];
+  return {
+    ...Object.fromEntries(VOCAB_SLUGS.map((s) => [VOCAB_KINDS[s], `${vocab} · ${kinds.vocab[s]}`])),
+    ...Object.fromEntries((Object.keys(WORD_PAIR_KINDS) as WordPairKindSlug[]).map((s) => [WORD_PAIR_KINDS[s], `${vocab} · ${kinds.wordPair[s]}`])),
+    ...Object.fromEntries(KANJI_SLUGS.map((s) => [KANJI_KINDS[s], `${mix.parts.kanji} · ${kinds.kanji[s]}`])),
+    ...Object.fromEntries(CONJ_SLUGS.map((s) => [CONJ_KINDS[s], `${mix.parts["chia-the"]} · ${conjPage.kinds[s]}`])),
+    "n-ctr": `${mix.parts["dem-so"]} · ${mix.things}`,
+    "n-num": `${mix.parts["dem-so"]} · ${mix.numbers}`,
+  };
+}

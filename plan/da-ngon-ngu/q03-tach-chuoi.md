@@ -29,8 +29,8 @@ Mỗi nhóm một PR; trang Việt không đổi chữ nào; e2e hiện có pass
 |---|---|
 | 1. Khung, trang chủ, 404, SEO | ✅ 2026-12-29 |
 | 2. Từ vựng, Kanji, bộ thủ, luyện viết | ✅ 2026-12-30 |
-| 3. Quiz | ⬜ |
-| 4. Chia thể, đếm số, từ nối, cặp từ, trọng âm | ⬜ |
+| 3. Quiz | ✅ 2026-12-30 |
+| 4. Chia thể, đếm số, từ nối, cặp từ, trọng âm | ✅ 2026-12-30 |
 
 ## Ghi chú khi làm
 
@@ -48,3 +48,7 @@ Mỗi nhóm một PR; trang Việt không đổi chữ nào; e2e hiện có pass
 - Còn chữ Việt trên trang Anh thử, để task sau: nghĩa, Hán-Việt, tên bộ, mẹo nhớ, nhãn từ loại (Q4–Q6); chú thích trọng âm (`lib/pitch.ts`) và nhãn cặp từ trên thẻ từ (`lib/word-pairs.ts`) ở nhóm 4.
 - Bản Anh ở 375px: thanh chuyển bài trên header của trang bài từ vựng xuống 2 dòng ("← Lesson 13"), xem lại ở Q6.
 - `404.html` ở gốc luôn là tiếng Việt; bản Anh (`/en/404.html`, chỉ Cloudflare dùng được) để Q6.
+- **Nhóm 3:** nhánh từ điển `quiz` (chung cho mọi trang quiz) và `pitch`. Hàm sinh deck (`buildVocabDeck`, `buildKanjiDeck`…) nhận từ điển; `QuizRunner.astro` nhúng JSON chữ cho script (`data-quiz-text`). Bảng quiz chia thể mang luôn chữ của nó (`ConjTable.text`) vì câu hỏi sinh trên trình duyệt. ID câu hỏi không phụ thuộc ngôn ngữ.
+- **Nhóm 4:** nhánh `conjugation`, `counters`, `connectives`, `pairs`, `pitchPage`. Hằng số nhãn trong `lib/` bỏ hẳn, chỉ còn khóa. Câu có xen chữ Nhật viết `{は}` trong từ điển, `jp/JaText.astro` tách ra thẻ `lang="ja"`.
+- CSS từng chọn theo `aria-label="Che"` (thanh lọc cặp từ) → đổi sang `:has(#wp-m-none)`. Không viết selector dựa vào chữ hiển thị.
+- Trang Liên hệ, Chính sách chưa tách: làm ở Q6 cùng lúc mở trang.

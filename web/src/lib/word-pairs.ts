@@ -1,18 +1,19 @@
 // Cặp từ (plan/cap-tu): nhãn, nhóm, link thẻ từ, chọn file audio cho trang /vocabulary/cap-tu/. Hàm thuần.
+import type { Dict } from "../i18n/vi";
 import { vocabHref } from "./connectives";
 import type { WordPair, WordPairEnding, WordPairFile, WordPairKind, WordPairMember } from "./schemas";
 
 export const PAIR_KINDS: readonly WordPairKind[] = ["counterpart", "antonym", "transitivity"];
-/** Nhãn ngắn trên nút lọc. */
-export const PAIR_KIND_LABEL: Record<WordPairKind, string> = { counterpart: "Đi cặp", antonym: "Trái nghĩa", transitivity: "Tự / tha động từ" };
+/** Nhãn theo ngôn ngữ (từ điển `pairs`). */
+type PairText = Dict["pairs"];
 
-/** Kiểu đuôi cặp tự / tha, theo thứ tự trên trang: nhãn + cặp mẫu (thể từ điển, có trong dữ liệu). */
-export const PAIR_ENDINGS: readonly { id: WordPairEnding; label: string; sample: string | null }[] = [
-  { id: "su", label: "Tha động từ đuôi す", sample: "直る – 直す" },
-  { id: "aru-eru", label: "-aru / -eru", sample: "閉まる – 閉める" },
-  { id: "u-eru", label: "-u / -eru", sample: "開く – 開ける" },
-  { id: "eru-u", label: "-eru / -u", sample: "焼ける – 焼く" },
-  { id: "other", label: "Kiểu khác", sample: null },
+/** Kiểu đuôi cặp tự / tha, theo thứ tự trên trang: cặp mẫu ở thể từ điển, có trong dữ liệu; nhãn ở từ điển `pairs.endings`. */
+export const PAIR_ENDINGS: readonly { id: WordPairEnding; sample: string | null }[] = [
+  { id: "su", sample: "直る – 直す" },
+  { id: "aru-eru", sample: "閉まる – 閉める" },
+  { id: "u-eru", sample: "開く – 開ける" },
+  { id: "eru-u", sample: "焼ける – 焼く" },
+  { id: "other", sample: null },
 ];
 
 export interface PairGroup {
@@ -36,7 +37,7 @@ export const LESSON_GROUP_MAX = 11;
  * Tách nhóm tự / tha (87 cặp) theo cấp và bài: gộp các bài liền nhau cùng cấp tới LESSON_GROUP_MAX cặp. Giữ thứ tự trong
  * file (đã xếp theo cấp, bài). Nhóm loại khác giữ nguyên.
  */
-export function splitByLesson(groups: readonly PairGroup[]): PairGroup[] {
+export function splitByLesson(groups: readonly PairGroup[], text: Pick<PairText, "lessons" | "levelLessons">): PairGroup[] {
   return groups.flatMap((g) => {
     if (g.kind !== "transitivity") return [g];
     const runs: { level: WordPair["level"]; from: number; to: number; pairs: WordPair[] }[] = [];
@@ -51,17 +52,17 @@ export function splitByLesson(groups: readonly PairGroup[]): PairGroup[] {
     return runs.map((r, i) => {
       const range = r.from === r.to ? `${r.from}` : `${r.from}–${r.to}`;
       const first = runs[i - 1]?.level !== r.level;
-      return { id: `${g.id}-${r.level}-${r.from}`, kind: g.kind, name_vi: `${r.level.toUpperCase()} bài ${range}`, ...(first ? {} : { short: `Bài ${range}` }), pairs: r.pairs };
+      return { id: `${g.id}-${r.level}-${r.from}`, kind: g.kind, name_vi: text.levelLessons(r.level.toUpperCase(), range), ...(first ? {} : { short: text.lessons(range) }), pairs: r.pairs };
     });
   });
 }
 
 /** Thẻ từ của một vế: link + "Bài 14" / "N3 bài 3". ID lạ → lỗi (build dừng). */
-export function memberCard(m: Pick<WordPairMember, "vocab_id">, n3Lesson: ReadonlyMap<string, number>): { href: string; label: string } {
+export function memberCard(m: Pick<WordPairMember, "vocab_id">, n3Lesson: ReadonlyMap<string, number>, text: Pick<PairText, "source">): { href: string; label: string } {
   const href = vocabHref(m.vocab_id, n3Lesson);
   if (href === null) throw new Error(`cặp từ: ${m.vocab_id} không có trong từ vựng`);
   const n3 = n3Lesson.get(m.vocab_id);
-  return { href, label: n3 === undefined ? `Bài ${Number(m.vocab_id.slice(3, 5))}` : `N3 bài ${n3}` };
+  return { href, label: text.source(n3 !== undefined, n3 ?? Number(m.vocab_id.slice(3, 5))) };
 }
 
 export interface MemberAudio {
@@ -100,17 +101,17 @@ export interface PairLine {
 }
 
 /** Nhãn của vế kia. Cặp tự / tha: vế a luôn là tự động từ. */
-function otherLabel(p: WordPair, side: "a" | "b"): string {
-  if (p.kind === "transitivity") return side === "a" ? "Tha động từ" : "Tự động từ";
-  return p.kind === "antonym" ? "Trái nghĩa" : "Đi cặp với";
+function otherLabel(p: WordPair, side: "a" | "b", text: PairText["otherSide"]): string {
+  if (p.kind === "transitivity") return side === "a" ? text.transitive : text.intransitive;
+  return p.kind === "antonym" ? text.antonym : text.counterpart;
 }
 
 /** vocab_id (kể cả mục trong `also`) → các dòng link tới cặp ở /vocabulary/cap-tu/, theo thứ tự trong file. */
-export function pairLines(file: Pick<WordPairFile, "pairs">): Map<string, PairLine[]> {
+export function pairLines(file: Pick<WordPairFile, "pairs">, text: PairText["otherSide"]): Map<string, PairLine[]> {
   const out = new Map<string, PairLine[]>();
   for (const p of file.pairs) {
     for (const [side, me, other] of [["a", p.a, p.b], ["b", p.b, p.a]] as const) {
-      const label = otherLabel(p, side);
+      const label = otherLabel(p, side, text);
       const { word, ruby } = other.dict_form ?? other;
       for (const id of [me.vocab_id, ...me.also]) {
         const lines = out.get(id) ?? [];

@@ -1,25 +1,12 @@
 // Tiện ích trang /dem-so/ — chỉ nhận dữ liệu, không gọi getCollection.
 import type { Counter, CounterReading } from "../content.config";
+import type { Dict } from "../i18n/vi";
 
-export const CATEGORY_LABEL: Record<Counter["category"], string> = {
-  general: "Đếm chung",
-  people: "Người",
-  animals: "Động vật",
-  objects: "Đồ vật",
-  place: "Nhà, tầng",
-  time: "Thời gian",
-  date: "Ngày tháng",
-  frequency: "Số lần",
-  money: "Tiền",
-  age: "Tuổi",
-  order: "Thứ tự",
-};
-
-/** Nhóm hiển thị trên trang chọn trợ số từ (gộp các loại nhỏ cho đỡ rời rạc). */
-export const DISPLAY_GROUPS: { label: string; cats: Counter["category"][] }[] = [
-  { label: "Người, đồ vật, động vật", cats: ["general", "people", "objects", "animals", "place"] },
-  { label: "Thời gian, ngày tháng", cats: ["time", "date"] },
-  { label: "Tiền, tuổi, số lần, thứ tự", cats: ["money", "age", "frequency", "order"] },
+/** Nhóm hiển thị trên trang chọn trợ số từ (gộp các loại nhỏ cho đỡ rời rạc); tên ở từ điển `counters.groups`. */
+export const DISPLAY_GROUPS: { id: keyof Dict["counters"]["groups"]; cats: Counter["category"][] }[] = [
+  { id: "things", cats: ["general", "people", "objects", "animals", "place"] },
+  { id: "time", cats: ["time", "date"] },
+  { id: "other", cats: ["money", "age", "frequency", "order"] },
 ];
 
 /** c-kai-floor → kai-floor (đường dẫn /dem-so/kai-floor/). */

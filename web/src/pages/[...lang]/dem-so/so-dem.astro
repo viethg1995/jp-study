@@ -1,6 +1,7 @@
 ---
 // Số đếm — 5 tab (0–99 · trăm/nghìn · vạn/ức · thập phân/% · số khác). Mỗi tab: các bảng + câu ví dụ của tab.
 // Tab bằng radio + CSS :has(), không cần JS.
+import { pageDict } from "../../../i18n";
 import { pageBase } from "../../../i18n/locales";
 import { withLocales } from "../../../i18n/availability";
 import { getEntry } from "astro:content";
@@ -15,6 +16,8 @@ const numbers = (await getEntry("numbers", "numbers"))?.data;
 if (!numbers) throw new Error("thiếu numbers trong data/counters.json");
 const tabs = numbers.tabs;
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
+const d = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const text = d.counters.numbers;
 const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
 // Số ngắn (0–9.000, thập phân, %) → lưới ô gọn; số dài (12,345,678, số điện thoại) → bảng
 const compact = (s: NumberSection): boolean => s.items.every((it) => it.kana.length <= 9 && it.display.length <= 6);
@@ -25,17 +28,17 @@ const panelCss = tabs
   .join("\n");
 ---
 
-<Base title="Số đếm tiếng Nhật: cách đọc từ 1 đến hàng vạn, hàng ức" breadcrumb={[{ name: "Đếm số", path: "/dem-so/" }, { name: "Số đếm", path: "/dem-so/so-dem/" }]} description="Số đếm tiếng Nhật: cách đọc số từ 1 đến hàng vạn, hàng ức, số đếm thuần Nhật ひとつ、ふたつ…">
+<Base title={text.title} breadcrumb={[{ name: d.nav.counters.label, path: "/dem-so/" }, { name: d.nav.counters.numbers, path: "/dem-so/so-dem/" }]} description={text.description}>
   <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
-    <a href={`${base}/dem-so/`} class={navLink}>← Đếm số</a>
+    <a href={`${base}/dem-so/`} class={navLink}>← {d.nav.counters.label}</a>
   </nav>
 
   <div class="mx-auto max-w-3xl">
-    <h1 class="text-2xl font-bold">Số đếm tiếng Nhật</h1>
+    <h1 class="text-2xl font-bold">{text.heading}</h1>
     {numbers.intro_vi.map((p) => <p class="mt-1 text-ink-muted">{p}</p>)}
 
     <div class="mt-5 rounded-lg border border-line bg-surface px-4 py-3 text-sm text-ink-muted">
-      <Segmented name="ntab" label="Phần" checked={`nt-${tabs[0]?.id}`} options={tabs.map((t) => ({ id: `nt-${t.id}`, label: t.label }))} wrap />
+      <Segmented name="ntab" label={text.part} checked={`nt-${tabs[0]?.id}`} options={tabs.map((t) => ({ id: `nt-${t.id}`, label: t.label }))} wrap />
     </div>
 
     {
@@ -93,8 +96,8 @@ const panelCss = tabs
           ))}
 
           {t.examples.length > 0 && (
-            <section aria-label="Ví dụ">
-              <h2 class="text-lg font-bold">Ví dụ</h2>
+            <section aria-label={text.examples}>
+              <h2 class="text-lg font-bold">{text.examples}</h2>
               <div class="mt-3"><ExampleList examples={t.examples} /></div>
             </section>
           )}
@@ -102,7 +105,7 @@ const panelCss = tabs
       ))
     }
 
-    <p class="mt-8 text-sm text-ink-faint">Chữ xanh: biến âm hoặc cách đọc cần học thuộc. Trong ngoặc: cách đọc khác cũng đúng.</p>
+    <p class="mt-8 text-sm text-ink-faint">{text.note}</p>
   </div>
 </Base>
 

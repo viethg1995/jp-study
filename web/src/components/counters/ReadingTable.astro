@@ -1,17 +1,19 @@
 ---
 // Bảng cách đọc một trợ số từ: viết (10,000本) · cách đọc (ô biến âm tô xanh, bất quy tắc có ★) · cách đọc khác.
 import type { Counter } from "../../content.config";
+import { pageDict } from "../../i18n";
 import { formatNumberJa, isChanged } from "../../lib/counters";
 
 interface Props {
   c: Counter;
 }
 const { c } = Astro.props;
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname).counters.table;
 const basic = c.readings.filter((r) => r.n <= 10);
 const large = c.readings.filter((r) => r.n > 10);
 const groups = [
   { title: "1 – 10", rows: basic },
-  { title: "Từ 11 trở lên", rows: large },
+  { title: t.large, rows: large },
 ].filter((g) => g.rows.length > 0);
 ---
 
@@ -34,7 +36,7 @@ const groups = [
                       {r.kana}
                     </span>
                     {r.irregular && (
-                      <span class="ml-1 text-primary" title="Bất quy tắc — học thuộc">
+                      <span class="ml-1 text-primary" title={t.irregular}>
                         ★
                       </span>
                     )}
@@ -55,5 +57,5 @@ const groups = [
   }
 </div>
 <p class="mt-2 text-sm text-ink-faint">
-  Chữ xanh: khác với ghép thẳng số + trợ số từ (biến âm) · ★ bất quy tắc, phải học thuộc · trong ngoặc: cách đọc khác cũng đúng.
+  {t.note}
 </p>

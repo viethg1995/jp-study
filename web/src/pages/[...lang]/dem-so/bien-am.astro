@@ -1,6 +1,7 @@
 ---
 // Biến âm — mỗi tab một nhóm âm đầu: một dòng công thức + bảng mẫu (hàng = số 1–10, cột = trợ số từ; chỉ ô biến âm được tô).
 // Giải thích dài nằm trong <details>, mặc định đóng. Tab bằng radio + CSS :has(), không cần JS.
+import { pageDict } from "../../../i18n";
 import { pageBase } from "../../../i18n/locales";
 import { withLocales } from "../../../i18n/availability";
 import { getCollection } from "astro:content";
@@ -17,17 +18,19 @@ const rules = new Map((await getCollection("soundRules")).map((r) => [r.data.gro
 const KEY = new Set([1, 3, 6, 8, 10, 100]); // hàng hay biến âm
 const NUMS = Array.from({ length: 10 }, (_, i) => i + 1);
 const ROWS = [...NUMS, 100]; // 100 ひゃく cũng biến âm (ひゃっぽん, ひゃっかい) — công thức nhóm h/k có nhắc
+const d = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const t = d.counters.sound;
 // 7 nhóm dữ liệu gộp thành 5 tab
 const TABS: { id: string; label: string; groups: SoundGroup[] }[] = [
   { id: "h", label: "は h", groups: ["h"] },
   { id: "k", label: "か k", groups: ["k"] },
   { id: "st", label: "さ・た", groups: ["s", "t"] },
-  { id: "none", label: "Không đổi", groups: ["none"] },
-  { id: "own", label: "Đọc riêng", groups: ["native", "special"] },
+  { id: "none", label: d.quiz.counterPage.soundNone, groups: ["none"] },
+  { id: "own", label: d.quiz.counterPage.soundOwn, groups: ["native", "special"] },
 ];
-const panels = TABS.map((t) => ({
-  ...t,
-  blocks: t.groups.flatMap((g) => {
+const panels = TABS.map((tab) => ({
+  ...tab,
+  blocks: tab.groups.flatMap((g) => {
     const rule = rules.get(g);
     const items = counters.filter((c) => c.sound_group === g);
     if (!rule || !items.length) return [];
@@ -48,19 +51,19 @@ const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
 ---
 
-<Base title="Biến âm khi đếm trong tiếng Nhật: quy tắc và ví dụ" breadcrumb={[{ name: "Đếm số", path: "/dem-so/" }, { name: "Biến âm", path: "/dem-so/bien-am/" }]} description="Quy tắc biến âm khi ghép số với trợ số từ trong tiếng Nhật (âm ngắt っ, chuyển h → p/b…), tóm tắt theo nhóm kèm ví dụ.">
+<Base title={t.title} breadcrumb={[{ name: d.nav.counters.label, path: "/dem-so/" }, { name: d.nav.counters.soundChanges, path: "/dem-so/bien-am/" }]} description={t.description}>
   <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
-    <a href={`${base}/dem-so/`} class={navLink}>← Đếm số</a>
+    <a href={`${base}/dem-so/`} class={navLink}>← {d.nav.counters.label}</a>
   </nav>
 
   <div class="mx-auto max-w-4xl">
-    <h1 class="text-2xl font-bold">Biến âm khi đếm</h1>
+    <h1 class="text-2xl font-bold">{t.heading}</h1>
     <p class="mt-1 text-ink-muted">
-      Thường chỉ <b class="font-semibold text-ink">1, 3, 6, 8, 10</b> đổi âm. Âm đầu của trợ số từ quyết định đổi thế nào.
+      {t.introBefore} <b class="font-semibold text-ink">1, 3, 6, 8, 10</b>{t.introAfter}
     </p>
 
     <div class="mt-5 rounded-lg border border-line bg-surface px-4 py-3 text-sm text-ink-muted">
-      <Segmented name="sgroup" label="Nhóm" checked="sg-h" options={panels.map((p) => ({ id: `sg-${p.id}`, label: p.label }))} wrap />
+      <Segmented name="sgroup" label={t.group} checked="sg-h" options={panels.map((p) => ({ id: `sg-${p.id}`, label: p.label }))} wrap />
     </div>
 
     {
@@ -74,7 +77,7 @@ const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
 
               {plain.length > 0 && (
                 <div class="mt-4 rounded-lg border border-line bg-surface px-5 py-4">
-                  <p class="text-[0.9375rem] font-semibold text-ink">Ghép thẳng, không có ngoại lệ</p>
+                  <p class="text-[0.9375rem] font-semibold text-ink">{t.plain}</p>
                   <p class="mt-2 flex flex-wrap gap-1.5">
                     {plain.map((c) => (
                       <a href={`${base}/${counterPath(c)}`} class="jp rounded border border-line px-2.5 py-0.5 text-base font-bold text-ink hover:border-primary-line hover:text-primary" lang="ja">
@@ -92,7 +95,7 @@ const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
                 <>
                   {plain.length > 0 && (
                     <p class="mt-6 text-[0.9375rem] font-semibold text-ink">
-                      Có cách đọc riêng <span class="font-normal text-ink-muted">— chỉ hiện các số có ngoại lệ, số khác ghép thẳng</span>
+                      {t.own} <span class="font-normal text-ink-muted">{t.ownNote}</span>
                     </p>
                   )}
                   {/* Hàng = số, cột = trợ số từ */}
@@ -130,7 +133,7 @@ const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
               )}
 
               <details class="mt-3 text-[0.9375rem]">
-                <summary class="cursor-pointer text-primary">Giải thích</summary>
+                <summary class="cursor-pointer text-primary">{t.explain}</summary>
                 <ul class="mt-2 flex flex-col gap-1.5 leading-relaxed text-ink">
                   {rule.rule_vi.map((l) => (
                     <li class="flex gap-2">
@@ -146,7 +149,7 @@ const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
       ))
     }
 
-    <p class="mt-8 text-sm text-ink-faint">Chữ xanh: cách đọc khác với "số + trợ số từ" ghép thẳng. Bấm vào trợ số từ để xem đủ bảng và ví dụ.</p>
+    <p class="mt-8 text-sm text-ink-faint">{t.note}</p>
   </div>
 </Base>
 

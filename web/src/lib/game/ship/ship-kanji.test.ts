@@ -2,7 +2,8 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { loadKanjiSource } from "../../../test/data.ts";
-import { KANJI_LEVELS, KANJI_VIEWS, KANJI_VIEW_LABEL, type KanjiKindSlug, type KanjiLevel, type KanjiView, buildKanjiDeck, kanjiLessonRanges } from "../../quiz/kanji.ts";
+import { vi } from "../../../i18n/vi.ts";
+import { KANJI_LEVELS, KANJI_VIEWS, type KanjiKindSlug, type KanjiLevel, type KanjiView, buildKanjiDeck, kanjiLessonRanges } from "../../quiz/kanji.ts";
 import { mulberry32 } from "../../quiz/random.ts";
 import { typedKey } from "../../quiz/typing.ts";
 import type { QuizItem } from "../../quiz/types.ts";
@@ -18,7 +19,7 @@ const source = kanjiShipSource(ranges);
 const decks = new Map<string, QuizItem[]>();
 const deck = (view: KanjiView, level: KanjiLevel, slug: string): QuizItem[] => {
   const k = `${view}-${level}-${slug}`;
-  if (!decks.has(k)) decks.set(k, buildKanjiDeck(src, view, level, slug as KanjiKindSlug).items);
+  if (!decks.has(k)) decks.set(k, buildKanjiDeck(src, view, level, slug as KanjiKindSlug, vi).items);
   return decks.get(k)!;
 };
 const lessonsOfItem = (it: QuizItem): number[] => [it.tags.lesson].flat().filter((x): x is number => typeof x === "number");
@@ -28,7 +29,7 @@ describe("nguồn đề Kanji", () => {
     assert.deepEqual([...SHIP_KANJI_LEVELS], [...KANJI_LEVELS]);
     assert.deepEqual(
       SHIP_KANJI_VIEWS.map((v) => [v.id, v.label]),
-      KANJI_VIEWS.map((v) => [v, KANJI_VIEW_LABEL[v]]),
+      KANJI_VIEWS.map((v) => [v, vi.kanji.views[v]]),
     );
     for (const m of KANJI_MODES) assert.ok(["hv", "doc", "nghia", "chu"].includes(m.deck), m.deck);
   });

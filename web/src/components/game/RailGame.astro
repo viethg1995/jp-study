@@ -5,7 +5,7 @@
 import { Image } from "astro:assets";
 import memeImg from "../../assets/doge-nhac.webp";
 import "../../styles/game-full.css";
-import { CONJ_GROUP_LABEL } from "../../lib/quiz/conjugation";
+import { pageDict } from "../../i18n";
 import { DEFAULT_SPEED, SPEEDS } from "../../lib/game/common/speed";
 import { START_LIVES } from "../../lib/game/rail/session";
 import { RAIL_GROUPS, RAIL_MODES, type RailGroup, type RailMode } from "../../lib/game/rail/stages";
@@ -15,6 +15,7 @@ interface Props {
   adj: Record<string, RailGroup>;
 }
 const { adj } = Astro.props;
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
 const AUDIO = [
   ["music", "Nhạc nền"],
   ["sfx", "Hiệu ứng"],
@@ -35,7 +36,7 @@ const MODE_HINT: Record<RailMode, string> = { chia: "書きます → 書いて"
             RAIL_GROUPS.map((g, i) => (
               <label class="rail-chip">
                 <input type="radio" name="rail-group" value={g} class="sr-only" checked={i === 0} />
-                {CONJ_GROUP_LABEL[g]}
+                {t.quiz.conj.groups[g]}
               </label>
             ))
           }

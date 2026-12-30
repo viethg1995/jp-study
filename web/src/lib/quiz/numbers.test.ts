@@ -2,10 +2,11 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
 import { loadNumbers } from "../../test/data.ts";
+import { vi } from "../../i18n/vi.ts";
 import { numberItems } from "./numbers.ts";
 import { checkDeck } from "./validate.ts";
 
-const items = numberItems(loadNumbers());
+const items = numberItems(loadNumbers(), vi);
 const byPrompt = (p: string) => {
   const q = items.find((x) => x.prompt === p);
   assert.ok(q, `thiếu câu ${p}`);

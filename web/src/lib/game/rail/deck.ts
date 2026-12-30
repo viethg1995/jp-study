@@ -1,6 +1,6 @@
 // Chọn 15 câu của một màn và 3 nhánh của một câu (plan/be-ghi-duong-ray Q2). Hàm thuần, ngẫu nhiên qua `rng`.
 // Câu sinh bằng conjItems của quiz chia thể: đáp án luôn từ data/, ID câu giữ nguyên.
-import { CONJ_KINDS, type ConjTable, badForms, conjItems, shownText, VERB_GROUP_LABEL } from "../../quiz/conjugation.ts";
+import { CONJ_KINDS, type ConjTable, badForms, conjItems, shownText, VERB_KINDS, type VerbKind } from "../../quiz/conjugation.ts";
 import { type Rng, sample, shuffle } from "../../quiz/random.ts";
 import type { Options, QuizItem } from "../../quiz/types.ts";
 import { rubyForms } from "../../quiz/validate.ts";
@@ -134,8 +134,9 @@ export const sayOf = (q: RailQuestion): string => rubyForms(q.kind === "c-to" ? 
  */
 export function branches(q: RailQuestion, rng: Rng): Options {
   if (q.kind === "c-group") {
-    const options = Object.values(VERB_GROUP_LABEL);
-    return { options, correct: options.indexOf(q.answer) };
+    // pool = 2 nhóm còn lại theo thứ tự I / II / III → chèn đáp án vào đúng chỗ
+    const correct = VERB_KINDS.indexOf(q.tags.group as VerbKind);
+    return { options: q.pool.toSpliced(correct, 0, q.answer), correct };
   }
   let wrong: string[];
   if (q.kind === "c-which") wrong = sample(q.pool.slice(0, NEAR_FORMS), 2, rng);

@@ -1,6 +1,7 @@
 ---
 // Chia thể — tổng quan dạng lộ trình theo bài みんなの日本語. Mỗi nhóm (động từ, tính từ い/な, danh từ) một tab
 // (công tắc CSS); trong tab: phần "trước khi chia" + các thể xếp theo bài học, mỗi thể một dòng → trang riêng.
+import { pageDict } from "../../../i18n";
 import { pageBase } from "../../../i18n/locales";
 import { withLocales } from "../../../i18n/availability";
 import { getCollection } from "astro:content";
@@ -27,20 +28,23 @@ const sample = (f: ConjFormDef): { from: string; to: string } | null => {
 };
 const examplesOf = (f: ConjFormDef): ConjEntry[][] => f.rules.map((r) => r.examples.flatMap((id) => entries.get(id) ?? []));
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
+const d = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const t = d.conjugation.index;
+const name = d.nav.conjugation.label;
 ---
 
-<Base title="Chia thể tiếng Nhật: động từ, tính từ い và な" breadcrumb={[{ name: "Chia thể", path: "/chia-the/" }]} description="Chia thể động từ và tính từ tiếng Nhật: thể ます, て, ない, た, từ điển, khả năng, ý chí… quy tắc theo nhóm động từ, bảng chia từng từ.">
+<Base title={t.title} breadcrumb={[{ name, path: "/chia-the/" }]} description={t.description}>
   <div class="mx-auto max-w-4xl">
-    <h1 class="text-2xl font-bold">Chia thể tiếng Nhật</h1>
-    <p class="mt-1 text-ink-muted">Các thể xếp theo thứ tự học trong みんなの日本語. Động từ chia từ thể ます.</p>
+    <h1 class="text-2xl font-bold">{t.heading}</h1>
+    <p class="mt-1 text-ink-muted">{t.intro}</p>
 
     <a href={`${base}/chia-the/duong-ray/`} class="mt-4 flex flex-col gap-1 rounded-lg border border-line bg-surface p-4 transition hover:border-primary" data-rail-entry>
-      <span class="text-lg font-bold text-ink">🚂 Bẻ ghi đường ray <span class="text-sm font-normal text-ink-faint">· game</span></span>
-      <span class="text-sm text-ink-muted">Tàu chạy tới ngã rẽ, bẻ ghi vào nhánh có dạng chia đúng. Luyện chia thể, nhận thể và phân nhóm động từ.</span>
+      <span class="text-lg font-bold text-ink">{t.game} <span class="text-sm font-normal text-ink-faint">{t.gameTag}</span></span>
+      <span class="text-sm text-ink-muted">{t.gameText}</span>
     </a>
 
     <div class="mt-5 rounded-lg border border-line bg-surface px-4 py-3 text-sm text-ink-muted">
-      <Segmented name="cgroup" label="Nhóm" checked="cg-verb" options={groups.map((g) => ({ id: `cg-${g.id}`, label: g.name_vi }))} />
+      <Segmented name="cgroup" label={t.group} checked="cg-verb" options={groups.map((g) => ({ id: `cg-${g.id}`, label: g.name_vi }))} />
     </div>
 
     {
@@ -48,10 +52,10 @@ const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
         <section class={`cg-panel cg-panel-${g.id} mt-6`} aria-label={g.name_vi}>
           <div class="rounded-lg border border-line bg-surface p-5">
             <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <h2 class="font-bold text-ink">Trước khi chia {g.name_vi.toLowerCase()}</h2>
+              <h2 class="font-bold text-ink">{t.before(g.name_vi)}</h2>
               {LIST_GROUPS.includes(g.id) && (
                 <a href={`${base}/chia-the/${GROUP_SLUG[g.id]}/`} class="text-sm text-primary hover:underline">
-                  Tra bảng chia {count(g.id)} từ →
+                  {t.lookUp(count(g.id))}
                 </a>
               )}
             </div>
@@ -70,7 +74,7 @@ const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
               <li class="roadmap-step relative grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-4 pb-8 sm:grid-cols-[5.5rem_minmax(0,1fr)]">
                 <div class="relative z-10 pt-3">
                   <span class="inline-block rounded-full border border-primary-line bg-primary-soft px-2.5 py-0.5 text-xs font-semibold text-primary">
-                    {step.lesson !== null ? `Bài ${step.lesson}` : "N3"}
+                    {step.lesson !== null ? d.study.lesson(step.lesson) : "N3"}
                   </span>
                 </div>
                 <div class="flex flex-col gap-2">
@@ -109,13 +113,13 @@ const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
                       </button>
                       <div id={pid} popover class="fm-modal" aria-label={f.name_vi}>
                         <div class="flex items-center justify-between gap-3 border-b border-line px-5 py-3 sm:px-8">
-                          <a href={`${base}/${formPath(f)}`} target="_blank" rel="noopener" class="text-sm text-primary hover:underline">Mở trang riêng ↗</a>
+                          <a href={`${base}/${formPath(f)}`} target="_blank" rel="noopener" class="text-sm text-primary hover:underline">{t.openPage}</a>
                           <button
                             type="button"
                             popovertarget={pid}
                             popovertargetaction="hide"
                             class="rounded-md px-2.5 py-1 text-ink-muted hover:bg-primary-soft hover:text-primary"
-                            aria-label="Đóng"
+                            aria-label={t.close}
                           >
                             ✕
                           </button>

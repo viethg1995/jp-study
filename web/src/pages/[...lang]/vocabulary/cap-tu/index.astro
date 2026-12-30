@@ -2,6 +2,7 @@
 // Cặp từ (plan/cap-tu Q3): đi cặp · trái nghĩa · tự / tha động từ. Lọc loại / cấp và che để tự nhớ bằng CSS :has().
 // Hai cách xem: Danh sách, hoặc Từng thẻ (mỗi lần một cặp, chữ to, hai vế luôn cạnh nhau, không lật).
 // Script lo: Từng thẻ, số cặp + ẩn nhóm trống + nhóm đang xem trên mục lục, cặp đã nhớ (lib/pair-learned.ts), bộ lọc ↔ URL (lib/pair-filter.ts) và link sang quiz, mở đúng bộ lọc khi vào bằng #wp-…, che lại các cặp đã mở.
+import { pageDict } from "../../../../i18n";
 import { pageBase } from "../../../../i18n/locales";
 import { withLocales } from "../../../../i18n/availability";
 import { getCollection } from "astro:content";
@@ -13,21 +14,23 @@ import { hasAudio } from "../../../../lib/audio-index";
 import { LEVEL_LABEL, LEVELS } from "../../../../lib/levels";
 import { PAIR_FILTER_DEFAULT, pairQuizQuery } from "../../../../lib/pair-filter";
 import { wordPairFile, type WordPairMember } from "../../../../lib/schemas";
-import { groupPairs, memberAudio, memberCard, PAIR_ENDINGS, PAIR_KIND_LABEL, PAIR_KINDS, type PairGroup, splitByLesson } from "../../../../lib/word-pairs";
+import { groupPairs, memberAudio, memberCard, PAIR_ENDINGS, PAIR_KINDS, type PairGroup, splitByLesson } from "../../../../lib/word-pairs";
 
 export const getStaticPaths = withLocales("word-pairs");
 
+const d = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const t = d.pairs.page;
 const file = wordPairFile.parse(rawPairs);
 const n3 = (await getCollection("vocabularyN3")).flatMap((l) => l.data.entries);
 const minna = (await getCollection("vocabulary")).flatMap((l) => l.data.entries);
 const n3Lesson = new Map(n3.map((e) => [e.id, e.lesson] as const));
 const kanaOf = new Map([...minna, ...n3].map((e) => [e.id, e.kana] as const));
 const side = (m: WordPairMember, id: string) => ({
-  card: memberCard(m, n3Lesson),
+  card: memberCard(m, n3Lesson, d.pairs),
   audio: memberAudio(m, kanaOf, hasAudio),
   sentence: hasAudio(id) ? id : null,
 });
-const groups = splitByLesson(groupPairs(file));
+const groups = splitByLesson(groupPairs(file), d.pairs);
 const levelsIn = (g: PairGroup): string => [...new Set(g.pairs.map((p) => p.level))].join(" ");
 
 // Điều kiện gắn vào .wp-bar / .wp-intro (nhỏ), KHÔNG vào .wp: `.wp:has(…)` bao cả 223 thẻ nên trình duyệt tính lại style
@@ -49,28 +52,28 @@ const link = "text-primary hover:underline";
 ---
 
 <Base
-  title="Cặp từ trái nghĩa, tự động từ – tha động từ tiếng Nhật" breadcrumb={[{ name: "Từ vựng", path: "/vocabulary/" }, { name: "Cặp từ", path: "/vocabulary/cap-tu/" }]}
-  description={`${file.pairs.length} cặp từ vựng tiếng Nhật N5–N3: cặp đối ứng (夫 – 妻), trái nghĩa (開ける – 閉める), tự động từ và tha động từ (閉まる – 閉める), có câu ví dụ và phát âm.`}
+  title={t.title} breadcrumb={[{ name: d.nav.vocabulary.label, path: "/vocabulary/" }, { name: d.nav.vocabulary.pairs, path: "/vocabulary/cap-tu/" }]}
+  description={t.description(file.pairs.length)}
 >
-  <div class="wp mx-auto max-w-4xl">
-    <h1 class="text-2xl font-bold">Cặp từ</h1>
-    <p class="mt-1 text-ink-muted">Học theo cặp cho dễ nhớ. Muốn tự kiểm tra thì chọn phần cần che.</p>
+  <div class="wp mx-auto max-w-4xl" data-wp-text={JSON.stringify(d.pairs.script)}>
+    <h1 class="text-2xl font-bold">{t.heading}</h1>
+    <p class="mt-1 text-ink-muted">{t.intro}</p>
     <div class="wp-views mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm max-md:gap-x-2">
-      <a href={`${baseUrl}vocabulary/cap-tu/quiz/?${pairQuizQuery(PAIR_FILTER_DEFAULT)}`} class="inline-flex items-center rounded-md border border-primary px-3 py-1 font-semibold whitespace-nowrap text-primary hover:bg-primary-soft" data-pair-quiz><span>Luyện tập<span class="max-md:sr-only"> cặp từ</span> →</span></a>
-      <Segmented name="wp-view" label="Xem" checked="wp-v-list" options={[{ id: "wp-v-list", label: "Danh sách" }, { id: "wp-v-single", label: "Từng thẻ" }]} />
+      <a href={`${baseUrl}vocabulary/cap-tu/quiz/?${pairQuizQuery(PAIR_FILTER_DEFAULT)}`} class="inline-flex items-center rounded-md border border-primary px-3 py-1 font-semibold whitespace-nowrap text-primary hover:bg-primary-soft" data-pair-quiz><span>{t.practice}<span class="max-md:sr-only">{t.practiceMore}</span> →</span></a>
+      <Segmented name="wp-view" label={t.view} checked="wp-v-list" options={[{ id: "wp-v-list", label: t.viewList }, { id: "wp-v-single", label: t.viewSingle }]} />
     </div>
 
     <!-- Dính dưới header (h-14). Điện thoại: tab Loại và dòng Cấp trượt khuất, chỉ dòng Che và mục lục nhóm ở lại -->
     <div class="wp-bar z-20 mt-3 flex flex-wrap gap-x-5 gap-y-2 max-md:gap-x-2 border-b border-line bg-canvas/95 py-2 text-sm backdrop-blur max-md:-mx-4 max-md:px-4">
       {/* Tab chính: chọn loại cặp. Vẫn là radio nằm trong .wp-bar để lọc bằng CSS; Cấp và Che ở dưới áp cho loại đang chọn */}
-      <div class="wp-tabs flex w-full border-b border-line" role="radiogroup" aria-label="Loại cặp từ">
+      <div class="wp-tabs flex w-full border-b border-line" role="radiogroup" aria-label={t.kind}>
         {
           PAIR_KINDS.map((k) => (
             <label class="wp-tab relative -mb-px flex min-h-10 cursor-pointer items-center gap-1.5 border-b-2 border-transparent px-4 text-base font-semibold whitespace-nowrap text-ink-muted hover:text-primary has-checked:border-primary has-checked:text-primary has-focus-visible:outline-2 has-focus-visible:-outline-offset-2 has-focus-visible:outline-primary max-md:grow max-md:justify-center max-md:px-1.5 max-md:text-sm">
               <input type="radio" name="wp-kind" id={`wp-k-${k}`} class="sr-only" checked={k === PAIR_FILTER_DEFAULT.kind} />
-              {PAIR_KIND_LABEL[k]}
+              {d.pairs.kinds[k]}
               <span class="wp-tab-n text-xs font-normal" data-kind={k}>{file.pairs.filter((p) => p.kind === k).length}</span>
-              <span class="sr-only"> cặp</span>
+              <span class="sr-only">{t.pairs}</span>
             </label>
           ))
         }
@@ -78,28 +81,28 @@ const link = "text-primary hover:underline";
       {/* Danh sách: các nút nằm thẳng trong thanh (display: contents). Từng thẻ: gập sau nút "Bộ lọc" để thẻ lên cao;
           script chuyển khối này xuống cuối thanh để thứ tự Tab khớp với chỗ nhìn thấy */}
       <div class="wp-filters" id="wp-filters" data-wp-filters>
-        <Segmented name="wp-level" label="Cấp" checked="wp-l-all" options={[{ id: "wp-l-all", label: "Tất cả" }, ...LEVELS.map((l) => ({ id: `wp-l-${l}`, label: LEVEL_LABEL[l] }))]} />
+        <Segmented name="wp-level" label={d.study.level} checked="wp-l-all" options={[{ id: "wp-l-all", label: d.study.all }, ...LEVELS.map((l) => ({ id: `wp-l-${l}`, label: LEVEL_LABEL[l] }))]} />
         <label class="wp-todo group relative inline-flex cursor-pointer items-center gap-1 rounded-full border border-line bg-surface px-3 py-1 whitespace-nowrap text-ink hover:border-primary-line has-checked:border-primary has-checked:bg-primary-soft has-checked:font-semibold has-checked:text-primary has-focus-visible:outline-2 has-focus-visible:outline-primary">
           <input type="checkbox" id="wp-todo" class="sr-only" />
           <span class="hidden group-has-[:checked]:inline" aria-hidden="true">✓</span>
-          Chưa nhớ
+          {t.todo}
         </label>
         <div data-wp-order hidden>
-          <Segmented name="wp-order" label="Thứ tự" checked="wp-o-seq" options={[{ id: "wp-o-seq", label: "Tuần tự" }, { id: "wp-o-random", label: "Ngẫu nhiên" }]} />
+          <Segmented name="wp-order" label={d.study.order} checked="wp-o-seq" options={[{ id: "wp-o-seq", label: d.study.orderSequential }, { id: "wp-o-random", label: d.study.orderRandom }]} />
         </div>
       </div>
-      <Segmented name="wp-mask" label="Che" checked="wp-m-none" options={[{ id: "wp-m-none", label: "Không" }, { id: "wp-m-b", label: "Bên phải" }, { id: "wp-m-ja", label: "Tiếng Nhật" }, { id: "wp-m-vi", label: "Nghĩa" }]} />
+      <Segmented name="wp-mask" label={t.mask} checked="wp-m-none" options={[{ id: "wp-m-none", label: t.maskNone }, { id: "wp-m-b", label: t.maskRight }, { id: "wp-m-ja", label: t.maskJa }, { id: "wp-m-vi", label: t.maskMeaning }]} />
       <div class="flex w-full min-w-0 items-center gap-2">
-        <button type="button" class="wp-again shrink-0 rounded-md border border-line px-3 py-1 text-primary hover:border-primary" data-wp-again>Che lại</button>
+        <button type="button" class="wp-again shrink-0 rounded-md border border-line px-3 py-1 text-primary hover:border-primary" data-wp-again>{t.coverAgain}</button>
         <button type="button" class="wp-filter-btn inline-flex shrink-0 items-center gap-1 rounded-md border border-line bg-surface px-3 py-1 whitespace-nowrap text-ink hover:border-primary hover:text-primary" aria-expanded="false" aria-controls="wp-filters" data-wp-filter-btn hidden>
-          <span>Bộ lọc<span class="max-md:hidden" data-wp-filter-text></span><span class="md:hidden" data-wp-filter-n></span></span>
+          <span>{t.filters}<span class="max-md:hidden" data-wp-filter-text></span><span class="md:hidden" data-wp-filter-n></span></span>
           <span class="wp-caret" aria-hidden="true">▾</span>
         </button>
-        <nav class="wp-index flex min-w-0 flex-1 gap-1.5 overflow-x-auto lg:flex-wrap" aria-label="Nhóm cặp từ">
+        <nav class="wp-index flex min-w-0 flex-1 gap-1.5 overflow-x-auto lg:flex-wrap" aria-label={t.groups}>
           {/* chip `relative`: chữ sr-only (position: absolute) neo trong chip, không thoát vùng cuộn làm tràn ngang trang.
               Danh sách: chip cuộn tới nhóm. Từng thẻ: chip lọc theo nhóm, có thêm "Mọi nhóm" */}
           <button type="button" class="wp-all relative inline-flex shrink-0 items-center gap-1 rounded-full border border-line bg-surface px-3 py-1 whitespace-nowrap text-ink-muted hover:border-primary hover:text-primary" data-wp-all hidden>
-            Mọi nhóm <span class="wp-n text-xs text-ink-faint"></span><span class="sr-only"> cặp</span>
+            {t.allGroups} <span class="wp-n text-xs text-ink-faint"></span><span class="sr-only">{t.pairs}</span>
           </button>
           {
             groups.map((g) => (
@@ -107,7 +110,7 @@ const link = "text-primary hover:underline";
                 {g.short && <span class="sr-only">{g.name_vi}</span>}
                 <span aria-hidden={g.short ? "true" : undefined}>{g.short ?? g.name_vi}</span>
                 <span class="wp-n text-xs text-ink-faint">{g.pairs.length}</span>
-                <span class="sr-only"> cặp</span>
+                <span class="sr-only">{t.pairs}</span>
               </a>
             ))
           }
@@ -118,14 +121,13 @@ const link = "text-primary hover:underline";
     <div class="wp-list">
       <section class="wp-intro mt-5 rounded-lg border border-line bg-surface px-4 py-3 text-sm text-ink-muted max-md:mt-3 max-md:py-2" data-kind="transitivity">
         <details class="wp-rules" open>
-          <summary class="cursor-pointer py-1 text-ink"><h2 class="inline font-semibold">Tự động từ và tha động từ</h2></summary>
+          <summary class="cursor-pointer py-1 text-ink"><h2 class="inline font-semibold">{t.rules.heading}</h2></summary>
           <ul class="mt-1 list-disc space-y-1 pl-5">
-            <li><b class="text-ink">Tự động từ:</b> sự việc tự xảy ra, không nói ai làm. Vật đứng trước <span class="jp" lang="ja">が</span>.</li>
-            <li><b class="text-ink">Tha động từ:</b> có người làm việc đó. Vật đứng trước <span class="jp" lang="ja">を</span>.</li>
-            <li>Nhìn đuôi thể từ điển: trong các cặp ở đây, đuôi <span class="jp" lang="ja">す</span> luôn là tha động từ (<span class="jp" lang="ja">直す</span>, <span class="jp" lang="ja">消す</span>). Đuôi -eru có thể là cả hai: <span class="jp" lang="ja">開ける</span> là tha, <span class="jp" lang="ja">焼ける</span> là tự.</li>
+            <li><b class="text-ink">{t.rules.intransitive}</b> {t.rules.intransitiveText} <span class="jp" lang="ja">が</span>.</li>
+            <li><b class="text-ink">{t.rules.transitive}</b> {t.rules.transitiveText} <span class="jp" lang="ja">を</span>.</li>
+            <li>{t.rules.ending[0]} <span class="jp" lang="ja">す</span> {t.rules.ending[1]}<span class="jp" lang="ja">直す</span>, <span class="jp" lang="ja">消す</span>). {t.rules.ending[2]} <span class="jp" lang="ja">開ける</span> {t.rules.ending[3]} <span class="jp" lang="ja">焼ける</span> {t.rules.ending[4]}</li>
             <li>
-              Tự động từ không phải thể bị động: <span class="jp" lang="ja">閉まる</span> là cửa đóng lại, còn <span class="jp" lang="ja">閉められる</span> là
-              bị ai đó đóng. Xem thêm <a href={`${baseUrl}chia-the/dong-tu/`} class={link}>chia thể động từ</a>.
+              {t.rules.passive[0]} <span class="jp" lang="ja">閉まる</span> {t.rules.passive[1]} <span class="jp" lang="ja">閉められる</span> {t.rules.passive[2]} <a href={`${baseUrl}chia-the/dong-tu/`} class={link}>{t.rules.passive[3]}</a>.
             </li>
           </ul>
         </details>
@@ -134,15 +136,15 @@ const link = "text-primary hover:underline";
           if (!matchMedia("(min-width: 48rem)").matches) document.querySelector(".wp-rules").open = false;
         </script>
         <details class="wp-endings mt-1">
-          <summary class="cursor-pointer py-1 font-semibold text-primary">Xem theo kiểu đuôi</summary>
-          <div class="mt-1 flex flex-wrap gap-1.5" role="radiogroup" aria-label="Kiểu đuôi">
+          <summary class="cursor-pointer py-1 font-semibold text-primary">{t.byEnding}</summary>
+          <div class="mt-1 flex flex-wrap gap-1.5" role="radiogroup" aria-label={t.ending}>
             {
-              [{ id: "all", label: "Mọi kiểu", sample: null }, ...PAIR_ENDINGS].map((e) => (
+              ([{ id: "all", sample: null }, ...PAIR_ENDINGS] as const).map((e) => (
                 <label class="relative inline-flex cursor-pointer flex-wrap items-center gap-x-2 rounded-md border border-line px-3 py-1 text-ink has-checked:border-primary has-checked:bg-primary has-checked:text-on-primary has-focus-visible:outline-2 has-focus-visible:outline-primary">
                   <input type="radio" name="wp-ending" id={`wp-e-${e.id}`} class="sr-only" checked={e.id === "all"} />
-                  {e.label}
+                  {e.id === "all" ? t.anyEnding : d.pairs.endings[e.id]}
                   {e.sample && <span class="jp" lang="ja">{e.sample}</span>}
-                  {e.id !== "all" && <span class="text-xs opacity-80">{endingCount(e.id)} cặp</span>}
+                  {e.id !== "all" && <span class="text-xs opacity-80">{t.count(endingCount(e.id))}</span>}
                 </label>
               ))
             }
@@ -155,7 +157,7 @@ const link = "text-primary hover:underline";
           <section class="wp-group mt-8" aria-labelledby={`wpg-${g.id}`} data-kind={g.kind} data-levels={levelsIn(g)}>
             <h2 id={`wpg-${g.id}`} class="text-lg font-bold">
               {g.name_vi}
-              <span class="wp-n ml-2 text-sm font-normal text-ink-faint">{g.pairs.length} cặp</span>
+              <span class="wp-n ml-2 text-sm font-normal text-ink-faint">{t.count(g.pairs.length)}</span>
             </h2>
             <div class="mt-3 grid items-start gap-3 md:grid-cols-2">
               {g.pairs.map((p) => (
@@ -166,14 +168,14 @@ const link = "text-primary hover:underline";
         ))
       }
 
-      <nav class="wp-nav mt-4 items-start justify-between gap-2" aria-label="Chuyển cặp từ" hidden>
-        <button type="button" class="wp-step border-line text-primary hover:bg-primary-soft" data-wp-step="-1">← Trước</button>
+      <nav class="wp-nav mt-4 items-start justify-between gap-2" aria-label={t.changePair} hidden>
+        <button type="button" class="wp-step border-line text-primary hover:bg-primary-soft" data-wp-step="-1">{t.previous}</button>
         <div class="flex min-w-0 flex-col items-center gap-1">
-          <button type="button" class="wp-step wp-learned border-primary whitespace-nowrap text-primary hover:bg-primary-soft" aria-pressed="false" data-wp-deck-learned>Đã nhớ</button>
+          <button type="button" class="wp-step wp-learned border-primary whitespace-nowrap text-primary hover:bg-primary-soft" aria-pressed="false" data-wp-deck-learned>{t.learned}</button>
           <span class="wp-pos whitespace-nowrap text-xs text-ink-faint tabular-nums" aria-live="polite"></span>
-          <span class="wp-keys text-xs text-ink-faint">Phím Space: mở / che · ← →: chuyển cặp</span>
+          <span class="wp-keys text-xs text-ink-faint">{t.keys}</span>
         </div>
-        <button type="button" class="wp-step border-primary bg-primary text-on-primary hover:bg-primary-strong" data-wp-step="1">Sau →</button>
+        <button type="button" class="wp-step border-primary bg-primary text-on-primary hover:bg-primary-strong" data-wp-step="1">{t.next}</button>
       </nav>
 
       <p class="wp-empty mt-8 text-ink-muted" hidden>
@@ -425,7 +427,7 @@ const link = "text-primary hover:underline";
     .wp-bar [role="radiogroup"]:not(.wp-tabs) {
       flex-wrap: wrap;
     }
-    .wp-bar [role="radiogroup"]:not([aria-label="Che"]) .seg-label {
+    .wp-bar [role="radiogroup"]:not(:has(#wp-m-none)) .seg-label {
       display: none;
     }
     .wp-bar :is([role="radiogroup"]:not(.wp-tabs) label, .wp-chip, .wp-all:not([hidden]), .wp-filter-btn:not([hidden]), .wp-again, .wp-todo) {
@@ -526,12 +528,15 @@ const link = "text-primary hover:underline";
 </style>
 
 <script>
+  import { fill } from "../../../../i18n/format";
+  import type { Dict } from "../../../../i18n/vi";
   import { type PairFilter, pairQuizQuery, readPairFilter, writePairFilter } from "../../../../lib/pair-filter";
   import { nextAfterRemoval } from "../../../../lib/known";
   import { getLearned, setLearned } from "../../../../lib/pair-learned";
   import { shuffle } from "../../../../lib/quiz/random";
 
   const root = document.querySelector<HTMLElement>(".wp")!;
+  const text = JSON.parse(root.dataset.wpText!) as Dict["pairs"]["script"];
 
   // Đổi chế độ che / bấm "Che lại" → đóng các cặp đã mở.
   const coverAll = (): void => {
@@ -591,7 +596,7 @@ const link = "text-primary hover:underline";
       g.chip.hidden = shown === 0 && g.id !== group; // nhóm đang học vừa nhớ hết thì chip vẫn ở lại
       const done = f.learned === "all" && learned > 0;
       g.chip.querySelector(".wp-n")!.textContent = done ? `${learned}/${shown}` : String(shown);
-      g.el.querySelector(".wp-n")!.textContent = done ? `${shown} cặp, đã nhớ ${learned}` : `${shown} cặp`;
+      g.el.querySelector(".wp-n")!.textContent = fill(done ? text.countLearned : text.count, { n: shown, learned });
     }
     allChip.hidden = !single.checked;
     allChip.querySelector(".wp-n")!.textContent = String(total);
@@ -600,8 +605,8 @@ const link = "text-primary hover:underline";
     empty.hidden = deck.length > 0;
     // Không có cặp nào ở cấp + kiểu đuôi này, hay có nhưng đã nhớ hết? Nút chỉ bỏ đúng bộ lọc gây trống, giữ Cấp
     const noneInScope = scope.size === 0;
-    empty.querySelector("[data-wp-empty-text]")!.textContent = noneInScope ? "Không có cặp nào thuộc kiểu đuôi này ở cấp đang chọn." : "Bạn đã nhớ hết các cặp ở đây.";
-    reset.textContent = noneInScope ? "Bỏ lọc kiểu đuôi" : "Hiện cả cặp đã nhớ";
+    empty.querySelector("[data-wp-empty-text]")!.textContent = noneInScope ? text.noneInScope : text.allLearned;
+    reset.textContent = noneInScope ? text.clearEnding : text.showLearned;
     syncDeck(deck);
     markCurrent();
   };
@@ -620,8 +625,8 @@ const link = "text-primary hover:underline";
     filterBtn.hidden = !on;
     const active = [
       ...(value("wp-level") === "all" ? [] : [radio(`wp-l-${value("wp-level")}`).parentElement!.textContent!.trim()]),
-      ...(todo.checked ? ["Chưa nhớ"] : []),
-      ...(random.checked ? ["Ngẫu nhiên"] : []),
+      ...(todo.checked ? [text.todo] : []),
+      ...(random.checked ? [text.random] : []),
     ];
     filterBtn.toggleAttribute("data-on", active.length > 0);
     filterBtn.querySelector("[data-wp-filter-text]")!.textContent = active.length ? `: ${active.join(", ")}` : "";

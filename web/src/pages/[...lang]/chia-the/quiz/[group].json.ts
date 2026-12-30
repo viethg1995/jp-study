@@ -2,6 +2,7 @@
 // 1 file theo nhóm từ × sách rồi sinh câu hỏi trên trình duyệt (lib/quiz/conjugation.ts conjItems). Tách theo sách
 // (Q12, lib/quiz/chunks.ts conjPath): câu chỉ dùng hàng của sách đang chọn (rowsOf) nên tách không đổi câu nào.
 import { withLocales } from "../../../../i18n/availability";
+import { pageDict } from "../../../../i18n";
 import type { APIRoute, GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
 import { conjPath } from "../../../../lib/quiz/chunks";
@@ -14,11 +15,11 @@ export const getStaticPaths = withLocales("conjugation", () =>
     BOOKS.map((book) => ({ params: { group: conjPath(CONJ_GROUP_SLUG[g], book).replace(/^chia-the\/quiz\/|\.json$/g, "") }, props: { group: g, book } })),
   )) satisfies GetStaticPaths;
 
-export const GET: APIRoute = async ({ props }) => {
+export const GET: APIRoute = async ({ props, url }) => {
   const { group, book } = props as { group: ConjGroupId; book: (typeof BOOKS)[number] };
   const forms = (await getCollection("conjForms")).map((f) => f.data).sort((a, b) => a.order - b.order);
   const entries = (await getCollection("conjEntries")).map((e) => e.data).sort((a, b) => a.order - b.order);
-  const table = buildConjTable(group, entries, forms);
+  const table = buildConjTable(group, entries, forms, pageDict(import.meta.env.BASE_URL, url.pathname).quiz.conj);
   return new Response(JSON.stringify({ ...table, rows: table.rows.filter((r) => r.book === book) }), {
     headers: { "Content-Type": "application/json; charset=utf-8" },
   });

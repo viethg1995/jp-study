@@ -1,15 +1,18 @@
 ---
 // Từ nối (STATUS mục 8, plan/quiz/q11-conjunctions.md): từ nối câu (接続詞) + mẫu nối mệnh đề (接続助詞), nhóm theo
 // chức năng. Lọc loại / cấp bằng CSS :has() (không JS). Neo #cn-… cho quiz Q11.
+import { pageDict } from "../../../i18n";
 import { withLocales } from "../../../i18n/availability";
 import { getCollection } from "astro:content";
 import ConnectiveCard from "../../../components/connectives/ConnectiveCard.astro";
 import Segmented from "../../../components/ui/Segmented.astro";
 import Base from "../../../layouts/Base.astro";
-import { TYPE_HINT, TYPE_LABEL, groupByFunction, indexLabel, vocabHref } from "../../../lib/connectives";
+import { groupByFunction, indexLabel, vocabHref } from "../../../lib/connectives";
 
 export const getStaticPaths = withLocales("connectives");
 
+const d = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const text = d.connectives;
 const functions = (await getCollection("connectiveFunctions")).map((f) => f.data).sort((a, b) => a.order - b.order);
 const all = (await getCollection("connectives")).map((c) => c.data).sort((a, b) => a.order - b.order);
 const n3Lesson = new Map((await getCollection("vocabularyN3")).flatMap((l) => l.data.entries.map((e) => [e.id, e.lesson] as const)));
@@ -19,7 +22,7 @@ const vocabLinks = (ids: string[]): { id: string; href: string; label: string }[
   ids.flatMap((id) => {
     const href = vocabHref(id, n3Lesson);
     if (href === null) return [];
-    return [{ id, href, label: id.startsWith("n3-") ? `Từ vựng N3 bài ${n3Lesson.get(id)}` : `Từ vựng bài ${Number(id.slice(3, 5))}` }];
+    return [{ id, href, label: id.startsWith("n3-") ? text.vocab(true, n3Lesson.get(id)!) : text.vocab(false, Number(id.slice(3, 5))) }];
   });
 const count = { sentence: all.filter((c) => c.type === "sentence").length, clause: all.filter((c) => c.type === "clause").length };
 const TYPES = ["sentence", "clause"] as const;
@@ -33,7 +36,7 @@ const rows = (items: typeof all) => {
     const list = items.filter((c) => c.type === type);
     return { type, items: list, levels: [...new Set(list.map((c) => c.level))].join(" "), label: null as string | null };
   }).filter((r) => r.items.length > 0);
-  if (out.length > 1) for (const r of out) if (r.type === "clause") r.label = "Nối vế";
+  if (out.length > 1) for (const r of out) if (r.type === "clause") r.label = text.clauseRow;
   return out;
 };
 // Lọc bằng CSS: thẻ theo data-type / data-level; nhóm rỗng ẩn theo danh sách loại / cấp / tổ hợp có trong nhóm
@@ -53,13 +56,13 @@ const css = [
 ---
 
 <Base
-  title="Từ nối tiếng Nhật N5–N3: ý nghĩa, cách dùng, ví dụ" breadcrumb={[{ name: "Từ nối", path: "/tu-noi/" }]}
-  description={`Từ nối tiếng Nhật N5–N3: ${count.sentence} từ nối câu (そして, でも, だから…) và ${count.clause} mẫu nối mệnh đề (から, のに, ても, たら…) — ý nghĩa, cách nối, phân biệt và câu ví dụ.`}
+  title={text.title} breadcrumb={[{ name: d.nav.connectives.label, path: "/tu-noi/" }]}
+  description={text.description(count.sentence, count.clause)}
 >
   <div class="tn mx-auto max-w-4xl">
-    <h1 class="text-2xl font-bold">Từ nối</h1>
+    <h1 class="text-2xl font-bold">{text.heading}</h1>
     <p class="mt-1 text-ink-muted">
-      Từ nối cho biết quan hệ giữa hai ý: thêm ý, đối lập, nguyên nhân, điều kiện… Nhóm theo chức năng để dễ so sánh các từ gần nghĩa.
+      {text.intro}
     </p>
 
     <div class="mt-5 grid gap-3 sm:grid-cols-2">
@@ -67,9 +70,9 @@ const css = [
         TYPES.map((t) => (
           <div class="rounded-lg border border-line bg-surface px-4 py-3">
             <p class="font-semibold text-ink">
-              {TYPE_LABEL[t]} <span class="text-sm font-normal text-ink-faint">· {count[t]} mục</span>
+              {text.types[t]} <span class="text-sm font-normal text-ink-faint">· {text.count(count[t])}</span>
             </p>
-            <p class="mt-0.5 text-sm text-ink-muted">{TYPE_HINT[t]}</p>
+            <p class="mt-0.5 text-sm text-ink-muted">{text.typeHints[t]}</p>
           </div>
         ))
       }
@@ -78,10 +81,10 @@ const css = [
     <!-- Mobile: thanh lọc dính dưới header (h-14) + dải chip nhóm chức năng vuốt ngang → không phải cuộn ngược lên đầu -->
     <div class="cn-bar mt-5 max-md:sticky max-md:top-14 max-md:z-20 max-md:-mx-4 max-md:border-b max-md:border-line max-md:bg-canvas/95 max-md:px-4 max-md:py-2 max-md:backdrop-blur">
       <div class="flex flex-col gap-2 text-sm">
-        <Segmented name="tn-type" label="Loại" checked="tn-t-all" options={[{ id: "tn-t-all", label: "Tất cả" }, ...TYPES.map((t) => ({ id: `tn-t-${t}`, label: TYPE_LABEL[t] }))]} />
-        <Segmented name="tn-level" label="Cấp" checked="tn-l-all" options={[{ id: "tn-l-all", label: "Tất cả" }, ...LEVELS.map((l) => ({ id: `tn-l-${l}`, label: l.toUpperCase() }))]} />
+        <Segmented name="tn-type" label={text.type} checked="tn-t-all" options={[{ id: "tn-t-all", label: d.study.all }, ...TYPES.map((t) => ({ id: `tn-t-${t}`, label: text.types[t] }))]} />
+        <Segmented name="tn-level" label={d.study.level} checked="tn-l-all" options={[{ id: "tn-l-all", label: d.study.all }, ...LEVELS.map((l) => ({ id: `tn-l-${l}`, label: l.toUpperCase() }))]} />
       </div>
-      <nav class="cn-chips -mx-4 mt-2 flex gap-1.5 overflow-x-auto px-4 pb-0.5 text-sm md:hidden" aria-label="Nhóm chức năng">
+      <nav class="cn-chips -mx-4 mt-2 flex gap-1.5 overflow-x-auto px-4 pb-0.5 text-sm md:hidden" aria-label={text.groups}>
         {
           groups.map((g) => (
             <a href={`#fn-${g.fn.id}`} class="cn-group shrink-0 rounded-full border border-line bg-surface px-3 py-1 whitespace-nowrap text-ink-muted active:bg-primary-soft" data-types={[...new Set(g.items.map((c) => c.type))].join(" ")} data-levels={[...new Set(g.items.map((c) => c.level))].join(" ")} data-combos={[...new Set(g.items.map((c) => `${c.type}-${c.level}`))].join(" ")}>
@@ -92,7 +95,7 @@ const css = [
       </nav>
     </div>
 
-    <nav class="cn-index mt-5 max-md:hidden rounded-lg border border-line bg-surface px-4 py-3" aria-label="Mục lục từ nối">
+    <nav class="cn-index mt-5 max-md:hidden rounded-lg border border-line bg-surface px-4 py-3" aria-label={text.index}>
       <dl class="grid items-start gap-x-6 gap-y-3 sm:grid-cols-2">
         {
           groups.map((g) => (

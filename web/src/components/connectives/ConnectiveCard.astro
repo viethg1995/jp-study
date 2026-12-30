@@ -2,7 +2,8 @@
 // Một từ nối: chữ + cách đọc · loại (nối câu / nối mệnh đề) · cấp, bài · nghĩa · cách nối · ghi chú · câu ví dụ ·
 // từ thay được (neo cùng trang) · link từ vựng. Neo id = ID từ nối (quiz Q11 trỏ về đây).
 import type { Connective } from "../../content.config";
-import { TYPE_LABEL, grammarLabel, sourceLabel, splitStructure } from "../../lib/connectives";
+import { pageDict } from "../../i18n";
+import { grammarLabel, sourceLabel, splitStructure } from "../../lib/connectives";
 import Furigana from "../jp/Furigana.astro";
 import RubyText from "../jp/RubyText.astro";
 import Tag from "../ui/Tag.astro";
@@ -17,7 +18,8 @@ interface Props {
 }
 const { c, names, vocabLinks } = Astro.props;
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
-const grammar = [...new Set(c.grammar_refs.map(grammarLabel))];
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname).connectives;
+const grammar = [...new Set(c.grammar_refs.map((ref) => grammarLabel(ref, t)))];
 const structure = splitStructure(c.connects_vi);
 ---
 
@@ -26,25 +28,25 @@ const structure = splitStructure(c.connects_vi);
     <h3 class="text-2xl font-bold text-ink"><RubyText ruby={c.ruby} /></h3>
     {c.kana !== c.text && c.ruby === c.text && <span class="jp text-sm text-ink-faint" lang="ja">{c.kana}</span>}
     <span class="flex flex-wrap items-center gap-1.5">
-      <Tag>{TYPE_LABEL[c.type]}</Tag>
+      <Tag>{t.types[c.type]}</Tag>
       <Tag>{c.level.toUpperCase()}</Tag>
-      <span class="text-xs text-ink-faint">{sourceLabel(c)}{grammar.length > 0 && ` · ${grammar.join(", ")}`}</span>
+      <span class="text-xs text-ink-faint">{sourceLabel(c, t)}{grammar.length > 0 && ` · ${grammar.join(", ")}`}</span>
     </span>
   </header>
   <div class="px-4 pb-3">
     <p class="mt-1 font-semibold text-ink">{c.meaning_vi}</p>
     {structure && (
       <p class="cn-structure mt-1 text-sm text-ink-muted">
-        Cấu trúc: <span class="jp font-bold text-ink" lang="ja">{structure.frame}</span>
+        {t.structure} <span class="jp font-bold text-ink" lang="ja">{structure.frame}</span>
         {structure.rule && <span class="jp" lang="ja"> · {structure.rule}</span>}
       </p>
     )}
     {c.note_vi && <p class="mt-1 text-sm text-ink-muted">{c.note_vi}</p>}
     <!-- Mobile: câu ví dụ thu gọn mặc định (checkbox thuần CSS); desktop luôn mở -->
     <label class="cn-toggle mt-2 inline-flex cursor-pointer items-center gap-1 rounded-md border border-line px-2.5 py-1 text-sm text-primary has-focus-visible:outline-2 has-focus-visible:outline-primary md:hidden">
-      <input type="checkbox" class="sr-only" aria-label={`Câu ví dụ của ${c.text}`} />
-      <span class="cn-open">Ví dụ ({c.examples.length}) ▾</span>
-      <span class="cn-close">Thu gọn ▴</span>
+      <input type="checkbox" class="sr-only" aria-label={t.examplesOf(c.text)} />
+      <span class="cn-open">{t.showExamples(c.examples.length)}</span>
+      <span class="cn-close">{t.hideExamples}</span>
     </label>
   </div>
   <ol class="cn-examples divide-y divide-line border-t border-line">
@@ -64,7 +66,7 @@ const structure = splitStructure(c.connects_vi);
       <footer class="flex flex-wrap gap-x-4 gap-y-1 border-t border-line px-4 py-2 text-sm">
         {c.substitutes.length > 0 && (
           <span class="text-ink-muted">
-            Dùng thay được:{" "}
+            {t.substitutes}{" "}
             {c.substitutes.map((id, i) => (
               <>
                 {i > 0 && " · "}

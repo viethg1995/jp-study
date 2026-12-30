@@ -3,11 +3,12 @@
 // Không có deck riêng: tải đúng file của trang từng phần (lib/quiz/mix.ts → mixFiles), gộp + lọc trên trình duyệt.
 // Mỗi lượt chia đều số câu theo phần, trong phần theo loại câu (QuizRunner balanceParts).
 // Bộ lọc ghi lên URL (D6): ?tu=1&den=25&phan=tu-vung,kanji — không localStorage.
+import { pageDict } from "../../../i18n";
 import { pageBase } from "../../../i18n/locales";
 import { withLocales } from "../../../i18n/availability";
 import QuizRunner from "../../../components/quiz/QuizRunner.astro";
 import Base from "../../../layouts/Base.astro";
-import { MIX_KIND_LABELS, MIX_LESSONS, MIX_PARTS, MIX_PART_LABEL } from "../../../lib/quiz/mix";
+import { MIX_LESSONS, MIX_PARTS, mixKindLabels } from "../../../lib/quiz/mix";
 import type { ParamDef } from "../../../lib/quiz/params";
 
 export const getStaticPaths = withLocales("practice");
@@ -17,12 +18,9 @@ const params: ParamDef[] = [
   { param: "den", tag: "lesson", type: "max", lo: MIX_LESSONS.from, hi: MIX_LESSONS.to },
   { param: "phan", tag: "part", type: "enum", options: Object.fromEntries(MIX_PARTS.map((p) => [p, p])), multi: true },
 ];
-const PART_HINT: Record<string, string> = {
-  "tu-vung": "Đọc, Nghĩa, Điền từ, Cặp từ",
-  kanji: "Hán-Việt, Nghĩa, Cách đọc (theo bài từ vựng)",
-  "chia-the": "Chia, Nhận thể — thể đã học tới bài cuối",
-  "dem-so": "Số đếm + số với trợ số từ (các ô cần nhớ), không theo bài",
-};
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const q = t.quiz;
+const m = q.mix;
 const PART_PAGE: Record<string, string> = { "tu-vung": "vocabulary/quiz/", kanji: "kanji/quiz/", "chia-the": "chia-the/quiz/", "dem-so": "dem-so/quiz/" };
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const select = "rounded-md border border-line bg-surface px-2 py-1 text-ink";
@@ -32,17 +30,17 @@ const chip =
 const lessons = Array.from({ length: MIX_LESSONS.to - MIX_LESSONS.from + 1 }, (_, i) => MIX_LESSONS.from + i);
 ---
 
-<Base title="Luyện tập tổng hợp tiếng Nhật N5–N4 theo bài Minna" description="Ôn tổng hợp theo bài Minna đã học: từ vựng, Kanji, chia thể, đếm số trộn trong một lượt, chia đều số câu cho từng phần.">
+<Base title={m.title} description={m.description}>
   <div class="mx-auto max-w-2xl">
-    <h1 class="text-2xl font-bold">Luyện tập tổng hợp</h1>
+    <h1 class="text-2xl font-bold">{m.heading}</h1>
     <p class="mt-2 text-sm text-ink-muted">
-      Trộn câu hỏi nhiều phần theo bài Minna đã học. Luyện sâu một phần (N3, bộ thủ, chọn loại câu):{" "}
+      {m.intro}{" "}
       {
         MIX_PARTS.map((p, i) => (
           <>
             {i > 0 && " · "}
             <a href={`${base}/${PART_PAGE[p]}`} class="text-primary hover:underline" data-part-page={p}>
-              {MIX_PART_LABEL[p]}
+              {m.parts[p]}
             </a>
           </>
         ))
@@ -50,48 +48,48 @@ const lessons = Array.from({ length: MIX_LESSONS.to - MIX_LESSONS.from + 1 }, (_
     </p>
 
     <p class="mt-2 text-sm">
-      <a href={`${base}/dem-so/cua-hang/`} class="font-semibold text-primary hover:underline" data-shop-entry>🏪 Chơi game Cửa hàng <span lang="ja">数え</span> →</a>
-      <span class="text-ink-muted"> — luyện trợ số từ bằng bán hàng, kiểm kho, thu ngân.</span>
+      <a href={`${base}/dem-so/cua-hang/`} class="font-semibold text-primary hover:underline" data-shop-entry>{m.shopBefore} <span lang="ja">数え</span>{m.shopAfter}</a>
+      <span class="text-ink-muted">{m.shopText}</span>
     </p>
     <p class="mt-1 text-sm">
-      <a href={`${base}/vocabulary/phi-thuyen/`} class="font-semibold text-primary hover:underline" data-ship-entry>🚀 Chơi game Phi thuyền chữ →</a>
-      <span class="text-ink-muted"> — luyện từ vựng: bắn thiên thạch mang chữ, nghĩa, âm thanh.</span>
+      <a href={`${base}/vocabulary/phi-thuyen/`} class="font-semibold text-primary hover:underline" data-ship-entry>{m.ship}</a>
+      <span class="text-ink-muted">{m.shipText}</span>
     </p>
     <p class="mt-1 text-sm">
-      <a href={`${base}/kanji/phi-thuyen/`} class="font-semibold text-primary hover:underline" data-ship-kanji-entry>🚀 Chơi game Phi thuyền Kanji →</a>
-      <span class="text-ink-muted"> — luyện Kanji: âm Hán-Việt, cách đọc, nghĩa, chữ giống hình.</span>
+      <a href={`${base}/kanji/phi-thuyen/`} class="font-semibold text-primary hover:underline" data-ship-kanji-entry>{m.shipKanji}</a>
+      <span class="text-ink-muted">{m.shipKanjiText}</span>
     </p>
     <p class="mt-1 text-sm">
-      <a href={`${base}/chia-the/duong-ray/`} class="font-semibold text-primary hover:underline" data-rail-entry>🚂 Chơi game Bẻ ghi đường ray →</a>
-      <span class="text-ink-muted"> — luyện chia thể: bẻ ghi cho tàu vào nhánh có dạng chia đúng.</span>
+      <a href={`${base}/chia-the/duong-ray/`} class="font-semibold text-primary hover:underline" data-rail-entry>{m.rail}</a>
+      <span class="text-ink-muted">{m.railText}</span>
     </p>
     <div class="mt-4">
-      <QuizRunner question="Chọn đáp án đúng" kindLabels={MIX_KIND_LABELS} balanceParts furiganaToggle typing>
+      <QuizRunner question={q.chooseAnswer} kindLabels={mixKindLabels(t)} balanceParts furiganaToggle typing>
         <Fragment slot="filters">
           <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <label for="q-from" class="seg-label shrink-0">Bài:</label>
+            <label for="q-from" class="seg-label shrink-0">{q.filter.lesson}</label>
             <div class="flex items-center gap-2">
-              <select id="q-from" class={select} aria-label="Từ bài">{lessons.map((n) => <option value={n}>{n}</option>)}</select>
+              <select id="q-from" class={select} aria-label={q.filter.fromLesson}>{lessons.map((n) => <option value={n}>{n}</option>)}</select>
               <span>–</span>
-              <select id="q-to" class={select} aria-label="Đến bài">{lessons.map((n) => <option value={n}>{n}</option>)}</select>
+              <select id="q-to" class={select} aria-label={q.filter.toLesson}>{lessons.map((n) => <option value={n}>{n}</option>)}</select>
               <span class="text-xs text-ink-faint">Minna</span>
             </div>
           </div>
-          <div class="flex items-baseline gap-3" role="group" aria-label="Phần (chọn nhiều để trộn)">
-            <span class="seg-label shrink-0">Phần:</span>
+          <div class="flex items-baseline gap-3" role="group" aria-label={m.partsGroup}>
+            <span class="seg-label shrink-0">{m.partsLabel}</span>
             <div>
               <div class="flex flex-wrap gap-1.5">
                 {
                   MIX_PARTS.map((p) => (
-                    <label class={chip} title={PART_HINT[p]}>
+                    <label class={chip} title={m.partHints[p]}>
                       <input type="checkbox" name="q-part" value={p} id={`phan-${p}`} class="sr-only" checked />
                       <span class="hidden group-has-[:checked]:inline" aria-hidden="true">✓</span>
-                      {MIX_PART_LABEL[p]}
+                      {m.parts[p]}
                     </label>
                   ))
                 }
               </div>
-              <p class="mt-1.5 text-xs text-ink-faint">Mỗi lượt chia đều số câu cho các phần đã chọn.</p>
+              <p class="mt-1.5 text-xs text-ink-faint">{m.partsNote}</p>
             </div>
           </div>
         </Fragment>

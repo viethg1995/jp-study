@@ -3,6 +3,7 @@
 // HTML chỉ chứa thể mặc định; chọn thể khác (Combobox #cf-form) → script tải lười /chia-the/<nhóm>/<thể>.json (≈20 KB, giữ trong bộ nhớ)
 // rồi thay ô kết quả. Lọc nhóm động từ / che kết quả: script đặt data-* trên #cf-root, CSS đọc.
 // (Trước đây nhúng cả 20 thể vào mỗi dòng → 3,4 MB, 34k phần tử, trình duyệt lag.)
+import { pageDict } from "../../../../i18n";
 import { pageBase } from "../../../../i18n/locales";
 import { withLocales } from "../../../../i18n/availability";
 import type { GetStaticPaths } from "astro";
@@ -12,7 +13,7 @@ import Combobox, { type ComboGroup } from "../../../../components/ui/Combobox.as
 import Tag from "../../../../components/ui/Tag.astro";
 import type { ConjGroup } from "../../../../content.config";
 import Base from "../../../../layouts/Base.astro";
-import { GROUP_OF_KIND, GROUP_SLUG, KIND_LABEL, LIST_GROUPS, VERB_FORM_SECTIONS, bySource, entryPath } from "../../../../lib/conjugation";
+import { GROUP_OF_KIND, GROUP_SLUG, LIST_GROUPS, type SourceSection, VERB_FORM_SECTIONS, bySource, entryPath } from "../../../../lib/conjugation";
 
 export const getStaticPaths = withLocales("conjugation", () =>
   LIST_GROUPS.map((g) => ({ params: { group: GROUP_SLUG[g] }, props: { group: g } }))) satisfies GetStaticPaths;
@@ -34,55 +35,59 @@ const sections = bySource(entries);
 const kinds = group === "verb" ? (["V1", "V2", "V3"] as const) : [];
 const defaultForm = group === "verb" ? "te" : forms[0]!.id;
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
+const d = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const c = d.conjugation;
+const t = c.table;
+const sectionTitle = (s: SourceSection): string => (s.book === "n3" ? c.source(true, s.lesson) : c.minnaLesson(s.lesson));
 
 // Dropdown chọn thể (động từ chia nhóm) và chọn bài — Combobox có ô tìm kiếm
 const formGroups: ComboGroup[] = (
   group === "verb"
-    ? VERB_FORM_SECTIONS.map((sec) => ({ title: sec.title, forms: sec.ids.flatMap((id) => forms.filter((f) => f.id === id)) }))
+    ? VERB_FORM_SECTIONS.map((sec) => ({ title: c.sections[sec.title] as string | null, forms: sec.ids.flatMap((id) => forms.filter((f) => f.id === id)) }))
     : [{ title: null, forms }]
 ).map((g) => ({ title: g.title, options: g.forms.map((f) => ({ value: f.id, label: f.name_vi, hint: f.name_ja })) }));
 const lessonGroups: ComboGroup[] = [
-  { title: "Minna no Nihongo", options: sections.filter((x) => x.id.startsWith("mn-")).map((x) => ({ value: x.id, label: x.title.replace("Minna · ", "") })) },
-  { title: "N3", options: sections.filter((x) => x.id.startsWith("n3-")).map((x) => ({ value: x.id, label: x.title, keywords: x.title.replace("N3 · ", "") })) },
+  { title: "Minna no Nihongo", options: sections.filter((x) => x.id.startsWith("mn-")).map((x) => ({ value: x.id, label: d.study.lesson(x.lesson) })) },
+  { title: "N3", options: sections.filter((x) => x.id.startsWith("n3-")).map((x) => ({ value: x.id, label: sectionTitle(x), keywords: d.study.lesson(x.lesson) })) },
 ].filter((g) => g.options.length > 0);
 const ROMAN: Record<string, string> = { V1: "I", V2: "II", V3: "III" };
 const chip =
   "min-w-9 cursor-pointer rounded-md border border-line px-2.5 py-1 text-center has-checked:border-primary has-checked:bg-primary has-checked:text-on-primary has-focus-visible:outline-2 has-focus-visible:outline-primary";
 ---
 
-<Base title={`Bảng chia ${info.name_vi.toLowerCase()} tiếng Nhật: tra các thể theo từ`} breadcrumb={[{ name: "Chia thể", path: "/chia-the/" }, { name: info.name_vi, path: `/chia-the/${GROUP_SLUG[group]}/` }]} description={`Bảng chia ${info.name_vi.toLowerCase()} tiếng Nhật: tra nhanh các thể của từng từ trong giáo trình, kèm furigana và quy tắc chia.`}>
+<Base title={t.title(info.name_vi)} breadcrumb={[{ name: d.nav.conjugation.label, path: "/chia-the/" }, { name: info.name_vi, path: `/chia-the/${GROUP_SLUG[group]}/` }]} description={t.description(info.name_vi)}>
   <nav slot="header" class="ml-auto text-sm">
-    <a href={`${base}/chia-the/`} class="rounded px-2 py-1 text-primary hover:bg-primary-soft">Quy tắc chia thể</a>
+    <a href={`${base}/chia-the/`} class="rounded px-2 py-1 text-primary hover:bg-primary-soft">{t.rules}</a>
   </nav>
 
   <div class="flex flex-wrap items-baseline justify-between gap-3">
-    <h1 class="text-2xl font-bold">Bảng chia · {info.name_vi}</h1>
-    <a href={`${base}/chia-the/quiz/?nhom=${GROUP_SLUG[group]}`} class="text-sm text-primary hover:underline" data-group-quiz>Luyện tập {info.name_vi} →</a>
+    <h1 class="text-2xl font-bold">{t.heading(info.name_vi)}</h1>
+    <a href={`${base}/chia-the/quiz/?nhom=${GROUP_SLUG[group]}`} class="text-sm text-primary hover:underline" data-group-quiz>{t.practice(info.name_vi)}</a>
   </div>
   <p class="mt-1 text-sm text-ink-muted">
-    {entries.length} từ trong giáo trình. Chọn một thể để xem cả bảng; bấm vào từ để xem đủ các thể.
+    {t.intro(entries.length)}
   </p>
 
   <div class="z-10 mt-4 flex flex-wrap sm:sticky sm:top-14 items-center gap-x-5 gap-y-3 rounded-lg border border-line bg-surface px-4 py-3 text-sm">
     <div class="flex w-full min-w-0 items-center gap-2 sm:w-auto">
-      <span class="shrink-0 text-ink-muted">Thể:</span>
-      <Combobox id="cf-form" label="Chọn thể" groups={formGroups} value={defaultForm} searchPlaceholder="Tìm thể: ない, khả năng…" class="flex-1 sm:w-60 sm:flex-none" />
+      <span class="shrink-0 text-ink-muted">{t.form}</span>
+      <Combobox id="cf-form" label={t.chooseForm} groups={formGroups} value={defaultForm} searchPlaceholder={t.searchForm} class="flex-1 sm:w-60 sm:flex-none" />
     </div>
     <div class="flex w-full min-w-0 items-center gap-2 sm:w-auto">
-      <span class="shrink-0 text-ink-muted">Bài:</span>
-      <Combobox id="cf-lesson" label="Đến bài" groups={lessonGroups} placeholder="Đến bài…" searchPlaceholder="Tìm bài: 14, N3 2…" class="flex-1 sm:w-64 sm:flex-none" />
+      <span class="shrink-0 text-ink-muted">{t.lesson}</span>
+      <Combobox id="cf-lesson" label={t.toLesson} groups={lessonGroups} placeholder={t.toLessonHint} searchPlaceholder={t.searchLesson} class="flex-1 sm:w-64 sm:flex-none" />
     </div>
     {
       kinds.length > 0 && (
-        <div class="flex flex-wrap items-center gap-1.5" role="radiogroup" aria-label="Nhóm động từ">
-          <span class="mr-1 text-ink-muted">Nhóm:</span>
+        <div class="flex flex-wrap items-center gap-1.5" role="radiogroup" aria-label={t.verbGroup}>
+          <span class="mr-1 text-ink-muted">{t.verbGroupLabel}</span>
           <label class={chip}>
             <input type="radio" name="ck" id="ck-all" class="sr-only" checked />
-            Tất cả
+            {t.all}
           </label>
           {kinds.map((k) => (
-            <label class={chip} title={KIND_LABEL[k]}>
-              <input type="radio" name="ck" id={`ck-${k}`} class="sr-only" aria-label={KIND_LABEL[k]} />
+            <label class={chip} title={c.kinds[k]}>
+              <input type="radio" name="ck" id={`ck-${k}`} class="sr-only" aria-label={c.kinds[k]} />
               {ROMAN[k]}
             </label>
           ))}
@@ -91,15 +96,15 @@ const chip =
     }
     <label class="flex cursor-pointer items-center gap-2 text-ink-muted">
       <input type="checkbox" id="cf-hide" class="accent-primary" />
-      Che kết quả
+      {t.hide}
     </label>
   </div>
 
-  <div id="cf-root" data-kind="all" data-src={`${base}/chia-the/${GROUP_SLUG[group]}/`}>
+  <div id="cf-root" data-kind="all" data-not-used={c.notUsed} data-load-error={t.loadError} data-src={`${base}/chia-the/${GROUP_SLUG[group]}/`}>
   {
     sections.map((s) => (
       <section id={s.id} class="cf-section mt-6 scroll-mt-20 sm:scroll-mt-36" style={`contain-intrinsic-size: auto ${(s.items.length * 70 + 30) / 16}rem`}>
-        <h2 class="mb-2 text-sm font-semibold text-ink-muted">{s.title}</h2>
+        <h2 class="mb-2 text-sm font-semibold text-ink-muted">{sectionTitle(s)}</h2>
         <ul class="divide-y divide-line overflow-hidden rounded-lg border border-line bg-surface">
           {s.items.map((e) => (
             <li class={`cf-row ck-${e.kind}`}>
@@ -109,7 +114,7 @@ const chip =
               >
                 <span class="flex items-baseline gap-2">
                   <RubyText ruby={e.ruby} class="text-lg text-ink" />
-                  {group === "verb" && <Tag>{KIND_LABEL[e.kind]}</Tag>}
+                  {group === "verb" && <Tag>{c.kinds[e.kind]}</Tag>}
                 </span>
                 <span class="cf-res text-right sm:order-last sm:text-left" data-id={e.vocab_id}>
                   {(() => {
@@ -120,7 +125,7 @@ const chip =
                         <span class="block text-xs text-ink-faint">{v.rule}</span>
                       </>
                     ) : (
-                      <span class="text-ink-faint">— không dùng</span>
+                      <span class="text-ink-faint">{c.notUsed}</span>
                     );
                   })()}
                 </span>
@@ -190,12 +195,12 @@ const chip =
           } else {
             const na = document.createElement("span");
             na.className = "text-ink-faint";
-            na.textContent = "— không dùng";
+            na.textContent = root.dataset.notUsed!;
             cell.replaceChildren(na);
           }
         }
       } catch {
-        if (ticket === current) alert("Không tải được dữ liệu thể này, thử lại sau.");
+        if (ticket === current) alert(root.dataset.loadError);
       } finally {
         if (ticket === current) root.removeAttribute("aria-busy");
       }

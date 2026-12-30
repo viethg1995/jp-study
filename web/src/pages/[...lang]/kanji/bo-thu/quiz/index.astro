@@ -3,13 +3,14 @@
 // (tag `strokes`) + loại câu. Dòng "Đang chọn: N bộ" đếm theo cả phạm vi lẫn số nét.
 // Câu hỏi sinh lúc build: /kanji/bo-thu/quiz/<ten|chu>.json (lib/quiz/kanji.ts buildRadicalDeck).
 // URL: ?pham-vi=n4&net-tu=1&net-den=4&loai=ten,chu — không localStorage.
+import { pageDict } from "../../../../../i18n";
 import { pageBase } from "../../../../../i18n/locales";
 import { withLocales } from "../../../../../i18n/availability";
 import QuizRunner from "../../../../../components/quiz/QuizRunner.astro";
 import Segmented from "../../../../../components/ui/Segmented.astro";
 import Base from "../../../../../layouts/Base.astro";
 import type { ParamDef } from "../../../../../lib/quiz/params";
-import { RADICAL_KIND_LABEL, RADICAL_KINDS, RADICAL_SCOPES, type RadicalKindSlug, type RadicalScope, radicalScopes } from "../../../../../lib/quiz/kanji";
+import { RADICAL_KINDS, RADICAL_SCOPES, type RadicalKindSlug, type RadicalScope, radicalScopes } from "../../../../../lib/quiz/kanji";
 import { loadKanjiSource } from "../../quiz/_source";
 
 export const getStaticPaths = withLocales("radicals");
@@ -18,12 +19,9 @@ const src = await loadKanjiSource();
 const scopeOf = radicalScopes(src);
 const total = src.radicals.length;
 const countUpTo = (max: number): number => src.radicals.filter((r) => (scopeOf.get(r.number) ?? 4) <= max).length;
-const SCOPE_LABEL: Record<RadicalScope, string> = {
-  n5: `Kanji N5 (${countUpTo(1)})`,
-  n4: `Tới N4 (${countUpTo(2)})`,
-  n3: `Tới N3 (${countUpTo(3)})`,
-  "tat-ca": `Cả ${total} bộ`,
-};
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const q = t.quiz;
+const scopeLabel = (s: RadicalScope): string => q.radicalPage.scopes[s](s === "tat-ca" ? total : countUpTo(RADICAL_SCOPES[s]));
 const scopes = Object.keys(RADICAL_SCOPES) as RadicalScope[];
 const slugs = Object.keys(RADICAL_KINDS) as RadicalKindSlug[];
 const params: ParamDef[] = [
@@ -37,49 +35,48 @@ const strokeGroups = [...new Set(src.radicals.map((r) => r.strokes))].sort((a, b
 const perStroke = new Map(strokeGroups.map((n) => [n, src.radicals.filter((r) => r.strokes === n).length]));
 const radicalTags = src.radicals.map((r) => [r.strokes, scopeOf.get(r.number) ?? 4]);
 const select = "rounded-md border border-line bg-surface px-2 py-1 text-ink";
-const KIND_HINT: Record<RadicalKindSlug, string> = { ten: "氵 → Thủy · nước", chu: "Thủy · nước → 水 氵" };
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
 const chip =
   "group relative inline-flex cursor-pointer items-center gap-1 rounded-full border border-line bg-surface px-3 py-1 whitespace-nowrap text-ink hover:border-primary-line has-checked:border-primary has-checked:bg-primary-soft has-checked:font-semibold has-checked:text-primary has-focus-visible:outline-2 has-focus-visible:outline-primary";
-const kindLabels = Object.fromEntries(slugs.map((s) => [RADICAL_KINDS[s], RADICAL_KIND_LABEL[s]]));
+const kindLabels = Object.fromEntries(slugs.map((s) => [RADICAL_KINDS[s], q.kinds.radical[s]]));
 ---
 
-<Base title="Luyện tập 214 bộ thủ Kanji" breadcrumb={[{ name: "Kanji", path: "/kanji/" }, { name: "Bộ thủ", path: "/kanji/bo-thu/" }, { name: "Luyện tập", path: "/kanji/bo-thu/quiz/" }]} description="Luyện 214 bộ thủ Kanji: nhìn bộ đoán tên Hán-Việt và nghĩa, hoặc từ tên chọn đúng bộ — lọc theo bộ có trong Kanji N5, N4, N3.">
+<Base title={q.radicalPage.title} breadcrumb={[{ name: t.nav.kanji.label, path: "/kanji/" }, { name: t.nav.kanji.radicals, path: "/kanji/bo-thu/" }, { name: q.practice, path: "/kanji/bo-thu/quiz/" }]} description={q.radicalPage.description}>
   <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
-    <a href={`${base}/kanji/bo-thu/`} class={navLink}>Bộ thủ</a>
-    <a href={`${base}/kanji/quiz/`} class={navLink}>Luyện Kanji</a>
+    <a href={`${base}/kanji/bo-thu/`} class={navLink}>{t.nav.kanji.radicals}</a>
+    <a href={`${base}/kanji/quiz/`} class={navLink}>{q.radicalPage.kanjiLink}</a>
   </nav>
 
   <div class="mx-auto max-w-2xl">
-    <h1 class="text-2xl font-bold">Luyện tập bộ thủ</h1>
+    <h1 class="text-2xl font-bold">{q.radicalPage.heading}</h1>
 
     <div class="mt-4">
-      <QuizRunner question="Chọn đáp án đúng" linkLabel="Xem bộ thủ →" kindLabels={kindLabels} balanceKinds>
+      <QuizRunner question={q.chooseAnswer} linkLabel={q.radicalPage.details} kindLabels={kindLabels} balanceKinds>
         <Fragment slot="filters">
-          <Segmented name="q-scope" label="Phạm vi" options={scopes.map((s) => ({ id: `pv-${s}`, label: SCOPE_LABEL[s] }))} checked="pv-n5" wrap />
+          <Segmented name="q-scope" label={q.radicalPage.scope} options={scopes.map((s) => ({ id: `pv-${s}`, label: scopeLabel(s) }))} checked="pv-n5" wrap />
           <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <label for="q-snet-from" class="seg-label shrink-0">Số nét:</label>
+            <label for="q-snet-from" class="seg-label shrink-0">{q.radicalPage.strokes}</label>
             <div class="flex items-center gap-2">
-              <select id="q-snet-from" class={select} aria-label="Từ số nét">
-                {strokeGroups.map((n) => <option value={n} selected={n === strokeGroups[0]}>{n} nét ({perStroke.get(n)})</option>)}
+              <select id="q-snet-from" class={select} aria-label={q.radicalPage.fromStrokes}>
+                {strokeGroups.map((n) => <option value={n} selected={n === strokeGroups[0]}>{q.radicalPage.strokeOption(n, perStroke.get(n) ?? 0)}</option>)}
               </select>
               <span>–</span>
-              <select id="q-snet-to" class={select} aria-label="Đến số nét">
-                {strokeGroups.map((n) => <option value={n} selected={n === strokeGroups.at(-1)}>{n} nét ({perStroke.get(n)})</option>)}
+              <select id="q-snet-to" class={select} aria-label={q.radicalPage.toStrokes}>
+                {strokeGroups.map((n) => <option value={n} selected={n === strokeGroups.at(-1)}>{q.radicalPage.strokeOption(n, perStroke.get(n) ?? 0)}</option>)}
               </select>
             </div>
             <span class="text-xs text-ink-faint" data-radical-count aria-live="polite"></span>
           </div>
-          <div class="flex items-baseline gap-3" role="group" aria-label="Loại câu (chọn nhiều để trộn)">
-            <span class="seg-label shrink-0">Loại câu:</span>
+          <div class="flex items-baseline gap-3" role="group" aria-label={q.filter.kinds}>
+            <span class="seg-label shrink-0">{q.filter.kindsLabel}</span>
             <div class="flex flex-wrap gap-1.5">
               {
                 slugs.map((s) => (
-                  <label class={chip} title={KIND_HINT[s]}>
+                  <label class={chip} title={q.radicalPage.hints[s]}>
                     <input type="checkbox" name="q-kind" value={s} id={`loai-${s}`} class="sr-only" checked />
                     <span class="hidden group-has-[:checked]:inline" aria-hidden="true">✓</span>
-                    {RADICAL_KIND_LABEL[s]}
+                    {q.kinds.radical[s]}
                   </label>
                 ))
               }
@@ -90,10 +87,11 @@ const kindLabels = Object.fromEntries(slugs.map((s) => [RADICAL_KINDS[s], RADICA
     </div>
   </div>
 
-  <script type="application/json" id="q-config" set:html={JSON.stringify({ params, scopes: RADICAL_SCOPES, kinds: RADICAL_KINDS, radicalTags })} />
+  <script type="application/json" id="q-config" set:html={JSON.stringify({ params, scopes: RADICAL_SCOPES, kinds: RADICAL_KINDS, radicalTags, selected: q.radicalPage.selected })} />
 </Base>
 
 <script>
+  import { fill } from "../../../../../i18n/format";
   import { pageBase } from "../../../../../i18n/locales";
   import { readFilter, writeFilter, type ParamDef } from "../../../../../lib/quiz/params";
   import { mountQuiz } from "../../../../../lib/quiz/runner";
@@ -105,6 +103,8 @@ const kindLabels = Object.fromEntries(slugs.map((s) => [RADICAL_KINDS[s], RADICA
     kinds: Record<string, string>;
     /** [số nét, phạm vi] của từng bộ — đếm "Đang chọn: N bộ". */
     radicalTags: [number, number][];
+    /** Mẫu "Đang chọn: {n} bộ". */
+    selected: string;
   };
   const fromSel = document.getElementById("q-snet-from") as HTMLSelectElement;
   const toSel = document.getElementById("q-snet-to") as HTMLSelectElement;
@@ -134,7 +134,7 @@ const kindLabels = Object.fromEntries(slugs.map((s) => [RADICAL_KINDS[s], RADICA
     let lo = Number(fromSel.value), hi = Number(toSel.value);
     if (lo > hi) [lo, hi] = [hi, lo];
     const n = cfg.radicalTags.filter(([st, scope]) => scope <= max && st >= lo && st <= hi).length;
-    countEl.textContent = `Đang chọn: ${n} bộ`;
+    countEl.textContent = fill(cfg.selected, { n });
     const filter: Filter = { scope: { max }, strokes: { min: lo, max: hi }, kind: kinds };
     const qs = writeFilter({ "ui-scope": [sc], strokes: { min: lo, max: hi }, kind: kinds }, cfg.params);
     history.replaceState(null, "", `?${qs}`);

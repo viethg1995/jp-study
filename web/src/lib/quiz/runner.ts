@@ -6,7 +6,10 @@
 // "Câu hay sai" → áp thêm lên bộ lọc của trang, URL ?on=sai (runner tự gắn sau khi trang ghi URL trong setFilter).
 // Gõ kana (Q9): dòng "Trả lời" chọn "Gõ kana" → câu loại gõ được (typing.ts) hiện ô nhập thay 4 lựa chọn, romaji chuyển
 // kana ngay khi gõ (romaji.ts), chấm bằng Session.answerTyped; URL ?tra-loi=go (gắn như ?on=sai).
+// Chữ theo ngôn ngữ: QuizRunner.astro nhúng JSON [data-quiz-text] (từ điển `quiz.script` + `pitch`).
+import { fill } from "../../i18n/format";
 import { pageBase } from "../../i18n/locales";
+import type { Dict } from "../../i18n/vi";
 import { uniqueById } from "./chunks";
 import { groupByTarget, parseRuby } from "../ruby";
 import { isRuby } from "./validate";
@@ -16,7 +19,7 @@ import { type AnswerResult, type Question, type Session, createSession } from ".
 import type { Deck, Filter, QuizItem } from "./types";
 import { KEYS, readString, storageAvailable, writeString } from "../storage";
 import { play as playAudio, stop as stopAudio } from "../audio-player";
-import { optionHtml } from "../pitch";
+import { optionHtml, type PitchText } from "../pitch";
 import { toKana } from "./romaji";
 import { isTypable } from "./typing";
 import { REMEMBER_STREAK, type WrongStore, clearWrong, countWrong, parseStore, recordAnswer, reviewItems } from "./wrong";
@@ -63,13 +66,13 @@ export function renderRuby(el: HTMLElement, s: string): void {
     }).flat(),
   );
   const ja = JA.test(s);
-  el.lang = ja ? "ja" : "vi";
+  el.lang = ja ? "ja" : document.documentElement.lang;
   el.classList.toggle("jp", ja);
 }
 
-function rubySpan(s: string): HTMLSpanElement {
+function rubySpanWith(s: string, pitchText: PitchText): HTMLSpanElement {
   const span = document.createElement("span");
-  const pitch = optionHtml(s); // "はな（が） [2]" → hình trọng âm (plan/trong-am Q5)
+  const pitch = optionHtml(s, pitchText); // "はな（が） [2]" → hình trọng âm (plan/trong-am Q5)
   if (pitch) span.innerHTML = pitch;
   else renderRuby(span, s);
   return span;
@@ -81,6 +84,8 @@ export function mountQuiz(root: HTMLElement): QuizController {
     if (!el) throw new Error(`QuizRunner: thiếu [data-q="${name}"]`);
     return el;
   };
+  const text = JSON.parse(root.querySelector("script[data-quiz-text]")!.textContent!) as Dict["quiz"]["script"] & { pitch: PitchText };
+  const rubySpan = (s: string): HTMLSpanElement => rubySpanWith(s, text.pitch);
   const card = q("card"), summary = q("summary"), empty = q("empty"), loading = q("loading");
   const prompt = q("prompt"), hint = q("hint"), optionsBox = q("options");
   const listen = q<HTMLButtonElement>("listen");
@@ -160,7 +165,7 @@ export function mountQuiz(root: HTMLElement): QuizController {
       const combo = row.querySelector(".combo-text");
       if (boxes.length > 0) {
         const on = boxes.filter((b) => b.checked).map((b) => clean(b.closest("label")!));
-        value = on.length === boxes.length && boxes.length > 1 ? "Tất cả" : on.length > 3 ? `${on.slice(0, 3).join(", ")}… (${on.length})` : on.join(", ") || "—";
+        value = on.length === boxes.length && boxes.length > 1 ? text.all : on.length > 3 ? `${on.slice(0, 3).join(", ")}… (${on.length})` : on.join(", ") || "—";
       } else if (radio) {
         value = radio.id === "q-size-custom" ? sizeInput.value : clean(radio.closest("label")!);
       } else if (selects.length > 0) {
@@ -247,7 +252,7 @@ export function mountQuiz(root: HTMLElement): QuizController {
       const n = basePool().length;
       if (n === 0) {
         lock(false);
-        empty.textContent = reviewing() ? "Không có câu sai nào trong bộ lọc này. Chọn \"Tất cả\" hoặc nới bộ lọc." : emptyText;
+        empty.textContent = reviewing() ? text.emptyWrong : emptyText;
         show(empty);
         return;
       }
@@ -258,8 +263,8 @@ export function mountQuiz(root: HTMLElement): QuizController {
       // summarize(): các dòng tùy chọn đã bị ẩn khi khóa → chỉ thay phần "Số câu: …" ở cuối.
       if (session?.limit != null) {
         const lim = session.limit;
-        const note = !reviewing() && asked !== null && asked > lim ? ` (tối đa của bộ lọc, bạn chọn ${asked})` : "";
-        lockedSummary.textContent = (lockedSummary.textContent ?? "").replace(/Số câu: [^·]*$/, `Số câu: ${lim}${note}`);
+        const note = !reviewing() && asked !== null && asked > lim ? fill(text.sizeCapped, { n: asked }) : "";
+        lockedSummary.textContent = (lockedSummary.textContent ?? "").replace(/(^|· )[^·]*$/, `$1${text.sizeRow}: ${lim}${note}`);
       }
       card.scrollIntoView({ block: "start", behavior: "smooth" });
     };
@@ -379,7 +384,7 @@ export function mountQuiz(root: HTMLElement): QuizController {
     optionsBox.classList.toggle("hidden", typingNow);
     typeBox.classList.toggle("hidden", !typingNow);
     typeNote.classList.toggle("hidden", !typingMode() || typingNow);
-    kbdHint.textContent = typingNow ? "Gõ romaji (gakusei) hoặc kana · Enter: trả lời / câu tiếp" : "Phím 1–4 để chọn · Enter: câu tiếp";
+    kbdHint.textContent = typingNow ? text.keysType : text.keysPick;
     typeInput.value = "";
     typeInput.disabled = typeSubmit.disabled = typeGiveup.disabled = false;
     delete typeInput.dataset.state;
@@ -431,7 +436,7 @@ export function mountQuiz(root: HTMLElement): QuizController {
       del.className = "jp text-danger";
       del.lang = "ja";
       del.textContent = typed;
-      typedLine.append("Bạn gõ: ", del);
+      typedLine.append(text.typed, del);
     }
     typedLine.classList.toggle("hidden", typedLine.childNodes.length === 0);
     q("right").textContent = String(s.right);
@@ -441,14 +446,14 @@ export function mountQuiz(root: HTMLElement): QuizController {
     feedback.classList.toggle("bg-primary-soft", res.ok);
     feedback.classList.toggle("bg-danger-soft", !res.ok);
     verdict.className = res.ok ? "font-semibold text-success" : "font-semibold text-danger";
-    verdict.replaceChildren(res.ok ? "Đúng!" : "Chưa đúng — đáp án: ", ...(res.ok ? [] : [rubySpan(res.item.answer)]));
+    verdict.replaceChildren(res.ok ? text.right : text.wrong, ...(res.ok ? [] : [rubySpan(res.item.answer)]));
     accepted.classList.toggle("hidden", res.item.accepted.length === 0);
-    accepted.replaceChildren("Cũng đúng: ", ...res.item.accepted.flatMap((a, i) => (i ? [", ", rubySpan(a)] : [rubySpan(a)])));
+    accepted.replaceChildren(text.also, ...res.item.accepted.flatMap((a, i) => (i ? [", ", rubySpan(a)] : [rubySpan(a)])));
     explain.classList.toggle("hidden", !res.item.explain);
     explain.textContent = res.item.explain ?? "";
     link.href = base + res.item.href;
     updateProgress();
-    next.textContent = s.limit !== null && s.total >= s.limit ? "Xem kết quả →" : "Câu tiếp →";
+    next.textContent = s.limit !== null && s.total >= s.limit ? text.results : text.next;
     next.disabled = false;
     next.focus();
   }
@@ -485,7 +490,7 @@ export function mountQuiz(root: HTMLElement): QuizController {
     );
     const retry = q<HTMLButtonElement>("retry");
     retry.classList.toggle("hidden", wrong.length === 0);
-    retry.textContent = `Làm lại câu sai (${wrong.length})`;
+    retry.textContent = fill(text.retry, { n: wrong.length });
     q("restart").focus();
   }
 
@@ -525,7 +530,7 @@ export function mountQuiz(root: HTMLElement): QuizController {
     // bộ lọc nới ra (poolMax tăng) mà ô vẫn giữ số đã hạ → không còn là "giới hạn" nữa → bỏ báo
     if (clampedFrom !== null && (poolMax === null || clampedFrom <= poolMax || sizeInput.value.trim() !== String(poolMax))) clampedFrom = null;
     const show = clampedFrom !== null;
-    sizeNote.textContent = show ? `Đã giới hạn còn ${poolMax} câu` : ""; // ngắn → vừa 1 dòng đã chừa ở 375px
+    sizeNote.textContent = show ? fill(text.sizeLimited, { n: poolMax! }) : ""; // ngắn → vừa 1 dòng đã chừa ở 375px
     sizeNote.classList.toggle("invisible", !show);
   }
   function applyCustom(): boolean {
@@ -543,7 +548,7 @@ export function mountQuiz(root: HTMLElement): QuizController {
   }
   function setPoolMax(n: number | null): void {
     poolMax = n;
-    sizeMaxEl.textContent = n === null ? "câu" : `/ ${n} câu`;
+    sizeMaxEl.textContent = n === null ? text.unit : fill(text.unitMax, { n });
     sizeAll.classList.toggle("hidden", n === null);
     if (n === null) sizeInput.removeAttribute("max");
     else sizeInput.max = String(n);
@@ -662,7 +667,7 @@ export function mountQuiz(root: HTMLElement): QuizController {
   const loadDecks = (urls: readonly string[], then: () => void, toItems: (data: unknown[]) => QuizItem[] = deckItems): void => {
     const my = ++token;
     all = null;
-    loading.textContent = "Đang tải câu hỏi…";
+    loading.textContent = text.loading;
     show(loading);
     Promise.all(urls.map(fetchJson))
       .then((data) => {
@@ -674,7 +679,7 @@ export function mountQuiz(root: HTMLElement): QuizController {
         if (my !== token) return;
         // mở khóa để người học bấm Bắt đầu thử lại (file lỗi không nằm trong cache)
         lock(false);
-        loading.textContent = "Không tải được câu hỏi. Kiểm tra kết nối rồi bấm Bắt đầu để thử lại.";
+        loading.textContent = text.loadError;
       });
   };
 
@@ -685,8 +690,8 @@ export function mountQuiz(root: HTMLElement): QuizController {
     if (!canStore) return;
     const n = countWrong(loadStore(), wrongKinds);
     const label = reviewWrong.closest("label")!;
-    const text = [...label.childNodes].find((x) => x.nodeType === Node.TEXT_NODE && x.textContent?.trim());
-    if (text) text.textContent = `Câu hay sai (${n})`;
+    const node = [...label.childNodes].find((x) => x.nodeType === Node.TEXT_NODE && x.textContent?.trim());
+    if (node) node.textContent = fill(text.wrongCount, { n });
     if (n === 0 && reviewWrong.checked) reviewAll.checked = true;
     reviewWrong.disabled = n === 0;
     label.classList.toggle("opacity-40", n === 0);
@@ -710,13 +715,13 @@ export function mountQuiz(root: HTMLElement): QuizController {
     if (!canStore) return box.classList.add("hidden");
     const left = countWrong(loadStore(), wrongKinds);
     if (reviewing()) {
-      box.append(`Đã nhớ ${roundRemembered} câu (đúng ${REMEMBER_STREAK} lần liên tiếp) · Còn ${left} câu hay sai`);
+      box.append(fill(text.remembered, { done: roundRemembered, streak: REMEMBER_STREAK, left }));
     } else if (roundSaved > 0) {
       const a = document.createElement("a");
       a.href = "#";
       a.dataset.q = "sum-review";
       a.className = "text-primary hover:underline";
-      a.textContent = "Ôn câu hay sai →";
+      a.textContent = text.review;
       a.addEventListener("click", (e) => {
         e.preventDefault();
         setup();
@@ -724,7 +729,7 @@ export function mountQuiz(root: HTMLElement): QuizController {
         syncReviewUrl();
         startBtn.focus();
       });
-      box.append(`Đã lưu ${roundSaved} câu sai để ôn lại · `, a);
+      box.append(fill(text.saved, { n: roundSaved }), a);
     }
     box.classList.toggle("hidden", box.childNodes.length === 0);
   }
@@ -759,7 +764,7 @@ export function mountQuiz(root: HTMLElement): QuizController {
   });
   wrongClear.addEventListener("click", () => {
     const n = countWrong(loadStore(), wrongKinds);
-    if (n === 0 || !confirm(`Xóa ${n} câu hay sai của trang này? Không hoàn tác được.`)) return;
+    if (n === 0 || !confirm(fill(text.confirmClear, { n }))) return;
     writeString(KEYS.quizWrong, JSON.stringify(clearWrong(loadStore(), wrongKinds)));
     refreshWrong();
     syncReviewUrl();

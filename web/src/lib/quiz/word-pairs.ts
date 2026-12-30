@@ -4,16 +4,16 @@
 //   v-mate       ご主人 → 奥さん            nhiễu luôn có bản "của mình" 妻 nếu có
 //   v-trans      ドア＿＿＿閉まります。 → が   2 lựa chọn; chỉ cặp phân biệt được bằng が / を (particle_contrast)
 //   v-trans-verb ドアを＿＿＿。 + câu dịch    nhiễu luôn có vế kia cùng thể (閉まります), còn lại là động từ khác cùng thể
+import type { Dict } from "../../i18n/vi";
 import type { WordPair, WordPairFile, WordPairMember } from "../schemas";
 import { normalize } from "./core";
 import type { QuizItem } from "./types";
 import { type DeckIssue, finalizeDeck, rubyForms } from "./validate";
-import { meaningKeys } from "./vocab";
+import { type DeckText, meaningKeys } from "./vocab";
 
 /** Chữ trên URL → kind. */
 export const WORD_PAIR_KINDS = { "trai-nghia": "v-anto", "di-cap": "v-mate", "tro-tu": "v-trans", "dong-tu": "v-trans-verb" } as const;
 export type WordPairKindSlug = keyof typeof WORD_PAIR_KINDS;
-export const WORD_PAIR_KIND_LABEL: Record<WordPairKindSlug, string> = { "trai-nghia": "Trái nghĩa", "di-cap": "Đi cặp", "tro-tu": "が / を", "dong-tu": "Tự / tha" };
 
 const POOL_SIZE = 6; // = NEAR ở core.ts
 const BLANK = "＿＿＿";
@@ -63,7 +63,7 @@ const overlaps = (a: string, b: string): number => {
   return [...meaningKeys(a)].filter((k) => kb.has(k)).length;
 };
 /** "vợ (mình)" / "vợ (người khác)" → bản của mình / của người khác; null = không phân biệt. */
-const register = (gloss: string): string | null => /[(（](mình|người khác)[)）]/.exec(gloss)?.[1] ?? null;
+const register = (gloss: string, text: DeckText): string | null => text.registers.find((r) => gloss.includes(`(${r})`)) ?? null;
 
 const senseOf = new Map<string, Set<number>>();
 SAME_SENSE.forEach((g, i) => g.forEach((w) => (senseOf.get(w) ?? senseOf.set(w, new Set()).get(w)!).add(i)));
@@ -95,12 +95,12 @@ function components(pairs: readonly WordPair[]): (m: WordPairMember) => string {
 const at = (p: WordPair): number => p.lesson + (p.level === "n3" ? 50 : 0);
 const describeMember = (m: WordPairMember): string => `${m.word}${m.word === m.kana ? "" : `（${m.kana}）`} — ${m.gloss_vi}`;
 
-function baseItem(kind: string, p: WordPair, side: Side): Pick<QuizItem, "id" | "kind" | "promptLang" | "info" | "href" | "tags"> {
+function baseItem(kind: string, p: WordPair, side: Side, text: DeckText): Pick<QuizItem, "id" | "kind" | "promptLang" | "info" | "href" | "tags"> {
   return {
     id: `${kind}:${p.id}:${side}`,
     kind,
     promptLang: "ja",
-    info: `${p.level === "n3" ? "N3 · " : ""}Bài ${p.lesson}`,
+    info: text.lesson(p.level === "n3", String(p.lesson)),
     href: `vocabulary/cap-tu/#${p.id}`,
     tags: { level: p.level, lesson: p.lesson },
   };
@@ -126,7 +126,7 @@ interface Cand {
 const members = (pairs: readonly WordPair[]): Cand[] => pairs.flatMap((p) => [{ m: p.a, p }, { m: p.b, p }]);
 
 /** Trái nghĩa / đi cặp: cho một từ, chọn từ ở vế kia. */
-function matchItems(file: Pick<WordPairFile, "pairs">, kind: "antonym" | "counterpart", posOf: ReadonlyMap<string, string>): QuizItem[] {
+function matchItems(file: Pick<WordPairFile, "pairs">, kind: "antonym" | "counterpart", posOf: ReadonlyMap<string, string>, text: DeckText): QuizItem[] {
   const pairs = file.pairs.filter((p) => p.kind === kind);
   const all = members(file.pairs);
   const mine = members(pairs);
@@ -148,10 +148,10 @@ function matchItems(file: Pick<WordPairFile, "pairs">, kind: "antonym" | "counte
         all.some((c) => dictWord(c.m) === dictWord(asked) && overlaps(c.m.gloss_vi, asked.gloss_vi) === 0);
       const accepted = [...new Set(twins.filter((t) => t.me.gloss_vi === asked.gloss_vi && t.other.word !== right.word).map((t) => t.other.ruby))];
 
-      const reg = register(right.gloss_vi);
+      const reg = register(right.gloss_vi, text);
       const cross = mate && reg
         ? mine
-            .filter((c) => (register(c.m.gloss_vi) ?? reg) !== reg && overlaps(c.m.gloss_vi, right.gloss_vi) > 0)
+            .filter((c) => (register(c.m.gloss_vi, text) ?? reg) !== reg && overlaps(c.m.gloss_vi, right.gloss_vi) > 0)
             .sort((x, y) => overlaps(y.m.gloss_vi, right.gloss_vi) - overlaps(x.m.gloss_vi, right.gloss_vi))[0]?.m.ruby ?? null
         : null;
       const cands = mine
@@ -161,10 +161,10 @@ function matchItems(file: Pick<WordPairFile, "pairs">, kind: "antonym" | "counte
           score: (c.p.group === p.group ? 0 : 1e6) + (pos(c.m) === pos(right) ? 0 : 1e4) + Math.abs(at(c.p) - at(p)),
         }));
       return {
-        ...baseItem(mate ? "v-mate" : "v-anto", p, side),
+        ...baseItem(mate ? "v-mate" : "v-anto", p, side, text),
         prompt: asked.ruby,
-        question: mate ? "Từ nào đi cặp với từ này?" : "Từ nào trái nghĩa?",
-        hint: otherSense || (mate && register(asked.gloss_vi)) ? `nghĩa: ${asked.gloss_vi}` : null,
+        question: mate ? text.ask.counterpart : text.ask.antonym,
+        hint: otherSense || (mate && register(asked.gloss_vi, text)) ? text.meaning(asked.gloss_vi) : null,
         answer: right.ruby,
         accepted,
         pool: rank(cands, right.ruby, cross),
@@ -191,14 +191,12 @@ export function inflect(m: WordPairMember, form: Form, teOf: ReadonlyMap<string,
 const formOf = (ruby: string): Form => (ruby.endsWith("ます") ? "masu" : ruby.endsWith("ました") ? "mashita" : "te");
 
 /** Tự / tha động từ: điền が / を, và điền động từ theo trợ từ + câu dịch. */
-function transItems(file: Pick<WordPairFile, "pairs">, teOf: ReadonlyMap<string, string>): QuizItem[] {
+function transItems(file: Pick<WordPairFile, "pairs">, teOf: ReadonlyMap<string, string>, text: DeckText): QuizItem[] {
   const pairs = file.pairs.filter((p) => p.kind === "transitivity");
   const comp = components(pairs);
   return pairs.flatMap((p) => {
-    const role = (s: Side): string => {
-      const particle = p.particle_contrast ? `, đi với ${s === "a" ? "が" : "を"}` : "";
-      return `${describeMember(p[s])} · ${s === "a" ? "tự động từ" : "tha động từ"}${particle}`;
-    };
+    const role = (s: Side): string =>
+      `${describeMember(p[s])} · ${text.verbRole(s === "a", p.particle_contrast ? (s === "a" ? "が" : "を") : null)}`;
     return (["a", "b"] as const).flatMap((side): QuizItem[] => {
       const me = p[side], ex = me.example;
       if (!ex) throw new Error(`cặp từ: ${p.id} vế ${side} thiếu câu が / を`);
@@ -209,9 +207,9 @@ function transItems(file: Pick<WordPairFile, "pairs">, teOf: ReadonlyMap<string,
         .filter((x) => comp(x[side]) !== comp(me) && !tooClose(x[side], me))
         .map((x) => ({ ruby: inflect(x[side], form, teOf), score: Math.abs(at(x) - at(p)) }));
       const verb: QuizItem = {
-        ...baseItem("v-trans-verb", p, side),
+        ...baseItem("v-trans-verb", p, side, text),
         prompt: ex.ruby.replace(VERB, BLANK),
-        question: "Điền động từ đúng",
+        question: text.ask.verb,
         hint: ex.vi,
         answer,
         accepted: [],
@@ -226,9 +224,9 @@ function transItems(file: Pick<WordPairFile, "pairs">, teOf: ReadonlyMap<string,
       return [
         verb,
         {
-          ...baseItem("v-trans", p, side),
+          ...baseItem("v-trans", p, side, text),
           prompt,
-          question: "Điền trợ từ đúng",
+          question: text.ask.particle,
           hint: null,
           answer: particle,
           accepted: [],
@@ -245,6 +243,7 @@ export function buildWordPairDeck(
   file: Pick<WordPairFile, "pairs">,
   posOf: ReadonlyMap<string, string>,
   teOf: ReadonlyMap<string, string>,
+  { quiz: { deck: text } }: Dict,
 ): { items: QuizItem[]; dropped: DeckIssue[] } {
-  return finalizeDeck([...matchItems(file, "antonym", posOf), ...matchItems(file, "counterpart", posOf), ...transItems(file, teOf)]);
+  return finalizeDeck([...matchItems(file, "antonym", posOf, text), ...matchItems(file, "counterpart", posOf, text), ...transItems(file, teOf, text)]);
 }

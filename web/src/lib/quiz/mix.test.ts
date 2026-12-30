@@ -4,10 +4,11 @@ import { describe, test } from "node:test";
 import { loadConjugation, loadCounters, loadKanjiSource, loadNumbers, loadVocab, loadWordPairs } from "../../test/data.ts";
 import { buildQuizItems, toQuizItems } from "../counter-quiz.ts";
 import { splitByChunk } from "./chunks.ts";
+import { vi } from "../../i18n/vi.ts";
 import { buildConjTable, CONJ_GROUP_SLUG, CONJ_GROUPS, type ConjTable, learnedForms } from "./conjugation.ts";
 import { partOf, subPartOf } from "./core.ts";
 import { buildKanjiDeck, type KanjiKindSlug, type KanjiLevel } from "./kanji.ts";
-import { MIX_KIND_LABELS, MIX_PARTS, type MixFile, type MixOptions, mixFiles, mixItems } from "./mix.ts";
+import { MIX_PARTS, mixKindLabels, type MixFile, type MixOptions, mixFiles, mixItems } from "./mix.ts";
 import { numberItems } from "./numbers.ts";
 import { mulberry32 } from "./random.ts";
 import { createSession } from "./session.ts";
@@ -19,8 +20,8 @@ import { buildWordPairDeck } from "./word-pairs.ts";
 const vocab = loadVocab();
 const kanji = loadKanjiSource();
 const conj = loadConjugation();
-const tables = new Map<string, ConjTable>(CONJ_GROUPS.map((g) => [CONJ_GROUP_SLUG[g], buildConjTable(g, conj.entries, conj.forms)]));
-const counters: Deck = { version: 1, name: "dem-so", items: [...toQuizItems(buildQuizItems(loadCounters())), ...numberItems(loadNumbers())] };
+const tables = new Map<string, ConjTable>(CONJ_GROUPS.map((g) => [CONJ_GROUP_SLUG[g], buildConjTable(g, conj.entries, conj.forms, vi.quiz.conj)]));
+const counters: Deck = { version: 1, name: "dem-so", items: [...toQuizItems(buildQuizItems(loadCounters())), ...numberItems(loadNumbers(), vi)] };
 
 const wordPairs: Deck = {
   version: 1,
@@ -29,6 +30,7 @@ const wordPairs: Deck = {
     loadWordPairs(),
     new Map(vocab.map((e) => [e.id, e.pos.code])),
     new Map(conj.entries.flatMap((e) => e.forms.filter((f) => f.form === "te").map((f) => [e.vocab_id, f.kana] as const))),
+    vi,
   ).items,
 };
 
@@ -48,10 +50,10 @@ function fileData(f: MixFile): unknown {
   // chunk (Q12): dựng deck đầy đủ như endpoint rồi lấy phần của chunk
   if ((m = f.path.match(/^vocabulary\/quiz\/(n\d)-(\w+)-(\d\d)\.json$/))) {
     const l = m[1] as VocabLevel;
-    d = { version: 1, name: "", items: chunked(`v-${l}-${m[2]}`, () => buildVocabDeck(vocab, l, m![2] as VocabKindSlug).items, l).get(Number(m[3])) };
+    d = { version: 1, name: "", items: chunked(`v-${l}-${m[2]}`, () => buildVocabDeck(vocab, l, m![2] as VocabKindSlug, [], new Set(), vi).items, l).get(Number(m[3])) };
   } else if ((m = f.path.match(/^kanji\/quiz\/tv-(n\d)-(\w+)-(\d\d)\.json$/))) {
     const l = m[1] as KanjiLevel;
-    d = { version: 1, name: "", items: chunked(`k-${l}-${m[2]}`, () => buildKanjiDeck(kanji, "tv", l, m![2] as KanjiKindSlug).items, l).get(Number(m[3])) };
+    d = { version: 1, name: "", items: chunked(`k-${l}-${m[2]}`, () => buildKanjiDeck(kanji, "tv", l, m![2] as KanjiKindSlug, vi).items, l).get(Number(m[3])) };
   } else if ((m = f.path.match(/^chia-the\/quiz\/([\w-]+)-(minna|n3)\.json$/))) {
     const t = tables.get(m[1]!);
     d = t && { ...t, rows: t.rows.filter((r) => r.book === m![2]) };
@@ -93,7 +95,7 @@ describe("mixItems trên dữ liệu thật", () => {
     assert.equal(new Set(items.map((q) => q.id)).size, items.length);
     assert.deepEqual(checkDeck(items).slice(0, 5), []);
     const kinds = new Set(items.map((q) => q.kind));
-    assert.deepEqual(kinds, new Set(Object.keys(MIX_KIND_LABELS)));
+    assert.deepEqual(kinds, new Set(Object.keys(mixKindLabels(vi))));
     assert.deepEqual(new Set(items.map(partOf)), new Set(["v", "k", "c", "n"]));
   });
   test("gợi ý luôn hiện chỉ là gợi ý cần để trả lời; bài / số nét / loại từ nằm trong info (ô ⓘ)", () => {

@@ -3,6 +3,7 @@
 // Khác quiz khác: trang tải BẢNG CHIA GỌN /chia-the/quiz/<nhóm>-<sách>.json rồi sinh câu trên trình duyệt (Q6-1,
 // lib/quiz/conjugation.ts conjItems) — nhiễu lọc đúng theo thể đã học. URL (D6):
 //   ?nhom=dong-tu&sach=minna&bai=20&dt=1,2&the=te,nai&loai=chia,the — không localStorage.
+import { pageDict } from "../../../../i18n";
 import { pageBase } from "../../../../i18n/locales";
 import { withLocales } from "../../../../i18n/availability";
 import { getCollection } from "astro:content";
@@ -11,14 +12,11 @@ import Segmented from "../../../../components/ui/Segmented.astro";
 import Base from "../../../../layouts/Base.astro";
 import type { ParamDef } from "../../../../lib/quiz/params";
 import {
-  CONJ_GROUP_LABEL,
   CONJ_GROUP_SLUG,
   CONJ_GROUPS,
-  CONJ_KIND_LABEL,
   CONJ_KINDS,
   type ConjKindSlug,
-  VERB_GROUP_LABEL,
-  type VerbKind,
+  VERB_KINDS,
 } from "../../../../lib/quiz/conjugation";
 
 export const getStaticPaths = withLocales("conjugation");
@@ -32,7 +30,6 @@ const n3Max = Math.max(...conjEntries.filter((e) => e.book === "n3").map((e) => 
 // bước 2.3a: vocab_id → nhóm cho tính từ (không có = động từ) — trang tự chọn nhóm khi mở ?on=sai
 const adj = Object.fromEntries(conjEntries.filter((e) => e.kind === "Ai" || e.kind === "An").map((e) => [e.vocab_id, e.kind === "Ai" ? "adj-i" : "adj-na"]));
 const kindSlugs = Object.keys(CONJ_KINDS) as ConjKindSlug[];
-const verbKinds = Object.keys(VERB_GROUP_LABEL) as VerbKind[];
 const params: ParamDef[] = [
   { param: "nhom", tag: "ui-group", type: "enum", options: Object.fromEntries(CONJ_GROUPS.map((g) => [CONJ_GROUP_SLUG[g], g])) },
   { param: "sach", tag: "ui-book", type: "enum", options: { minna: "minna", n3: "n3" } },
@@ -43,70 +40,72 @@ const params: ParamDef[] = [
   { param: "the", tag: "form", type: "enum", options: Object.fromEntries(forms.map((f) => [f.id, f.id])), multi: true },
   { param: "loai", tag: "kind", type: "enum", options: { ...CONJ_KINDS }, multi: true },
 ];
-const KIND_HINT: Record<ConjKindSlug, string> = { chia: "書きます · thể て → 書いて", the: "書いて → thể て", nhom: "帰ります → nhóm I" };
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const q = t.quiz;
+const p = q.conjPage;
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
 const select = "rounded-md border border-line bg-surface px-2 py-1 text-ink";
 const chip =
   "group relative inline-flex cursor-pointer items-center gap-1 rounded-full border border-line bg-surface px-3 py-1 whitespace-nowrap text-ink hover:border-primary-line has-checked:border-primary has-checked:bg-primary-soft has-checked:font-semibold has-checked:text-primary has-focus-visible:outline-2 has-focus-visible:outline-primary";
 const smallBtn = "rounded px-1.5 text-xs text-primary hover:bg-primary-soft";
-const kindLabels = Object.fromEntries(kindSlugs.map((s) => [CONJ_KINDS[s], CONJ_KIND_LABEL[s]]));
+const kindLabels = Object.fromEntries(kindSlugs.map((s) => [CONJ_KINDS[s], p.kinds[s]]));
 ---
 
-<Base title="Luyện tập chia thể động từ, tính từ tiếng Nhật" breadcrumb={[{ name: "Chia thể", path: "/chia-the/" }, { name: "Luyện tập", path: "/chia-the/quiz/" }]} description="Luyện chia động từ, tính từ い/な: chia sang thể て, ない, た, khả năng, bị động…, nhận ra thể, phân nhóm động từ — theo bài Minna đã học hoặc N3.">
+<Base title={p.title} breadcrumb={[{ name: t.nav.conjugation.label, path: "/chia-the/" }, { name: q.practice, path: "/chia-the/quiz/" }]} description={p.description}>
   <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
-    <a href={`${base}/chia-the/`} class={navLink}>Chia thể</a>
-    <a href={`${base}/chia-the/duong-ray/`} class={navLink} data-rail-entry>🚂 Game</a>
+    <a href={`${base}/chia-the/`} class={navLink}>{t.nav.conjugation.label}</a>
+    <a href={`${base}/chia-the/duong-ray/`} class={navLink} data-rail-entry>{p.game}</a>
   </nav>
 
   <div class="mx-auto max-w-2xl">
-    <h1 class="text-2xl font-bold">Luyện tập chia thể</h1>
+    <h1 class="text-2xl font-bold">{p.heading}</h1>
 
     <div class="mt-4">
-      <QuizRunner question="Chọn đáp án đúng" linkLabel="Xem bảng chia →" kindLabels={kindLabels} balanceKinds furiganaToggle typing>
+      <QuizRunner question={q.chooseAnswer} linkLabel={p.details} kindLabels={kindLabels} balanceKinds furiganaToggle typing>
         <Fragment slot="filters">
-          <Segmented name="q-group" label="Nhóm từ" options={CONJ_GROUPS.map((g) => ({ id: `nhom-${CONJ_GROUP_SLUG[g]}`, label: CONJ_GROUP_LABEL[g] }))} checked="nhom-dong-tu" wrap />
-          <Segmented name="q-book" label="Sách" options={[{ id: "sach-minna", label: "Minna" }, { id: "sach-n3", label: "N3" }]} checked="sach-minna" />
+          <Segmented name="q-group" label={p.group} options={CONJ_GROUPS.map((g) => ({ id: `nhom-${CONJ_GROUP_SLUG[g]}`, label: q.conj.groups[g] }))} checked="nhom-dong-tu" wrap />
+          <Segmented name="q-book" label={p.book} options={[{ id: "sach-minna", label: "Minna" }, { id: "sach-n3", label: "N3" }]} checked="sach-minna" />
           <div class="flex flex-wrap items-center gap-x-3 gap-y-2" data-book="minna">
-            <label for="q-upto" class="seg-label shrink-0">Đã học tới:</label>
-            <select id="q-upto" class={select} aria-label="Đã học tới bài">
-              {Array.from({ length: 50 }, (_, i) => <option value={i + 1} selected={i === 49}>Bài {i + 1}</option>)}
+            <label for="q-upto" class="seg-label shrink-0">{p.upTo}</label>
+            <select id="q-upto" class={select} aria-label={p.upToLesson}>
+              {Array.from({ length: 50 }, (_, i) => <option value={i + 1} selected={i === 49}>{t.study.lesson(i + 1)}</option>)}
             </select>
           </div>
           <div class="flex flex-wrap items-center gap-x-3 gap-y-2" data-book="n3" hidden>
-            <label for="q-from" class="seg-label shrink-0">Bài:</label>
+            <label for="q-from" class="seg-label shrink-0">{q.filter.lesson}</label>
             <div class="flex items-center gap-2">
-              <select id="q-from" class={select} aria-label="Từ bài">
+              <select id="q-from" class={select} aria-label={q.filter.fromLesson}>
                 {Array.from({ length: n3Max }, (_, i) => <option value={i + 1}>{i + 1}</option>)}
               </select>
               <span>–</span>
-              <select id="q-to" class={select} aria-label="Đến bài">
+              <select id="q-to" class={select} aria-label={q.filter.toLesson}>
                 {Array.from({ length: n3Max }, (_, i) => <option value={i + 1} selected={i === n3Max - 1}>{i + 1}</option>)}
               </select>
             </div>
           </div>
-          <div class="flex items-baseline gap-3" role="group" aria-label="Nhóm động từ" data-only="verb">
-            <span class="seg-label shrink-0">Nhóm:</span>
+          <div class="flex items-baseline gap-3" role="group" aria-label={p.verbGroup} data-only="verb">
+            <span class="seg-label shrink-0">{p.verbGroupLabel}</span>
             <div class="flex flex-wrap gap-1.5">
               {
-                verbKinds.map((k) => (
+                VERB_KINDS.map((k) => (
                   <label class={chip}>
                     <input type="checkbox" name="q-vk" value={k} id={`dt-${k}`} class="sr-only" checked />
                     <span class="hidden group-has-[:checked]:inline" aria-hidden="true">✓</span>
-                    {VERB_GROUP_LABEL[k]}
+                    {q.conj.verbGroups[k]}
                   </label>
                 ))
               }
             </div>
           </div>
           <!-- nhiều thể (tới 20): mobile đặt nhãn trên, nút dùng hết chiều ngang; từ sm như các dòng khác -->
-          <div class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-3" role="group" aria-label="Thể">
-            <span class="seg-label shrink-0">Thể:</span>
+          <div class="flex flex-col gap-2 sm:flex-row sm:items-baseline sm:gap-3" role="group" aria-label={p.form}>
+            <span class="seg-label shrink-0">{p.formLabel}</span>
             <div>
               <div class="flex flex-wrap gap-1.5">
                 {
                   forms.map((f) => (
-                    <label class={chip} data-form-group={f.group} data-lesson={f.lesson ?? ""} title={f.lesson ? `Bài ${f.lesson}` : "Ngoài giáo trình"}>
+                    <label class={chip} data-form-group={f.group} data-lesson={f.lesson ?? ""} title={f.lesson ? t.study.lesson(f.lesson) : p.outside}>
                       <input type="checkbox" name="q-form" value={f.id} id={`the-${f.group}-${f.id}`} class="sr-only" checked />
                       <span class="hidden group-has-[:checked]:inline" aria-hidden="true">✓</span>
                       {f.name_vi}
@@ -115,21 +114,21 @@ const kindLabels = Object.fromEntries(kindSlugs.map((s) => [CONJ_KINDS[s], CONJ_
                 }
               </div>
               <p class="mt-1.5 flex flex-wrap items-center gap-x-2 text-xs text-ink-faint">
-                <span>Chỉ hiện thể đã học tới bài đang chọn.</span>
-                <button type="button" class={smallBtn} data-forms="all">Chọn hết</button>
-                <button type="button" class={smallBtn} data-forms="none">Bỏ chọn</button>
+                <span>{p.formNote}</span>
+                <button type="button" class={smallBtn} data-forms="all">{p.selectAll}</button>
+                <button type="button" class={smallBtn} data-forms="none">{p.selectNone}</button>
               </p>
             </div>
           </div>
-          <div class="flex items-baseline gap-3" role="group" aria-label="Loại câu (chọn nhiều để trộn)">
-            <span class="seg-label shrink-0">Loại câu:</span>
+          <div class="flex items-baseline gap-3" role="group" aria-label={q.filter.kinds}>
+            <span class="seg-label shrink-0">{q.filter.kindsLabel}</span>
             <div class="flex flex-wrap gap-1.5">
               {
                 kindSlugs.map((s) => (
-                  <label class={chip} title={KIND_HINT[s]} data-only={s === "nhom" ? "verb" : undefined}>
+                  <label class={chip} title={p.hints[s]} data-only={s === "nhom" ? "verb" : undefined}>
                     <input type="checkbox" name="q-kind" value={s} id={`loai-${s}`} class="sr-only" checked={s === "chia"} />
                     <span class="hidden group-has-[:checked]:inline" aria-hidden="true">✓</span>
-                    {CONJ_KIND_LABEL[s]}
+                    {p.kinds[s]}
                   </label>
                 ))
               }

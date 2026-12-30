@@ -3,6 +3,8 @@
 // Sinh lúc build từ data/vocabulary (lib/quiz/vocab.ts); trang /vocabulary/quiz/ tải lười chunk của khoảng bài đang chọn.
 // "Điền từ" đọc thêm bảng chia (data/conjugation) để hỏi cả câu có từ đích đã chia (Q4b) — chỉ lúc build.
 import { withLocales } from "../../../../i18n/availability";
+import { dict } from "../../../../i18n";
+import { type Locale, localeOfPath } from "../../../../i18n/locales";
 import type { APIRoute, GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
 import { chunkFile, chunkStarts, splitByChunk } from "../../../../lib/quiz/chunks";
@@ -21,25 +23,26 @@ export const getStaticPaths = withLocales("vocabulary", () =>
     ),
   )) satisfies GetStaticPaths;
 
-// Dựng deck đầy đủ một lần cho mỗi cấp × loại rồi chia — các chunk cùng deck dùng chung (cùng tiến trình build).
+// Dựng deck đầy đủ một lần cho mỗi ngôn ngữ × cấp × loại rồi chia — các chunk cùng deck dùng chung (cùng tiến trình build).
 const built = new Map<string, Promise<Map<number, QuizItem[]>>>();
-async function chunksOf(level: VocabLevel, slug: VocabKindSlug): Promise<Map<number, QuizItem[]>> {
+async function chunksOf(locale: Locale, level: VocabLevel, slug: VocabKindSlug): Promise<Map<number, QuizItem[]>> {
   const all = [...(await getCollection("vocabulary")), ...(await getCollection("vocabularyN3"))].flatMap((l) => l.data.entries);
   let conj: ReturnType<typeof buildConjTable>[] = [];
   if (slug === "dien") {
     const forms = (await getCollection("conjForms")).map((f) => f.data).sort((a, b) => a.order - b.order);
     const entries = (await getCollection("conjEntries")).map((e) => e.data).sort((a, b) => a.order - b.order);
-    conj = CONJ_GROUPS.map((g) => buildConjTable(g, entries, forms));
+    conj = CONJ_GROUPS.map((g) => buildConjTable(g, entries, forms, dict(locale).quiz.conj));
   }
   const audio = slug === "nghe" ? listenableIds() : new Set<string>();
-  return splitByChunk(buildVocabDeck(all, level, slug, conj, audio).items, level, LEVEL_LESSONS[level]);
+  return splitByChunk(buildVocabDeck(all, level, slug, conj, audio, dict(locale)).items, level, LEVEL_LESSONS[level]);
 }
 
-export const GET: APIRoute = async ({ props }) => {
+export const GET: APIRoute = async ({ props, url }) => {
+  const locale = localeOfPath(import.meta.env.BASE_URL, url.pathname);
   const { level, slug, start } = props as { level: VocabLevel; slug: VocabKindSlug; start: number };
   const key = `${level}-${slug}`;
-  let p = built.get(key);
-  if (!p) built.set(key, (p = chunksOf(level, slug)));
+  let p = built.get(`${locale}/${key}`);
+  if (!p) built.set(`${locale}/${key}`, (p = chunksOf(locale, level, slug)));
   const deck: Deck = { version: 1, name: chunkFile(key, start).replace(/\.json$/, ""), items: (await p).get(start) ?? [] };
   return new Response(JSON.stringify(deck), { headers: { "Content-Type": "application/json; charset=utf-8" } });
 };

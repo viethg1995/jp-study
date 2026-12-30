@@ -1,0 +1,9 @@
+---
+// Câu giải thích có xen chữ Nhật: phần viết trong {…} của chuỗi từ điển → thẻ lang="ja" (font Nhật, trình đọc màn hình đọc đúng).
+interface Props {
+  text: string;
+}
+const parts = Astro.props.text.split(/\{([^}]+)\}/);
+---
+
+{parts.map((s, i) => (i % 2 ? <span class="jp" lang="ja">{s}</span> : s))}

@@ -9,7 +9,8 @@
 //   v-cloze câu ví dụ có chỗ trống     từ đích giữ nguyên dạng (Q4-2) hoặc đã chia (Q4b: nhiễu = từ khác cùng thể
 //                                      + dạng chia sai của chính từ); gợi ý = câu dịch
 import { speechFromKana } from "../audio";
-import { describePitch, pitchOption, splitMoras, takesParticle } from "../pitch";
+import type { Dict } from "../../i18n/vi";
+import { describePitch, type PitchText, pitchOption, splitMoras, takesParticle } from "../pitch";
 import { parseRuby } from "../ruby";
 import type { VocabEntry, VocabExample } from "../schemas";
 import { badForms, type ConjRow, type ConjTable, shownText as conjText } from "./conjugation";
@@ -24,13 +25,15 @@ export const VOCAB_LEVELS: readonly VocabLevel[] = ["n5", "n4", "n3"];
 /** Chữ trên URL / tên file → kind. */
 export const VOCAB_KINDS = { doc: "v-read", nghia: "v-mean", tu: "v-word", hv: "v-hv", dien: "v-cloze", nghe: "v-listen", nhan: "v-pitch" } as const;
 export type VocabKindSlug = keyof typeof VOCAB_KINDS;
-export const VOCAB_KIND_LABEL: Record<VocabKindSlug, string> = { doc: "Đọc", nghia: "Nghĩa", tu: "Từ", hv: "Hán-Việt", dien: "Điền từ", nghe: "Nghe", nhan: "Trọng âm" };
 /** Khoảng bài mỗi cấp (D6): N5 = Minna 1–25, N4 = Minna 26–50, N3 = sách N3 1–14. */
 export const LEVEL_LESSONS: Record<VocabLevel, { from: number; to: number; label: string }> = {
   n5: { from: 1, to: 25, label: "N5" },
   n4: { from: 26, to: 50, label: "N4" },
   n3: { from: 1, to: 14, label: "N3" },
 };
+
+/** Chữ trong câu hỏi theo ngôn ngữ (từ điển `quiz.deck`). */
+export type DeckText = Dict["quiz"]["deck"];
 
 /** = NEAR ở core.ts: makeOptions chỉ bốc trong 6 mục đầu pool, lưu thêm chỉ tốn dung lượng. */
 const POOL_SIZE = 6;
@@ -106,8 +109,8 @@ function synonymous(a: VocabEntry, b: VocabEntry): boolean {
   return sameWord(a, b) || a.same_word.includes(b.id) || b.same_word.includes(a.id) || overlap(keysOf(a), keysOf(b));
 }
 
-function lessonLabel(level: VocabLevel, lessons: number[]): string {
-  return `${level === "n3" ? "N3 · " : ""}Bài ${lessons.join(", ")}`;
+function lessonLabel(level: VocabLevel, lessons: number[], text: DeckText): string {
+  return text.lesson(level === "n3", lessons.join(", "));
 }
 
 function explainOf(e: VocabEntry): string {
@@ -193,20 +196,20 @@ function groupBy(entries: readonly VocabEntry[], key: (e: VocabEntry) => string 
   return [...map.values()];
 }
 
-function baseItem(kind: string, g: Group, level: VocabLevel): Omit<QuizItem, "prompt" | "promptLang" | "answer" | "accepted" | "pool"> {
+function baseItem(kind: string, g: Group, level: VocabLevel, text: DeckText): Omit<QuizItem, "prompt" | "promptLang" | "answer" | "accepted" | "pool"> {
   const e = g.first;
   return {
     id: `${kind}:${e.id}`,
     kind,
     hint: null,
-    info: lessonLabel(level, g.lessons),
+    info: lessonLabel(level, g.lessons, text),
     explain: explainOf(e),
     href: vocabHref(e),
     tags: { level, lesson: g.lessons, part: g.parts, pos: e.pos.code },
   };
 }
 
-function readItems(all: readonly VocabEntry[], level: VocabLevel, mine: readonly VocabEntry[]): QuizItem[] {
+function readItems(all: readonly VocabEntry[], level: VocabLevel, mine: readonly VocabEntry[], text: DeckText): QuizItem[] {
   const byKanji = new Map<string, VocabEntry[]>();
   for (const e of all) if (e.kanji) (byKanji.get(e.kanji) ?? byKanji.set(e.kanji, []).get(e.kanji)!).push(e);
   const eligible = mine.filter((e) => e.kanji && e.display === "kanji");
@@ -238,13 +241,13 @@ function readItems(all: readonly VocabEntry[], level: VocabLevel, mine: readonly
               3 - machine.length,
             ),
           ];
-    const base = baseItem("v-read", g, level);
+    const base = baseItem("v-read", g, level, text);
     return {
       ...base,
       prompt: e.kanji!,
       promptLang: "ja",
-      question: "Đọc thế nào?",
-      hint: homograph ? `nghĩa: ${cleanMeaning(e.meaning_vi)}` : null,
+      question: text.ask.read,
+      hint: homograph ? text.meaning(cleanMeaning(e.meaning_vi)) : null,
       answer: e.kana,
       accepted,
       pool,
@@ -257,16 +260,16 @@ const meaningOk = (e: VocabEntry): boolean => {
   return m.length > 0 && !JA.test(m);
 };
 
-function meanItems(level: VocabLevel, mine: readonly VocabEntry[]): QuizItem[] {
+function meanItems(level: VocabLevel, mine: readonly VocabEntry[], text: DeckText): QuizItem[] {
   const eligible = mine.filter(meaningOk);
   return groupBy(eligible, (e) => `${shownText(e)}|${cleanMeaning(e.meaning_vi)}`).map((g) => {
     const e = g.first;
     const answer = cleanMeaning(e.meaning_vi);
     return {
-      ...baseItem("v-mean", g, level),
+      ...baseItem("v-mean", g, level, text),
       prompt: shownRuby(e),
       promptLang: "ja",
-      question: "Nghĩa là gì?",
+      question: text.ask.meaning,
       answer,
       accepted: [],
       pool: nearest(e, eligible, (x) => cleanMeaning(x.meaning_vi), (x) => synonymous(e, x), new Set([answer]), POOL_SIZE, true),
@@ -274,7 +277,7 @@ function meanItems(level: VocabLevel, mine: readonly VocabEntry[]): QuizItem[] {
   });
 }
 
-function wordItems(level: VocabLevel, mine: readonly VocabEntry[]): QuizItem[] {
+function wordItems(level: VocabLevel, mine: readonly VocabEntry[], text: DeckText): QuizItem[] {
   const eligible = mine.filter(meaningOk);
   return groupBy(eligible, (e) => `${cleanMeaning(e.meaning_vi)}|${shownText(e)}`).map((g) => {
     const e = g.first;
@@ -285,10 +288,10 @@ function wordItems(level: VocabLevel, mine: readonly VocabEntry[]): QuizItem[] {
     const texts = nearest(e, eligible, shownText, (x) => synonymous(e, x), banned, POOL_SIZE, true);
     const rubyOf = new Map(eligible.map((x) => [shownText(x), shownRuby(x)]));
     return {
-      ...baseItem("v-word", g, level),
+      ...baseItem("v-word", g, level, text),
       prompt: cleanMeaning(e.meaning_vi),
-      promptLang: "vi",
-      question: "Từ nào có nghĩa này?",
+      promptLang: text.lang,
+      question: text.ask.word,
       answer: shownRuby(e),
       accepted,
       pool: texts.map((t) => rubyOf.get(t)!),
@@ -296,7 +299,7 @@ function wordItems(level: VocabLevel, mine: readonly VocabEntry[]): QuizItem[] {
   });
 }
 
-function hvItems(level: VocabLevel, mine: readonly VocabEntry[]): QuizItem[] {
+function hvItems(level: VocabLevel, mine: readonly VocabEntry[], text: DeckText): QuizItem[] {
   const eligible = mine.filter((e) => e.kanji && e.display === "kanji" && e.han_viet);
   return groupBy(eligible, (e) => `${e.kanji}|${e.han_viet}`).map((g) => {
     const e = g.first;
@@ -313,10 +316,10 @@ function hvItems(level: VocabLevel, mine: readonly VocabEntry[]): QuizItem[] {
       .sort((a, b) => a.score - b.score || a.x.id.localeCompare(b.x.id));
     const pool = [...new Set(ranked.map((r) => r.x.han_viet!))].slice(0, POOL_SIZE);
     return {
-      ...baseItem("v-hv", g, level),
+      ...baseItem("v-hv", g, level, text),
       prompt: e.kanji!,
       promptLang: "ja",
-      question: "Âm Hán-Việt là gì?",
+      question: text.ask.hanViet,
       answer,
       accepted: [],
       pool,
@@ -326,7 +329,7 @@ function hvItems(level: VocabLevel, mine: readonly VocabEntry[]): QuizItem[] {
 
 /** Nghe → chọn nghĩa. Chỉ từ có audio (`audioIds`). Từ đồng âm (cùng kana: はし 橋/箸) nghe không phân biệt được
  *  → nghĩa của chúng vào "Cũng đúng", không làm nhiễu. */
-function listenItems(level: VocabLevel, mine: readonly VocabEntry[], audioIds: ReadonlySet<string>): QuizItem[] {
+function listenItems(level: VocabLevel, mine: readonly VocabEntry[], audioIds: ReadonlySet<string>, text: DeckText): QuizItem[] {
   const withMeaning = mine.filter(meaningOk);
   const meaningsByKana = new Map<string, Set<string>>();
   for (const e of withMeaning) {
@@ -349,10 +352,10 @@ function listenItems(level: VocabLevel, mine: readonly VocabEntry[], audioIds: R
       true,
     );
     return {
-      ...baseItem("v-listen", g, level),
+      ...baseItem("v-listen", g, level, text),
       prompt: shownRuby(e),
       promptLang: "ja",
-      question: "Nghe và chọn nghĩa đúng",
+      question: text.ask.listen,
       answer,
       accepted: homophones,
       pool,
@@ -365,7 +368,7 @@ function listenItems(level: VocabLevel, mine: readonly VocabEntry[], audioIds: R
  * Trọng âm: nhìn từ → chọn hình. Động từ hỏi thể từ điển (thể ます luôn hạ sau ま, không có gì để hỏi).
  * Nhiễu là kiểu khác của chính từ, gần thật nhất trước; kiểu nguồn khác ghi (`also`) không bao giờ làm nhiễu.
  */
-function pitchItems(level: VocabLevel, mine: readonly VocabEntry[]): QuizItem[] {
+function pitchItems(level: VocabLevel, mine: readonly VocabEntry[], text: DeckText, pitchText: PitchText): QuizItem[] {
   const askOf = (e: VocabEntry) => (e.pitch?.items.length === 1 ? (e.pitch.dict_form ?? e.pitch.items[0]!) : null);
   const eligible = mine.filter((e) => {
     const p = askOf(e);
@@ -387,14 +390,14 @@ function pitchItems(level: VocabLevel, mine: readonly VocabEntry[]): QuizItem[] 
     const show = (a: number): string => pitchOption(p.kana, a, ghost);
     return [
       {
-        ...baseItem("v-pitch", g, level),
+        ...baseItem("v-pitch", g, level, text),
         prompt: /[㐀-鿿々]/u.test(p.word) ? `{${p.word}|${p.kana}}` : p.kana,
         promptLang: "ja" as const,
-        question: "Nhấn giọng thế nào?",
+        question: text.ask.pitch,
         answer: show(p.accents[0]!),
         accepted: p.accents.slice(1).map(show),
         pool: pool.map(show),
-        explain: `${explainOf(e)}\n${describePitch(p.kana, p.accents[0]!)}`,
+        explain: `${explainOf(e)}\n${describePitch(p.kana, p.accents[0]!, pitchText)}`,
       },
     ];
   });
@@ -417,8 +420,8 @@ function splitWritings(s: string): string[] {
   return s.split(/\s*[/／]\s*/u).map((x) => x.trim()).filter(Boolean);
 }
 
-function clozeItems(level: VocabLevel, mine: readonly VocabEntry[], conj: readonly ConjTable[]): QuizItem[] {
-  const out: QuizItem[] = inflectedClozeItems(level, mine, conj);
+function clozeItems(level: VocabLevel, mine: readonly VocabEntry[], conj: readonly ConjTable[], text: DeckText): QuizItem[] {
+  const out: QuizItem[] = inflectedClozeItems(level, mine, conj, text);
   const rubyOf = new Map(mine.map((x) => [shownText(x), shownRuby(x)]));
   // danh từ riêng: câu dịch giữ nguyên tên (新神戸 → "ga Shin-Kobe") → lộ đáp án
   for (const e of mine.filter((x) => x.pos.code !== "PN")) {
@@ -434,9 +437,9 @@ function clozeItems(level: VocabLevel, mine: readonly VocabEntry[], conj: readon
         kind: "v-cloze",
         prompt,
         promptLang: "ja",
-        question: "Điền từ thích hợp",
+        question: text.ask.cloze,
         hint: ex.vi,
-        info: lessonLabel(level, [e.lesson]),
+        info: lessonLabel(level, [e.lesson], text),
         answer: target,
         accepted: [],
         // từ ghi nhiều cách viết làm nhiễu → chỉ hiện cách viết đầu (おじいさん, không phải "おじいさん／ おじいちゃん");
@@ -497,31 +500,35 @@ function conjIndex(conj: readonly ConjTable[]): (e: VocabEntry) => ConjRef | und
  */
 interface DerivedForm {
   id: string;
-  name: string;
+  /** Tên hiện ở giải thích: chữ của thể gốc (từ điển `quiz.deck.derived`) + đuôi, vd "Thể bị động → ました". */
+  label: keyof DeckText["derived"];
+  to?: string;
   lesson: number | null;
   base: string;
   cut: string;
   add: string;
 }
-const ICHIDAN_POLITE: [string, string][] = [["ます", "ます"], ["ました", "ました"], ["ません", "ません"], ["ませんでした", "ませんでした"], ["て", "て"]];
+const ICHIDAN_POLITE = ["ます", "ました", "ません", "ませんでした", "て"];
 const DERIVED: Partial<Record<ConjTable["group"], DerivedForm[]>> = {
   verb: [
     // thể bị động / sai khiến / khả năng là động từ nhóm II → chia tiếp như 食べる
-    ...([["passive", "Thể bị động", 37], ["causative", "Thể sai khiến", 48], ["potential", "Thể khả năng", 27]] as const).flatMap(
-      ([base, name, lesson]) => ICHIDAN_POLITE.map(([add, label]) => ({ id: `${base}+${add}`, name: `${name} → ${label}`, lesson, base, cut: "る", add })),
+    ...([["passive", 37], ["causative", 48], ["potential", 27]] as const).flatMap(
+      ([base, lesson]) => ICHIDAN_POLITE.map((add) => ({ id: `${base}+${add}`, label: base, to: add, lesson, base, cut: "る", add })),
     ),
-    { id: "nai+nakereba-narimasen", name: "Thể phủ định → なければなりません", lesson: 17, base: "nai", cut: "い", add: "ければなりません" },
-    { id: "nai+nakereba-naranai", name: "Thể phủ định → なければならない", lesson: 17, base: "nai", cut: "い", add: "ければならない" },
-    { id: "nai+nakutemo", name: "Thể phủ định → なくても", lesson: 17, base: "nai", cut: "い", add: "くても" },
-    { id: "nai+nakute", name: "Thể phủ định → なくて", lesson: 39, base: "nai", cut: "い", add: "くて" },
-    { id: "nai+nakereba", name: "Thể phủ định → なければ", lesson: 35, base: "nai", cut: "い", add: "ければ" },
-    { id: "masu-stem", name: "Thân ます", lesson: 13, base: "masu", cut: "ます", add: "" },
+    { id: "nai+nakereba-narimasen", label: "nai", to: "なければなりません", lesson: 17, base: "nai", cut: "い", add: "ければなりません" },
+    { id: "nai+nakereba-naranai", label: "nai", to: "なければならない", lesson: 17, base: "nai", cut: "い", add: "ければならない" },
+    { id: "nai+nakutemo", label: "nai", to: "なくても", lesson: 17, base: "nai", cut: "い", add: "くても" },
+    { id: "nai+nakute", label: "nai", to: "なくて", lesson: 39, base: "nai", cut: "い", add: "くて" },
+    { id: "nai+nakereba", label: "nai", to: "なければ", lesson: 35, base: "nai", cut: "い", add: "ければ" },
+    { id: "masu-stem", label: "masuStem", lesson: 13, base: "masu", cut: "ます", add: "" },
   ],
   // gốc tính từ い trước そう / すぎる (美味しそう, 濃すぎる); いい → よさ: không sinh (kiểm theo thể phủ định)
-  "adj-i": [{ id: "stem", name: "Gốc tính từ (bỏ い)", lesson: 43, base: "plain", cut: "い", add: "" }],
+  "adj-i": [{ id: "stem", label: "adjStem", lesson: 43, base: "plain", cut: "い", add: "" }],
 };
 
-type AnyForm = { id: string; name: string; lesson: number | null };
+type AnyForm = ConjTable["forms"][number] | DerivedForm;
+const formName = (f: AnyForm, text: DeckText): string =>
+  "name" in f ? f.name : `${text.derived[f.label]}${f.to ? ` → ${f.to}` : ""}`;
 
 /** Ô chia (ruby) của `row` ở thể có sẵn hoặc thể phái sinh; không sinh được → null. */
 function cellOf(row: ConjRow, group: ConjTable["group"], formId: string): string | null {
@@ -606,7 +613,7 @@ function inTargetScript(target: string, wrong: string): string | null {
   return w.startsWith(r) && KANA_TAIL.test(w.slice(r.length)) ? head + w.slice(r.length) : null;
 }
 
-function inflectedClozeItems(level: VocabLevel, mine: readonly VocabEntry[], conj: readonly ConjTable[]): QuizItem[] {
+function inflectedClozeItems(level: VocabLevel, mine: readonly VocabEntry[], conj: readonly ConjTable[], text: DeckText): QuizItem[] {
   if (conj.length === 0) return [];
   const refOf = conjIndex(conj);
   const entryOf = new Map(mine.map((x) => [x.id, x]));
@@ -679,13 +686,13 @@ function inflectedClozeItems(level: VocabLevel, mine: readonly VocabEntry[], con
         kind: "v-cloze",
         prompt: ex.ruby.replace(/\[\[.*?\]\]/u, BLANK),
         promptLang: "ja",
-        question: "Điền từ thích hợp",
+        question: text.ask.cloze,
         hint: ex.vi,
-        info: lessonLabel(level, [e.lesson]),
+        info: lessonLabel(level, [e.lesson], text),
         answer: target,
         accepted: [],
         pool,
-        explain: `${parseRuby(target).map((s) => s.text).join("")} = ${form.name}${tail ? ` + ${tail}` : ""} · ${explainOf(e)}`,
+        explain: `${parseRuby(target).map((s) => s.text).join("")} = ${formName(form, text)}${tail ? ` + ${tail}` : ""} · ${explainOf(e)}`,
         href: vocabHref(e),
         tags: { level, lesson: [e.lesson], part: [partOf(e)], pos: e.pos.code },
       });
@@ -696,31 +703,33 @@ function inflectedClozeItems(level: VocabLevel, mine: readonly VocabEntry[], con
 
 /**
  * Một deck (cấp × loại câu). `all` = toàn bộ từ vựng (Minna + N3) — dùng để biết mọi cách đọc đúng của một chữ;
- * nhiễu chỉ lấy trong cùng cấp. Câu thiếu nhiễu bị bỏ (dropped); lỗi khác → throw (finalizeDeck).
+ * nhiễu chỉ lấy trong cùng cấp. `text` = từ điển của ngôn ngữ (i18n/index.ts). Câu thiếu nhiễu bị bỏ (dropped); lỗi khác → throw (finalizeDeck).
  */
 export function buildVocabDeck(
   all: readonly VocabEntry[],
   level: VocabLevel,
   slug: VocabKindSlug,
-  conj: readonly ConjTable[] = [],
-  audioIds: ReadonlySet<string> = new Set(),
+  conj: readonly ConjTable[],
+  audioIds: ReadonlySet<string>,
+  text: Pick<Dict, "pitch"> & { quiz: Pick<Dict["quiz"], "deck"> },
 ): { items: QuizItem[]; dropped: DeckIssue[] } {
   const mine = all.filter((e) => levelOf(e) === level);
   indexParts(mine);
+  const { deck } = text.quiz;
   const items =
     slug === "doc"
-      ? readItems(all, level, mine)
+      ? readItems(all, level, mine, deck)
       : slug === "nghia"
-        ? meanItems(level, mine)
+        ? meanItems(level, mine, deck)
         : slug === "tu"
-          ? wordItems(level, mine)
+          ? wordItems(level, mine, deck)
           : slug === "hv"
-            ? hvItems(level, mine)
+            ? hvItems(level, mine, deck)
             : slug === "nghe"
-              ? listenItems(level, mine, audioIds)
+              ? listenItems(level, mine, audioIds, deck)
               : slug === "nhan"
-                ? pitchItems(level, mine)
-              : clozeItems(level, mine, conj);
+                ? pitchItems(level, mine, deck, text.pitch)
+              : clozeItems(level, mine, conj, deck);
   // câu tự lộ đáp án (hỏi "đĩa CD" → CD; chỗ trống mà furigana câu chứa cách đọc đáp án) → bỏ trước khi kiểm
   return finalizeDeck(items.filter((it) => !leaks(it)).sort((a, b) => a.id.localeCompare(b.id)));
 }

@@ -1,5 +1,6 @@
 ---
 // Đếm số — trang chọn trợ số từ. Số đếm và biến âm là hai trang riêng, chỉ có lối vào ở đầu trang.
+import { pageDict } from "../../../i18n";
 import { pageBase } from "../../../i18n/locales";
 import { withLocales } from "../../../i18n/availability";
 import { getCollection } from "astro:content";
@@ -9,7 +10,9 @@ import { DISPLAY_GROUPS, counterPath, isChanged, readingOf } from "../../../lib/
 export const getStaticPaths = withLocales("counters");
 
 const counters = (await getCollection("counterItems")).map((c) => c.data).sort((a, b) => a.order - b.order);
-const groups = DISPLAY_GROUPS.map((g) => ({ label: g.label, items: counters.filter((c) => g.cats.includes(c.category)) })).filter(
+const d = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const t = d.counters.index;
+const groups = DISPLAY_GROUPS.map((g) => ({ label: d.counters.groups[g.id], items: counters.filter((c) => g.cats.includes(c.category)) })).filter(
   (g) => g.items.length > 0,
 );
 // Bảng nhanh: trợ số từ hay gặp nhất, đủ các kiểu biến âm (thuần Nhật, không đổi, h, k)
@@ -20,38 +23,38 @@ const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const entry = "group rounded-lg border border-line bg-surface px-5 py-4 hover:border-primary-line hover:bg-primary-soft";
 ---
 
-<Base title="Cách đếm trong tiếng Nhật: số đếm và trợ số từ" breadcrumb={[{ name: "Đếm số", path: "/dem-so/" }]} description="Cách đếm trong tiếng Nhật: số đếm, các trợ số từ thông dụng (～個, ～枚, ～本, ～人…), quy tắc biến âm và bài luyện tập.">
+<Base title={t.title} breadcrumb={[{ name: d.nav.counters.label, path: "/dem-so/" }]} description={t.description}>
   <div class="mx-auto max-w-4xl">
-    <h1 class="text-2xl font-bold">Cách đếm trong tiếng Nhật</h1>
+    <h1 class="text-2xl font-bold">{t.heading}</h1>
     <p class="mt-1 text-ink-muted">
-      Tiếng Nhật đếm bằng <b class="font-semibold text-ink">số + trợ số từ</b>. Trợ số từ thay đổi theo thứ được đếm.
+      {t.introBefore} <b class="font-semibold text-ink">{t.introBold}</b>{t.introAfter}
     </p>
 
     <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       <a href={`${base}/dem-so/so-dem/`} class={entry}>
-        <p class="text-xs text-ink-faint">Bước 1</p>
-        <p class="mt-0.5 font-semibold text-ink group-hover:text-primary">Số đếm →</p>
+        <p class="text-xs text-ink-faint">{t.step(1)}</p>
+        <p class="mt-0.5 font-semibold text-ink group-hover:text-primary">{t.numbers}</p>
         <p class="jp mt-1 text-sm text-ink-muted" lang="ja">いち・に・さん … ひゃく・せん・まん</p>
       </a>
       <a href={`${base}/dem-so/bien-am/`} class={entry}>
-        <p class="text-xs text-ink-faint">Bước 2</p>
-        <p class="mt-0.5 font-semibold text-ink group-hover:text-primary">Biến âm →</p>
+        <p class="text-xs text-ink-faint">{t.step(2)}</p>
+        <p class="mt-0.5 font-semibold text-ink group-hover:text-primary">{t.soundChanges}</p>
         <p class="jp mt-1 text-sm text-ink-muted" lang="ja">いっぽん・さんぼん・ろっぽん</p>
       </a>
       <a href={`${base}/dem-so/quiz/`} class={entry}>
-        <p class="text-xs text-ink-faint">Bước 3</p>
-        <p class="mt-0.5 font-semibold text-ink group-hover:text-primary">Luyện tập →</p>
-        <p class="mt-1 text-sm text-ink-muted">Chọn cách đọc đúng: <span class="jp" lang="ja">8本</span> là…?</p>
+        <p class="text-xs text-ink-faint">{t.step(3)}</p>
+        <p class="mt-0.5 font-semibold text-ink group-hover:text-primary">{t.practice}</p>
+        <p class="mt-1 text-sm text-ink-muted">{t.practiceBefore} <span class="jp" lang="ja">8本</span>{t.practiceAfter}</p>
       </a>
       <a href={`${base}/dem-so/cua-hang/`} class={entry} data-shop-entry>
-        <p class="text-xs text-ink-faint">Chơi game</p>
-        <p class="mt-0.5 font-semibold text-ink group-hover:text-primary">🏪 Cửa hàng <span class="jp" lang="ja">数え</span> →</p>
-        <p class="mt-1 text-sm text-ink-muted">Bán hàng, kiểm kho, thu ngân — cảnh 3D</p>
+        <p class="text-xs text-ink-faint">{t.game}</p>
+        <p class="mt-0.5 font-semibold text-ink group-hover:text-primary">{t.shopBefore} <span class="jp" lang="ja">数え</span>{t.shopAfter}</p>
+        <p class="mt-1 text-sm text-ink-muted">{t.shopText}</p>
       </a>
     </div>
 
-    <h2 class="mt-10 text-lg font-bold">Bảng nhanh 1 – 10</h2>
-    <p class="mt-1 text-sm text-ink-muted">Chữ xanh: biến âm hoặc cách đọc riêng, cần học thuộc.</p>
+    <h2 class="mt-10 text-lg font-bold">{t.quick}</h2>
+    <p class="mt-1 text-sm text-ink-muted">{t.quickNote}</p>
     <div class="relative mt-3 overflow-x-auto rounded-lg border border-line bg-surface">
       <table class="w-full text-sm">
         <thead>
@@ -86,7 +89,7 @@ const entry = "group rounded-lg border border-line bg-surface px-5 py-4 hover:bo
       </table>
     </div>
 
-    <h2 class="mt-10 text-lg font-bold">Bạn muốn đếm gì?</h2>
+    <h2 class="mt-10 text-lg font-bold">{t.choose}</h2>
     {
       groups.map((g) => (
         <section class="mt-5" aria-label={g.label}>

@@ -1,6 +1,8 @@
 // Kiểu dữ liệu chung cho mọi quiz (plan/quiz/README.md, Kiến trúc). Câu hỏi sinh lúc build bằng hàm thuần ở lib/quiz/<phần>.ts,
 // đóng gói thành Deck (file JSON tĩnh), trang chỉ hiển thị.
 
+import type { Locale } from "../../i18n/locales";
+
 export type TagValue = string | number;
 
 export interface QuizItem {
@@ -10,7 +12,7 @@ export interface QuizItem {
   kind: string;
   /** Câu hỏi; tiếng Nhật dùng cú pháp ruby {漢字|かな} (lib/ruby.ts). */
   prompt: string;
-  promptLang: "ja" | "vi";
+  promptLang: "ja" | Locale;
   /**
    * Gợi ý CẦN để trả lời, luôn hiện dưới đề: câu dịch của câu điền từ, "nghĩa: …" của từ nhiều cách đọc.
    * Thông tin phụ (bài, loại từ, số nét…) → `info`.

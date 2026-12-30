@@ -5,6 +5,8 @@
 //   c-which  たべさせる → Thể sai khiến          nhiễu: thể đã học có đuôi giống; khả năng = bị động → cả hai đúng (Q6-5)
 //   c-group  かえります → Nhóm I                 3 lựa chọn (Q6-3)
 // Đáp án đúng luôn lấy từ data/; bộ "chia sai" ở đây chỉ sinh nhiễu, nhiễu trùng chữ hiển thị của đáp án thì bị bỏ.
+import { fill } from "../../i18n/format";
+import type { Dict } from "../../i18n/vi";
 import type { ConjEntry, ConjFormDef } from "../schemas";
 import { normalize } from "./core";
 import type { QuizItem } from "./types";
@@ -14,18 +16,20 @@ export type ConjGroupId = "verb" | "adj-i" | "adj-na";
 export const CONJ_GROUPS: readonly ConjGroupId[] = ["verb", "adj-i", "adj-na"];
 /** = GROUP_SLUG ở lib/conjugation.ts (đường dẫn trang chia thể). */
 export const CONJ_GROUP_SLUG: Record<ConjGroupId, string> = { verb: "dong-tu", "adj-i": "tinh-tu-i", "adj-na": "tinh-tu-na" };
-export const CONJ_GROUP_LABEL: Record<ConjGroupId, string> = { verb: "Động từ", "adj-i": "Tính từ い", "adj-na": "Tính từ な" };
 export const CONJ_KINDS = { chia: "c-to", the: "c-which", nhom: "c-group" } as const;
 export type ConjKindSlug = keyof typeof CONJ_KINDS;
-export const CONJ_KIND_LABEL: Record<ConjKindSlug, string> = { chia: "Chia", the: "Nhận thể", nhom: "Nhóm động từ" };
 export type VerbKind = "V1" | "V2" | "V3";
-export const VERB_GROUP_LABEL: Record<VerbKind, string> = { V1: "Nhóm I", V2: "Nhóm II", V3: "Nhóm III" };
+export const VERB_KINDS: readonly VerbKind[] = ["V1", "V2", "V3"];
 const GROUP_OF: Record<string, ConjGroupId | undefined> = { V1: "verb", V2: "verb", V3: "verb", Ai: "adj-i", An: "adj-na" };
+
+export type ConjText = Dict["quiz"]["conj"];
 
 /** Bảng chia gọn của một nhóm từ — file /chia-the/quiz/<nhóm>.json. */
 export interface ConjTable {
   version: 1;
   group: ConjGroupId;
+  /** Chữ trong câu hỏi theo ngôn ngữ của trang — đi cùng bảng vì câu sinh trên trình duyệt. */
+  text: ConjText;
   forms: { id: string; name: string; lesson: number | null }[];
   rows: ConjRow[];
 }
@@ -45,10 +49,11 @@ export interface ConjRow {
   aliases?: string[];
 }
 
-export function buildConjTable(group: ConjGroupId, entries: readonly ConjEntry[], defs: readonly ConjFormDef[]): ConjTable {
+export function buildConjTable(group: ConjGroupId, entries: readonly ConjEntry[], defs: readonly ConjFormDef[], text: ConjText): ConjTable {
   return {
     version: 1,
     group,
+    text,
     forms: defs.filter((d) => d.group === group).map((d) => ({ id: d.id, name: d.name_vi, lesson: d.lesson })),
     rows: entries
       .filter((e) => GROUP_OF[e.kind] === group)
@@ -253,10 +258,12 @@ function promptForm(table: ConjTable, r: ConjRow): { ruby: string; form: string 
 const POLITE = new Set(["masu", "masen", "mashita", "masendeshita", "mashou", "desu", "neg_polite", "past_polite", "past_neg_polite"]);
 const sameClass = (a: string, b: string): boolean => POLITE.has(a) === POLITE.has(b);
 
-const lessonLabel = (r: ConjRow): string => (r.book === "n3" ? `N3 · Bài ${r.lesson}` : `Bài ${r.lesson}`);
+const infoOf = (table: ConjTable, r: ConjRow): string =>
+  `${table.text.groups[table.group]} - ${r.meaning}\n${fill(r.book === "n3" ? table.text.n3Lesson : table.text.lesson, { n: r.lesson })}`;
 
 function toItems(table: ConjTable, opts: ConjOptions, r: ConjRow, learned: ConjTable["forms"], asked: ConjTable["forms"]): QuizItem[] {
   const out: QuizItem[] = [];
+  const { text } = table;
   const p = promptForm(table, r);
   const href = conjHref(table.group, r.sameAs ?? r.id);
   const tags = { lesson: r.lesson, group: r.kind, book: r.book };
@@ -290,13 +297,13 @@ function toItems(table: ConjTable, opts: ConjOptions, r: ConjRow, learned: ConjT
         kind: "c-to",
         prompt: p.ruby,
         promptLang: "ja",
-        question: `Chia sang ${f.name}`,
+        question: fill(text.askTo, { form: f.name }),
         hint: null,
-        info: `${CONJ_GROUP_LABEL[table.group]} - ${r.meaning}\n${lessonLabel(r)}`,
+        info: infoOf(table, r),
         answer: ruby,
         accepted: [],
         pool,
-        explain: `${rule}${irr ? " · Bất quy tắc" : ""}`,
+        explain: `${rule}${irr ? text.irregular : ""}`,
         href,
         tags: { ...tags, form: f.id },
       });
@@ -323,13 +330,13 @@ function toItems(table: ConjTable, opts: ConjOptions, r: ConjRow, learned: ConjT
         kind: "c-which",
         prompt: ruby,
         promptLang: "ja",
-        question: "Đây là thể nào?",
+        question: text.askWhich,
         hint: null,
-        info: `${CONJ_GROUP_LABEL[table.group]} - ${r.meaning}\n${lessonLabel(r)}`,
+        info: infoOf(table, r),
         answer: f.name,
         accepted: same,
         pool,
-        explain: `${rf(p.ruby).text} → ${rf(ruby).text}: ${rule}${same.length ? ` · Cùng dạng với ${same.join(", ")}` : ""}`,
+        explain: `${rf(p.ruby).text} → ${rf(ruby).text}: ${rule}${same.length ? fill(text.sameForm, { forms: same.join(", ") }) : ""}`,
         href,
         tags: { ...tags, form: f.id },
       });
@@ -343,13 +350,13 @@ function toItems(table: ConjTable, opts: ConjOptions, r: ConjRow, learned: ConjT
       kind: "c-group",
       prompt: p.ruby,
       promptLang: "ja",
-      question: "Động từ nhóm mấy?",
+      question: text.askGroup,
       hint: null,
-      info: `${CONJ_GROUP_LABEL[table.group]} - ${r.meaning}\n${lessonLabel(r)}`,
-      answer: VERB_GROUP_LABEL[k],
+      info: infoOf(table, r),
+      answer: text.verbGroups[k],
       accepted: [],
-      pool: (Object.keys(VERB_GROUP_LABEL) as VerbKind[]).filter((x) => x !== k).map((x) => VERB_GROUP_LABEL[x]),
-      explain: groupReason(r),
+      pool: VERB_KINDS.filter((x) => x !== k).map((x) => text.verbGroups[x]),
+      explain: groupReason(r, text),
       href,
       tags,
     });
@@ -361,19 +368,17 @@ const I_ROW = new Set([..."いきぎしじちぢにひびぴみり"]);
 const E_ROW = new Set([..."えけげせぜてでねへべぺめれ"]);
 
 /** Lý do thuộc nhóm — nêu rõ ca dễ nhầm (かえります nhóm I; おきます nhóm II hàng い). */
-export function groupReason(r: ConjRow): string {
+export function groupReason(r: ConjRow, text: ConjText): string {
   const masu = rf(r.forms.masu?.[0] ?? "").reading;
   const dict = rf(r.forms.dict?.[0] ?? "").reading;
   const before = [...masu.replace(/ます$/, "")].at(-1) ?? "";
-  if (r.kind === "V3") return "Nhóm III: します (kể cả danh từ + します) và きます";
+  if (r.kind === "V3") return text.group3;
   if (r.kind === "V2") {
-    return I_ROW.has(before)
-      ? `Nhóm II — ngoại lệ: thân ます kết thúc hàng い (${before}) nhưng vẫn là nhóm II, phải học thuộc`
-      : `Nhóm II: thân ます kết thúc hàng え (${before})`;
+    return fill(I_ROW.has(before) ? text.group2Exception : text.group2, { kana: before });
   }
   const dictPrev = [...dict].at(-2) ?? "";
   const tricky = dict.endsWith("る") && (I_ROW.has(dictPrev) || E_ROW.has(dictPrev));
-  return `Nhóm I: thân ます kết thúc hàng い (${before})${tricky ? ` — thể từ điển ${dict} trông như nhóm II nhưng là nhóm I` : ""}`;
+  return fill(text.group1, { kana: before }) + (tricky ? fill(text.group1Tricky, { dict }) : "");
 }
 
 /**

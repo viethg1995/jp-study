@@ -3,6 +3,7 @@
 // /vocabulary/quiz/<cấp>-<loại>-<bài đầu>.json (lib/quiz/vocab.ts, chia chunk lib/quiz/chunks.ts), trang chỉ tải chunk của loại câu + khoảng bài đang chọn.
 // Bộ lọc ghi lên URL (D6): ?cap=n5&tu=1&den=10&loai=doc,nghia — không localStorage.
 // Học theo phần: chọn đúng 1 bài có ≥ 2 phần → dòng "Phần" (?phan=N, lọc tag part = "<bài>-<phần>", lib/vocab-parts.ts).
+import { pageDict } from "../../../../i18n";
 import { pageBase } from "../../../../i18n/locales";
 import { withLocales } from "../../../../i18n/availability";
 import { getCollection } from "astro:content";
@@ -10,7 +11,7 @@ import QuizRunner from "../../../../components/quiz/QuizRunner.astro";
 import Segmented from "../../../../components/ui/Segmented.astro";
 import Base from "../../../../layouts/Base.astro";
 import type { ParamDef } from "../../../../lib/quiz/params";
-import { LEVEL_LESSONS, VOCAB_KIND_LABEL, VOCAB_KINDS, VOCAB_LEVELS, type VocabKindSlug, levelOf } from "../../../../lib/quiz/vocab";
+import { LEVEL_LESSONS, VOCAB_KINDS, VOCAB_LEVELS, type VocabKindSlug, levelOf } from "../../../../lib/quiz/vocab";
 import { partCount } from "../../../../lib/vocab-parts";
 import { audioCredit } from "../../../../lib/audio-index";
 
@@ -32,68 +33,61 @@ const params: ParamDef[] = [
   { param: "den", tag: "lesson", type: "max", lo: 1, hi: 50 },
   { param: "loai", tag: "kind", type: "enum", options: { ...VOCAB_KINDS }, multi: true },
 ];
-const KIND_HINT: Record<VocabKindSlug, string> = {
-  doc: "先生 → せんせい",
-  nghia: "先生 → giáo viên",
-  tu: "giáo viên → 先生",
-  hv: "学生 → HỌC SINH",
-  dien: "điền từ vào câu ví dụ",
-  nghe: "🔊 nghe → nghĩa",
-  nhan: "花 → はな\\が: chọn hình trọng âm",
-};
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const q = t.quiz;
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
 const select = "rounded-md border border-line bg-surface px-2 py-1 text-ink";
 // Chọn nhiều: nền nhạt + ✓ (khác hẳn nút chọn một — nền đặc — của Cấp / Số câu)
 const chip =
   "group relative inline-flex cursor-pointer items-center gap-1 rounded-full border border-line bg-surface px-3 py-1 whitespace-nowrap text-ink hover:border-primary-line has-checked:border-primary has-checked:bg-primary-soft has-checked:font-semibold has-checked:text-primary has-focus-visible:outline-2 has-focus-visible:outline-primary";
-const kindLabels = Object.fromEntries(slugs.map((s) => [VOCAB_KINDS[s], VOCAB_KIND_LABEL[s]]));
+const kindLabels = Object.fromEntries(slugs.map((s) => [VOCAB_KINDS[s], q.kinds.vocab[s]]));
 ---
 
-<Base title="Luyện tập từ vựng tiếng Nhật N5, N4, N3" breadcrumb={[{ name: "Từ vựng", path: "/vocabulary/" }, { name: "Luyện tập", path: "/vocabulary/quiz/" }]} description="Luyện từ vựng Minna no Nihongo N5–N4 và N3: cách đọc, nghĩa, âm Hán-Việt, điền từ vào câu — chọn theo bài.">
+<Base title={q.vocabPage.title} breadcrumb={[{ name: t.nav.vocabulary.label, path: "/vocabulary/" }, { name: q.practice, path: "/vocabulary/quiz/" }]} description={q.vocabPage.description}>
   <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
-    <a href={`${base}/vocabulary/`} class={navLink}>Từ vựng</a>
-    <a href={`${base}/vocabulary/phi-thuyen/`} class={navLink} data-ship-entry>🚀 Game</a>
+    <a href={`${base}/vocabulary/`} class={navLink}>{t.nav.vocabulary.label}</a>
+    <a href={`${base}/vocabulary/phi-thuyen/`} class={navLink} data-ship-entry>{q.game}</a>
   </nav>
 
   <div class="mx-auto max-w-2xl">
-    <h1 class="text-2xl font-bold">Luyện tập từ vựng</h1>
+    <h1 class="text-2xl font-bold">{q.vocabPage.heading}</h1>
 
     <div class="mt-4">
-      <QuizRunner question="Chọn đáp án đúng" kindLabels={kindLabels} balanceKinds furiganaToggle typing>
+      <QuizRunner question={q.chooseAnswer} kindLabels={kindLabels} balanceKinds furiganaToggle typing>
         <Fragment slot="filters">
-          <Segmented name="q-level" label="Cấp" options={VOCAB_LEVELS.map((l) => ({ id: `cap-${l}`, label: LEVEL_LESSONS[l].label }))} checked="cap-n5" />
+          <Segmented name="q-level" label={q.filter.level} options={VOCAB_LEVELS.map((l) => ({ id: `cap-${l}`, label: LEVEL_LESSONS[l].label }))} checked="cap-n5" />
           <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <label for="q-from" class="seg-label shrink-0">Bài:</label>
+            <label for="q-from" class="seg-label shrink-0">{q.filter.lesson}</label>
             <div class="flex items-center gap-2">
-              <select id="q-from" class={select} aria-label="Từ bài"></select>
+              <select id="q-from" class={select} aria-label={q.filter.fromLesson}></select>
               <span>–</span>
-              <select id="q-to" class={select} aria-label="Đến bài"></select>
+              <select id="q-to" class={select} aria-label={q.filter.toLesson}></select>
             </div>
           </div>
           <div id="q-part-row" hidden>
             <Segmented
               name="q-part"
-              label="Phần"
+              label={q.filter.part}
               checked="q-part-all"
-              options={[{ id: "q-part-all", label: "Tất cả" }, ...Array.from({ length: MAX_PARTS }, (_, i) => ({ id: `q-part-${i + 1}`, label: `Phần ${i + 1}` }))]}
+              options={[{ id: "q-part-all", label: q.filter.all }, ...Array.from({ length: MAX_PARTS }, (_, i) => ({ id: `q-part-${i + 1}`, label: q.filter.partN(i + 1) }))]}
             />
           </div>
-          <div class="flex items-baseline gap-3" role="group" aria-label="Loại câu (chọn nhiều để trộn)">
-            <span class="seg-label shrink-0">Loại câu:</span>
+          <div class="flex items-baseline gap-3" role="group" aria-label={q.filter.kinds}>
+            <span class="seg-label shrink-0">{q.filter.kindsLabel}</span>
             <div>
               <div class="flex flex-wrap gap-1.5">
                 {
                   slugs.map((s) => (
-                    <label class={chip} title={KIND_HINT[s]}>
+                    <label class={chip} title={q.vocabPage.hints[s]}>
                       <input type="checkbox" name="q-kind" value={s} id={`loai-${s}`} class="sr-only" checked={s === "nghia"} />
                       <span class="hidden group-has-[:checked]:inline" aria-hidden="true">✓</span>
-                      {VOCAB_KIND_LABEL[s]}
+                      {q.kinds.vocab[s]}
                     </label>
                   ))
                 }
               </div>
-              <p class="mt-1.5 text-xs text-ink-faint">Chọn nhiều để trộn — mỗi lượt chia đều số câu cho các loại.</p>
+              <p class="mt-1.5 text-xs text-ink-faint">{q.filter.kindsNote}</p>
             </div>
           </div>
         </Fragment>
@@ -102,7 +96,7 @@ const kindLabels = Object.fromEntries(slugs.map((s) => [VOCAB_KINDS[s], VOCAB_KI
   </div>
 
   <script type="application/json" id="q-config" set:html={JSON.stringify({ params, levels: LEVEL_LESSONS, kinds: VOCAB_KINDS, parts: partsByLevel })} />
-  <p class="audio-credit mt-6 text-center text-xs text-ink-faint">Âm thanh: giọng đọc tổng hợp {audioCredit}</p>
+  <p class="audio-credit mt-6 text-center text-xs text-ink-faint">{q.vocabPage.audioCredit} {audioCredit}</p>
 </Base>
 
 <script>

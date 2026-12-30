@@ -3,7 +3,8 @@
 // Thể trước/sau theo thứ tự bài học trong cùng nhóm.
 // Dạng con (ません, ました, ませんでした) không có trang riêng: đường dẫn cũ của chúng chỉ còn trang chuyển hướng
 // (meta refresh, cho GitHub Pages) tới ô trong trang thể cha; Cloudflare trả 301 trước đó (public/_redirects).
-import { pageBase } from "../../../../../i18n/locales";
+import { pageDict } from "../../../../../i18n";
+import { localeOfPath, pageBase } from "../../../../../i18n/locales";
 import { withLocales } from "../../../../../i18n/availability";
 import type { GetStaticPaths } from "astro";
 import { getCollection } from "astro:content";
@@ -50,6 +51,8 @@ interface FormProps {
   next: ConjFormDef | null;
 }
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
+const d = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const t = d.conjugation.form;
 const moved = "redirect" in Astro.props ? `${base}/${Astro.props.redirect}` : null;
 // trang chuyển hướng không dùng các biến dưới (template chỉ đọc chúng ở nhánh không chuyển hướng)
 const { f, kids, group, examples, prev, next } = ("redirect" in Astro.props ? {} : Astro.props) as FormProps;
@@ -62,20 +65,20 @@ const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
 
 {
   moved ? (
-    <html lang="vi">
+    <html lang={localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname)}>
       <head>
         <meta charset="utf-8" />
-        <title>Đã chuyển trang</title>
+        <title>{t.moved}</title>
         <meta name="robots" content="noindex" />
         <link rel="canonical" href={new URL(moved.split("#")[0]!, Astro.site).href} />
         <meta http-equiv="refresh" content={`0; url=${moved}`} />
       </head>
       <body>
-        <a href={moved}>Trang này đã chuyển tới đây</a>
+        <a href={moved}>{t.movedLink}</a>
       </body>
     </html>
   ) : (
-<Base title={`${f.name_vi}: cách chia ${group.name_vi.toLowerCase()} tiếng Nhật`} breadcrumb={[{ name: "Chia thể", path: "/chia-the/" }, { name: `${f.name_vi} · ${group.name_vi}`, path: `/${formPath(f)}` }]} description={clip(`${f.name_vi} (${f.name_ja}) — ${group.name_vi.toLowerCase()}: ${f.use_vi} Quy tắc chia từng nhóm và ví dụ.`)}>
+<Base title={t.title(f.name_vi, group.name_vi)} breadcrumb={[{ name: d.nav.conjugation.label, path: "/chia-the/" }, { name: `${f.name_vi} · ${group.name_vi}`, path: `/${formPath(f)}` }]} description={clip(t.description({ form: f.name_vi, formJa: f.name_ja, group: group.name_vi, use: f.use_vi }))}>
   <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
     {prev && <a href={`${base}/${formPath(prev)}`} class={navLink}>← {prev.name_vi}</a>}
     {next && <a href={`${base}/${formPath(next)}`} class={navLink}>{next.name_vi} →</a>}
@@ -83,7 +86,7 @@ const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
 
   <article class="mx-auto max-w-4xl">
     <p class="text-sm text-ink-faint">
-      <a href={`${base}/chia-the/`} class="hover:text-primary hover:underline">Chia thể</a>
+      <a href={`${base}/chia-the/`} class="hover:text-primary hover:underline">{d.nav.conjugation.label}</a>
       <span class="mx-1">›</span>
       {group.name_vi}
     </p>
@@ -91,11 +94,11 @@ const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
       LIST_GROUPS.includes(f.group) && (
         <p class="mt-2 text-sm">
           <a href={`${base}/chia-the/quiz/?nhom=${GROUP_SLUG[f.group]}&the=${practice.join(",")}`} class="text-primary hover:underline" data-form-quiz>
-            Luyện tập {f.name_vi} →
+            {t.practice(f.name_vi)}
           </a>
           {railStage && (
             <a href={`${base}/chia-the/duong-ray/?nhom=${GROUP_SLUG[f.group]}&che-do=chia&man=${railStage.id}`} class="ml-4 text-primary hover:underline" data-rail-link>
-              🚂 Luyện thể này bằng game →
+              {t.game}
             </a>
           )}
         </p>
@@ -108,7 +111,7 @@ const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
       {
         LIST_GROUPS.includes(group.id) && (
           <a href={`${base}/chia-the/${GROUP_SLUG[group.id]}/`} class="rounded-md border border-line bg-surface px-3 py-1.5 text-primary hover:bg-primary-soft">
-            Tra bảng chia {group.name_vi.toLowerCase()}
+            {t.lookUp(group.name_vi)}
           </a>
         )
       }
