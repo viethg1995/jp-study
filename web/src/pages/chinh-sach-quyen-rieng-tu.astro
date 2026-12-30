@@ -1,6 +1,7 @@
 ---
 // Chính sách quyền riêng tư — mô tả đúng những gì site đang làm (không backend, localStorage, Worker chấm bài).
-// Mục 7 (#giay-phep): nguồn dữ liệu + thông báo bản quyền BSD của UniDic — chân trang mọi trang trỏ về đây, không được bỏ.
+// Mục 5: script Cloudflare Web Analytics do Cloudflare Pages tự chèn lúc phục vụ, không có trong mã nguồn.
+// Mục 8 (#giay-phep): nguồn dữ liệu + thông báo bản quyền BSD của UniDic — chân trang mọi trang trỏ về đây, không được bỏ.
 // Thêm dịch vụ bên thứ ba (quảng cáo, analytics…) → cập nhật trang này + PRIVACY_UPDATED ở lib/contact.ts.
 import Base from "../layouts/Base.astro";
 import { audioCredit } from "../lib/audio-index";
@@ -50,18 +51,36 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       loại trình duyệt, thời điểm truy cập) để vận hành và bảo mật, theo chính sách riêng của họ.
     </p>
 
-    <h2>5. Cookie, quảng cáo và phân tích</h2>
+    <h2>5. Thống kê lượt truy cập</h2>
     <p>
-      Hiện tại trang không dùng cookie quảng cáo và không đặt quảng cáo. Nếu sau này trang có quảng cáo (ví dụ Google
-      AdSense) hoặc công cụ thống kê lượt truy cập, mình sẽ cập nhật chính sách này trước khi bật.
+      Bản chính của trang (trên Cloudflare Pages) dùng Cloudflare Web Analytics để biết trang nào được xem nhiều và trang tải
+      nhanh hay chậm. Khi bạn mở một trang, trình duyệt tải một đoạn mã nhỏ của Cloudflare. Số liệu thống kê gồm:
+    </p>
+    <ul>
+      <li>địa chỉ trang đang xem và trang web dẫn bạn tới đây;</li>
+      <li>quốc gia và loại thiết bị;</li>
+      <li>thời gian tải trang.</li>
+    </ul>
+    <p>
+      Mình chỉ xem số liệu tổng hợp, ví dụ số lượt xem theo ngày, không xem được từng người. Theo{" "}
+      <a href="https://www.cloudflare.com/web-analytics/" class="text-primary underline" rel="noopener">Cloudflare</a>, công cụ
+      này không dùng cookie hay bộ nhớ trình duyệt để đo, và không nhận dạng từng người qua địa chỉ IP hay loại trình duyệt.
+      Nếu không muốn được đếm, bạn có thể chặn <code>static.cloudflareinsights.com</code> bằng tiện ích chặn quảng cáo; trang
+      vẫn dùng bình thường.
     </p>
 
-    <h2>6. Liên hệ</h2>
+    <h2>6. Cookie và quảng cáo</h2>
+    <p>
+      Hiện tại trang không đặt quảng cáo và không dùng cookie quảng cáo. Nếu sau này trang có quảng cáo (ví dụ Google AdSense),
+      mình sẽ cập nhật chính sách này trước khi bật.
+    </p>
+
+    <h2>7. Liên hệ</h2>
     <p>
       Có câu hỏi về quyền riêng tư? Liên hệ qua trang <a href={`${base}/lien-he/`} class="text-primary underline">Liên hệ</a>.
     </p>
 
-    <h2 id="giay-phep" class="scroll-mt-20">7. Nguồn dữ liệu và giấy phép</h2>
+    <h2 id="giay-phep" class="scroll-mt-20">8. Nguồn dữ liệu và giấy phép</h2>
     <p>Trang dùng các nguồn dữ liệu mở sau. Dữ liệu đã được chọn lọc và ghép với danh sách từ, chữ Hán của trang.</p>
     <ul>
       <li>
