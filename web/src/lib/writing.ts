@@ -179,14 +179,10 @@ export function checkStroke(drawn: readonly Point[], refs: readonly RefStroke[],
   return "wrong";
 }
 
-/** Câu báo cho người học theo kết quả chấm. */
-export const VERDICT_MESSAGE: Record<StrokeVerdict, string> = {
-  ok: "Đúng",
-  short: "Nét quá ngắn — kéo bút thành nét",
-  reversed: "Viết ngược chiều — đặt bút ở đầu nét",
-  order: "Sai thứ tự nét — nét này viết sau",
-  wrong: "Chưa đúng — thử lại",
-};
+/** Câu đề trên mặt viết: "NHẬT · ngày, mặt trời · 4 nét". `strokes`: số nét đã kèm chữ theo ngôn ngữ của trang. */
+export function writingPrompt(hanViet: readonly string[], meaning: string | null, strokes: string): string {
+  return [hanViet.join(" / ") || "—", meaning, strokes].filter(Boolean).join(" · ");
+}
 
 /** Sai liên tiếp ở một nét bao nhiêu lần thì tự hiện gợi ý nét đó. */
 export const HINT_AFTER = 3;

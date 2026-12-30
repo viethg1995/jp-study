@@ -13,4 +13,4 @@ const lessons = (await getCollection("vocabulary"))
   .map((l) => ({ lesson: l.lesson, count: l.entries.length }));
 ---
 
-<LevelPage level="n4" subtitle="みんなの日本語 · Bài 26–50" route="vocabulary" lessons={lessons} />
+<LevelPage level="n4" route="vocabulary" lessons={lessons} />

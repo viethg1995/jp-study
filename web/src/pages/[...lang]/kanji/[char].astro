@@ -1,6 +1,7 @@
 ---
 // Trang một chữ Hán: chữ lớn, Hán-Việt, nghĩa, On/Kun, số nét, bộ thủ, bài học, cách viết (KanjiVG),
 // luyện viết + in giấy luyện (plan/luyen-viet), ví dụ chia Âm On / Âm Kun (từ giáo trình + JMdict), chữ trước/sau.
+import { pageDict } from "../../../i18n";
 import { pageBase } from "../../../i18n/locales";
 import { withLocales } from "../../../i18n/availability";
 import type { GetStaticPaths } from "astro";
@@ -69,7 +70,11 @@ interface Props {
   words: VocabEntry[];
   navs: KanjiNav[]; // ngữ cảnh danh sách chứa chữ; [0] mặc định, script chọn theo ?ds=
 }
-const { k, sameOn, radical, parts, strokes, components, pictures, words, navs } = Astro.props;
+const { k, sameOn, radical, parts, strokes, components, pictures, words, navs: navItems } = Astro.props;
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const d = t.kanji.detail;
+// Tên danh sách theo ngôn ngữ của trang; phần còn lại script đọc từ data-navs
+const navs = navItems.map((n) => ({ key: n.key, label: t.kanji.deckTitle(n.view, n.level.toUpperCase(), n.lesson), listHref: n.listHref, prev: n.prev, next: n.next }));
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const nav = navs[0] ?? null;
 const navHref = (l: KanjiNavLink): string => `${base}/kanji/${l.char}/?ds=${l.key}`;
@@ -81,55 +86,40 @@ const exampleRows: ExampleRow[] = k.examples.map((x) => {
   return {
     ...x,
     href: v ? wordHref(v) : null,
-    badge: v ? (v.book === "n3" ? `N3 · Bài ${v.lesson}` : `Bài ${v.lesson}`) : null,
+    badge: v ? (v.book === "n3" ? t.study.n3Lesson(v.lesson) : t.study.lesson(v.lesson)) : null,
   };
 });
 
 const lessons = [
-  ...(k.n5_lesson !== null ? [`Kanji N5 bài ${k.n5_lesson}`] : []),
-  ...(k.n4_lesson !== null ? [`Kanji N4 bài ${k.n4_lesson}`] : []),
-  ...(k.n3_lessons.length > 0 ? [`Kanji N3 bài ${k.n3_lessons.map((r) => r.lesson).join(", ")}`] : []),
-  ...(k.first_lesson !== null ? [`Từ vựng Minna bài ${k.first_lesson}`] : []),
+  ...(k.n5_lesson !== null ? [d.inKanjiBook("N5", String(k.n5_lesson))] : []),
+  ...(k.n4_lesson !== null ? [d.inKanjiBook("N4", String(k.n4_lesson))] : []),
+  ...(k.n3_lessons.length > 0 ? [d.inKanjiBook("N3", k.n3_lessons.map((r) => r.lesson).join(", "))] : []),
+  ...(k.first_lesson !== null ? [d.inMinna(k.first_lesson)] : []),
 ];
+const on = k.on.join("、");
+const kun = kunReadings(k.kun).join("、");
 const rows: { label: string; value: string; jp?: boolean }[] = [
-  { label: "Âm On", value: k.on.join("、") || "—", jp: true },
-  { label: "Âm Kun", value: kunReadings(k.kun).join("、") || "—", jp: true },
-  { label: "Số nét", value: k.strokes !== null ? String(k.strokes) : "—" },
-  ...(lessons.length ? [{ label: "Xuất hiện", value: lessons.join(" · ") }] : []),
+  { label: t.kanji.readings.on, value: on || "—", jp: true },
+  { label: t.kanji.readings.kun, value: kun || "—", jp: true },
+  { label: d.strokes, value: k.strokes !== null ? String(k.strokes) : "—" },
+  ...(lessons.length ? [{ label: d.appearsIn, value: lessons.join(" · ") }] : []),
 ];
 // Tóm tắt: đoạn văn + danh sách bài + từ thường gặp — chỉ ghép từ trường dữ liệu có sẵn (không thêm thông tin mới)
-const summaryIntro = [
-  `Chữ Hán ${k.char}${k.han_viet.length ? ` có âm Hán-Việt là ${k.han_viet.join(", ")}` : ""}${
-    k.meaning_vi ? `${k.han_viet.length ? ", nghĩa là" : " có nghĩa là"} “${k.meaning_vi}”` : ""
-  }.`,
-  k.on.length || k.kun.length
-    ? `Chữ có ${[k.on.length ? `âm On ${k.on.join("、")}` : "", k.kun.length ? `âm Kun ${kunReadings(k.kun).join("、")}` : ""].filter(Boolean).join(" và ")}.`
-    : "",
-  k.strokes !== null ? `Chữ viết bằng ${k.strokes} nét${radical ? `, thuộc bộ ${radical.char} (${radical.name_vi})` : ""}.` : "",
-]
-  .filter(Boolean)
-  .join(" ");
+const facts = { char: k.char, hanViet: k.han_viet, meaning: k.meaning_vi, on, kun, strokes: k.strokes };
+const summaryIntro = d.summary({ ...facts, radical: radical && { char: radical.char, name: radical.name_vi } });
 const summaryWords = exampleRows.slice(0, 3).map((x) => ({
   word: x.word,
   kana: x.kana,
   meaning: x.meaning_vi ?? x.meaning_en ?? null,
 }));
 const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
-const description = clip(
-  [
-    `Chữ Hán ${k.char}${k.han_viet.length ? ` (${k.han_viet.join(", ")})` : ""}${k.meaning_vi ? `: ${k.meaning_vi}` : ""}.`,
-    k.on.length ? `Âm On ${k.on.join("、")}.` : "",
-    k.kun.length ? `Âm Kun ${kunReadings(k.kun).join("、")}.` : "",
-    k.strokes !== null ? `${k.strokes} nét.` : "",
-    "Từ vựng ví dụ, thứ tự nét viết, luyện viết.",
-  ].join(" "),
-);
+const description = clip(d.description(facts));
 ---
 
 <Base
-  title={`Kanji ${k.char}${k.han_viet[0] ? ` (${k.han_viet[0]})` : ""}: cách đọc, nghĩa, thứ tự nét`}
+  title={d.title(facts)}
   description={description}
-  breadcrumb={[{ name: "Kanji", path: "/kanji/" }, { name: k.char, path: `/kanji/${k.char}/` }]}
+  breadcrumb={[{ name: t.nav.kanji.label, path: "/kanji/" }, { name: k.char, path: `/kanji/${k.char}/` }]}
 >
   <!-- Trước/sau theo danh sách đang xem: mặc định navs[0]; script đổi theo ?ds= (link từ trang danh sách) -->
   <nav
@@ -142,8 +132,8 @@ const description = clip(
     <a id="kn-prev" href={nav?.prev ? navHref(nav.prev) : "#"} class={navLink} hidden={!nav?.prev}>
       ← <span class="jp">{nav?.prev?.char}</span>
     </a>
-    <a id="kn-list" href={nav ? `${base}/${nav.listHref}` : `${base}/kanji/`} class={navLink} title="Về danh sách">
-      {nav?.label ?? "Danh sách"}
+    <a id="kn-list" href={nav ? `${base}/${nav.listHref}` : `${base}/kanji/`} class={navLink} title={t.kanji.backToList}>
+      {nav?.label ?? t.kanji.list}
     </a>
     <a id="kn-next" href={nav?.next ? navHref(nav.next) : "#"} class={navLink} hidden={!nav?.next}>
       <span class="jp">{nav?.next?.char}</span> →
@@ -179,13 +169,13 @@ const description = clip(
           {
             radical && (
               <>
-                <dt class="text-ink-faint">Bộ thủ</dt>
+                <dt class="text-ink-faint">{d.radical}</dt>
                 <dd class="text-ink">
                   <a href={`${base}/kanji/bo-thu/${radical.number}/`} class="text-primary hover:underline">
                     <span class="jp" lang="ja">{radical.char}</span> {radical.name_vi}
                   </a>
                   {radical.meaning_vi && <span class="text-ink-muted"> ({radical.meaning_vi})</span>}
-                  <span class="text-ink-faint"> · bộ số {radical.number}, {radical.strokes} nét</span>
+                  <span class="text-ink-faint"> · {d.radicalInfo(radical.number, radical.strokes)}</span>
                 </dd>
               </>
             )
@@ -193,7 +183,7 @@ const description = clip(
           {
             parts.length > 0 && (
               <>
-                <dt class="text-ink-faint">Có bộ</dt>
+                <dt class="text-ink-faint">{d.otherRadicals}</dt>
                 <dd class="text-ink">
                   {parts.map((p, i) => (
                     <>
@@ -218,7 +208,7 @@ const description = clip(
 
     {strokes.length > 0 && (
       <StrokeOrder char={k.char} strokes={strokes}>
-        <button type="button" slot="actions" class="wp-btn" data-wm-open>✍ Luyện viết</button>
+        <button type="button" slot="actions" class="wp-btn" data-wm-open>{t.writing.open}</button>
         <PrintSheet slot="actions" layout="page" items={[{ char: k.char, strokes, hanViet: k.han_viet, meaning: k.meaning_vi }]} />
       </StrokeOrder>
     )}
@@ -231,11 +221,11 @@ const description = clip(
     )}
 
     <section class="mt-8 rounded-lg border border-line bg-surface p-6">
-      <h2 class="text-lg font-bold text-ink">Tóm tắt về chữ <span class="jp" lang="ja">{k.char}</span></h2>
+      <h2 class="text-lg font-bold text-ink">{d.summaryHeading} <span class="jp" lang="ja">{k.char}</span></h2>
       <p class="mt-2 leading-relaxed text-ink">{summaryIntro}</p>
       {lessons.length > 0 && (
         <>
-          <p class="mt-3 text-ink">Chữ xuất hiện trong:</p>
+          <p class="mt-3 text-ink">{d.summaryLessons}</p>
           <ul class="mt-1 list-disc pl-6 text-ink">
             {lessons.map((l) => <li>{l}</li>)}
           </ul>
@@ -243,7 +233,7 @@ const description = clip(
       )}
       {summaryWords.length > 0 && (
         <>
-          <p class="mt-3 text-ink">Từ thường gặp:</p>
+          <p class="mt-3 text-ink">{d.summaryWords}</p>
           <ul class="mt-1 list-disc pl-6 text-ink">
             {summaryWords.map((w) => (
               <li>
@@ -257,8 +247,8 @@ const description = clip(
 
     {sameOn.length > 0 && (
       <section class="mt-6 rounded-lg border border-line bg-surface p-6">
-        <h2 class="text-lg font-bold text-ink">Chữ Hán cùng âm On</h2>
-        <p class="mt-1 text-sm text-ink-faint">Các chữ khác đọc giống nhau theo âm On — dễ nhầm khi nghe và gõ.</p>
+        <h2 class="text-lg font-bold text-ink">{d.sameOn}</h2>
+        <p class="mt-1 text-sm text-ink-faint">{d.sameOnNote}</p>
         <dl class="mt-3 flex flex-col gap-2">
           {sameOn.map((g) => (
             <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
@@ -280,12 +270,14 @@ const description = clip(
 <script>
   import type { KanjiNav, KanjiNavLink } from "../../../lib/kanji";
 
+  type NavView = Pick<KanjiNav, "key" | "listHref" | "prev" | "next"> & { label: string };
+
   // Chọn ngữ cảnh danh sách theo ?ds= (vd "tv-n5.11") rồi thay link trước/sau/danh sách.
   const el = document.getElementById("kanji-nav");
   const ds = new URLSearchParams(location.search).get("ds");
   if (el && ds) {
     const base = el.dataset.base ?? "";
-    const navs = JSON.parse(el.dataset.navs ?? "[]") as KanjiNav[];
+    const navs = JSON.parse(el.dataset.navs ?? "[]") as NavView[];
     const nav = navs.find((n) => n.key === ds);
     if (nav) {
       const setLink = (id: string, l: KanjiNavLink | null): void => {

@@ -5,18 +5,18 @@
 // viết sai trong chữ từ NAG_MISTAKES; về 0 khi Viết lại / đổi chữ.
 // Nút "⇄ Xem cách viết" (Q9): khi chưa viết xong, lần bấm 1…PEEK_NAG_AFTER−1 lật thẻ; từ lần PEEK_NAG_AFTER
 // không lật nữa mà hiện ảnh nhắc. Viết xong cả chữ → lật thoải mái. Đếm riêng, về 0 khi Viết lại / đổi chữ.
+import type { Dict } from "../i18n/vi";
 import { PEEK_NAG_AFTER } from "./writing";
 import { WritingPadController } from "./writing-pad";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 
-/** Một chữ để luyện: c chữ, d path từng nét, n vị trí số thứ tự nét, hv Hán-Việt, m nghĩa. */
+/** Một chữ để luyện: c chữ, d path từng nét, n vị trí số thứ tự nét, p câu đề (writingPrompt, ghép lúc build). */
 export interface WritingItem {
   c: string;
   d: string[];
   n: [number, number][];
-  hv: string;
-  m: string;
+  p: string;
 }
 
 export interface CardEvents {
@@ -28,11 +28,6 @@ function svgEl<K extends keyof SVGElementTagNameMap>(tag: K, attrs: Record<strin
   const el = document.createElementNS(SVG_NS, tag);
   for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
   return el;
-}
-
-/** Câu đề trên mặt viết: "NHẬT · ngày, mặt trời · 4 nét". */
-export function promptText(it: Pick<WritingItem, "hv" | "m" | "d">): string {
-  return [it.hv || "—", it.m, `${it.d.length} nét`].filter(Boolean).join(" · ");
 }
 
 export class WritingCard {
@@ -66,7 +61,7 @@ export class WritingCard {
         this.events.change?.(s);
       },
       complete: (m) => this.events.complete?.(m),
-    });
+    }, JSON.parse(root.dataset.labels ?? "{}") as Dict["writing"]["pad"]);
     q("[data-wp-hint]").addEventListener("click", () => this.pad.hintClicked());
     q("[data-wp-reset]").addEventListener("click", () => this.reset());
     q("[data-wf-flip]").addEventListener("click", () => this.flip(true));
@@ -81,7 +76,7 @@ export class WritingCard {
 
   load(item: WritingItem): void {
     this.item = item;
-    this.root.querySelector("[data-wf-prompt]")!.textContent = promptText(item);
+    this.root.querySelector("[data-wf-prompt]")!.textContent = item.p;
     this.renderReference(item);
     this.showFace(false);
     this.pad.load(item.d);

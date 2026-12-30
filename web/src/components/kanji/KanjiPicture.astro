@@ -2,6 +2,7 @@
 // Một khung hình gợi nhớ: hình vẽ, hình mờ + nét chữ chồng lên (mode="overlay"), hoặc chỉ nét chữ (mode="glyph").
 // `body` là SVG pipeline đã lọc theo danh sách thẻ / thuộc tính cho phép → set:html an toàn.
 import type { KanjiPicture, KanjiStroke } from "../../content.config";
+import { pageDict } from "../../i18n";
 
 interface Props {
   picture: KanjiPicture;
@@ -9,7 +10,8 @@ interface Props {
   mode?: "picture" | "overlay" | "glyph";
 }
 const { picture, strokes = [], mode = "picture" } = Astro.props;
-const label = { picture: `Hình: ${picture.label_vi}`, overlay: "Nét chữ chồng lên hình", glyph: `Chữ ${picture.char}` }[mode];
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const label = { picture: t.kanji.mnemonic.pictureAlt(picture.label_vi), overlay: t.kanji.mnemonic.overlayAlt, glyph: t.kanji.mnemonic.glyphAlt(picture.char) }[mode];
 ---
 
 <svg viewBox="0 0 109 109" class="kp" role="img" aria-label={label} data-picture={mode}>

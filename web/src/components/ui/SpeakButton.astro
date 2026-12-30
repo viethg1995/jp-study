@@ -2,6 +2,8 @@
 // Nút 🔊 nghe cách đọc (plan/audio-tu-vung Q3). Có `src` → phát file mp3; không có / lỗi → Web Speech đọc `say`.
 // Không có src và máy không có giọng tiếng Nhật → nút ẩn (thuộc tính hidden, script bỏ ẩn khi có giọng).
 // Nằm trong <label> thẻ lật: click bị chặn ở pha capture → không lật thẻ, không chuyển Lưới → Từng thẻ.
+import { pageDict } from "../../i18n";
+
 interface Props {
   say: string; // văn bản đọc dự phòng (kana)
   src?: string | null; // URL mp3
@@ -9,7 +11,8 @@ interface Props {
   primary?: boolean; // nút chính của thẻ — phím P đọc nút này (WordCard)
   class?: string;
 }
-const { say, src = null, label = "Nghe cách đọc", primary = false, class: cls = "" } = Astro.props;
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const { say, src = null, label = t.study.listen, primary = false, class: cls = "" } = Astro.props;
 ---
 
 <button

@@ -6,6 +6,7 @@
 //   3. Bảng từng nét: ô n vẽ nét 1…n, nét mới tô xanh, chấm tròn ở điểm đặt bút.
 // Slot "actions": nút thêm ở thanh nút (trang chữ: ✍ Luyện viết mở modal, 🖨 In giấy luyện — plan/luyen-viet Q7).
 import type { KanjiStroke } from "../../content.config";
+import { pageDict } from "../../i18n";
 import StrokeAnim from "./StrokeAnim.astro";
 
 interface Props {
@@ -13,6 +14,8 @@ interface Props {
   strokes: KanjiStroke[];
 }
 const { char, strokes } = Astro.props;
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname).kanji.strokeOrder;
+const { strokeCount } = pageDict(import.meta.env.BASE_URL, Astro.url.pathname).study;
 const n = strokes.length;
 // Điểm đặt bút = lệnh M đầu tiên của path
 const start = (d: string): [number, number] | null => {
@@ -22,19 +25,19 @@ const start = (d: string): [number, number] | null => {
 const color = (i: number): string => `var(--color-stroke-${(i % 8) + 1})`;
 ---
 
-<section class="so rounded-lg border border-line bg-surface p-4 sm:p-6" aria-label={`Cách viết chữ ${char}`}>
+<section class="so rounded-lg border border-line bg-surface p-4 sm:p-6" aria-label={t.label(char)}>
   <div class="flex flex-wrap items-center justify-between gap-3">
     <h2 class="text-lg font-bold">
-      Cách viết <span class="text-sm font-normal text-ink-faint">· {n} nét</span>
+      {t.heading} <span class="text-sm font-normal text-ink-faint">· {strokeCount(n)}</span>
     </h2>
     <div class="flex flex-wrap items-center gap-2 text-sm">
       <label class="so-btn">
         <input type="checkbox" class="so-replay sr-only" />
-        ↻ Viết lại
+        {t.replay}
       </label>
       <label class="so-btn">
         <input type="checkbox" class="so-nums sr-only" />
-        Số thứ tự nét
+        {t.numbers}
       </label>
       <slot name="actions" />
     </div>
@@ -43,26 +46,26 @@ const color = (i: number): string => `var(--color-stroke-${(i % 8) + 1})`;
   <div class="mt-4 grid grid-cols-2 gap-4 sm:max-w-md">
     <figure>
       <StrokeAnim char={char} strokes={strokes} />
-      <figcaption class="mt-1 text-center text-xs text-ink-faint">Hình động</figcaption>
+      <figcaption class="mt-1 text-center text-xs text-ink-faint">{t.animation}</figcaption>
     </figure>
     <figure>
-      <svg viewBox="0 0 109 109" class="so-box so-color" role="img" aria-label={`Chữ ${char} tô màu từng nét`}>
+      <svg viewBox="0 0 109 109" class="so-box so-color" role="img" aria-label={t.coloredAlt(char)}>
         <path d="M54.5 0V109M0 54.5H109" class="so-guide" />
         <g class="so-ink">{strokes.map((s, i) => <path d={s.d} style={`stroke:${color(i)}`} />)}</g>
         <g class="so-num-color">{strokes.map((s, i) => <text x={s.num[0]} y={s.num[1]} style={`fill:${color(i)}`}>{i + 1}</text>)}</g>
       </svg>
-      <figcaption class="mt-1 text-center text-xs text-ink-faint">Từng nét một màu</figcaption>
+      <figcaption class="mt-1 text-center text-xs text-ink-faint">{t.colored}</figcaption>
     </figure>
   </div>
 
-  <h3 class="mt-6 text-sm font-semibold text-ink-muted">Thứ tự từng nét</h3>
+  <h3 class="mt-6 text-sm font-semibold text-ink-muted">{t.steps}</h3>
   <ol class="mt-2 grid grid-cols-[repeat(auto-fill,minmax(3.5rem,1fr))] gap-1.5">
     {
       strokes.map((cur, i) => {
         const p = start(cur.d);
         return (
           <li>
-            <svg viewBox="0 0 109 109" class="so-box so-frame" role="img" aria-label={`Nét ${i + 1}/${n}`}>
+            <svg viewBox="0 0 109 109" class="so-box so-frame" role="img" aria-label={t.step(i + 1, n)}>
               <path d="M54.5 0V109M0 54.5H109" class="so-guide" />
               <g class="so-done">{strokes.slice(0, i).map((s) => <path d={s.d} />)}</g>
               <path d={cur.d} class="so-cur" />

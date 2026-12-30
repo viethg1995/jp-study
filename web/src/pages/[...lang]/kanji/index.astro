@@ -1,6 +1,7 @@
 ---
 // Tổng quan Kanji: thẻ N5 / N4 / N3 / Bộ thủ → mỗi phần một trang riêng (/kanji/n5/…, /kanji/bo-thu/).
 // Không vẽ toàn bộ ô chữ ở đây để trang nhẹ, menu con mở thẳng trang cấp độ (không phải neo #… trên trang dài).
+import { pageDict } from "../../../i18n";
 import { pageBase } from "../../../i18n/locales";
 import { withLocales } from "../../../i18n/availability";
 import { getCollection } from "astro:content";
@@ -11,6 +12,7 @@ import { LEVELS, LEVEL_LABEL, levelTabs } from "../../../lib/levels";
 
 export const getStaticPaths = withLocales("kanji");
 
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
 const all = (await getCollection("kanji")).map((k) => k.data);
 const n3VocabLesson = n3VocabLessonMap(all, (await getCollection("vocabularyN3")).map((l) => l.data));
 const radicals = (await getCollection("radicals")).length;
@@ -18,7 +20,7 @@ const cards = LEVELS.map((level) => {
   const { book, vocab } = levelGroups(all, n3VocabLesson, level);
   return {
     level,
-    book: book ? { subtitle: book.subtitle, n: groupSize(book), lessons: book.lessons.length } : null,
+    book: book ? { subtitle: t.kanji.groups[book.id], n: groupSize(book), lessons: book.lessons.length } : null,
     vocab: vocab ? groupSize(vocab) : 0,
   };
 });
@@ -26,11 +28,11 @@ const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const card = "flex h-full flex-col gap-1 rounded-lg border border-line bg-surface p-4 transition hover:border-primary";
 ---
 
-<Base title="Kanji N5, N4, N3: âm Hán-Việt, cách đọc, thứ tự nét" breadcrumb={[{ name: "Kanji", path: "/kanji/" }]} description="Kanji N5, N4, N3 cho người Việt: âm Hán-Việt, nghĩa, âm On/Kun, số nét, bộ thủ, thứ tự nét viết và từ vựng ví dụ theo giáo trình.">
-  <LevelTabs label="Cấp độ" tabs={[...levelTabs(base, "kanji", null), { label: "Bộ thủ", href: `${base}/kanji/bo-thu/`, active: false }]} />
+<Base title={t.kanji.index.title} breadcrumb={[{ name: t.nav.kanji.label, path: "/kanji/" }]} description={t.kanji.index.description}>
+  <LevelTabs label={t.study.levels} tabs={[...levelTabs(base, "kanji", null), { label: t.nav.kanji.radicals, href: `${base}/kanji/bo-thu/`, active: false }]} />
 
-  <h1 class="text-2xl font-bold">Kanji N5, N4, N3</h1>
-  <p class="mt-1 text-sm text-ink-muted">{all.length} chữ Hán · N5 – N3</p>
+  <h1 class="text-2xl font-bold">{t.kanji.index.heading}</h1>
+  <p class="mt-1 text-sm text-ink-muted">{t.kanji.index.total(all.length)}</p>
 
   <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
     {
@@ -38,9 +40,9 @@ const card = "flex h-full flex-col gap-1 rounded-lg border border-line bg-surfac
         <li>
           <a href={`${base}/kanji/${c.level}/`} class={card}>
             <span class="text-xl font-bold text-ink">{LEVEL_LABEL[c.level]}</span>
-            <span class="text-sm text-ink-muted">{c.book ? c.book.subtitle : "Theo bài từ vựng"}</span>
+            <span class="text-sm text-ink-muted">{c.book ? c.book.subtitle : t.kanji.index.byVocab}</span>
             <span class="mt-auto pt-2 text-xs text-ink-faint">
-              {c.book ? `${c.book.lessons} bài · ${c.book.n} chữ` : `${c.vocab} chữ`}
+              {c.book ? `${t.study.lessonCount(c.book.lessons)} · ${t.study.charCount(c.book.n)}` : t.study.charCount(c.vocab)}
             </span>
           </a>
         </li>
@@ -48,15 +50,15 @@ const card = "flex h-full flex-col gap-1 rounded-lg border border-line bg-surfac
     }
     <li>
       <a href={`${base}/kanji/bo-thu/`} class={card}>
-        <span class="text-xl font-bold text-ink"><span class="jp" lang="ja">部</span> Bộ thủ</span>
-        <span class="text-sm text-ink-muted">214 bộ Khang Hy, nhóm theo số nét</span>
-        <span class="mt-auto pt-2 text-xs text-ink-faint">{radicals} bộ</span>
+        <span class="text-xl font-bold text-ink"><span class="jp" lang="ja">部</span> {t.nav.kanji.radicals}</span>
+        <span class="text-sm text-ink-muted">{t.kanji.index.radicals}</span>
+        <span class="mt-auto pt-2 text-xs text-ink-faint">{t.radicals.count(radicals)}</span>
       </a>
     </li>
   </ul>
 
   <a href={`${base}/kanji/phi-thuyen/`} class="mt-4 flex flex-col gap-1 rounded-lg border border-line bg-surface p-4 transition hover:border-primary" data-ship-kanji-entry>
-    <span class="text-lg font-bold text-ink">🚀 Phi thuyền Kanji <span class="text-sm font-normal text-ink-faint">· game</span></span>
-    <span class="text-sm text-ink-muted">Bắn thiên thạch mang chữ Hán — gõ âm Hán-Việt không dấu, gõ cách đọc, chọn nghĩa hoặc chọn đúng chữ, theo từng bài.</span>
+    <span class="text-lg font-bold text-ink">🚀 {t.kanji.index.ship} <span class="text-sm font-normal text-ink-faint">· game</span></span>
+    <span class="text-sm text-ink-muted">{t.kanji.index.shipText}</span>
   </a>
 </Base>

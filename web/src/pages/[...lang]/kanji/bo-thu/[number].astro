@@ -2,6 +2,7 @@
 // Một bộ thủ: thông tin bộ + chữ Hán theo giáo trình Kanji (N5/N4/N3), chia 2 nhóm:
 // "Bộ chính của" (KANJIDIC2) và "Có mặt trong" (cây thành phần KanjiVG, tính sẵn ở pipeline: radical_parts).
 // Chữ chỉ có trong từ vựng xếp riêng, thu gọn. Lọc cấp bằng CSS :has() — không JS.
+import { pageDict } from "../../../../i18n";
 import { pageBase } from "../../../../i18n/locales";
 import { withLocales } from "../../../../i18n/availability";
 import type { GetStaticPaths } from "astro";
@@ -42,35 +43,37 @@ interface Props {
   next: Radical | null;
 }
 const { r, data, prev, next } = Astro.props;
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const p = t.radicals.page;
 const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const levels = CURRICULUM_LEVELS.filter((lv) => [...data.primary, ...data.parts].some((g) => g.level === lv));
 const count = (groups: LevelGroup[]) => groups.reduce((n, g) => n + g.items.length, 0);
 const sample = [...data.primary, ...data.parts].flatMap((g) => g.items).slice(0, 12).map((k) => k.char).join(" ");
 const sections = [
-  { key: "primary", title: "Bộ chính của", note: "chữ được tra theo bộ này trong từ điển", groups: data.primary },
-  { key: "parts", title: "Có mặt trong", note: "bộ xuất hiện ở một phần của chữ", groups: data.parts },
+  { key: "primary", title: p.primary, note: p.primaryNote, groups: data.primary },
+  { key: "parts", title: p.parts, note: p.partsNote, groups: data.parts },
 ].filter((s) => s.groups.length > 0);
 ---
 
 <Base
-  title={`Bộ ${r.name_vi} ${r.char}: ý nghĩa, số nét, chữ Hán có bộ này`}
-  breadcrumb={[{ name: "Kanji", path: "/kanji/" }, { name: "Bộ thủ", path: "/kanji/bo-thu/" }, { name: `Bộ ${r.name_vi} ${r.char}`, path: `/kanji/bo-thu/${r.number}/` }]}
-  description={clip(`Bộ thủ ${r.char} ${r.name_vi}${r.meaning_vi ? ` (${r.meaning_vi})` : ""} — bộ số ${r.number}, ${r.strokes} nét. ${data.total} chữ Hán trong giáo trình N5–N3 có bộ này${sample ? `: ${sample}` : ""}.`)}
+  title={p.title(r.name_vi, r.char)}
+  breadcrumb={[{ name: t.nav.kanji.label, path: "/kanji/" }, { name: t.nav.kanji.radicals, path: "/kanji/bo-thu/" }, { name: `${t.radicals.name(r.name_vi)} ${r.char}`, path: `/kanji/bo-thu/${r.number}/` }]}
+  description={clip(p.description({ char: r.char, name: r.name_vi, meaning: r.meaning_vi, number: r.number, strokes: r.strokes, total: data.total, sample }))}
 >
   <!-- Trước / sau theo số bộ, bỏ qua bộ không có trang -->
-  <nav slot="header" class="ml-auto flex items-center gap-2 text-sm" aria-label="Bộ thủ trước / sau">
+  <nav slot="header" class="ml-auto flex items-center gap-2 text-sm" aria-label={t.radicals.navLabel}>
     {
       prev && (
-        <a href={`${base}/kanji/bo-thu/${prev.number}/`} class={navLink} rel="prev" data-rad-prev title={`Bộ ${prev.name_vi}`}>
+        <a href={`${base}/kanji/bo-thu/${prev.number}/`} class={navLink} rel="prev" data-rad-prev title={t.radicals.name(prev.name_vi)}>
           ← {prev.number} <span class="jp" lang="ja">{prev.char}</span>
         </a>
       )
     }
-    <a href={`${base}/kanji/bo-thu/#net-${r.strokes}`} class={navLink} title="Về danh sách bộ thủ">Bộ thủ</a>
+    <a href={`${base}/kanji/bo-thu/#net-${r.strokes}`} class={navLink} title={t.radicals.backToList}>{t.nav.kanji.radicals}</a>
     {
       next && (
-        <a href={`${base}/kanji/bo-thu/${next.number}/`} class={navLink} rel="next" data-rad-next title={`Bộ ${next.name_vi}`}>
+        <a href={`${base}/kanji/bo-thu/${next.number}/`} class={navLink} rel="next" data-rad-next title={t.radicals.name(next.name_vi)}>
           {next.number} <span class="jp" lang="ja">{next.char}</span> →
         </a>
       )
@@ -82,14 +85,14 @@ const sections = [
       {r.char}
     </div>
     <div>
-      <h1 class="text-2xl font-bold text-ink">Bộ {r.name_vi}</h1>
+      <h1 class="text-2xl font-bold text-ink">{t.radicals.name(r.name_vi)}</h1>
       {r.meaning_vi && <p class="mt-1 text-ink">{r.meaning_vi}</p>}
       <p class="mt-1 text-sm text-ink-faint">
-        Bộ số {r.number} · {r.strokes} nét
-        {r.variants.length > 0 && <> · biến thể <span class="jp" lang="ja">{r.variants.join(" ")}</span></>}
+        {p.info(r.number, r.strokes)}
+        {r.variants.length > 0 && <> · {p.variants} <span class="jp" lang="ja">{r.variants.join(" ")}</span></>}
       </p>
       <a href={`${base}/${radicalQuizHref(r.strokes)}`} class="mt-2 inline-block text-sm text-primary hover:underline" data-group-quiz>
-        Luyện nhóm {r.strokes} nét →
+        {p.practice(r.strokes)}
       </a>
     </div>
   </header>
@@ -99,15 +102,15 @@ const sections = [
       data.total > 0 && (
         <>
           <p class="mt-6 text-sm text-ink-muted">
-            {data.total} chữ trong giáo trình Kanji N5–N3 có bộ <span class="jp" lang="ja">{r.char}</span>.
+            {p.total(data.total)} <span class="jp" lang="ja">{r.char}</span>.
           </p>
           {levels.length > 1 && (
             <div class="mt-3 text-sm">
               <Segmented
                 name="rad-level"
-                label="Cấp"
+                label={t.study.level}
                 checked="rl-all"
-                options={[{ id: "rl-all", label: "Tất cả" }, ...levels.map((lv) => ({ id: `rl-${lv}`, label: LEVEL_LABEL[lv] }))]}
+                options={[{ id: "rl-all", label: t.study.all }, ...levels.map((lv) => ({ id: `rl-${lv}`, label: LEVEL_LABEL[lv] }))]}
               />
             </div>
           )}
@@ -119,12 +122,12 @@ const sections = [
       sections.map((s) => (
         <section class="rsec mt-6" aria-label={s.title}>
           <h2 class="text-lg font-bold">
-            {s.title} <span class="text-sm font-normal text-ink-faint">· {count(s.groups)} chữ · {s.note}</span>
+            {s.title} <span class="text-sm font-normal text-ink-faint">· {t.study.charCount(count(s.groups))} · {s.note}</span>
           </h2>
           {s.groups.map((g) => (
             <div class="lvg mt-3" data-lv={g.level}>
               <h3 class="text-sm font-semibold text-ink-muted">
-                {LEVEL_LABEL[g.level]} <span class="font-normal text-ink-faint">· {g.items.length} chữ</span>
+                {LEVEL_LABEL[g.level]} <span class="font-normal text-ink-faint">· {t.study.charCount(g.items.length)}</span>
               </h3>
               <ul class="mt-2 grid grid-cols-[repeat(auto-fill,minmax(4.25rem,1fr))] gap-2">
                 {g.items.map((k) => (
@@ -143,7 +146,7 @@ const sections = [
       data.other.length > 0 && (
         <details class="mt-8 rounded-lg border border-line bg-surface p-4">
           <summary class="cursor-pointer text-sm font-semibold text-ink-muted">
-            Chữ khác chỉ có trong từ vựng · {data.other.length} chữ
+            {p.others(data.other.length)}
           </summary>
           <ul class="mt-3 grid grid-cols-[repeat(auto-fill,minmax(4.25rem,1fr))] gap-2">
             {data.other.map((k) => (

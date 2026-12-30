@@ -12,4 +12,4 @@ const lessons = (await getCollection("vocabularyN3"))
   .map((l) => ({ lesson: l.lesson, count: l.entries.length }));
 ---
 
-<LevelPage level="n3" subtitle="N3 準備 文字語彙" route="vocabulary/n3" lessons={lessons} />
+<LevelPage level="n3" route="vocabulary/n3" lessons={lessons} />

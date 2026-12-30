@@ -21,4 +21,4 @@ const pairs = pairLines(wordPairFile.parse(rawPairs));
 const counters = counterLinks((await getCollection("counterItems")).map((c) => c.data));
 ---
 
-<LessonView lesson={data.lesson} entries={data.entries} route="vocabulary" lastLesson={50} label="Bài" conj={conj} pairs={pairs} counters={counters} />
+<LessonView lesson={data.lesson} entries={data.entries} route="vocabulary" lastLesson={50} conj={conj} pairs={pairs} counters={counters} />

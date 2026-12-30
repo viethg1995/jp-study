@@ -1,6 +1,7 @@
 ---
 // Slot: nút đặt ngay sau câu (vd nút nghe), dính với chữ cuối nên không rớt xuống dòng riêng.
 // Hiển thị câu có furigana. Từ đang học: gạch chân; furigana của nó có class riêng để ẩn/hiện.
+import { localeOfPath } from "../../i18n/locales";
 import { groupByTarget, parseRuby, splitParticle, splitTail } from "../../lib/ruby";
 
 interface Props {
@@ -10,6 +11,7 @@ interface Props {
 }
 const { ruby, particles = [] } = Astro.props;
 const all = splitParticle(groupByTarget(parseRuby(ruby)), particles);
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
 const hasSlot = Astro.slots.has("default");
 const { groups, tail } = hasSlot ? splitTail(all) : { groups: all, tail: "" };
 ---
@@ -33,5 +35,5 @@ const { groups, tail } = hasSlot ? splitTail(all) : { groups: all, tail: "" };
       </span>
     ))
   }
-  {hasSlot && <span class="whitespace-nowrap">{tail}<span lang="vi"><slot /></span></span>}
+  {hasSlot && <span class="whitespace-nowrap">{tail}<span lang={locale}><slot /></span></span>}
 </span>

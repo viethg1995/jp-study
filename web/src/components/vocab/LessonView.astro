@@ -4,12 +4,14 @@
 import type { VocabEntry } from "../../content.config";
 import Base from "../../layouts/Base.astro";
 import { audioCredit } from "../../lib/audio-index";
-import { MINNA, clip } from "../../lib/seo";
+import { clip } from "../../lib/seo";
 import { partNumbers } from "../../lib/vocab-parts";
 import Segmented from "../ui/Segmented.astro";
 import type { NavLink } from "../ui/CardNav.astro";
 import type { PairLine } from "../../lib/word-pairs";
 import WordCard from "./WordCard.astro";
+import { pageDict } from "../../i18n";
+import { fill } from "../../i18n/format";
 import { pageBase } from "../../i18n/locales";
 
 interface Props {
@@ -17,12 +19,12 @@ interface Props {
   entries: VocabEntry[];
   route: string; // đường dẫn bài, vd "vocabulary" hoặc "vocabulary/n3" (không có "/" đầu/cuối)
   lastLesson: number;
-  label: string; // tiền tố tên bài, vd "Bài" hoặc "N3 · Bài"
   conj: Map<string, string>; // vocab_id → trang chia thể (không có "/" đầu), chỉ động từ / tính từ
   pairs: Map<string, PairLine[]>; // vocab_id → link cặp từ (lib/word-pairs.ts)
   counters?: Map<string, string>; // vocab_id → trang trợ số từ (không có "/" đầu)
 }
-const { lesson: n, entries, route, lastLesson, label, conj, pairs, counters = new Map<string, string>() } = Astro.props;
+const { lesson: n, entries, route, lastLesson, conj, pairs, counters = new Map<string, string>() } = Astro.props;
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const lessonHref = (k: number): string => `${base}/${route}/${k}/`;
 // Trang danh sách bài cùng cấp: N3 có route riêng; Minna 1–25 → N5, 26–50 → N4
@@ -38,8 +40,8 @@ const shipHref = `${base}/vocabulary/phi-thuyen/?cap=${quizLevel}&bai=${n}`;
 const navOf = (i: number): { prev: NavLink; next: NavLink } => {
   const k = entries.length;
   return {
-    prev: { href: `#${entries[(i - 1 + k) % k]?.id}`, label: "Trước" },
-    next: { href: `#${entries[(i + 1) % k]?.id}`, label: "Sau" },
+    prev: { href: `#${entries[(i - 1 + k) % k]?.id}`, label: t.study.previous },
+    next: { href: `#${entries[(i + 1) % k]?.id}`, label: t.study.next },
   };
 };
 
@@ -49,121 +51,125 @@ const navOf = (i: number): { prev: NavLink; next: NavLink } => {
 const parts = partNumbers(entries);
 const partSizes = parts.reduce<number[]>((acc, p) => ((acc[p - 1] = (acc[p - 1] ?? 0) + 1), acc), []);
 const partOptions = [
-  { id: "part-all", label: "Tất cả" },
-  ...(partSizes.length > 1 ? partSizes.map((size, i) => ({ id: `part-${i + 1}`, label: `Phần ${i + 1} (${size})` })) : []),
-  { id: "part-unknown", label: `Chưa thuộc (${entries.length})` },
+  { id: "part-all", label: t.study.all },
+  ...(partSizes.length > 1 ? partSizes.map((size, i) => ({ id: `part-${i + 1}`, label: t.study.part(i + 1, size) })) : []),
+  { id: "part-unknown", label: fill(t.study.unknown, { n: entries.length }) },
 ];
 
 const toggles: { id: string; label: string; on?: boolean }[] = [
-  { id: "toggle-pitch", label: "Trọng âm", on: true }, // lưu jp:pitch:show (lib/pitch-toggle.ts)
-  { id: "toggle-furigana", label: "Ẩn furigana" },
-  { id: "toggle-vocab-reading", label: "Hiện furigana từ vựng" }, // chỉ dùng được khi đang Ẩn furigana
-  { id: "toggle-vi", label: "Che bản dịch (rê chuột để xem)" },
-  { id: "toggle-autoplay", label: "Tự đọc khi sang thẻ (Từng thẻ)" }, // lưu jp:audio:auto (lib/audio-auto.ts)
+  { id: "toggle-pitch", label: t.nav.vocabulary.pitch, on: true }, // lưu jp:pitch:show (lib/pitch-toggle.ts)
+  { id: "toggle-furigana", label: t.vocab.lesson.hideFurigana },
+  { id: "toggle-vocab-reading", label: t.vocab.lesson.showVocabReading }, // chỉ dùng được khi đang Ẩn furigana
+  { id: "toggle-vi", label: t.vocab.lesson.hideTranslation },
+  { id: "toggle-autoplay", label: t.vocab.lesson.autoplay }, // lưu jp:audio:auto (lib/audio-auto.ts)
 ];
 const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
 const isMinna = route === "vocabulary";
 // Tiêu đề SEO: người Việt tìm bằng tên Latin "Minna no Nihongo bài 1", không gõ みんなの日本語
-const heading = isMinna ? `Từ vựng ${MINNA} Bài ${n}` : `Từ vựng N3 Bài ${n}`;
+const heading = t.vocab.lesson.heading(n, isMinna);
 const levelLabel = quizLevel.toUpperCase();
-const pageTitle = isMinna ? `${heading} (${levelLabel}): ${entries.length} từ` : `${heading}: ${entries.length} từ có ví dụ`;
+const pageTitle = t.vocab.lesson.title({ heading, level: levelLabel, minna: isMinna, words: entries.length });
 const breadcrumb = [
-  { name: "Từ vựng", path: "/vocabulary/" },
-  { name: `Từ vựng ${levelLabel}`, path: `/vocabulary/${quizLevel}/` },
-  { name: `Bài ${n}`, path: `/${route}/${n}/` },
+  { name: t.nav.vocabulary.label, path: "/vocabulary/" },
+  { name: t.vocab.levelName(levelLabel), path: `/vocabulary/${quizLevel}/` },
+  { name: t.study.lesson(n), path: `/${route}/${n}/` },
 ];
 const description = clip(
-  `${heading}: ${entries.length} từ có nghĩa tiếng Việt, furigana, câu ví dụ — ${entries
-    .slice(0, 8)
-    .map((e) => `${e.kanji ?? e.kana} (${e.meaning_vi})`)
-    .join(", ")}.`,
+  t.vocab.lesson.description(
+    heading,
+    entries.length,
+    entries
+      .slice(0, 8)
+      .map((e) => `${e.kanji ?? e.kana} (${e.meaning_vi})`)
+      .join(", "),
+  ),
 );
 ---
 
 <Base title={pageTitle} description={description} breadcrumb={breadcrumb}>
   <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
-    {n > 1 && <a href={lessonHref(n - 1)} class={navLink}>← Bài {n - 1}</a>}
-    <a href={listHref} class={navLink} title="Danh sách bài cùng cấp">{label} {n}</a>
-    {n < lastLesson && <a href={lessonHref(n + 1)} class={navLink}>Bài {n + 1} →</a>}
+    {n > 1 && <a href={lessonHref(n - 1)} class={navLink}>← {t.study.lesson(n - 1)}</a>}
+    <a href={listHref} class={navLink} title={t.vocab.lesson.list}>{isMinna ? t.study.lesson(n) : t.study.n3Lesson(n)}</a>
+    {n < lastLesson && <a href={lessonHref(n + 1)} class={navLink}>{t.study.lesson(n + 1)} →</a>}
   </nav>
 
   <div class="flex flex-wrap items-baseline justify-between gap-2">
     <h1 class="text-2xl font-bold">
-      {heading} <span class="text-base font-normal text-ink-faint">· {entries.length} từ</span>
+      {heading} <span class="text-base font-normal text-ink-faint">· {t.study.wordCount(entries.length)}</span>
     </h1>
-    <a href={quizHref} class="rounded-md border border-primary px-3 py-1 text-sm font-semibold text-primary hover:bg-primary-soft" data-lesson-quiz data-part-quiz>
-      Luyện tập bài này →
+    <a href={quizHref} class="rounded-md border border-primary px-3 py-1 text-sm font-semibold text-primary hover:bg-primary-soft" data-lesson-quiz data-part-quiz={t.study.practicePart}>
+      {t.study.practiceLesson}
     </a>
     <a href={shipHref} class="rounded-md border border-line px-3 py-1 text-sm text-primary hover:border-primary hover:bg-primary-soft" data-ship-link>
-      🚀 Bắn từ bài này
+      {t.vocab.lesson.ship}
     </a>
   </div>
 
   <fieldset class="display-panel mt-3 flex min-w-0 flex-wrap gap-x-5 gap-y-2 rounded-lg border border-line bg-surface px-4 py-3 text-sm text-ink-muted">
-    <legend class="px-1 text-xs text-ink-faint">Hiển thị</legend>
+    <legend class="px-1 text-xs text-ink-faint">{t.display.title}</legend>
     {/* Mobile (< md): nhóm chọn một thu gọn sau nút này, chỉ để lại 3 ô bật/tắt. Nút ghi tóm tắt lựa chọn hiện tại
         (script cuối file cập nhật). PC: nút ẩn, luôn mở. CSS ở global.css (.display-panel). */}
     <label class="display-opts-btn flex w-full cursor-pointer items-center justify-between gap-2 rounded-md border border-line px-3 py-1.5 text-ink md:hidden">
       <input type="checkbox" id="toggle-display-opts" class="sr-only" aria-controls="display-opts" />
-      <span class="min-w-0 truncate" data-display-summary>Lưới · Tuần tự · Kanji</span>
+      <span class="min-w-0 truncate" data-display-summary>{t.study.viewGrid} · {t.study.orderSequential} · Kanji</span>
       <span class="display-opts-chevron shrink-0 text-ink-faint" aria-hidden="true">▾</span>
     </label>
     <div id="display-opts" class="display-opts flex w-full flex-wrap items-center gap-x-6 gap-y-2">
       <Segmented
         name="view"
-        label="Chế độ xem"
+        label={t.study.view}
         checked="view-grid"
         options={[
-          { id: "view-grid", label: "Lưới" },
-          { id: "view-single", label: "Từng thẻ" },
+          { id: "view-grid", label: t.study.viewGrid },
+          { id: "view-single", label: t.study.viewSingle },
         ]}
       />
       <Segmented
         name="order"
-        label="Thứ tự"
+        label={t.study.order}
         checked="order-seq"
         options={[
-          { id: "order-seq", label: "Tuần tự" },
-          { id: "order-random", label: "Ngẫu nhiên" },
+          { id: "order-seq", label: t.study.orderSequential },
+          { id: "order-random", label: t.study.orderRandom },
         ]}
       />
       <Segmented
         name="focus"
-        label="Nhấn mạnh từ vựng"
+        label={t.vocab.lesson.focus}
         checked="focus-kanji"
         options={[
           { id: "focus-kanji", label: "Kanji" },
           { id: "focus-kana", label: "Hiragana" },
         ]}
       />
-      <Segmented name="part" label="Học theo phần" checked="part-all" options={partOptions} wrap />
+      <Segmented name="part" label={t.study.parts} checked="part-all" options={partOptions} wrap />
     </div>
     {
-      toggles.map((t) => (
+      toggles.map((o) => (
         <label class="flex cursor-pointer items-center gap-2 has-disabled:cursor-not-allowed has-disabled:opacity-50">
-          <input type="checkbox" id={t.id} class="accent-primary" checked={t.on} />
-          {t.label}
+          <input type="checkbox" id={o.id} class="accent-primary" checked={o.on} />
+          {o.label}
         </label>
       ))
     }
-    <a href={`${base}/vocabulary/trong-am/`} class="text-primary underline-offset-2 hover:underline" data-pitch-help>Cách đọc trọng âm</a>
+    <a href={`${base}/vocabulary/trong-am/`} class="text-primary underline-offset-2 hover:underline" data-pitch-help>{t.vocab.lesson.pitchHelp}</a>
   </fieldset>
 
-  <div class="word-list mt-4 grid gap-3 md:grid-cols-2" data-lesson={`${route}/${n}`}>
+  <div class="word-list mt-4 grid gap-3 md:grid-cols-2" data-lesson={`${route}/${n}`} data-unknown-label={t.study.unknown}>
     {entries.map((w, i) => <WordCard word={w} index={i + 1} total={entries.length} conjHref={conj.has(w.id) ? `${base}/${conj.get(w.id)}` : null} counterHref={counters.has(w.id) ? `${base}/${counters.get(w.id)}` : null} pairs={pairs.get(w.id)} part={parts[i] ?? 1} {...navOf(i)} />)}
   </div>
   <div data-known-done hidden class="known-done mx-auto mt-4 max-w-3xl rounded-lg border border-line bg-surface px-4 py-10 text-center">
-    <p class="text-lg font-semibold text-ink">Đã thuộc hết bài này</p>
-    <p class="mt-1 text-sm text-ink-muted">Không còn từ nào chưa thuộc.</p>
+    <p class="text-lg font-semibold text-ink">{t.study.allKnown}</p>
+    <p class="mt-1 text-sm text-ink-muted">{t.vocab.lesson.nothingLeft}</p>
     <button
       type="button"
       data-known-reset
       class="mt-4 rounded-md border border-primary px-4 py-2 text-sm font-semibold text-primary hover:bg-primary-soft"
     >
-      Học lại tất cả
+      {t.study.restart}
     </button>
   </div>
-  <p class="audio-credit mt-6 text-center text-xs text-ink-faint">Âm thanh: giọng đọc tổng hợp {audioCredit}</p>
+  <p class="audio-credit mt-6 text-center text-xs text-ink-faint">{t.vocab.lesson.audioCredit} {audioCredit}</p>
 </Base>
 
 <script>

@@ -3,6 +3,7 @@
 // khớp màu với nhãn thành phần bên cạnh. Đây là mẹo ghi nhớ, không phải nguồn gốc chữ.
 import type { KanjiComponent, KanjiStroke } from "../../content.config";
 import type { PictureSet } from "../../lib/kanji-pictures";
+import { pageDict } from "../../i18n";
 import KanjiPicture from "./KanjiPicture.astro";
 
 interface Props {
@@ -13,15 +14,16 @@ interface Props {
   pictures: PictureSet;
 }
 const { char, story, strokes, components, pictures } = Astro.props;
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
 const color = (i: number): string => `var(--color-stroke-${(i % 8) + 1})`;
 // số nét (1-based) → chỉ số thành phần
 const owner = new Map<number, number>();
 components.forEach((c, i) => c.strokes.forEach((n) => owner.set(n, i)));
 ---
 
-<section class="rounded-lg border border-line bg-surface p-4 sm:p-6" aria-label={`Mẹo nhớ chữ ${char}`}>
+<section class="rounded-lg border border-line bg-surface p-4 sm:p-6" aria-label={t.kanji.mnemonic.label(char)}>
   <h2 class="flex flex-wrap items-baseline gap-x-2 text-lg font-bold">
-    Mẹo nhớ <span class="text-xs font-normal text-ink-faint">gợi ý để ghi nhớ, không phải nguồn gốc chữ</span>
+    {t.kanji.mnemonic.heading} <span class="text-xs font-normal text-ink-faint">{t.kanji.mnemonic.note}</span>
   </h2>
 
   {
@@ -35,7 +37,7 @@ components.forEach((c, i) => c.strokes.forEach((n) => owner.set(n, i)));
             </>
           ))}
         </div>
-        <figcaption class="mt-1.5 text-xs text-ink-faint">{pictures.own.scene ? "Minh họa câu chuyện" : "Hình gợi nhớ"}: {pictures.own.label_vi}</figcaption>
+        <figcaption class="mt-1.5 text-xs text-ink-faint">{pictures.own.scene ? t.kanji.mnemonic.scene : t.kanji.mnemonic.picture}: {pictures.own.label_vi}</figcaption>
       </figure>
     )
   }
@@ -60,7 +62,7 @@ components.forEach((c, i) => c.strokes.forEach((n) => owner.set(n, i)));
   <div class="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center">
     {
       components.length > 0 && strokes.length > 0 && (
-        <svg viewBox="0 0 109 109" class="mn-box size-32 shrink-0 self-center sm:self-auto" role="img" aria-label={`Chữ ${char} tô màu theo thành phần`}>
+        <svg viewBox="0 0 109 109" class="mn-box size-32 shrink-0 self-center sm:self-auto" role="img" aria-label={t.kanji.mnemonic.byPart(char)}>
           {strokes.map((s, i) => {
             const c = owner.get(i + 1);
             return <path d={s.d} style={c !== undefined ? `stroke:${color(c)}` : undefined} class:list={{ "mn-rest": c === undefined }} />;

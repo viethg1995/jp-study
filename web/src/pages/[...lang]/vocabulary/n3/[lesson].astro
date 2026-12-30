@@ -22,4 +22,4 @@ const counters = counterLinks((await getCollection("counterItems")).map((c) => c
 const last = (await getCollection("vocabularyN3")).length;
 ---
 
-<LessonView lesson={data.lesson} entries={data.entries} route="vocabulary/n3" lastLesson={last} label="N3 · Bài" conj={conj} pairs={pairs} counters={counters} />
+<LessonView lesson={data.lesson} entries={data.entries} route="vocabulary/n3" lastLesson={last} conj={conj} pairs={pairs} counters={counters} />

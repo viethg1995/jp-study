@@ -5,20 +5,23 @@
 // chạm / bấm bất kỳ đâu hoặc Esc → tắt sớm (Esc chỉ tắt ảnh, không đóng modal).
 // Chỉ đổi opacity (card đồ hoạ tự xử lý) — KHÔNG dùng backdrop-filter (đã gây lag, Q7).
 import { Image } from "astro:assets";
+import { pageDict } from "../../i18n";
 import nagImg from "../../assets/doge-nhac.webp";
+
+const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname).writing.nag;
 ---
 
-<div popover="manual" class="wn" role="alert" aria-label="Nhắc nhở" data-wp-nag>
+<div popover="manual" class="wn" role="alert" aria-label={t.label} data-wp-nag>
   <Image
     src={nagImg}
-    alt="Chú chó Shiba chỉ tay nhắc nhở"
+    alt={t.alt}
     class="wn-img"
     widths={[400, 800]}
     sizes="min(70vh, 90vw, 800px)"
     loading="lazy"
   />
-  <p class="wn-msg">Nhớ người yêu cũ thì giỏi lắm! Chữ thì không nhớ</p>
-  <p class="wn-tip">Chạm để tắt</p>
+  <p class="wn-msg">{t.message}</p>
+  <p class="wn-tip">{t.dismiss}</p>
 </div>
 
 <style is:global>
