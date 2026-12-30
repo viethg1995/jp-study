@@ -11,7 +11,7 @@ import WritingFlipCard from "./WritingFlipCard.astro";
 interface Props {
   char: string;
   strokes: KanjiStroke[];
-  hanViet: string[];
+  hanViet: string[] | null;
   meaning: string | null;
 }
 const { char, strokes, hanViet, meaning } = Astro.props;

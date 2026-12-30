@@ -1,15 +1,16 @@
 ---
 // Đếm số — trang chọn trợ số từ. Số đếm và biến âm là hai trang riêng, chỉ có lối vào ở đầu trang.
 import { pageDict } from "../../../i18n";
-import { pageBase } from "../../../i18n/locales";
+import { localeOfPath, pageBase } from "../../../i18n/locales";
 import { withLocales } from "../../../i18n/availability";
-import { getCollection } from "astro:content";
+import { getData } from "../../../i18n/data";
 import Base from "../../../layouts/Base.astro";
 import { DISPLAY_GROUPS, counterPath, isChanged, readingOf } from "../../../lib/counters";
 
 export const getStaticPaths = withLocales("counters");
 
-const counters = (await getCollection("counterItems")).map((c) => c.data).sort((a, b) => a.order - b.order);
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const counters = (await getData(locale, "counterItems")).map((c) => c.data).sort((a, b) => a.order - b.order);
 const d = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
 const t = d.counters.index;
 const groups = DISPLAY_GROUPS.map((g) => ({ label: d.counters.groups[g.id], items: counters.filter((c) => g.cats.includes(c.category)) })).filter(

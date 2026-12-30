@@ -60,13 +60,14 @@ export function vocabLevelOfId(id: string): VocabLevel | null {
 const sectionOf = (kind: string): Section | undefined =>
   SECTIONS.find((s) => (s.kinds ? kind in s.kinds : (s.kindIds ?? []).includes(kind)));
 
-/** Gom câu sai theo trang quiz, tên trang lấy từ `labels` (từ điển, nhánh wrongSections) (thứ tự cố định: Từ vựng N5/N4/N3, Kanji, Bộ thủ, Chia thể, Đếm số, Số đếm); bỏ nhóm 0 câu. */
-export function summarizeWrong(store: WrongStore, labels: Readonly<Record<WrongSection, string>>): WrongGroup[] {
+/** Gom câu sai theo trang quiz, tên trang lấy từ `labels` (từ điển, nhánh wrongSections) (thứ tự cố định: Từ vựng N5/N4/N3, Kanji, Bộ thủ, Chia thể, Đếm số, Số đếm); bỏ nhóm 0 câu và câu không có ở ngôn ngữ `lang`. */
+export function summarizeWrong(store: WrongStore, labels: Readonly<Record<WrongSection, string>>, lang: "vi" | "en" = "vi"): WrongGroup[] {
   const groups = new Map<string, { section: Section; level: VocabLevel | null; kinds: Set<string>; count: number }>();
   for (const id of Object.keys(store.items)) {
     const kind = kindOfId(id);
     const section = sectionOf(kind);
     if (!section) continue;
+    if (lang !== "vi" && kind.endsWith("-hv")) continue; // câu Hán-Việt chỉ có ở bản tiếng Việt (plan/da-ngon-ngu D4)
     const level = section.key === "vocab" ? vocabLevelOfId(id) : null;
     if (section.key === "vocab" && !level) continue;
     const key = `${section.key}|${level ?? ""}`;

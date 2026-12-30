@@ -15,7 +15,7 @@ import PrintSheet, { type PrintItem } from "./PrintSheet.astro";
 import WritingFlipCard from "./WritingFlipCard.astro";
 import { pageDict } from "../../i18n";
 import { fill } from "../../i18n/format";
-import { pageBase } from "../../i18n/locales";
+import { DEFAULT_LOCALE, localeOfPath, pageBase } from "../../i18n/locales";
 
 interface Props {
   page: KanjiDeckPage;
@@ -24,10 +24,11 @@ interface Props {
 const { page: p, strokes } = Astro.props;
 const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
+const isVi = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname) === DEFAULT_LOCALE;
 // Chữ không có dữ liệu nét (không xảy ra với dữ liệu hiện tại: 1.085/1.085) → bỏ qua
 const items: PrintItem[] = p.items
   .filter((k) => (strokes[k.char]?.length ?? 0) > 0)
-  .map((k) => ({ char: k.char, strokes: strokes[k.char]!, hanViet: k.han_viet, meaning: k.meaning_vi }));
+  .map((k) => ({ char: k.char, strokes: strokes[k.char]!, hanViet: isVi ? k.han_viet : null, meaning: k.meaning_vi }));
 const data = items.map((it) => ({
   c: it.char,
   d: it.strokes.map((s) => s.d),
@@ -44,7 +45,7 @@ const description = clip(
   t.writing.lesson.description(
     seoTitle,
     items.length,
-    items.slice(0, 10).map((k) => ({ char: k.char, hanViet: k.hanViet[0] })),
+    items.slice(0, 10).map((k) => ({ char: k.char, hanViet: k.hanViet?.[0] })),
   ),
 );
 ---

@@ -2,9 +2,10 @@
 // Một đoạn luyện dịch, 2 chiều: Nhật → Việt (đọc hiểu) · Việt → Nhật (viết). Chiều ghi trên URL ?chieu=ja-vi|vi-ja.
 // Cả 2 chiều render sẵn lúc build, chiều không chọn ẩn bằng thuộc tính hidden. Furigana bật/tắt bằng
 // checkbox #toggle-furigana (CSS ở global.css, không JS, không lưu). Chấm: POST {graderUrl}/grade kèm direction.
-import { pageBase } from "../../../../i18n/locales";
+import { pageDict } from "../../../../i18n";
+import { localeOfPath, pageBase } from "../../../../i18n/locales";
 import { withLocales } from "../../../../i18n/availability";
-import { getCollection } from "astro:content";
+import { getData } from "../../../../i18n/data";
 import type { TranslationPassage } from "../../../../content.config";
 import RubyText from "../../../../components/jp/RubyText.astro";
 import Segmented from "../../../../components/ui/Segmented.astro";
@@ -13,16 +14,14 @@ import Base from "../../../../layouts/Base.astro";
 import { clip } from "../../../../lib/seo";
 import {
   DEFAULT_DIRECTION,
-  DIRECTION_LABELS,
   DIRECTIONS,
-  GENRE_LABELS,
   LEVEL_LABELS,
   MAX_ANSWER_CHARS,
   passagePath,
 } from "../../../../lib/translation";
 
-export const getStaticPaths = withLocales("translation", async () => {
-  const all = (await getCollection("translationPassages")).map((e) => e.data).sort((a, b) => a.id.localeCompare(b.id));
+export const getStaticPaths = withLocales("translation", async (locale) => {
+  const all = (await getData(locale, "translationPassages")).map((e) => e.data).sort((a, b) => a.id.localeCompare(b.id));
   return all.map((p) => {
     const same = all.filter((x) => x.level === p.level);
     const i = same.findIndex((x) => x.id === p.id);
@@ -39,27 +38,33 @@ const { p, prev, next } = Astro.props;
 const graderUrl = (import.meta.env.PUBLIC_GRADER_URL as string | undefined)?.replace(/\/$/, "") ?? "";
 const siteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined) ?? "";
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const dict = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const d = dict.translation;
+const t = d.passage;
 const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
 
 const paras = [...new Set(p.sentences.map((s) => s.para))].map((n) => p.sentences.filter((s) => s.para === n));
 const payload = {
   id: p.id,
   graderUrl,
+  lang: locale,
+  text: d.client,
   dirs: {
     "ja-vi": { sources: p.sentences.map((s) => s.ja_text), references: p.sentences.map((s) => [s.vi, ...s.vi_alt]) },
     "vi-ja": { sources: p.sentences.map((s) => s.vi), references: p.sentences.map((s) => [s.ja_text, ...s.ja_alt]) },
   },
 };
-const description = clip(`Luyện dịch đoạn văn ${LEVEL_LABELS[p.level]} — ${p.title_vi}: ${p.sentences.map((s) => s.vi).join(" ")}`);
+const description = clip(t.description(LEVEL_LABELS[p.level], p.title_vi, p.sentences.map((s) => s.vi).join(" ")));
 ---
 
-<Base title={`Luyện dịch: ${p.title_vi}`} description={description} breadcrumb={[{ name: "Luyện dịch", path: "/dich/" }, { name: "Đoạn văn", path: "/dich/doan/" }, { name: LEVEL_LABELS[p.level], path: `/dich/doan/${p.level}/` }, { name: p.title_vi, path: `/dich/doan/${p.id}/` }]}>
+<Base title={t.title(p.title_vi)} description={description} breadcrumb={[{ name: dict.nav.translation.label, path: "/dich/" }, { name: d.passages, path: "/dich/doan/" }, { name: LEVEL_LABELS[p.level], path: `/dich/doan/${p.level}/` }, { name: p.title_vi, path: `/dich/doan/${p.id}/` }]}>
   <nav slot="header" class="ml-auto flex items-center gap-2 text-sm">
-    <a href={`${base}/dich/doan/${p.level}/`} class={navLink}>Tất cả đoạn {LEVEL_LABELS[p.level]}</a>
+    <a href={`${base}/dich/doan/${p.level}/`} class={navLink}>{t.all(LEVEL_LABELS[p.level])}</a>
   </nav>
 
   <div class="mx-auto max-w-2xl">
-    <p class="text-sm text-ink-faint">{LEVEL_LABELS[p.level]} · {GENRE_LABELS[p.genre]} · {p.sentences.length} câu</p>
+    <p class="text-sm text-ink-faint">{LEVEL_LABELS[p.level]} · {d.genres[p.genre]} · {d.sentenceCount(p.sentences.length)}</p>
     <h1 class="mt-1 text-2xl font-bold">{p.title_vi}</h1>
     <p class="sentence text-lg text-ink-muted"><RubyText ruby={p.title_ja} /></p>
     {
@@ -75,46 +80,46 @@ const description = clip(`Luyện dịch đoạn văn ${LEVEL_LABELS[p.level]} �
     }
 
     <fieldset class="mt-4 flex min-w-0 flex-wrap items-center gap-x-6 gap-y-2 rounded-lg border border-line bg-surface px-4 py-3 text-sm text-ink-muted">
-      <legend class="px-1 text-xs text-ink-faint">Tùy chọn</legend>
+      <legend class="px-1 text-xs text-ink-faint">{t.options}</legend>
       <Segmented
         name="direction"
-        label="Chiều dịch"
+        label={t.direction}
         checked={`dir-${DEFAULT_DIRECTION}`}
-        options={DIRECTIONS.map((d) => ({ id: `dir-${d}`, label: DIRECTION_LABELS[d] }))}
+        options={DIRECTIONS.map((x) => ({ id: `dir-${x}`, label: d.directions[x] }))}
       />
       <label class="flex cursor-pointer items-center gap-2" data-dir-only="ja-vi">
         <input type="checkbox" id="toggle-furigana" class="accent-primary" />
-        Ẩn furigana
+        {t.hideFurigana}
       </label>
     </fieldset>
 
     <section class="mt-5 rounded-lg border border-line bg-surface p-5">
-      <h2 class="text-sm font-semibold text-ink-faint">Đề</h2>
+      <h2 class="text-sm font-semibold text-ink-faint">{d.form.task}</h2>
       <div data-dir-only="ja-vi" class="sentence mt-2 space-y-3 text-lg text-ink" lang="ja">
         {paras.map((ss) => <p>{ss.map((s) => <RubyText ruby={s.ja} />)}</p>)}
       </div>
-      <div data-dir-only="vi-ja" hidden class="mt-2 space-y-3 text-lg leading-relaxed text-ink" lang="vi">
+      <div data-dir-only="vi-ja" hidden class="mt-2 space-y-3 text-lg leading-relaxed text-ink" lang={locale}>
         {paras.map((ss) => <p>{ss.map((s) => s.vi).join(" ")}</p>)}
       </div>
     </section>
 
     <form id="t-form" class="mt-5">
       <label for="t-answer" class="text-sm font-semibold text-ink">
-        <span data-dir-only="ja-vi">Bản dịch tiếng Việt của bạn</span>
-        <span data-dir-only="vi-ja" hidden>Bản dịch tiếng Nhật của bạn</span>
+        <span data-dir-only="ja-vi">{d.form.yourNative}</span>
+        <span data-dir-only="vi-ja" hidden>{d.form.yourJa}</span>
       </label>
       <textarea
         id="t-answer"
         name="answer"
         rows="8"
         maxlength={MAX_ANSWER_CHARS}
-        lang="vi"
+        lang={locale}
         required
         class="mt-2 block w-full rounded-lg border border-line bg-surface p-3 text-lg leading-relaxed text-ink focus:border-primary focus:outline-none"
-        placeholder="Dịch cả đoạn, có thể xuống dòng sau mỗi câu…"></textarea>
+        placeholder={t.placeholder}></textarea>
       <p class="mt-1 text-right text-xs text-ink-faint"><span id="t-count">0</span> / {MAX_ANSWER_CHARS}</p>
 
-      {siteKey && <div class="cf-turnstile mt-3" data-sitekey={siteKey} data-language="vi" />}
+      {siteKey && <div class="cf-turnstile mt-3" data-sitekey={siteKey} data-language={locale} />}
 
       <div class="mt-3 flex flex-wrap items-center gap-3">
         <button
@@ -123,10 +128,10 @@ const description = clip(`Luyện dịch đoạn văn ${LEVEL_LABELS[p.level]} �
           class="rounded-md bg-primary px-5 py-2 font-semibold text-on-primary hover:bg-primary-strong disabled:opacity-40"
           disabled={!graderUrl}
         >
-          Chấm bài
+          {d.form.submit}
         </button>
         <p id="t-status" class="text-sm text-ink-muted" aria-live="polite">
-          {!graderUrl && "Máy chấm chưa được cấu hình."}
+          {!graderUrl && d.form.noGrader}
         </p>
       </div>
     </form>
@@ -134,7 +139,7 @@ const description = clip(`Luyện dịch đoạn văn ${LEVEL_LABELS[p.level]} �
     <section id="t-result" class="mt-6 hidden" aria-live="polite">
       <div id="t-summary" class="rounded-lg px-4 py-3"></div>
       <ol id="t-sentences" class="mt-4 space-y-3"></ol>
-      <p class="mt-4 text-xs text-ink-faint">Nhận xét do AI tạo, có thể sai. Hỏi giáo viên khi chưa chắc.</p>
+      <p class="mt-4 text-xs text-ink-faint">{d.form.disclaimer}</p>
     </section>
 
     <nav class="mt-10 flex justify-between gap-3 text-sm">
@@ -161,7 +166,9 @@ const description = clip(`Luyện dịch đoạn văn ${LEVEL_LABELS[p.level]} �
 </style>
 
 <script>
-  import { type Direction, type GradeResponse, parseDirection } from "../../../../lib/translation";
+  import { fill } from "../../../../i18n/format";
+  import type { Locale } from "../../../../i18n/locales";
+  import { type ClientText, type Direction, type GradeResponse, gradeError, parseDirection } from "../../../../lib/translation";
   import { renderGrade } from "../../../../lib/translation-render";
 
   interface DirData {
@@ -171,6 +178,8 @@ const description = clip(`Luyện dịch đoạn văn ${LEVEL_LABELS[p.level]} �
   interface Data {
     id: string;
     graderUrl: string;
+    lang: Locale;
+    text: ClientText;
     dirs: Record<Direction, DirData>;
   }
   interface TurnstileApi {
@@ -193,7 +202,7 @@ const description = clip(`Luyện dịch đoạn văn ${LEVEL_LABELS[p.level]} �
     for (const r of radios) r.checked = r.id === `dir-${dir}`;
     for (const e of document.querySelectorAll<HTMLElement>("[data-dir-only]")) e.hidden = e.dataset.dirOnly !== dir;
     const toJa = dir === "vi-ja";
-    answer.lang = toJa ? "ja" : "vi";
+    answer.lang = toJa ? "ja" : data.lang;
     answer.classList.toggle("jp", toJa);
   }
 
@@ -209,7 +218,7 @@ const description = clip(`Luyện dịch đoạn văn ${LEVEL_LABELS[p.level]} �
       const next = r.id.replace(/^dir-/, "") as Direction;
       if (next === dir) return;
       // Bài đang viết là ngôn ngữ của chiều cũ → đổi chiều phải xóa; hỏi trước nếu đã có chữ
-      if (answer.value.trim() && !confirm("Đổi chiều dịch sẽ xóa bài đang làm. Tiếp tục?")) {
+      if (answer.value.trim() && !confirm(data.text.confirmSwitch)) {
         apply(); // trả radio về chiều cũ
         return;
       }
@@ -233,7 +242,7 @@ const description = clip(`Luyện dịch đoạn văn ${LEVEL_LABELS[p.level]} �
     if (!text || !data.graderUrl) return;
     const sentDir = dir;
     submit.disabled = true;
-    status.textContent = "Đang chấm… (có thể mất 10–30 giây)";
+    status.textContent = fill(data.text.grading, { range: "10–30" });
     const token = new FormData(form).get("cf-turnstile-response");
     try {
       const res = await fetch(`${data.graderUrl}/grade`, {
@@ -242,6 +251,7 @@ const description = clip(`Luyện dịch đoạn văn ${LEVEL_LABELS[p.level]} �
         body: JSON.stringify({
           exerciseId: data.id,
           direction: sentDir,
+          lang: data.lang,
           answer: text,
           turnstileToken: typeof token === "string" ? token : undefined,
         }),
@@ -255,17 +265,18 @@ const description = clip(`Luyện dịch đoạn văn ${LEVEL_LABELS[p.level]} �
           list,
           references: d.references,
           sources: d.sources,
-          answerLang: sentDir === "vi-ja" ? "ja" : "vi",
-          sourceLang: sentDir === "vi-ja" ? "vi" : "ja",
+          answerLang: sentDir === "vi-ja" ? "ja" : data.lang,
+          sourceLang: sentDir === "vi-ja" ? data.lang : "ja",
+          text: data.text,
         });
         resultBox.classList.remove("hidden");
         resultBox.scrollIntoView({ behavior: "smooth", block: "start" });
         status.textContent = "";
       } else {
-        status.textContent = body.message_vi;
+        status.textContent = gradeError(body.error, data.text);
       }
     } catch {
-      status.textContent = "Không kết nối được máy chấm. Kiểm tra mạng rồi thử lại.";
+      status.textContent = data.text.network;
     } finally {
       submit.disabled = false;
       (window as unknown as { turnstile?: TurnstileApi }).turnstile?.reset();

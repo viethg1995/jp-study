@@ -2,10 +2,9 @@
 // Trọng âm (plan/trong-am Q3 + Q5): cách đọc ký hiệu trên thẻ từ, 4 kiểu nhấn, thể ます, các cặp dễ nhầm có nút nghe,
 // quiz "Nghe phân biệt" (v-pair). Giấy phép dữ liệu ở /chinh-sach-quyen-rieng-tu/#giay-phep.
 import { pageDict } from "../../../i18n";
-import { pageBase } from "../../../i18n/locales";
+import { localeOfPath, pageBase } from "../../../i18n/locales";
 import { withLocales } from "../../../i18n/availability";
-import { getCollection } from "astro:content";
-import rawPairs from "../../../../../data/pitch-pairs.json";
+import { getData, getPitchPairs } from "../../../i18n/data";
 import JaText from "../../../components/jp/JaText.astro";
 import PitchAccent from "../../../components/jp/PitchAccent.astro";
 import QuizRunner from "../../../components/quiz/QuizRunner.astro";
@@ -16,16 +15,16 @@ import { audioCredit, hasAudio } from "../../../lib/audio-index";
 import { pitchType, splitMoras } from "../../../lib/pitch";
 import { buildPairDeck, PAIR_KIND } from "../../../lib/quiz/pair";
 import { vocabHref } from "../../../lib/quiz/vocab";
-import { pitchPairFile } from "../../../lib/schemas";
 
 export const getStaticPaths = withLocales("pitch");
 
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
 const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
 const p = t.pitchPage;
 const baseUrl = import.meta.env.BASE_URL;
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const words = new Map(
-  [...(await getCollection("vocabulary")), ...(await getCollection("vocabularyN3"))].flatMap((l) => l.data.entries.map((e) => [e.id, e] as const)),
+  [...(await getData(locale, "vocabulary")), ...(await getData(locale, "vocabularyN3"))].flatMap((l) => l.data.entries.map((e) => [e.id, e] as const)),
 );
 // Ví dụ lấy từ dữ liệu thật; từ mất trọng âm hoặc đổi kiểu → build dừng để sửa trang, không hiện sai
 const wordOf = (id: string) => {
@@ -46,7 +45,7 @@ const TYPES = ([
   return { ...x, ...w };
 });
 const VERBS = ["mn-06-002", "mn-06-001", "mn-06-008"].map((id) => wordOf(id));
-const { pairs } = pitchPairFile.parse(rawPairs);
+const pairs = getPitchPairs(locale);
 const deck = buildPairDeck(pairs, (id) => vocabHref(words.get(id)!), hasAudio, t);
 const src = (id: string): string | null => (hasAudio(id) ? audioUrl(baseUrl, id) : null);
 const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";

@@ -58,9 +58,9 @@ type Side = "a" | "b";
 const dictWord = (m: WordPairMember): string => m.dict_form?.word ?? m.word;
 const dictKana = (m: WordPairMember): string => m.dict_form?.kana ?? m.kana;
 const shown = (ruby: string): string => normalize(rubyForms(ruby).text);
-const overlaps = (a: string, b: string): number => {
-  const kb = meaningKeys(b);
-  return [...meaningKeys(a)].filter((k) => kb.has(k)).length;
+const overlaps = (a: string, b: string, lang: DeckText["lang"]): number => {
+  const kb = meaningKeys(b, lang);
+  return [...meaningKeys(a, lang)].filter((k) => kb.has(k)).length;
 };
 /** "vợ (mình)" / "vợ (người khác)" → bản của mình / của người khác; null = không phân biệt. */
 const register = (gloss: string, text: DeckText): string | null => text.registers.find((r) => gloss.includes(`(${r})`)) ?? null;
@@ -69,8 +69,8 @@ const senseOf = new Map<string, Set<number>>();
 SAME_SENSE.forEach((g, i) => g.forEach((w) => (senseOf.get(w) ?? senseOf.set(w, new Set()).get(w)!).add(i)));
 
 /** Hai từ có thể thay nhau làm đáp án → không dùng từ này làm nhiễu khi từ kia là đáp án. */
-export function tooClose(a: WordPairMember, b: WordPairMember): boolean {
-  if (dictWord(a) === dictWord(b) || dictKana(a) === dictKana(b) || overlaps(a.gloss_vi, b.gloss_vi) > 0) return true;
+export function tooClose(a: WordPairMember, b: WordPairMember, lang: DeckText["lang"]): boolean {
+  if (dictWord(a) === dictWord(b) || dictKana(a) === dictKana(b) || overlaps(a.gloss_vi, b.gloss_vi, lang) > 0) return true;
   const sa = senseOf.get(dictWord(a)), sb = senseOf.get(dictWord(b));
   return !!sa && !!sb && [...sa].some((i) => sb.has(i));
 }
@@ -145,17 +145,17 @@ function matchItems(file: Pick<WordPairFile, "pairs">, kind: "antonym" | "counte
       ]);
       const otherSense =
         twins.some((t) => t.me.gloss_vi !== asked.gloss_vi) ||
-        all.some((c) => dictWord(c.m) === dictWord(asked) && overlaps(c.m.gloss_vi, asked.gloss_vi) === 0);
+        all.some((c) => dictWord(c.m) === dictWord(asked) && overlaps(c.m.gloss_vi, asked.gloss_vi, text.lang) === 0);
       const accepted = [...new Set(twins.filter((t) => t.me.gloss_vi === asked.gloss_vi && t.other.word !== right.word).map((t) => t.other.ruby))];
 
       const reg = register(right.gloss_vi, text);
       const cross = mate && reg
         ? mine
-            .filter((c) => (register(c.m.gloss_vi, text) ?? reg) !== reg && overlaps(c.m.gloss_vi, right.gloss_vi) > 0)
-            .sort((x, y) => overlaps(y.m.gloss_vi, right.gloss_vi) - overlaps(x.m.gloss_vi, right.gloss_vi))[0]?.m.ruby ?? null
+            .filter((c) => (register(c.m.gloss_vi, text) ?? reg) !== reg && overlaps(c.m.gloss_vi, right.gloss_vi, text.lang) > 0)
+            .sort((x, y) => overlaps(y.m.gloss_vi, right.gloss_vi, text.lang) - overlaps(x.m.gloss_vi, right.gloss_vi, text.lang))[0]?.m.ruby ?? null
         : null;
       const cands = mine
-        .filter((c) => comp(c.m) !== comp(asked) && !tooClose(c.m, right) && !tooClose(c.m, asked) && verbs(c.m) !== verbs(right))
+        .filter((c) => comp(c.m) !== comp(asked) && !tooClose(c.m, right, text.lang) && !tooClose(c.m, asked, text.lang) && verbs(c.m) !== verbs(right))
         .map((c) => ({
           ruby: c.m.ruby,
           score: (c.p.group === p.group ? 0 : 1e6) + (pos(c.m) === pos(right) ? 0 : 1e4) + Math.abs(at(c.p) - at(p)),
@@ -204,7 +204,7 @@ function transItems(file: Pick<WordPairFile, "pairs">, teOf: ReadonlyMap<string,
       const form = formOf(answer);
       const partner = inflect(p[side === "a" ? "b" : "a"], form, teOf);
       const cands = pairs
-        .filter((x) => comp(x[side]) !== comp(me) && !tooClose(x[side], me))
+        .filter((x) => comp(x[side]) !== comp(me) && !tooClose(x[side], me, text.lang))
         .map((x) => ({ ruby: inflect(x[side], form, teOf), score: Math.abs(at(x) - at(p)) }));
       const verb: QuizItem = {
         ...baseItem("v-trans-verb", p, side, text),

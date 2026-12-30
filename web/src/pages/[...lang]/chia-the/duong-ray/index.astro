@@ -1,17 +1,18 @@
 ---
 // Game Bẻ ghi đường ray (plan/be-ghi-duong-ray): luyện chia thể — tàu chạy tới ngã rẽ, bẻ ghi vào nhánh có dạng đúng.
 // Câu sinh trên trình duyệt từ bảng chia gọn của quiz chia thể (/chia-the/quiz/<nhóm>-<sách>.json), không có dữ liệu riêng.
-import { pageBase } from "../../../../i18n/locales";
+import { localeOfPath, pageBase } from "../../../../i18n/locales";
 import { withLocales } from "../../../../i18n/availability";
-import { getCollection } from "astro:content";
+import { getData } from "../../../../i18n/data";
 import RailGame from "../../../../components/game/RailGame.astro";
 import Base from "../../../../layouts/Base.astro";
 import type { RailGroup } from "../../../../lib/game/rail/stages";
 
 export const getStaticPaths = withLocales("games");
 
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
 const adj: Record<string, RailGroup> = Object.fromEntries(
-  (await getCollection("conjEntries"))
+  (await getData(locale, "conjEntries"))
     .map((e) => e.data)
     .filter((e) => e.kind === "Ai" || e.kind === "An")
     .map((e) => [e.vocab_id, e.kind === "Ai" ? "adj-i" : "adj-na"] as const),

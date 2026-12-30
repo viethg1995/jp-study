@@ -9,6 +9,7 @@
 import type { KanjiEntry, KanjiStroke } from "../../lib/schemas";
 import { deckExampleGroups, deckExamples, kunReadings, shortMeaning } from "../../lib/kanji";
 import { pageDict } from "../../i18n";
+import { DEFAULT_LOCALE, localeOfPath } from "../../i18n/locales";
 import CardNav, { type NavLink } from "../ui/CardNav.astro";
 import StrokeAnim from "./StrokeAnim.astro";
 
@@ -24,6 +25,7 @@ interface Props {
 }
 const { kanji: k, strokes, index, total, prev, next, part, detailHref } = Astro.props;
 const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
+const isVi = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname) === DEFAULT_LOCALE; // chỉ bản tiếng Việt có âm Hán-Việt
 const id = `k-${k.char}`;
 const flipId = `flip-${id}`;
 const examples = deckExamples(k);
@@ -71,7 +73,7 @@ const split = (w: string): { t: string; hit: boolean }[] => w.split(new RegExp(`
               </div>
             )
           }
-          <p class="kanji-hv text-base text-ink">{k.han_viet.length ? k.han_viet.join(", ") : "—"}</p>
+          {(isVi || k.han_viet.length > 0) && <p class="kanji-hv text-base text-ink">{k.han_viet.join(", ") || "—"}</p>}
           {k.meaning_vi && <p class="kanji-mean text-sm text-ink-muted">{k.meaning_vi}</p>}
         </div>
         <div class="kanji-info mt-3 text-sm">

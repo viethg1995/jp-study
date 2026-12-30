@@ -1,12 +1,14 @@
 ---
 // Luyện dịch đoạn văn N5.
 import { withLocales } from "../../../../i18n/availability";
-import { getCollection } from "astro:content";
+import { localeOfPath } from "../../../../i18n/locales";
+import { getData } from "../../../../i18n/data";
 import PassageLevelPage from "../../../../components/dich/PassageLevelPage.astro";
 
 export const getStaticPaths = withLocales("translation");
 
-const passages = (await getCollection("translationPassages"))
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const passages = (await getData(locale, "translationPassages"))
   .map((e) => e.data)
   .filter((p) => p.level === "n5")
   .sort((a, b) => a.id.localeCompare(b.id));

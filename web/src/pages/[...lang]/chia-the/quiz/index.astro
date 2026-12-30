@@ -4,9 +4,9 @@
 // lib/quiz/conjugation.ts conjItems) — nhiễu lọc đúng theo thể đã học. URL (D6):
 //   ?nhom=dong-tu&sach=minna&bai=20&dt=1,2&the=te,nai&loai=chia,the — không localStorage.
 import { pageDict } from "../../../../i18n";
-import { pageBase } from "../../../../i18n/locales";
+import { localeOfPath, pageBase } from "../../../../i18n/locales";
 import { withLocales } from "../../../../i18n/availability";
-import { getCollection } from "astro:content";
+import { getData } from "../../../../i18n/data";
 import QuizRunner from "../../../../components/quiz/QuizRunner.astro";
 import Segmented from "../../../../components/ui/Segmented.astro";
 import Base from "../../../../layouts/Base.astro";
@@ -21,11 +21,12 @@ import {
 
 export const getStaticPaths = withLocales("conjugation");
 
-const forms = (await getCollection("conjForms"))
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const forms = (await getData(locale, "conjForms"))
   .map((f) => f.data)
   .filter((f) => (CONJ_GROUPS as readonly string[]).includes(f.group))
   .sort((a, b) => a.order - b.order);
-const conjEntries = (await getCollection("conjEntries")).map((e) => e.data);
+const conjEntries = (await getData(locale, "conjEntries")).map((e) => e.data);
 const n3Max = Math.max(...conjEntries.filter((e) => e.book === "n3").map((e) => e.lesson));
 // bước 2.3a: vocab_id → nhóm cho tính từ (không có = động từ) — trang tự chọn nhóm khi mở ?on=sai
 const adj = Object.fromEntries(conjEntries.filter((e) => e.kind === "Ai" || e.kind === "An").map((e) => [e.vocab_id, e.kind === "Ai" ? "adj-i" : "adj-na"]));

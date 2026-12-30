@@ -4,34 +4,36 @@
 // Bộ lọc ghi lên URL (D6): ?cap=n5&tu=1&den=10&loai=doc,nghia — không localStorage.
 // Học theo phần: chọn đúng 1 bài có ≥ 2 phần → dòng "Phần" (?phan=N, lọc tag part = "<bài>-<phần>", lib/vocab-parts.ts).
 import { pageDict } from "../../../../i18n";
-import { pageBase } from "../../../../i18n/locales";
+import { localeOfPath, pageBase } from "../../../../i18n/locales";
 import { withLocales } from "../../../../i18n/availability";
-import { getCollection } from "astro:content";
+import { getData } from "../../../../i18n/data";
 import QuizRunner from "../../../../components/quiz/QuizRunner.astro";
 import Segmented from "../../../../components/ui/Segmented.astro";
 import Base from "../../../../layouts/Base.astro";
 import type { ParamDef } from "../../../../lib/quiz/params";
-import { LEVEL_LESSONS, VOCAB_KINDS, VOCAB_LEVELS, type VocabKindSlug, levelOf } from "../../../../lib/quiz/vocab";
+import { LEVEL_LESSONS, VOCAB_KINDS, VOCAB_LEVELS, type VocabKindSlug, levelOf, slugsFor } from "../../../../lib/quiz/vocab";
 import { partCount } from "../../../../lib/vocab-parts";
 import { audioCredit } from "../../../../lib/audio-index";
 
 export const getStaticPaths = withLocales("vocabulary");
 
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
 // Số phần mỗi bài theo cấp: { n5: { "1": 3, … } } — trang ẩn dòng "Phần" khi bài chỉ có 1 phần
 const partsByLevel: Record<string, Record<string, number>> = {};
-for (const l of [...(await getCollection("vocabulary")), ...(await getCollection("vocabularyN3"))]) {
+for (const l of [...(await getData(locale, "vocabulary")), ...(await getData(locale, "vocabularyN3"))]) {
   const first = l.data.entries[0];
   if (!first) continue;
   (partsByLevel[levelOf(first)] ??= {})[String(l.data.lesson)] = partCount(l.data.entries.length);
 }
 const MAX_PARTS = 3;
 
-const slugs = Object.keys(VOCAB_KINDS) as VocabKindSlug[];
+const slugs: VocabKindSlug[] = slugsFor(VOCAB_KINDS, locale);
+const kinds = Object.fromEntries(slugs.map((s) => [s, VOCAB_KINDS[s]]));
 const params: ParamDef[] = [
   { param: "cap", tag: "level", type: "enum", options: Object.fromEntries(VOCAB_LEVELS.map((l) => [l, l])) },
   { param: "tu", tag: "lesson", type: "min", lo: 1, hi: 50 },
   { param: "den", tag: "lesson", type: "max", lo: 1, hi: 50 },
-  { param: "loai", tag: "kind", type: "enum", options: { ...VOCAB_KINDS }, multi: true },
+  { param: "loai", tag: "kind", type: "enum", options: kinds, multi: true },
 ];
 const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
 const q = t.quiz;
@@ -95,7 +97,7 @@ const kindLabels = Object.fromEntries(slugs.map((s) => [VOCAB_KINDS[s], q.kinds.
     </div>
   </div>
 
-  <script type="application/json" id="q-config" set:html={JSON.stringify({ params, levels: LEVEL_LESSONS, kinds: VOCAB_KINDS, parts: partsByLevel })} />
+  <script type="application/json" id="q-config" set:html={JSON.stringify({ params, levels: LEVEL_LESSONS, kinds, parts: partsByLevel })} />
   <p class="audio-credit mt-6 text-center text-xs text-ink-faint">{q.vocabPage.audioCredit} {audioCredit}</p>
 </Base>
 

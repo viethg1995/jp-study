@@ -115,5 +115,5 @@ test("trang tổng: mọi đường dẫn mixFiles đều được endpoint sinh
   ]);
   for (let from = 1; from <= 50; from += 7)
     for (const to of [from, Math.min(50, from + 4), 50])
-      for (const f of mixFiles({ from, to, parts: MIX_PARTS })) assert.ok(built.has(f.path), `${f.path} (bài ${from}–${to})`);
+      for (const f of mixFiles({ lang: "vi", from, to, parts: MIX_PARTS })) assert.ok(built.has(f.path), `${f.path} (bài ${from}–${to})`);
 });

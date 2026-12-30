@@ -6,7 +6,7 @@ import { CONJ_GROUPS, CONJ_GROUP_SLUG, CONJ_KINDS, type ConjTable, conjItems } f
 import { matches } from "./core";
 import { KANJI_KINDS } from "./kanji";
 import type { Deck, QuizItem } from "./types";
-import { LEVEL_LESSONS, VOCAB_KINDS } from "./vocab";
+import { type DeckText, LEVEL_LESSONS, VOCAB_KINDS, slugsFor } from "./vocab";
 import { WORD_PAIR_KINDS, type WordPairKindSlug } from "./word-pairs";
 
 export type MixPart = "tu-vung" | "kanji" | "chia-the" | "dem-so";
@@ -16,7 +16,7 @@ export const MIX_PARTS: readonly MixPart[] = ["tu-vung", "kanji", "chia-the", "d
 const VOCAB_SLUGS = ["doc", "nghia", "dien"] as const;
 /** Cặp từ (plan/cap-tu Q5) thuộc phần Từ vựng: một file cho mọi cấp, lọc bỏ N3 ở mixItems. */
 const WORD_PAIR_FILE = "vocabulary/cap-tu/quiz.json";
-const KANJI_SLUGS = ["hv", "nghia", "doc"] as const;
+const KANJI_SLUGS = { hv: KANJI_KINDS.hv, nghia: KANJI_KINDS.nghia, doc: KANJI_KINDS.doc } as const;
 const CONJ_SLUGS = ["chia", "the"] as const;
 
 /** Minna 1–50 = cấp N5 (1–25) + N4 (26–50) ở cả từ vựng và Kanji xếp theo bài từ vựng. */
@@ -24,6 +24,8 @@ export const MIX_LESSONS = { from: 1, to: 50 } as const;
 const MINNA_LEVELS = ["n5", "n4"] as const;
 
 export interface MixOptions {
+  /** Ngôn ngữ của trang: bản không phải tiếng Việt không có câu Hán-Việt. */
+  lang: DeckText["lang"];
   from: number;
   to: number;
   parts: readonly MixPart[];
@@ -54,7 +56,7 @@ export function mixFiles(o: MixOptions): MixFile[] {
       out.push({ part, path: WORD_PAIR_FILE });
     }
     if (part === "kanji")
-      for (const l of levels) for (const s of KANJI_SLUGS) for (const path of chunkPaths("kanji/quiz", `tv-${l}-${s}`, l, LEVEL_LESSONS[l], o.from, o.to)) out.push({ part, path });
+      for (const l of levels) for (const s of slugsFor(KANJI_SLUGS, o.lang)) for (const path of chunkPaths("kanji/quiz", `tv-${l}-${s}`, l, LEVEL_LESSONS[l], o.from, o.to)) out.push({ part, path });
     if (part === "chia-the") for (const g of CONJ_GROUPS) out.push({ part, group: g, path: conjPath(CONJ_GROUP_SLUG[g], "minna") });
     if (part === "dem-so") out.push({ part, path: "luyen-tap/dem-so.json" });
   }
@@ -83,12 +85,12 @@ export function mixItems(o: MixOptions, files: readonly MixFile[], data: readonl
 }
 
 /** Nhãn góc thẻ: "Từ vựng · Đọc", "Kanji · Hán-Việt"… */
-export function mixKindLabels({ quiz: { mix, kinds, conjPage } }: Dict): Record<string, string> {
+export function mixKindLabels({ quiz: { mix, kinds, conjPage, deck } }: Dict): Record<string, string> {
   const vocab = mix.parts["tu-vung"];
   return {
     ...Object.fromEntries(VOCAB_SLUGS.map((s) => [VOCAB_KINDS[s], `${vocab} · ${kinds.vocab[s]}`])),
     ...Object.fromEntries((Object.keys(WORD_PAIR_KINDS) as WordPairKindSlug[]).map((s) => [WORD_PAIR_KINDS[s], `${vocab} · ${kinds.wordPair[s]}`])),
-    ...Object.fromEntries(KANJI_SLUGS.map((s) => [KANJI_KINDS[s], `${mix.parts.kanji} · ${kinds.kanji[s]}`])),
+    ...Object.fromEntries(slugsFor(KANJI_SLUGS, deck.lang).map((s) => [KANJI_KINDS[s], `${mix.parts.kanji} · ${kinds.kanji[s]}`])),
     ...Object.fromEntries(CONJ_SLUGS.map((s) => [CONJ_KINDS[s], `${mix.parts["chia-the"]} · ${conjPage.kinds[s]}`])),
     "n-ctr": `${mix.parts["dem-so"]} · ${mix.things}`,
     "n-num": `${mix.parts["dem-so"]} · ${mix.numbers}`,

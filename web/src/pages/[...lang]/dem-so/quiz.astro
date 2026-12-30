@@ -4,9 +4,9 @@
 // nhúng HTML. Khung quiz: components/quiz/QuizRunner.astro.
 // Lọc ghi lên URL, không localStorage: đồ vật ?tro=hon&nhom=h&o=tat-ca · số ?loai=so&nhom-so=tram-nghin.
 import { pageDict } from "../../../i18n";
-import { pageBase } from "../../../i18n/locales";
+import { localeOfPath, pageBase } from "../../../i18n/locales";
 import { withLocales } from "../../../i18n/availability";
-import { getCollection, getEntry } from "astro:content";
+import { getData } from "../../../i18n/data";
 import QuizRunner from "../../../components/quiz/QuizRunner.astro";
 import Combobox from "../../../components/ui/Combobox.astro";
 import Segmented from "../../../components/ui/Segmented.astro";
@@ -19,12 +19,13 @@ import type { ParamDef } from "../../../lib/quiz/params";
 
 export const getStaticPaths = withLocales("counters");
 
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
 const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
 const q = t.quiz;
 const p = q.counterPage;
-const counters = (await getCollection("counterItems")).map((c) => c.data).sort((a, b) => a.order - b.order);
+const counters = (await getData(locale, "counterItems")).map((c) => c.data).sort((a, b) => a.order - b.order);
 const ctrItems = toQuizItems(buildQuizItems(counters));
-const numbers = (await getEntry("numbers", "numbers"))?.data;
+const numbers = (await getData(locale, "numbers"))[0]?.data;
 if (!numbers) throw new Error("thiếu numbers trong data/counters.json");
 const numItems = numberItems(numbers, t);
 const items = [...ctrItems, ...numItems];

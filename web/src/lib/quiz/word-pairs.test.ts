@@ -42,7 +42,7 @@ describe("quiz cặp từ trên dữ liệu thật", () => {
     for (const q of items.filter((x) => x.kind === "v-anto" || x.kind === "v-mate")) {
       const [, pid, side] = q.id.split(":");
       const right = pair(pid!)[side === "a" ? "b" : "a"];
-      for (const w of q.pool) if (w !== q.pin) for (const m of members.filter((x) => x.ruby === w)) assert.ok(!tooClose(m, right), `${q.id}: ${w}`);
+      for (const w of q.pool) if (w !== q.pin) for (const m of members.filter((x) => x.ruby === w)) assert.ok(!tooClose(m, right, "vi"), `${q.id}: ${w}`);
     }
   });
 

@@ -3,7 +3,8 @@
 // chức năng. Lọc loại / cấp bằng CSS :has() (không JS). Neo #cn-… cho quiz Q11.
 import { pageDict } from "../../../i18n";
 import { withLocales } from "../../../i18n/availability";
-import { getCollection } from "astro:content";
+import { localeOfPath } from "../../../i18n/locales";
+import { getData } from "../../../i18n/data";
 import ConnectiveCard from "../../../components/connectives/ConnectiveCard.astro";
 import Segmented from "../../../components/ui/Segmented.astro";
 import Base from "../../../layouts/Base.astro";
@@ -11,11 +12,12 @@ import { groupByFunction, indexLabel, vocabHref } from "../../../lib/connectives
 
 export const getStaticPaths = withLocales("connectives");
 
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
 const d = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
 const text = d.connectives;
-const functions = (await getCollection("connectiveFunctions")).map((f) => f.data).sort((a, b) => a.order - b.order);
-const all = (await getCollection("connectives")).map((c) => c.data).sort((a, b) => a.order - b.order);
-const n3Lesson = new Map((await getCollection("vocabularyN3")).flatMap((l) => l.data.entries.map((e) => [e.id, e.lesson] as const)));
+const functions = (await getData(locale, "connectiveFunctions")).map((f) => f.data).sort((a, b) => a.order - b.order);
+const all = (await getData(locale, "connectives")).map((c) => c.data).sort((a, b) => a.order - b.order);
+const n3Lesson = new Map((await getData(locale, "vocabularyN3")).flatMap((l) => l.data.entries.map((e) => [e.id, e.lesson] as const)));
 const groups = groupByFunction(functions, all);
 const names = new Map(all.map((c) => [c.id, c.text]));
 const vocabLinks = (ids: string[]): { id: string; href: string; label: string }[] =>

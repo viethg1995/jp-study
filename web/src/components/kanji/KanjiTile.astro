@@ -1,13 +1,15 @@
 ---
-// Ô một chữ Hán trên trang danh sách: chữ lớn + âm Hán-Việt. Link tới trang chi tiết.
+// Ô một chữ Hán trên trang danh sách: chữ lớn + âm Hán-Việt (bản ngôn ngữ khác: nghĩa đầu tiên). Link tới trang chi tiết.
 import type { KanjiEntry } from "../../content.config";
+import { DEFAULT_LOCALE, localeOfPath } from "../../i18n/locales";
 
 interface Props {
   kanji: KanjiEntry;
   href: string;
 }
 const { kanji, href } = Astro.props;
-const hv = kanji.han_viet[0] ?? "";
+const isVi = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname) === DEFAULT_LOCALE;
+const caption = isVi ? (kanji.han_viet[0] ?? "") : (kanji.meaning_vi?.split(/[,;/]/)[0]?.trim() ?? "");
 ---
 
 <a
@@ -16,5 +18,5 @@ const hv = kanji.han_viet[0] ?? "";
   title={kanji.meaning_vi ? `${kanji.char} — ${kanji.meaning_vi}` : kanji.char}
 >
   <span class="jp text-3xl leading-tight text-ink" lang="ja">{kanji.char}</span>
-  <span class="mt-1 w-full truncate text-center text-[0.6875rem] tracking-wide text-ink-faint">{hv || " "}</span>
+  <span class="mt-1 w-full truncate text-center text-[0.6875rem] tracking-wide text-ink-faint">{caption || " "}</span>
 </a>

@@ -4,7 +4,7 @@ import { pageDict } from "../../../i18n";
 import { pageBase } from "../../../i18n/locales";
 import { withLocales } from "../../../i18n/availability";
 import type { GetStaticPaths } from "astro";
-import { getCollection } from "astro:content";
+import { getData } from "../../../i18n/data";
 import ExampleList from "../../../components/counters/ExampleList.astro";
 import ReadingTable from "../../../components/counters/ReadingTable.astro";
 import Tag from "../../../components/ui/Tag.astro";
@@ -14,10 +14,10 @@ import { clip } from "../../../lib/seo";
 import { counterPath, counterSlug } from "../../../lib/counters";
 import { firstLevelOf } from "../../../lib/game/shop/levels";
 
-export const getStaticPaths = withLocales("counters", async () => {
-  const all = (await getCollection("counterItems")).map((c) => c.data).sort((a, b) => a.order - b.order);
-  const rules = (await getCollection("soundRules")).map((r) => r.data);
-  const kanji = new Set((await getCollection("kanji")).map((k) => k.data.id));
+export const getStaticPaths = withLocales("counters", async (locale) => {
+  const all = (await getData(locale, "counterItems")).map((c) => c.data).sort((a, b) => a.order - b.order);
+  const rules = (await getData(locale, "soundRules")).map((r) => r.data);
+  const kanji = new Set((await getData(locale, "kanji")).map((k) => k.data.id));
   return all.map((c, i) => ({
     params: { slug: counterSlug(c) },
     props: {

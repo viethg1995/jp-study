@@ -5,11 +5,13 @@
 //   Điện thoại: menu trượt, mở bằng nút ☰ ở header (checkbox #nav-open, thuần CSS).
 // Icon là chữ Hán (lib/nav.ts). Mục chưa có trang → mờ + nhãn "Sắp có".
 import { buildNav, isActive } from "../../lib/nav";
+import LanguageSwitch from "./LanguageSwitch.astro";
 import { dict } from "../../i18n";
 import { localeOfPath, pageBase } from "../../i18n/locales";
 
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
-const t = dict(localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname));
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const t = dict(locale);
 const path = Astro.url.pathname.replace(base, "");
 const href = (h: string): string => `${base}/${h}`;
 ---
@@ -18,7 +20,7 @@ const href = (h: string): string => `${base}/${h}`;
   <nav class="flex h-full flex-col gap-1 p-2">
     <ul class="flex flex-col gap-1">
       {
-        buildNav(t.nav).map((item) => {
+        buildNav(t.nav, locale).map((item) => {
           const active = isActive(item, path);
           const glyph = (
             <span class="nav-glyph jp" aria-hidden="true" title={item.glyphMeaning}>
@@ -83,6 +85,7 @@ const href = (h: string): string => `${base}/${h}`;
       }
     </ul>
 
+    <div class="mt-2 border-t border-line pt-2 md:hidden"><LanguageSwitch class="nav-item" /></div>
     <button type="button" id="sidebar-toggle" class="nav-toggle mt-auto" aria-controls="sidebar" aria-expanded="true" data-collapse={t.sidebar.collapse} data-expand={t.sidebar.expand} data-collapse-title={t.sidebar.collapseTitle} data-expand-title={t.sidebar.expandTitle}>
       <span class="nav-toggle-icon" aria-hidden="true">«</span>
       <span class="nav-label">{t.sidebar.collapse}</span>

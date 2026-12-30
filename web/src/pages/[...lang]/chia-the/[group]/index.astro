@@ -4,10 +4,10 @@
 // rồi thay ô kết quả. Lọc nhóm động từ / che kết quả: script đặt data-* trên #cf-root, CSS đọc.
 // (Trước đây nhúng cả 20 thể vào mỗi dòng → 3,4 MB, 34k phần tử, trình duyệt lag.)
 import { pageDict } from "../../../../i18n";
-import { pageBase } from "../../../../i18n/locales";
+import { localeOfPath, pageBase } from "../../../../i18n/locales";
 import { withLocales } from "../../../../i18n/availability";
 import type { GetStaticPaths } from "astro";
-import { getCollection } from "astro:content";
+import { getData } from "../../../../i18n/data";
 import RubyText from "../../../../components/jp/RubyText.astro";
 import Combobox, { type ComboGroup } from "../../../../components/ui/Combobox.astro";
 import Tag from "../../../../components/ui/Tag.astro";
@@ -22,12 +22,13 @@ interface Props {
   group: ConjGroup;
 }
 const { group } = Astro.props;
-const info = (await getCollection("conjGroups")).find((g) => g.data.id === group)!.data;
-const forms = (await getCollection("conjForms"))
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const info = (await getData(locale, "conjGroups")).find((g) => g.data.id === group)!.data;
+const forms = (await getData(locale, "conjForms"))
   .map((f) => f.data)
   .filter((f) => f.group === group)
   .sort((a, b) => a.order - b.order);
-const entries = (await getCollection("conjEntries"))
+const entries = (await getData(locale, "conjEntries"))
   .map((e) => e.data)
   .filter((e) => GROUP_OF_KIND[e.kind] === group)
   .sort((a, b) => a.order - b.order);

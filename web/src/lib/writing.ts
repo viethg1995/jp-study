@@ -179,9 +179,9 @@ export function checkStroke(drawn: readonly Point[], refs: readonly RefStroke[],
   return "wrong";
 }
 
-/** Câu đề trên mặt viết: "NHẬT · ngày, mặt trời · 4 nét". `strokes`: số nét đã kèm chữ theo ngôn ngữ của trang. */
-export function writingPrompt(hanViet: readonly string[], meaning: string | null, strokes: string): string {
-  return [hanViet.join(" / ") || "—", meaning, strokes].filter(Boolean).join(" · ");
+/** Câu đề trên mặt viết: "NHẬT · ngày, mặt trời · 4 nét". `hanViet` null = ngôn ngữ không có âm này. `strokes`: số nét đã kèm chữ theo ngôn ngữ của trang. */
+export function writingPrompt(hanViet: readonly string[] | null, meaning: string | null, strokes: string): string {
+  return [hanViet && (hanViet.join(" / ") || "—"), meaning, strokes].filter(Boolean).join(" · ");
 }
 
 /** Sai liên tiếp ở một nét bao nhiêu lần thì tự hiện gợi ý nét đó. */

@@ -2,7 +2,7 @@
 // Game Phi thuyền Kanji (plan/phi-thuyen-kanji): engine của Phi thuyền chữ + nguồn đề Kanji — bắn thiên thạch mang
 // chữ Hán / từ / âm + nghĩa. Đề tải lười từ deck quiz Kanji (/kanji/quiz/<xếp>-<cấp>-<loại>-<bài đầu>.json);
 // trang chỉ nhúng khoảng bài theo cách xếp × cấp (tính lúc build). Credit KANJIDIC2 / KanjiVG: link "Nguồn dữ liệu" ở chân trang Base.
-import { pageBase } from "../../../../i18n/locales";
+import { localeOfPath, pageBase } from "../../../../i18n/locales";
 import { withLocales } from "../../../../i18n/availability";
 import ShipGame from "../../../../components/game/ShipGame.astro";
 import Base from "../../../../layouts/Base.astro";
@@ -12,7 +12,8 @@ import { loadKanjiSource } from "../quiz/_source";
 
 export const getStaticPaths = withLocales("games");
 
-const source = kanjiShipSource(kanjiLessonRanges(await loadKanjiSource()));
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const source = kanjiShipSource(kanjiLessonRanges(await loadKanjiSource(locale)));
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";
 ---

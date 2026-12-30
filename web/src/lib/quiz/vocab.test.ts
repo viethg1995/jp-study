@@ -105,8 +105,8 @@ describe("v-mean / v-word (nghĩa)", () => {
   test("nhiễu không trùng ý nghĩa với đáp án (vd 道 'đường' không có 砂糖 'đường')", () => {
     for (const level of VOCAB_LEVELS) {
       for (const q of deck(level, "nghia")) {
-        const keys = meaningKeys(q.answer);
-        for (const p of q.pool) assert.ok(![...meaningKeys(p)].some((k) => keys.has(k)), `${q.id}: ${q.answer} ~ ${p}`);
+        const keys = meaningKeys(q.answer, "vi");
+        for (const p of q.pool) assert.ok(![...meaningKeys(p, "vi")].some((k) => keys.has(k)), `${q.id}: ${q.answer} ~ ${p}`);
       }
     }
   });

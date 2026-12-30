@@ -1,7 +1,8 @@
 ---
 // Trang liên hệ: phong cách zine / neo-brutalism (styles/zine.css), mỗi kênh là một tấm bưu thiếp.
 // Link cấu hình ở lib/contact.ts (null → bưu thiếp đóng dấu "ĐANG CẬP NHẬT").
-import { pageBase } from "../../i18n/locales";
+import { dict } from "../../i18n";
+import { DEFAULT_LOCALE, localeOfPath, pageBase } from "../../i18n/locales";
 import { withLocales } from "../../i18n/availability";
 import Base from "../../layouts/Base.astro";
 import { CONTACT_LINKS } from "../../lib/contact";
@@ -11,7 +12,9 @@ export const getStaticPaths = withLocales("info");
 
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const assets = import.meta.env.BASE_URL.replace(/\/$/, ""); // file tĩnh không theo ngôn ngữ
-const MARQUEE = ["LIÊN HỆ", "連絡してね", "✉", "GÓP Ý", "BÁO LỖI", "✦", "HỢP TÁC", "よろしく", "✦"];
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const d = dict(locale);
+const t = d.contact;
 
 // Ký hiệu trên tem của từng kênh
 const STAMP: Record<string, { mark: string; tone: string }> = {
@@ -23,52 +26,48 @@ const STAMP: Record<string, { mark: string; tone: string }> = {
 // Font monospace của máy (Consolas…) vẽ lệch dấu tiếng Việt → chỉ dùng cho tên tài khoản toàn ASCII.
 const isAsciiHandle = (s: string): boolean => /^[\x21-\x7e]+$/.test(s);
 
-const REASONS = [
-  { emoji: "🐞", text: "Thấy sai nghĩa, cách đọc, âm Hán-Việt hay câu ví dụ (gửi kèm link trang giúp mình nhé)." },
-  { emoji: "💡", text: "Có ý tưởng tính năng mới, hoặc muốn thêm phần học nào đó." },
-  { emoji: "🤝", text: "Muốn hợp tác: trung tâm, giáo viên, hay chỉ đơn giản là rủ nhau học." },
-];
+const EMOJI = ["🐞", "💡", "🤝"];
 ---
 
 <Base
-  title="Liên hệ: báo lỗi dữ liệu, góp ý, hợp tác"
-  description="Liên hệ với người làm trang học tiếng Nhật: báo lỗi dữ liệu (nghĩa, cách đọc, ví dụ), góp ý tính năng hoặc hợp tác."
+  title={t.title}
+  description={t.description}
   forceLight
 >
   <div class="zine">
     <div class="z-marquee marquee-alt" aria-hidden="true">
       <div class="z-marquee-track">
-        {[0, 1].map(() => MARQUEE.map((t) => <span>{t}</span>))}
+        {[0, 1].map(() => t.marquee.map((x) => <span>{x}</span>))}
       </div>
     </div>
 
     <section class="z-hero">
       <span class="z-sticker sticker-mail" aria-hidden="true">✉️</span>
-      <p class="z-kicker">Liên hệ</p>
+      <p class="z-kicker">{d.layout.contact}</p>
       <h1 class="z-title">
-        Gửi <span class="z-hl">thư tay</span> cho mình!
+        {t.headingBefore} <span class="z-hl">{t.headingMark}</span> {t.headingAfter}
         <span class="z-jp" lang="ja">連絡してね！</span>
       </h1>
-      <p class="z-lead">Không có form, không có bot trả lời tự động. Nhắn thẳng cho người làm trang qua một trong các kênh dưới đây.</p>
+      <p class="z-lead">{t.lead}</p>
     </section>
 
     <section class="z-section" aria-labelledby="post-title">
-      <h2 id="post-title" class="z-h2">Chọn bưu thiếp</h2>
+      <h2 id="post-title" class="z-h2">{t.choose}</h2>
       <ul class="cards">
         {
           CONTACT_LINKS.map((c, i) => {
             const s = STAMP[c.id] ?? { mark: "✉", tone: "tone-sky" };
-            const handleText = c.handle ?? (c.url ? c.url.replace(/^https?:\/\/(www\.)?/, "") : "…");
+            const handleText = (c.url === null && c.qr ? t.scan : c.handle) ?? (c.url ? c.url.replace(/^https?:\/\/(www\.)?/, "") : "…");
             const body = (
               <>
                 <div class="pc-msg">
-                  <p class="pc-to">Gửi: Admin 日本語</p>
-                  <p class="pc-via">Qua {c.label}</p>
+                  <p class="pc-to">{t.to}</p>
+                  <p class="pc-via">{t.via(c.label)}</p>
                   <p class:list={["pc-url", { "is-handle": isAsciiHandle(handleText) }]}>{handleText}</p>
                   {c.qr && (
                     <img
                       src={`${assets}/${c.qr}`}
-                      alt={`Mã QR ${c.label}`}
+                      alt={t.qrAlt(c.label)}
                       width="160"
                       height="160"
                       class="pc-qr"
@@ -88,9 +87,9 @@ const REASONS = [
                 </div>
                 {!c.url && !c.qr && (
                   <span class="z-stamp pc-pending">
-                    ĐANG
+                    {t.pending[0]}
                     <br />
-                    CẬP NHẬT
+                    {t.pending[1]}
                   </span>
                 )}
               </>
@@ -112,14 +111,14 @@ const REASONS = [
     </section>
 
     <section class="z-section" aria-labelledby="why-title">
-      <h2 id="why-title" class="z-h2 h2-alt">Khi nào nên nhắn?</h2>
+      <h2 id="why-title" class="z-h2 h2-alt">{t.when}</h2>
       <ul class="z-notes">
         {
-          REASONS.map((r) => (
+          t.reasons.map((text, i) => (
             <li class="z-note">
               <span class="z-tape" aria-hidden="true" />
-              <span class="z-note-emoji" aria-hidden="true">{r.emoji}</span>
-              {r.text}
+              <span class="z-note-emoji" aria-hidden="true">{EMOJI[i]}</span>
+              {text}
             </li>
           ))
         }
@@ -128,8 +127,8 @@ const REASONS = [
 
     <p class="z-outro">
       <span class="z-jp-big" lang="ja">よろしくね！</span>
-      Hoặc <a href={`${base}/moi-ca-phe/`} class="outro-link">mời mình ly cà phê ☕</a> ·
-      <a href={`${base}/chinh-sach-quyen-rieng-tu/`} class="outro-link">Chính sách quyền riêng tư</a>
+      {locale === DEFAULT_LOCALE && <>{t.or} <a href={`${base}/moi-ca-phe/`} class="outro-link">{t.coffee}</a> ·</>}
+      <a href={`${base}/chinh-sach-quyen-rieng-tu/`} class="outro-link">{d.layout.privacy}</a>
     </p>
   </div>
 </Base>

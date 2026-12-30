@@ -209,9 +209,9 @@ function upperSet(xs: readonly string[]): Set<string> {
 }
 const overlap = (a: Set<string>, b: Set<string>): boolean => [...a].some((x) => b.has(x));
 const keysCache = new WeakMap<KanjiEntry, Set<string>>();
-function keysOf(k: KanjiEntry): Set<string> {
+function keysOf(k: KanjiEntry, lang: DeckText["lang"]): Set<string> {
   let s = keysCache.get(k);
-  if (!s) keysCache.set(k, (s = meaningKeys(kanjiMeaning(k.meaning_vi))));
+  if (!s) keysCache.set(k, (s = meaningKeys(kanjiMeaning(k.meaning_vi), lang)));
   return s;
 }
 const meaningOk = (k: KanjiEntry): boolean => {
@@ -239,7 +239,7 @@ function hvItems(ctx: Ctx): QuizItem[] {
 function meanItems(ctx: Ctx): QuizItem[] {
   return ctx.mine.filter(meaningOk).map((k) => {
     const answer = kanjiMeaning(k.meaning_vi);
-    const keys = keysOf(k);
+    const keys = keysOf(k, ctx.text.lang);
     return {
       ...base(ctx, "k-mean", k),
       prompt: k.char,
@@ -247,19 +247,42 @@ function meanItems(ctx: Ctx): QuizItem[] {
       question: ctx.text.ask.meaning,
       answer,
       accepted: [],
-      pool: nearest(ctx, k, (x) => (meaningOk(x) ? kanjiMeaning(x.meaning_vi) : null), (x) => overlap(keysOf(x), keys), new Set([answer])),
+      pool: nearest(ctx, k, (x) => (meaningOk(x) ? kanjiMeaning(x.meaning_vi) : null), (x) => overlap(keysOf(x, ctx.text.lang), keys), new Set([answer])),
     };
   });
 }
 
+/** Chiều nghĩa → chữ khi không có âm Hán-Việt: nghĩa thôi thì nhiều chữ hợp, nên gợi ý kèm âm On / Kun. */
+function charItemsByReading(ctx: Ctx): QuizItem[] {
+  const read = (k: KanjiEntry): string =>
+    [k.on.length ? `On: ${k.on.slice(0, 3).join("、")}` : "", k.kun.length ? `Kun: ${kunReadings(k.kun).slice(0, 3).join("、")}` : ""].filter(Boolean).join(" · ");
+  return ctx.mine
+    .filter((k) => meaningOk(k) && read(k) !== "")
+    .map((k) => {
+      const keys = keysOf(k, ctx.text.lang);
+      const accepted = ctx.mine.filter((x) => x !== k && kanjiMeaning(x.meaning_vi) === kanjiMeaning(k.meaning_vi) && read(x) === read(k)).map((x) => x.char);
+      return {
+        ...base(ctx, "k-char", k),
+        prompt: kanjiMeaning(k.meaning_vi),
+        promptLang: ctx.text.lang,
+        question: ctx.text.ask.char,
+        hint: read(k),
+        answer: k.char,
+        accepted,
+        pool: nearest(ctx, k, (x) => x.char, (x) => overlap(keysOf(x, ctx.text.lang), keys), new Set([k.char, ...accepted])),
+      };
+    });
+}
+
 function charItems(ctx: Ctx): QuizItem[] {
+  if (ctx.text.lang !== "vi") return charItemsByReading(ctx);
   return ctx.mine
     .filter((k) => k.han_viet.length > 0 && meaningOk(k))
     .map((k) => {
       const hv = upperSet(k.han_viet);
-      const keys = keysOf(k);
+      const keys = keysOf(k, ctx.text.lang);
       // cùng âm VÀ cùng ý nghĩa → đề không phân biệt được: không làm nhiễu; nghĩa trùng hệt → cũng đúng
-      const twin = (x: KanjiEntry): boolean => overlap(upperSet(x.han_viet), hv) && overlap(keysOf(x), keys);
+      const twin = (x: KanjiEntry): boolean => overlap(upperSet(x.han_viet), hv) && overlap(keysOf(x, ctx.text.lang), keys);
       const accepted = ctx.mine
         .filter((x) => x !== k && overlap(upperSet(x.han_viet), hv) && kanjiMeaning(x.meaning_vi) === kanjiMeaning(k.meaning_vi))
         .map((x) => x.char);

@@ -64,7 +64,7 @@ function fileData(f: MixFile): unknown {
   return d;
 }
 const mix = (o: Partial<MixOptions> = {}): QuizItem[] => {
-  const opts: MixOptions = { from: 1, to: 25, parts: MIX_PARTS, ...o };
+  const opts: MixOptions = { lang: "vi", from: 1, to: 25, parts: MIX_PARTS, ...o };
   const files = mixFiles(opts);
   return mixItems(opts, files, files.map(fileData));
 };
@@ -72,20 +72,20 @@ const lessonsOf = (q: QuizItem): number[] => [q.tags.lesson ?? []].flat().map(Nu
 
 describe("mixFiles: chỉ tải file của cấp có bài trong khoảng (Q8-4)", () => {
   test("bài 1–25 → chỉ N5: (3 từ vựng + 3 Kanji) × 5 chunk + 3 bảng chia Minna + đếm số + cặp từ", () => {
-    const files = mixFiles({ from: 1, to: 25, parts: MIX_PARTS });
+    const files = mixFiles({ lang: "vi", from: 1, to: 25, parts: MIX_PARTS });
     assert.equal(files.length, 35);
     // bộ lọc hẹp (Q12): bài 3–5 → 1 chunk mỗi deck, cặp từ luôn 1 file
-    assert.equal(mixFiles({ from: 3, to: 5, parts: ["tu-vung", "kanji"] }).length, 7);
+    assert.equal(mixFiles({ lang: "vi", from: 3, to: 5, parts: ["tu-vung", "kanji"] }).length, 7);
     assert.ok(!files.some((f) => /n4/.test(f.path)), files.map((f) => f.path).join(" "));
   });
   test("bài 20–30 → cả N5 và N4; bài 26–50 → chỉ N4", () => {
-    const mid = mixFiles({ from: 20, to: 30, parts: MIX_PARTS }).map((f) => f.path);
+    const mid = mixFiles({ lang: "vi", from: 20, to: 30, parts: MIX_PARTS }).map((f) => f.path);
     assert.ok(mid.includes("vocabulary/quiz/n5-doc-16.json") && mid.includes("kanji/quiz/tv-n4-hv-26.json") && !mid.includes("vocabulary/quiz/n5-doc-11.json"));
-    assert.ok(!mixFiles({ from: 26, to: 50, parts: MIX_PARTS }).some((f) => /n5/.test(f.path)));
+    assert.ok(!mixFiles({ lang: "vi", from: 26, to: 50, parts: MIX_PARTS }).some((f) => /n5/.test(f.path)));
   });
   test("chỉ chọn phần → chỉ file của phần đó; không chọn gì → không file nào", () => {
-    assert.deepEqual(new Set(mixFiles({ from: 1, to: 50, parts: ["kanji"] }).map((f) => f.part)), new Set(["kanji"]));
-    assert.deepEqual(mixFiles({ from: 1, to: 50, parts: [] }), []);
+    assert.deepEqual(new Set(mixFiles({ lang: "vi", from: 1, to: 50, parts: ["kanji"] }).map((f) => f.part)), new Set(["kanji"]));
+    assert.deepEqual(mixFiles({ lang: "vi", from: 1, to: 50, parts: [] }), []);
   });
 });
 
@@ -107,7 +107,7 @@ describe("mixItems trên dữ liệu thật", () => {
     assert.ok(items.some((q) => q.kind === "v-cloze" && q.hint), "câu điền từ phải có câu dịch");
   });
   test("bài 10–12: từ vựng, Kanji, chia thể chỉ có câu thuộc bài 10–12; thể chỉ gồm thể đã học tới bài 12", () => {
-    const items = mix({ from: 10, to: 12 });
+    const items = mix({ lang: "vi", from: 10, to: 12 });
     for (const q of items.filter((x) => !x.kind.startsWith("n-"))) assert.ok(lessonsOf(q).some((l) => l >= 10 && l <= 12), `${q.id} ${lessonsOf(q)}`);
     const learned = new Set(learnedForms(tables.get("dong-tu")!, { book: "minna", upTo: 12 }).map((f) => f.id));
     const verbForms = items.filter((q) => q.kind === "c-to" && q.href.startsWith("chia-the/dong-tu/")).map((q) => q.id.split(":")[2]!);
@@ -115,7 +115,7 @@ describe("mixItems trên dữ liệu thật", () => {
     for (const f of verbForms) assert.ok(learned.has(f), f);
   });
   test("cặp từ: chỉ cặp Minna trong khoảng bài, không lẫn bài N3 (đánh số 1–14)", () => {
-    const pairs = mix({ from: 1, to: 14, parts: ["tu-vung"] }).filter((q) => q.id.includes(":wp-"));
+    const pairs = mix({ lang: "vi", from: 1, to: 14, parts: ["tu-vung"] }).filter((q) => q.id.includes(":wp-"));
     assert.ok(pairs.length > 0 && pairs.every((q) => q.tags.level === "n5"));
     assert.equal(new Set(mix({ parts: ["tu-vung"] }).map(subPartOf)).size, 4); // đọc, nghĩa, điền từ, cặp từ
   });
@@ -126,7 +126,7 @@ describe("mixItems trên dữ liệu thật", () => {
   });
   test("đếm số: trợ số từ nhóm 'Cần nhớ' (149) + số đếm Q7 (86), không theo bài", () => {
     const a = mix({ parts: ["dem-so"] });
-    const b = mix({ from: 40, to: 41, parts: ["dem-so"] });
+    const b = mix({ lang: "vi", from: 40, to: 41, parts: ["dem-so"] });
     assert.equal(a.filter((q) => q.kind === "n-ctr").length, 149);
     assert.equal(a.filter((q) => q.kind === "n-num").length, 86);
     assert.equal(b.length, a.length);

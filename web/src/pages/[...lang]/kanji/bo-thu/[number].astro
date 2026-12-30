@@ -6,7 +6,7 @@ import { pageDict } from "../../../../i18n";
 import { pageBase } from "../../../../i18n/locales";
 import { withLocales } from "../../../../i18n/availability";
 import type { GetStaticPaths } from "astro";
-import { getCollection } from "astro:content";
+import { getData } from "../../../../i18n/data";
 import type { Radical } from "../../../../content.config";
 import KanjiTile from "../../../../components/kanji/KanjiTile.astro";
 import Segmented from "../../../../components/ui/Segmented.astro";
@@ -23,9 +23,9 @@ import {
 } from "../../../../lib/radicals";
 import { clip } from "../../../../lib/seo";
 
-export const getStaticPaths = withLocales("radicals", async () => {
-  const radicals = (await getCollection("radicals")).map((r) => r.data);
-  const kanji = (await getCollection("kanji")).map((k) => k.data);
+export const getStaticPaths = withLocales("radicals", async (locale) => {
+  const radicals = (await getData(locale, "radicals")).map((r) => r.data);
+  const kanji = (await getData(locale, "kanji")).map((k) => k.data);
   const pages = radicals.map((r) => ({ r, data: radicalKanji(r.number, kanji) })).filter((x) => hasRadicalPage(x.data));
   const byNumber = new Map(pages.map((x) => [x.r.number, x.r]));
   const numbers = [...byNumber.keys()];

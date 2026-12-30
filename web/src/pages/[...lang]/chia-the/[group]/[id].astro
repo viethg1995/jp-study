@@ -1,10 +1,10 @@
 ---
 // Bảng chia đầy đủ của một từ: thể · kết quả (furigana) · quy tắc đã áp dụng. Chữ trước/sau trong cùng nhóm.
 import { pageDict } from "../../../../i18n";
-import { pageBase } from "../../../../i18n/locales";
+import { localeOfPath, pageBase } from "../../../../i18n/locales";
 import { withLocales } from "../../../../i18n/availability";
 import type { GetStaticPaths } from "astro";
-import { getCollection } from "astro:content";
+import { getData } from "../../../../i18n/data";
 import RubyText from "../../../../components/jp/RubyText.astro";
 import Tag from "../../../../components/ui/Tag.astro";
 import type { ConjEntry, ConjFormDef } from "../../../../content.config";
@@ -12,9 +12,9 @@ import Base from "../../../../layouts/Base.astro";
 import { plainRuby as plain } from "../../../../lib/seo";
 import { GROUP_OF_KIND, GROUP_SLUG, LIST_GROUPS, VERB_FORM_SECTIONS, entryDescription, entryPath, entryTitle, formPath, sourceLabel, vocabPath } from "../../../../lib/conjugation";
 
-export const getStaticPaths = withLocales("conjugation", async () => {
-  const forms = (await getCollection("conjForms")).map((f) => f.data).sort((a, b) => a.order - b.order);
-  const rows = (await getCollection("conjEntries")).map((e) => e.data).sort((a, b) => a.order - b.order);
+export const getStaticPaths = withLocales("conjugation", async (locale) => {
+  const forms = (await getData(locale, "conjForms")).map((f) => f.data).sort((a, b) => a.order - b.order);
+  const rows = (await getData(locale, "conjEntries")).map((e) => e.data).sort((a, b) => a.order - b.order);
   // từ N3 trùng từ Minna (same_as, Q13): không sinh trang riêng — link "N3 · Bài N" trên trang Minna
   const all = rows.filter((e) => !e.same_as);
   return all.map((e) => {
@@ -34,6 +34,7 @@ export const getStaticPaths = withLocales("conjugation", async () => {
   });
 }) satisfies GetStaticPaths;
 
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
 interface Props {
   e: ConjEntry;
   defs: ConjFormDef[];
@@ -47,7 +48,7 @@ const dict = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
 const c = dict.conjugation;
 const t = c.word;
 const group = GROUP_OF_KIND[e.kind];
-const groupName = (await getCollection("conjGroups")).find((g) => g.data.id === group)!.data.name_vi;
+const groupName = (await getData(locale, "conjGroups")).find((g) => g.data.id === group)!.data.name_vi;
 const breadcrumb = [
   { name: dict.nav.conjugation.label, path: "/chia-the/" },
   // Nhóm không có bảng chia riêng (danh từ) → bỏ cấp giữa, không trỏ tới trang không tồn tại

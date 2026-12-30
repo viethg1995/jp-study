@@ -3,15 +3,15 @@
 // Danh sách chữ mỗi bài = đúng nhóm trên trang /kanji/<cấp>/ (lib/kanji.ts kanjiDeckPages).
 import { withLocales } from "../../../../i18n/availability";
 import type { GetStaticPaths } from "astro";
-import { getCollection } from "astro:content";
+import { getData } from "../../../../i18n/data";
 import KanjiDeckView from "../../../../components/kanji/KanjiDeckView.astro";
 import type { KanjiStroke } from "../../../../content.config";
 import { kanjiDeckPages, n3VocabLessonMap, type KanjiDeckPage } from "../../../../lib/kanji";
 
-export const getStaticPaths = withLocales("kanji", async () => {
-  const all = (await getCollection("kanji")).map((k) => k.data);
-  const n3VocabLesson = n3VocabLessonMap(all, (await getCollection("vocabularyN3")).map((l) => l.data));
-  const strokeMap = new Map((await getCollection("strokes")).map((s) => [s.data.char, s.data.strokes]));
+export const getStaticPaths = withLocales("kanji", async (locale) => {
+  const all = (await getData(locale, "kanji")).map((k) => k.data);
+  const n3VocabLesson = n3VocabLessonMap(all, (await getData(locale, "vocabularyN3")).map((l) => l.data));
+  const strokeMap = new Map((await getData(locale, "strokes")).map((s) => [s.data.char, s.data.strokes]));
   return kanjiDeckPages(all, n3VocabLesson).map((page) => ({
     params: { level: page.level, deck: page.slug },
     // nét KanjiVG của các chữ trong bài (hình động cách viết ở mặt sau thẻ, PC); chữ không có dữ liệu → không có khóa

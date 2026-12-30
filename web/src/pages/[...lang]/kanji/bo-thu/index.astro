@@ -3,17 +3,18 @@
 // số chữ Hán trong giáo trình Kanji có bộ (bộ chính + có mặt trong chữ) → trang /kanji/bo-thu/<số>/.
 // Mỗi nhóm có link "Luyện tập →" → quiz bộ thủ lọc đúng số nét đó (cả 214 bộ).
 import { pageDict } from "../../../../i18n";
-import { pageBase } from "../../../../i18n/locales";
+import { localeOfPath, pageBase } from "../../../../i18n/locales";
 import { withLocales } from "../../../../i18n/availability";
-import { getCollection } from "astro:content";
+import { getData } from "../../../../i18n/data";
 import Combobox from "../../../../components/ui/Combobox.astro";
 import Base from "../../../../layouts/Base.astro";
 import { hasRadicalPage, radicalKanji, radicalQuizHref } from "../../../../lib/radicals";
 
 export const getStaticPaths = withLocales("radicals");
 
-const radicals = (await getCollection("radicals")).map((r) => r.data).sort((a, b) => a.number - b.number);
-const kanji = (await getCollection("kanji")).map((k) => k.data);
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const radicals = (await getData(locale, "radicals")).map((r) => r.data).sort((a, b) => a.number - b.number);
+const kanji = (await getData(locale, "kanji")).map((k) => k.data);
 const info = new Map(radicals.map((r) => [r.number, radicalKanji(r.number, kanji)]));
 const groups = [...new Set(radicals.map((r) => r.strokes))].map((s) => ({
   strokes: s,

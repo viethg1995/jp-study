@@ -1,6 +1,8 @@
 // Cấu hình menu — nguồn duy nhất cho thanh menu bên trái (Sidebar) và các thẻ phần học ở trang chủ.
 // Icon là chữ Hán (glyph) mang nghĩa của phần học. Mục chưa có trang: href = null → hiện "Sắp có".
 // Chữ hiển thị nằm ở từ điển i18n (nhánh `nav`), file này giữ cấu trúc, link và icon.
+import { hasPage } from "../i18n/availability";
+import type { Locale } from "../i18n/locales";
 import type { Dict } from "../i18n/vi";
 
 export interface NavChild {
@@ -21,8 +23,15 @@ export interface NavItem {
   extra?: boolean; // trang ngoài phần học (vd /sensei/): hiện ở menu, không làm thẻ trang chủ
 }
 
-/** Menu theo ngôn ngữ: `t` = dict(locale).nav. */
-export function buildNav(t: Dict["nav"]): NavItem[] {
+/** Menu theo ngôn ngữ (`t` = dict(locale).nav): chỉ gồm trang đã mở ở ngôn ngữ đó. */
+export function buildNav(t: Dict["nav"], locale: Locale): NavItem[] {
+  const open = (href: string | null): boolean => href === null || hasPage(href, locale);
+  return allItems(t)
+    .filter((i) => open(i.href))
+    .map((i) => (i.children ? { ...i, children: i.children.filter((c) => open(c.href)) } : i));
+}
+
+function allItems(t: Dict["nav"]): NavItem[] {
   const { vocabulary: v, kanji: k, conjugation: c, counters: n, translation: tr } = t;
   return [
     { id: "home", ...t.home, glyph: "家", description: "", href: "", home: true },

@@ -1,25 +1,25 @@
 ---
 // Bài từ vựng Minna (1–50).
 import { withLocales } from "../../../i18n/availability";
+import { localeOfPath } from "../../../i18n/locales";
 import type { GetStaticPaths } from "astro";
-import { getCollection } from "astro:content";
-import rawPairs from "../../../../../data/word-pairs.json";
+import { getData, getWordPairs } from "../../../i18n/data";
 import { conjLinks } from "../../../lib/conjugation";
 import { counterLinks } from "../../../lib/counters";
-import { wordPairFile } from "../../../lib/schemas";
 import { pageDict } from "../../../i18n";
 import { pairLines } from "../../../lib/word-pairs";
 import LessonView from "../../../components/vocab/LessonView.astro";
 
-export const getStaticPaths = withLocales("vocabulary", async () => {
-  const lessons = await getCollection("vocabulary");
+export const getStaticPaths = withLocales("vocabulary", async (locale) => {
+  const lessons = await getData(locale, "vocabulary");
   return lessons.map((l) => ({ params: { lesson: String(l.data.lesson) }, props: { data: l.data } }));
 }) satisfies GetStaticPaths;
 
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
 const { data } = Astro.props;
-const conj = conjLinks((await getCollection("conjEntries")).map((e) => e.data));
-const pairs = pairLines(wordPairFile.parse(rawPairs), pageDict(import.meta.env.BASE_URL, Astro.url.pathname).pairs.otherSide);
-const counters = counterLinks((await getCollection("counterItems")).map((c) => c.data));
+const conj = conjLinks((await getData(locale, "conjEntries")).map((e) => e.data));
+const pairs = pairLines(getWordPairs(locale), pageDict(import.meta.env.BASE_URL, Astro.url.pathname).pairs.otherSide);
+const counters = counterLinks((await getData(locale, "counterItems")).map((c) => c.data));
 ---
 
 <LessonView lesson={data.lesson} entries={data.entries} route="vocabulary" lastLesson={50} conj={conj} pairs={pairs} counters={counters} />

@@ -3,6 +3,7 @@
 // Hai system prompt:
 //   SYSTEM_PROMPT        — học viên dịch SANG tiếng Nhật (câu đơn t-…, đoạn văn chiều vi-ja)
 //   SYSTEM_PROMPT_JA_VI  — học viên dịch tiếng Nhật SANG tiếng Việt (đoạn văn chiều ja-vi)
+// Bản cho người học tiếng Anh (lang = "en") ở prompt-en.ts, cùng luật chấm — sửa luật ở đây thì sửa cả bên đó.
 import type { Direction, Exercise, Passage } from "./exercises";
 
 export const PROMPT_VERSION = 2;

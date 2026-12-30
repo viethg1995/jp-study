@@ -1,12 +1,14 @@
 ---
 // Từ vựng N4: Minna bài 26–50.
 import { withLocales } from "../../../i18n/availability";
-import { getCollection } from "astro:content";
+import { localeOfPath } from "../../../i18n/locales";
+import { getData } from "../../../i18n/data";
 import LevelPage from "../../../components/vocab/LevelPage.astro";
 
 export const getStaticPaths = withLocales("vocabulary");
 
-const lessons = (await getCollection("vocabulary"))
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const lessons = (await getData(locale, "vocabulary"))
   .map((l) => l.data)
   .filter((l) => l.lesson > 25)
   .sort((a, b) => a.lesson - b.lesson)

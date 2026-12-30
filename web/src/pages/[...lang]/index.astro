@@ -1,9 +1,9 @@
 ---
 // Trang chủ: banner + lời giới thiệu + nút học (tiếp) → câu chào ngẫu nhiên → phần học.
 import { dict } from "../../i18n";
-import { localeOfPath, pageBase } from "../../i18n/locales";
+import { DEFAULT_LOCALE, localeOfPath, pageBase } from "../../i18n/locales";
 import { withLocales } from "../../i18n/availability";
-import { getCollection } from "astro:content";
+import { getData } from "../../i18n/data";
 import Furigana from "../../components/jp/Furigana.astro";
 import Base from "../../layouts/Base.astro";
 import { buildNav } from "../../lib/nav";
@@ -16,24 +16,25 @@ const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
 const t = dict(locale);
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const assets = import.meta.env.BASE_URL.replace(/\/$/, ""); // file tĩnh không theo ngôn ngữ
-const sections = buildNav(t.nav).filter((n) => !n.home && !n.extra);
+const sections = buildNav(t.nav, locale).filter((n) => !n.home && !n.extra);
 const featured = sections.filter((s) => s.featured);
 const others = sections.filter((s) => !s.featured);
-const n3Last = (await getCollection("vocabularyN3")).length;
+const n3Last = (await getData(locale, "vocabularyN3")).length;
 ---
 
 <Base title={`${SITE_NAME} · ${t.site.tagline}`} fullTitle pattern jsonLd={{ "@context": "https://schema.org", "@type": "WebSite", name: SITE_NAME, alternateName: t.site.alternateName, description: t.site.description, inLanguage: locale, url: Astro.site ? new URL(`${base}/`, Astro.site).href : undefined }}>
   <section class="grid items-center gap-5 sm:gap-6 lg:grid-cols-[3fr_2fr] lg:gap-8">
     <!-- Banner nhận diện; điện thoại dùng logo vì chữ trong banner thu nhỏ không đọc được -->
     <picture>
-      <source media="(min-width: 40rem)" srcset={`${assets}/brand/banner.webp`} width="1600" height="595" />
+      {/* Banner có khẩu hiệu tiếng Việt; bản ngôn ngữ khác dùng logo ở mọi cỡ màn hình */}
+      {locale === DEFAULT_LOCALE && <source media="(min-width: 40rem)" srcset={`${assets}/brand/banner.webp`} width="1600" height="595" />}
       <img
         src={`${assets}/brand/logo.webp`}
         alt={t.home.logoAlt}
         width="720"
         height="517"
         fetchpriority="high"
-        class="mx-auto h-auto w-full max-w-52 sm:max-w-none sm:rounded-lg"
+        class:list={["mx-auto h-auto w-full max-w-52", locale === DEFAULT_LOCALE ? "sm:max-w-none sm:rounded-lg" : "sm:max-w-72"]}
         data-brand-hero
       />
     </picture>
@@ -149,6 +150,7 @@ const n3Last = (await getCollection("vocabularyN3")).length;
 
 <script>
   import { fill } from "../../i18n/format";
+  import { localeOfPath } from "../../i18n/locales";
   import { getLastLesson } from "../../lib/last-lesson";
   import { KEYS, readString } from "../../lib/storage";
   import { type WrongSection, summarizeWrong } from "../../lib/quiz/wrong-summary";
@@ -166,7 +168,7 @@ const n3Last = (await getCollection("vocabularyN3")).length;
   // localStorage bị chặn / chưa có câu sai → giữ ẩn.
   const wrongList = document.querySelector<HTMLElement>("[data-wrong-list]");
   const labels = JSON.parse(wrongList?.dataset.labels ?? "{}") as Record<WrongSection, string>;
-  const groups = summarizeWrong(parseStore(readString(KEYS.quizWrong)), labels);
+  const groups = summarizeWrong(parseStore(readString(KEYS.quizWrong)), labels, localeOfPath(import.meta.env.BASE_URL, location.pathname));
   if (wrongList && groups.length > 0) {
     const base = wrongList.dataset.base ?? "";
     for (const g of groups) {

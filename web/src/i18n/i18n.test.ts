@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { OPENED, type Section, expandLocales, localesOf, withLocales } from "./availability";
+import { OPENED, type Section, expandLocales, hasPage, localesOf, withLocales } from "./availability";
 import { fill } from "./format";
 import { dict } from "./index";
-import { LOCALES, localeBase, localeHref, localeOfPath, pageBase } from "./locales";
+import { LOCALES, localeBase, localeHref, localeOfPath, pageBase, pathOf } from "./locales";
 
 for (const base of ["/", "/jp-study/", "/jp-study"]) {
   const root = base.replace(/\/$/, "");
@@ -19,6 +19,9 @@ for (const base of ["/", "/jp-study/", "/jp-study"]) {
     assert.equal(localeOfPath(base, `${root}/en`), "en");
     assert.equal(pageBase(base, `${root}/en/kanji/`), `${root}/en`);
     assert.equal(pageBase(base, `${root}/kanji/`), root);
+    assert.equal(pathOf(base, `${root}/en/kanji/日/`), "kanji/日/");
+    assert.equal(pathOf(base, `${root}/kanji/日`), "kanji/日/");
+    assert.equal(pathOf(base, `${root}/en/`), "");
   });
 }
 
@@ -44,6 +47,13 @@ test("withLocales: mọi phần luôn có tiếng Việt, không trùng ngôn ng
     assert.equal(new Set(ls).size, ls.length, s);
     assert.equal((await withLocales(s)()).length, ls.length);
   }
+});
+
+test("hasPage: tiếng Việt có mọi trang trừ 404; tiếng Anh theo phần đã mở, trang ngoài danh sách không có", () => {
+  for (const p of ["", "kanji/日/", "sensei/", "dem-so/cua-hang/"]) assert.equal(hasPage(p, "vi"), true, p);
+  for (const p of ["", "kanji/日/", "vocabulary/n3/1/", "lien-he/"]) assert.equal(hasPage(p, "en"), true, p);
+  for (const p of ["sensei/", "moi-ca-phe/", "404.html"]) assert.equal(hasPage(p, "en"), false, p);
+  assert.equal(hasPage("dem-so/cua-hang/", "en"), OPENED.games.includes("en")); // game không theo phần Đếm số
 });
 
 test("từ điển: không ngôn ngữ nào để chuỗi rỗng", () => {

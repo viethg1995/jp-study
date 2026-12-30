@@ -4,18 +4,20 @@
 // Bộ lọc ghi lên URL (D6): ?cap=n5&xep=gt&tu=1&den=5&loai=hv,nghia — không localStorage.
 // Không có dòng Furigana: đề và đáp án các loại câu ở đây không có furigana.
 import { pageDict } from "../../../../i18n";
-import { pageBase } from "../../../../i18n/locales";
+import { localeOfPath, pageBase } from "../../../../i18n/locales";
 import { withLocales } from "../../../../i18n/availability";
 import QuizRunner from "../../../../components/quiz/QuizRunner.astro";
 import Segmented from "../../../../components/ui/Segmented.astro";
 import Base from "../../../../layouts/Base.astro";
 import type { ParamDef } from "../../../../lib/quiz/params";
 import { KANJI_KINDS, KANJI_LEVELS, KANJI_VIEWS, type KanjiKindSlug, kanjiLessonRanges } from "../../../../lib/quiz/kanji";
+import { slugsFor } from "../../../../lib/quiz/vocab";
 import { loadKanjiSource } from "./_source";
 
 export const getStaticPaths = withLocales("kanji");
 
-const source = await loadKanjiSource();
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const source = await loadKanjiSource(locale);
 const ranges = kanjiLessonRanges(source);
 // bước 2.3a: chữ theo cấp (cách xếp giáo trình Kanji — mặc định của trang) → tự chọn cấp khi mở ?on=sai
 const levelChars = {
@@ -23,13 +25,14 @@ const levelChars = {
   n4: source.kanji.filter((k) => k.n4_lesson !== null).map((k) => k.char).join(""),
   n3: source.kanji.filter((k) => k.n3_lessons.length > 0).map((k) => k.char).join(""),
 };
-const slugs = Object.keys(KANJI_KINDS) as KanjiKindSlug[];
+const slugs: KanjiKindSlug[] = slugsFor(KANJI_KINDS, locale);
+const kinds = Object.fromEntries(slugs.map((s) => [s, KANJI_KINDS[s]]));
 const params: ParamDef[] = [
   { param: "cap", tag: "level", type: "enum", options: Object.fromEntries(KANJI_LEVELS.map((l) => [l, l])) },
   { param: "xep", tag: "view", type: "enum", options: Object.fromEntries(KANJI_VIEWS.map((v) => [v, v])) },
   { param: "tu", tag: "lesson", type: "min", lo: 1, hi: 50 },
   { param: "den", tag: "lesson", type: "max", lo: 1, hi: 50 },
-  { param: "loai", tag: "kind", type: "enum", options: { ...KANJI_KINDS }, multi: true },
+  { param: "loai", tag: "kind", type: "enum", options: kinds, multi: true },
 ];
 const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
 const q = t.quiz;
@@ -72,7 +75,7 @@ const kindLabels = Object.fromEntries(slugs.map((s) => [KANJI_KINDS[s], q.kinds.
                 {
                   slugs.map((s) => (
                     <label class={chip} title={q.kanjiPage.hints[s]}>
-                      <input type="checkbox" name="q-kind" value={s} id={`loai-${s}`} class="sr-only" checked={s === "hv"} />
+                      <input type="checkbox" name="q-kind" value={s} id={`loai-${s}`} class="sr-only" checked={s === slugs[0]} />
                       <span class="hidden group-has-[:checked]:inline" aria-hidden="true">✓</span>
                       {q.kinds.kanji[s]}
                     </label>
@@ -87,7 +90,7 @@ const kindLabels = Object.fromEntries(slugs.map((s) => [KANJI_KINDS[s], q.kinds.
     </div>
   </div>
 
-  <script type="application/json" id="q-config" set:html={JSON.stringify({ params, ranges, kinds: KANJI_KINDS, levelChars })} />
+  <script type="application/json" id="q-config" set:html={JSON.stringify({ params, ranges, kinds, levelChars })} />
 </Base>
 
 <script>

@@ -3,26 +3,26 @@
 // Hai cách xem: Danh sách, hoặc Từng thẻ (mỗi lần một cặp, chữ to, hai vế luôn cạnh nhau, không lật).
 // Script lo: Từng thẻ, số cặp + ẩn nhóm trống + nhóm đang xem trên mục lục, cặp đã nhớ (lib/pair-learned.ts), bộ lọc ↔ URL (lib/pair-filter.ts) và link sang quiz, mở đúng bộ lọc khi vào bằng #wp-…, che lại các cặp đã mở.
 import { pageDict } from "../../../../i18n";
-import { pageBase } from "../../../../i18n/locales";
+import { localeOfPath, pageBase } from "../../../../i18n/locales";
 import { withLocales } from "../../../../i18n/availability";
-import { getCollection } from "astro:content";
-import rawPairs from "../../../../../../data/word-pairs.json";
+import { getData, getWordPairs } from "../../../../i18n/data";
 import Segmented from "../../../../components/ui/Segmented.astro";
 import PairCard from "../../../../components/vocab/PairCard.astro";
 import Base from "../../../../layouts/Base.astro";
 import { hasAudio } from "../../../../lib/audio-index";
 import { LEVEL_LABEL, LEVELS } from "../../../../lib/levels";
 import { PAIR_FILTER_DEFAULT, pairQuizQuery } from "../../../../lib/pair-filter";
-import { wordPairFile, type WordPairMember } from "../../../../lib/schemas";
+import type { WordPairMember } from "../../../../lib/schemas";
 import { groupPairs, memberAudio, memberCard, PAIR_ENDINGS, PAIR_KINDS, type PairGroup, splitByLesson } from "../../../../lib/word-pairs";
 
 export const getStaticPaths = withLocales("word-pairs");
 
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
 const d = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
 const t = d.pairs.page;
-const file = wordPairFile.parse(rawPairs);
-const n3 = (await getCollection("vocabularyN3")).flatMap((l) => l.data.entries);
-const minna = (await getCollection("vocabulary")).flatMap((l) => l.data.entries);
+const file = getWordPairs(locale);
+const n3 = (await getData(locale, "vocabularyN3")).flatMap((l) => l.data.entries);
+const minna = (await getData(locale, "vocabulary")).flatMap((l) => l.data.entries);
 const n3Lesson = new Map(n3.map((e) => [e.id, e.lesson] as const));
 const kanaOf = new Map([...minna, ...n3].map((e) => [e.id, e.kana] as const));
 const side = (m: WordPairMember, id: string) => ({

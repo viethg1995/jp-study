@@ -2,9 +2,9 @@
 // Tổng quan Kanji: thẻ N5 / N4 / N3 / Bộ thủ → mỗi phần một trang riêng (/kanji/n5/…, /kanji/bo-thu/).
 // Không vẽ toàn bộ ô chữ ở đây để trang nhẹ, menu con mở thẳng trang cấp độ (không phải neo #… trên trang dài).
 import { pageDict } from "../../../i18n";
-import { pageBase } from "../../../i18n/locales";
+import { localeOfPath, pageBase } from "../../../i18n/locales";
 import { withLocales } from "../../../i18n/availability";
-import { getCollection } from "astro:content";
+import { getData } from "../../../i18n/data";
 import LevelTabs from "../../../components/ui/LevelTabs.astro";
 import Base from "../../../layouts/Base.astro";
 import { groupSize, levelGroups, n3VocabLessonMap } from "../../../lib/kanji";
@@ -12,10 +12,11 @@ import { LEVELS, LEVEL_LABEL, levelTabs } from "../../../lib/levels";
 
 export const getStaticPaths = withLocales("kanji");
 
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
 const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
-const all = (await getCollection("kanji")).map((k) => k.data);
-const n3VocabLesson = n3VocabLessonMap(all, (await getCollection("vocabularyN3")).map((l) => l.data));
-const radicals = (await getCollection("radicals")).length;
+const all = (await getData(locale, "kanji")).map((k) => k.data);
+const n3VocabLesson = n3VocabLessonMap(all, (await getData(locale, "vocabularyN3")).map((l) => l.data));
+const radicals = (await getData(locale, "radicals")).length;
 const cards = LEVELS.map((level) => {
   const { book, vocab } = levelGroups(all, n3VocabLesson, level);
   return {

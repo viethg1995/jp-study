@@ -2,9 +2,9 @@
 // Số đếm — 5 tab (0–99 · trăm/nghìn · vạn/ức · thập phân/% · số khác). Mỗi tab: các bảng + câu ví dụ của tab.
 // Tab bằng radio + CSS :has(), không cần JS.
 import { pageDict } from "../../../i18n";
-import { pageBase } from "../../../i18n/locales";
+import { localeOfPath, pageBase } from "../../../i18n/locales";
 import { withLocales } from "../../../i18n/availability";
-import { getEntry } from "astro:content";
+import { getData } from "../../../i18n/data";
 import ExampleList from "../../../components/counters/ExampleList.astro";
 import Segmented from "../../../components/ui/Segmented.astro";
 import type { NumberSection } from "../../../content.config";
@@ -12,7 +12,8 @@ import Base from "../../../layouts/Base.astro";
 
 export const getStaticPaths = withLocales("counters");
 
-const numbers = (await getEntry("numbers", "numbers"))?.data;
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const numbers = (await getData(locale, "numbers"))[0]?.data;
 if (!numbers) throw new Error("thiếu numbers trong data/counters.json");
 const tabs = numbers.tabs;
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);

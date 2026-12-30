@@ -62,14 +62,24 @@ export function cleanMeaning(m: string): string {
     .trim();
 }
 
+/** Loại câu chỉ có ở bản tiếng Việt (plan/da-ngon-ngu D4): âm Hán-Việt. */
+const VI_ONLY_SLUGS: readonly string[] = ["hv"];
+/** Loại câu dùng được ở một ngôn ngữ — trang quiz, endpoint và trang tổng cùng gọi. `lang` = `quiz.deck.lang`. */
+export const slugsFor = <S extends string>(kinds: Readonly<Record<S, string>>, lang: DeckText["lang"]): S[] =>
+  (Object.keys(kinds) as S[]).filter((s) => lang === "vi" || !VI_ONLY_SLUGS.includes(s));
+
+/** Từ đứng đầu không mang nghĩa ở tiếng Anh: "to eat" = "eat", "the sea" = "sea", "to be late" = "late". */
+const EN_LEAD = /^(?:to be|to|an?|the|one's)\s+/;
+
 /** Các ý nghĩa tách theo , ; / để so đồng nghĩa ("ô tô, xe hơi" ∩ "xe hơi" ≠ ∅). */
-export function meaningKeys(m: string): Set<string> {
+export function meaningKeys(m: string, lang: DeckText["lang"]): Set<string> {
   return new Set(
     cleanMeaning(m)
       .replace(/[(（[][^()（）[\]]*[)）\]]/g, "")
       .toLowerCase()
       .split(/[,;/、]/)
       .map((x) => x.replace(/～/g, "").replace(/\s+/g, " ").trim())
+      .map((x) => (lang === "en" ? x.replace(/[.!?]+$/, "").replace(EN_LEAD, "") : x))
       .filter((x) => x.length > 0),
   );
 }
@@ -82,9 +92,9 @@ const syllables = (hv: string): number => hv.trim().split(/\s+/).length;
 
 // so đồng nghĩa chạy O(n²) lúc build → nhớ kết quả tách nghĩa theo mục
 const keysCache = new WeakMap<VocabEntry, Set<string>>();
-function keysOf(e: VocabEntry): Set<string> {
+function keysOf(e: VocabEntry, lang: DeckText["lang"]): Set<string> {
   let k = keysCache.get(e);
-  if (!k) keysCache.set(e, (k = meaningKeys(e.meaning_vi)));
+  if (!k) keysCache.set(e, (k = meaningKeys(e.meaning_vi, lang)));
   return k;
 }
 
@@ -105,8 +115,8 @@ function equivalent(a: VocabEntry, b: VocabEntry): boolean {
  * Tiêu chí RỘNG — loại khỏi đáp án nhiễu: equivalent, hoặc có chung một ý nghĩa ("anh/ chị" ∩ "Anh" (nước)).
  * Rộng để chắc chắn không bao giờ chấm sai một đáp án đúng; không dùng cho "Cũng đúng" (sẽ liệt kê nhầm イギリス).
  */
-function synonymous(a: VocabEntry, b: VocabEntry): boolean {
-  return sameWord(a, b) || a.same_word.includes(b.id) || b.same_word.includes(a.id) || overlap(keysOf(a), keysOf(b));
+function synonymous(a: VocabEntry, b: VocabEntry, lang: DeckText["lang"]): boolean {
+  return sameWord(a, b) || a.same_word.includes(b.id) || b.same_word.includes(a.id) || overlap(keysOf(a, lang), keysOf(b, lang));
 }
 
 function lessonLabel(level: VocabLevel, lessons: number[], text: DeckText): string {
@@ -272,7 +282,7 @@ function meanItems(level: VocabLevel, mine: readonly VocabEntry[], text: DeckTex
       question: text.ask.meaning,
       answer,
       accepted: [],
-      pool: nearest(e, eligible, (x) => cleanMeaning(x.meaning_vi), (x) => synonymous(e, x), new Set([answer]), POOL_SIZE, true),
+      pool: nearest(e, eligible, (x) => cleanMeaning(x.meaning_vi), (x) => synonymous(e, x, text.lang), new Set([answer]), POOL_SIZE, true),
     };
   });
 }
@@ -285,7 +295,7 @@ function wordItems(level: VocabLevel, mine: readonly VocabEntry[], text: DeckTex
     const accepted = [...new Map(syn.map((x) => [shownText(x), shownRuby(x)])).values()];
     const banned = new Set([shownText(e), ...syn.map(shownText)]);
     // so theo chữ hiển thị (checkDeck so phần chữ, bỏ furigana) rồi mới đổi sang ruby
-    const texts = nearest(e, eligible, shownText, (x) => synonymous(e, x), banned, POOL_SIZE, true);
+    const texts = nearest(e, eligible, shownText, (x) => synonymous(e, x, text.lang), banned, POOL_SIZE, true);
     const rubyOf = new Map(eligible.map((x) => [shownText(x), shownRuby(x)]));
     return {
       ...baseItem("v-word", g, level, text),
@@ -346,7 +356,7 @@ function listenItems(level: VocabLevel, mine: readonly VocabEntry[], audioIds: R
       e,
       withMeaning,
       (x) => cleanMeaning(x.meaning_vi),
-      (x) => synonymous(e, x) || speechFromKana(x.kana) === say,
+      (x) => synonymous(e, x, text.lang) || speechFromKana(x.kana) === say,
       new Set([answer, ...homophones]),
       POOL_SIZE,
       true,
@@ -431,7 +441,7 @@ function clozeItems(level: VocabLevel, mine: readonly VocabEntry[], conj: readon
       const prompt = ex.ruby.replace(/\[\[.*?\]\]/u, BLANK);
       const answerText = parseRuby(target).map((s) => s.text).join("");
       const banned = new Set([answerText, shownText(e)]);
-      const texts = nearest(e, mine, shownText, (x) => synonymous(e, x) || x.lesson > Math.max(ex.max_lesson, e.lesson), banned);
+      const texts = nearest(e, mine, shownText, (x) => synonymous(e, x, text.lang) || x.lesson > Math.max(ex.max_lesson, e.lesson), banned);
       out.push({
         id: `v-cloze:${ex.id}`,
         kind: "v-cloze",
@@ -665,7 +675,7 @@ function inflectedClozeItems(level: VocabLevel, mine: readonly VocabEntry[], con
         .filter((r) => r !== ref.row && (r.book === e.book ? r.lesson <= upTo : e.book === "n3") && cellOf(r, group, form.id) !== null)
         .filter((r) => {
           const x = entryOf.get(r.id);
-          return !x || !synonymous(e, x);
+          return !x || !synonymous(e, x, text.lang);
         })
         .sort(
           (a, b) =>

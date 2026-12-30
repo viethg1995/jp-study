@@ -2,10 +2,10 @@
 // Trang một chữ Hán: chữ lớn, Hán-Việt, nghĩa, On/Kun, số nét, bộ thủ, bài học, cách viết (KanjiVG),
 // luyện viết + in giấy luyện (plan/luyen-viet), ví dụ chia Âm On / Âm Kun (từ giáo trình + JMdict), chữ trước/sau.
 import { pageDict } from "../../../i18n";
-import { pageBase } from "../../../i18n/locales";
+import { DEFAULT_LOCALE, localeOfPath, pageBase } from "../../../i18n/locales";
 import { withLocales } from "../../../i18n/availability";
 import type { GetStaticPaths } from "astro";
-import { getCollection } from "astro:content";
+import { getData } from "../../../i18n/data";
 import KanjiExamples, { type ExampleRow } from "../../../components/kanji/KanjiExamples.astro";
 import KanjiMnemonic from "../../../components/kanji/KanjiMnemonic.astro";
 import PrintSheet from "../../../components/kanji/PrintSheet.astro";
@@ -18,13 +18,13 @@ import { kanjiNavs, kunReadings, n3VocabLessonMap, type KanjiNav, type KanjiNavL
 import { picturesFor, type PictureSet } from "../../../lib/kanji-pictures";
 import { radicalKanji } from "../../../lib/radicals";
 
-export const getStaticPaths = withLocales("kanji", async () => {
-  const kanji = (await getCollection("kanji")).map((k) => k.data);
-  const strokes = new Map((await getCollection("strokes")).map((s) => [s.data.char, s.data]));
-  const pictures = new Map((await getCollection("pictures")).map((p) => [p.data.char, p.data]));
-  const radicals = new Map((await getCollection("radicals")).map((r) => [r.data.number, r.data]));
+export const getStaticPaths = withLocales("kanji", async (locale) => {
+  const kanji = (await getData(locale, "kanji")).map((k) => k.data);
+  const strokes = new Map((await getData(locale, "strokes")).map((s) => [s.data.char, s.data]));
+  const pictures = new Map((await getData(locale, "pictures")).map((p) => [p.data.char, p.data]));
+  const radicals = new Map((await getData(locale, "radicals")).map((r) => [r.data.number, r.data]));
   const vocab = new Map<string, VocabEntry>();
-  for (const l of [...(await getCollection("vocabulary")), ...(await getCollection("vocabularyN3"))]) {
+  for (const l of [...(await getData(locale, "vocabulary")), ...(await getData(locale, "vocabularyN3"))]) {
     for (const e of l.data.entries) vocab.set(e.id, e);
   }
   // Bộ có trang /kanji/bo-thu/<số>/ (cùng điều kiện với getStaticPaths ở trang bộ thủ)
@@ -34,7 +34,7 @@ export const getStaticPaths = withLocales("kanji", async () => {
       return d.total > 0 || d.other.length > 0;
     }),
   );
-  const navs = kanjiNavs(kanji, n3VocabLessonMap(kanji, (await getCollection("vocabularyN3")).map((l) => l.data)));
+  const navs = kanjiNavs(kanji, n3VocabLessonMap(kanji, (await getData(locale, "vocabularyN3")).map((l) => l.data)));
   // Chữ cùng âm On (dễ nhầm khi đọc/ghi nhớ): gom theo từng âm On, tối đa 12 chữ mỗi âm
   const byOn = new Map<string, string[]>();
   for (const x of kanji) for (const o of x.on) byOn.set(o, [...(byOn.get(o) ?? []), x.char]);
@@ -71,8 +71,10 @@ interface Props {
   navs: KanjiNav[]; // ngữ cảnh danh sách chứa chữ; [0] mặc định, script chọn theo ?ds=
 }
 const { k, sameOn, radical, parts, strokes, components, pictures, words, navs: navItems } = Astro.props;
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
 const t = pageDict(import.meta.env.BASE_URL, Astro.url.pathname);
 const d = t.kanji.detail;
+const isVi = locale === DEFAULT_LOCALE; // chỉ bản tiếng Việt có âm Hán-Việt
 // Tên danh sách theo ngôn ngữ của trang; phần còn lại script đọc từ data-navs
 const navs = navItems.map((n) => ({ key: n.key, label: t.kanji.deckTitle(n.view, n.level.toUpperCase(), n.lesson), listHref: n.listHref, prev: n.prev, next: n.next }));
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
@@ -151,8 +153,16 @@ const description = clip(d.description(facts));
         {k.char}
       </h1>
       <div class="w-full text-center sm:text-left">
-        <p class="text-2xl font-bold tracking-wider text-ink">{k.han_viet.join(" / ") || "—"}</p>
-        {k.meaning_vi && <p class="mt-1 text-lg text-ink">{k.meaning_vi}</p>}
+        {
+          isVi ? (
+            <>
+              <p class="text-2xl font-bold tracking-wider text-ink">{k.han_viet.join(" / ") || "—"}</p>
+              {k.meaning_vi && <p class="mt-1 text-lg text-ink">{k.meaning_vi}</p>}
+            </>
+          ) : (
+            <p class="text-2xl font-bold text-ink">{k.meaning_vi ?? "—"}</p>
+          )
+        }
         {k.meanings_en.length > 0 && <p class="mt-1 text-sm text-ink-faint">{k.meanings_en.slice(0, 4).join("; ")}</p>}
 
         <dl class="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-left text-sm">
@@ -201,7 +211,7 @@ const description = clip(d.description(facts));
       </div>
     </header>
 
-    {(k.story || components.length > 0) && (
+    {(k.story || components.length > 0 || pictures.own) && (
       <KanjiMnemonic char={k.char} story={k.story} strokes={strokes} components={components} pictures={pictures} />
     )}
     </div>
@@ -209,7 +219,7 @@ const description = clip(d.description(facts));
     {strokes.length > 0 && (
       <StrokeOrder char={k.char} strokes={strokes}>
         <button type="button" slot="actions" class="wp-btn" data-wm-open>{t.writing.open}</button>
-        <PrintSheet slot="actions" layout="page" items={[{ char: k.char, strokes, hanViet: k.han_viet, meaning: k.meaning_vi }]} />
+        <PrintSheet slot="actions" layout="page" items={[{ char: k.char, strokes, hanViet: isVi ? k.han_viet : null, meaning: k.meaning_vi }]} />
       </StrokeOrder>
     )}
     </div>
@@ -264,7 +274,7 @@ const description = clip(d.description(facts));
       </section>
     )}
   </article>
-  {strokes.length > 0 && <WritingModal char={k.char} strokes={strokes} hanViet={k.han_viet} meaning={k.meaning_vi} />}
+  {strokes.length > 0 && <WritingModal char={k.char} strokes={strokes} hanViet={isVi ? k.han_viet : null} meaning={k.meaning_vi} />}
 </Base>
 
 <script>

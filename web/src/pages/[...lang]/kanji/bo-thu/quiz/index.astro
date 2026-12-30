@@ -4,7 +4,7 @@
 // Câu hỏi sinh lúc build: /kanji/bo-thu/quiz/<ten|chu>.json (lib/quiz/kanji.ts buildRadicalDeck).
 // URL: ?pham-vi=n4&net-tu=1&net-den=4&loai=ten,chu — không localStorage.
 import { pageDict } from "../../../../../i18n";
-import { pageBase } from "../../../../../i18n/locales";
+import { localeOfPath, pageBase } from "../../../../../i18n/locales";
 import { withLocales } from "../../../../../i18n/availability";
 import QuizRunner from "../../../../../components/quiz/QuizRunner.astro";
 import Segmented from "../../../../../components/ui/Segmented.astro";
@@ -15,7 +15,8 @@ import { loadKanjiSource } from "../../quiz/_source";
 
 export const getStaticPaths = withLocales("radicals");
 
-const src = await loadKanjiSource();
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const src = await loadKanjiSource(locale);
 const scopeOf = radicalScopes(src);
 const total = src.radicals.length;
 const countUpTo = (max: number): number => src.radicals.filter((r) => (scopeOf.get(r.number) ?? 4) <= max).length;

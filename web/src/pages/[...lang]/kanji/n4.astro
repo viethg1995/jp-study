@@ -1,14 +1,16 @@
 ---
 // Kanji N4 — xem theo giáo trình Kanji hoặc theo bài từ vựng.
 import { withLocales } from "../../../i18n/availability";
-import { getCollection } from "astro:content";
+import { localeOfPath } from "../../../i18n/locales";
+import { getData } from "../../../i18n/data";
 import KanjiLevelPage from "../../../components/kanji/KanjiLevelPage.astro";
 import { n3VocabLessonMap } from "../../../lib/kanji";
 
 export const getStaticPaths = withLocales("kanji");
 
-const all = (await getCollection("kanji")).map((k) => k.data);
-const n3VocabLesson = n3VocabLessonMap(all, (await getCollection("vocabularyN3")).map((l) => l.data));
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const all = (await getData(locale, "kanji")).map((k) => k.data);
+const n3VocabLesson = n3VocabLessonMap(all, (await getData(locale, "vocabularyN3")).map((l) => l.data));
 ---
 
 <KanjiLevelPage level="n4" all={all} n3VocabLesson={n3VocabLesson} />

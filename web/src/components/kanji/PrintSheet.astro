@@ -7,13 +7,14 @@
 //   hàng 7–10 chữ mẫu + ô trống.
 // layout "lesson" (trang luyện viết theo bài): mỗi chữ 2 hàng — chữ mẫu + 9 chữ mờ; chữ mẫu + 9 ô trống (~5 chữ / A4).
 import type { KanjiStroke } from "../../content.config";
+import { writingPrompt } from "../../lib/writing";
 import { dict } from "../../i18n";
 import { localeOfPath } from "../../i18n/locales";
 
 export interface PrintItem {
   char: string;
   strokes: KanjiStroke[];
-  hanViet: string[];
+  hanViet: string[] | null; // null = trang không phải tiếng Việt
   meaning: string | null;
 }
 interface Props {
@@ -34,7 +35,7 @@ const lessonRows: Cell[][] = [row(COLS - 1), row(0)];
 const site = Astro.site ? new URL(import.meta.env.BASE_URL, Astro.site).host + import.meta.env.BASE_URL.replace(/\/$/, "") : "";
 const sid = (ci: number, i: number): string => `ws-${ci}-s${i}`;
 const info = (it: PrintItem): string =>
-  [it.hanViet.join(" / ") || "—", it.meaning, t.study.strokeCount(it.strokes.length)].filter(Boolean).join(" · ");
+  writingPrompt(it.hanViet, it.meaning, t.study.strokeCount(it.strokes.length));
 ---
 
 <button type="button" class="wp-btn" data-ws-print>{label}</button>

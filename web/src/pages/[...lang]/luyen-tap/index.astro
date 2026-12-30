@@ -101,7 +101,7 @@ const lessons = Array.from({ length: MIX_LESSONS.to - MIX_LESSONS.from + 1 }, (_
 </Base>
 
 <script>
-  import { pageBase } from "../../../i18n/locales";
+  import { localeOfPath, pageBase } from "../../../i18n/locales";
   import { type MixOptions, type MixPart, MIX_PARTS, mixFiles, mixItems } from "../../../lib/quiz/mix";
   import { readFilter, writeFilter, type ParamDef } from "../../../lib/quiz/params";
   import { mountQuiz } from "../../../lib/quiz/runner";
@@ -126,6 +126,7 @@ const lessons = Array.from({ length: MIX_LESSONS.to - MIX_LESSONS.from + 1 }, (_
   const quiz = mountQuiz(document.querySelector<HTMLElement>("[data-quiz]")!);
   function apply(): void {
     const opts: MixOptions = {
+      lang: localeOfPath(import.meta.env.BASE_URL, location.pathname),
       from: Number(fromSel.value),
       to: Number(toSel.value),
       parts: MIX_PARTS.filter((p: MixPart) => partBoxes.some((b) => b.checked && b.value === p)),

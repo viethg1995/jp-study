@@ -1,33 +1,6 @@
 ---
-// GitHub Pages trả file 404.html cho mọi đường dẫn không tồn tại.
-import { dict } from "../i18n";
-import { DEFAULT_LOCALE } from "../i18n/locales";
-import Base from "../layouts/Base.astro";
-
-const t = dict(DEFAULT_LOCALE);
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const links = [
-  { href: `${base}/vocabulary/`, label: t.nav.vocabulary.label },
-  { href: `${base}/kanji/`, label: t.nav.kanji.label },
-  { href: `${base}/chia-the/`, label: t.nav.conjugation.label },
-  { href: `${base}/dem-so/`, label: t.nav.counters.label },
-];
+// GitHub Pages, Cloudflare Pages trả file 404.html cho mọi đường dẫn không tồn tại.
+import NotFound from "../components/info/NotFound.astro";
 ---
 
-<Base title={t.notFound.title} noindex>
-  <section class="py-16 text-center">
-    <p class="jp text-6xl font-bold text-ink-faint" lang="ja">404</p>
-    <h1 class="mt-4 text-2xl font-bold text-ink">{t.notFound.title}</h1>
-    <p class="mt-2 text-ink-muted">{t.notFound.text}</p>
-    <nav class="mt-6 flex flex-wrap justify-center gap-2">
-      <a href={`${base}/`} class="rounded-md border border-line bg-surface px-3 py-1.5 text-primary hover:bg-primary-soft">{t.nav.home.label}</a>
-      {
-        links.map((l) => (
-          <a href={l.href} class="rounded-md border border-line bg-surface px-3 py-1.5 text-primary hover:bg-primary-soft">
-            {l.label}
-          </a>
-        ))
-      }
-    </nav>
-  </section>
-</Base>
+<NotFound />

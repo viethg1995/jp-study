@@ -20,6 +20,33 @@ export const vi = {
     description:
       "Học tiếng Nhật N5–N3 miễn phí cho người Việt theo Minna no Nihongo: từ vựng có ví dụ, Kanji kèm âm Hán-Việt, chia thể, cách đếm và bài luyện tập.",
   },
+  contact: {
+    title: "Liên hệ: báo lỗi dữ liệu, góp ý, hợp tác",
+    description: "Liên hệ với người làm trang học tiếng Nhật: báo lỗi dữ liệu (nghĩa, cách đọc, ví dụ), góp ý tính năng hoặc hợp tác.",
+    marquee: ["LIÊN HỆ", "連絡してね", "✉", "GÓP Ý", "BÁO LỖI", "✦", "HỢP TÁC", "よろしく", "✦"],
+    headingBefore: "Gửi",
+    headingMark: "thư tay",
+    headingAfter: "cho mình!",
+    lead: "Không có form, không có bot trả lời tự động. Nhắn thẳng cho người làm trang qua một trong các kênh dưới đây.",
+    choose: "Chọn bưu thiếp",
+    to: "Gửi: Admin 日本語",
+    via: (channel: string): string => `Qua ${channel}`,
+    scan: "Quét mã để nhắn",
+    qrAlt: (channel: string): string => `Mã QR ${channel}`,
+    pending: ["ĐANG", "CẬP NHẬT"],
+    when: "Khi nào nên nhắn?",
+    reasons: [
+      "Thấy sai nghĩa, cách đọc, âm Hán-Việt hay câu ví dụ (gửi kèm link trang giúp mình nhé).",
+      "Có ý tưởng tính năng mới, hoặc muốn thêm phần học nào đó.",
+      "Muốn hợp tác: trung tâm, giáo viên, hay chỉ đơn giản là rủ nhau học.",
+    ],
+    or: "Hoặc",
+    coffee: "mời mình ly cà phê ☕",
+  },
+  privacy: {
+    title: "Chính sách quyền riêng tư",
+    description: "Chính sách quyền riêng tư của trang học tiếng Nhật: không cần tài khoản, tiến độ học lưu trên trình duyệt của bạn, bài luyện dịch được gửi tới AI để chấm.",
+  },
   sidebar: {
     title: "Menu chính",
     soon: "Sắp có",
@@ -1059,6 +1086,99 @@ export const vi = {
     creditBefore: "Âm thanh: giọng đọc tổng hợp",
     creditAfter: ", không phải người thật đọc.",
     sources: "Nguồn dữ liệu và giấy phép",
+  },
+  /** Luyện dịch (/dich/). Phần `client` nhúng vào trang cho script (mẫu {n}). */
+  translation: {
+    genres: { letter: "Thư", diary: "Nhật ký", notice: "Thông báo", essay: "Bài viết", dialogue: "Hội thoại", email: "Email" },
+    /** Chiều dịch; "vi" trong mã chiều = ngôn ngữ của trang. */
+    directions: { "ja-vi": "Nhật → Việt", "vi-ja": "Việt → Nhật" },
+    passages: "Đoạn văn",
+    sentenceCount: (n: number): string => `${n} câu`,
+    index: {
+      title: "Luyện dịch tiếng Nhật theo bài Minna no Nihongo",
+      description: "Luyện dịch câu tiếng Việt, tiếng Anh sang tiếng Nhật theo từng bài Minna no Nihongo, có AI chấm và chỉ ra câu sai.",
+      heading: "Luyện dịch",
+      /** *…* = chữ đậm. */
+      intro:
+        "*Câu đơn*: dịch từng nhóm câu tiếng Việt hoặc tiếng Anh sang tiếng Nhật theo bài みんなの日本語 rồi bấm *Chấm bài*. AI sẽ so với bản dịch mẫu và chỉ ra câu sai. Muốn dịch cả đoạn văn (Nhật ↔ Việt) như bài đọc hiểu JLPT, chọn tab",
+      empty: "Chưa có đề nào.",
+      from: { vi: "Việt → Nhật", en: "Anh → Nhật" },
+    },
+    exercise: {
+      title: (name: string): string => `Luyện dịch: ${name}`,
+      description: (lesson: number, prompts: string): string => `Minna no Nihongo Bài ${lesson} — dịch sang tiếng Nhật: ${prompts}`,
+      all: "Tất cả đề",
+      from: {
+        vi: (lesson: number): string => `Bài ${lesson} · Dịch từ tiếng Việt sang tiếng Nhật`,
+        en: (lesson: number): string => `Bài ${lesson} · Dịch từ tiếng Anh sang tiếng Nhật`,
+      },
+      placeholder: "Viết lần lượt từng câu, có thể xuống dòng sau mỗi câu…",
+    },
+    passageIndex: {
+      title: "Luyện dịch đoạn văn tiếng Nhật N5, N4, N3",
+      description: "Luyện dịch đoạn văn tiếng Nhật ↔ tiếng Việt theo cấp JLPT N5, N4, N3 như bài đọc hiểu, có AI chấm từng câu và chỉ ra chỗ hiểu sai.",
+      heading: "Luyện dịch đoạn văn",
+      intro:
+        "Đoạn văn ngắn như bài đọc hiểu JLPT. Mỗi đoạn có hai chiều: *Nhật → Việt* (luyện đọc hiểu) và *Việt → Nhật* (luyện viết). Dịch cả đoạn trong một ô, AI chấm từng câu.",
+      none: "Chưa có đoạn văn",
+      count: (n: number): string => `${n} đoạn`,
+    },
+    level: {
+      title: (level: string): string => `Luyện dịch đoạn văn tiếng Nhật ${level}`,
+      description: (level: string, n: number): string =>
+        `Luyện dịch đoạn văn tiếng Nhật ↔ tiếng Việt cấp JLPT ${level} như bài đọc hiểu: ${n} đoạn thư, nhật ký, thông báo, email, hội thoại — có AI chấm từng câu.`,
+      tabs: "Cấp độ",
+      heading: (level: string): string => `Đoạn văn ${level}`,
+      intro: (n: number): string => `${n} đoạn · mỗi đoạn có hai chiều *Nhật → Việt* và *Việt → Nhật*.`,
+      empty: "Chưa có đoạn văn nào.",
+    },
+    passage: {
+      title: (name: string): string => `Luyện dịch: ${name}`,
+      description: (level: string, name: string, text: string): string => `Luyện dịch đoạn văn ${level} — ${name}: ${text}`,
+      all: (level: string): string => `Tất cả đoạn ${level}`,
+      options: "Tùy chọn",
+      direction: "Chiều dịch",
+      hideFurigana: "Ẩn furigana",
+      placeholder: "Dịch cả đoạn, có thể xuống dòng sau mỗi câu…",
+    },
+    form: {
+      task: "Đề",
+      yourJa: "Bản dịch tiếng Nhật của bạn",
+      yourNative: "Bản dịch tiếng Việt của bạn",
+      submit: "Chấm bài",
+      noGrader: "Máy chấm chưa được cấu hình.",
+      disclaimer: "Nhận xét do AI tạo, có thể sai. Hỏi giáo viên khi chưa chắc.",
+    },
+    client: {
+      grading: "Đang chấm… (có thể mất {range} giây)",
+      network: "Không kết nối được máy chấm. Kiểm tra mạng rồi thử lại.",
+      confirmSwitch: "Đổi chiều dịch sẽ xóa bài đang làm. Tiếp tục?",
+      score: "Đúng {right} / {total} câu",
+      sentence: "Câu {n}",
+      fix: "Sửa: ",
+      reference: "Bản dịch mẫu",
+      verdicts: { correct: "Đúng", minor: "Gần đúng", wrong: "Sai", missing: "Chưa dịch" },
+      errorTypes: {
+        particle: "Trợ từ",
+        conjugation: "Chia thể",
+        vocabulary: "Từ vựng",
+        word_order: "Trật tự câu",
+        politeness: "Lịch sự / thể thường",
+        meaning: "Sai ý",
+        spelling: "Chính tả",
+        other: "Khác",
+      },
+      /** Theo mã lỗi máy chấm trả về (worker/src/index.ts). */
+      errors: {
+        bad_request: "Yêu cầu không hợp lệ.",
+        origin: "Trang này không được phép gọi máy chấm.",
+        rate_limited: "Bạn nộp hơi nhanh, đợi một phút rồi thử lại nhé.",
+        captcha: "Chưa xác minh được bạn không phải robot, tải lại trang rồi thử lại.",
+        unknown_exercise: "Không tìm thấy đề này.",
+        too_long: "Bài làm quá dài.",
+        unavailable: "Máy chấm đang quá tải hoặc hết lượt miễn phí hôm nay. Thử lại sau nhé.",
+      },
+    },
   },
   notFound: {
     title: "Không tìm thấy trang",

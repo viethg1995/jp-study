@@ -1,9 +1,9 @@
 ---
 // Game Cửa hàng 数え (plan/cua-hang-dem): luyện trợ số từ + biến âm bằng 4 chế độ, cảnh 3D tùy chọn.
 // Dữ liệu: data/game/shop.json (món hàng, mẫu câu) + data/counters.json (cách đọc, nhiễu) → nhúng JSON gọn.
-import { pageBase } from "../../../../i18n/locales";
+import { localeOfPath, pageBase } from "../../../../i18n/locales";
 import { withLocales } from "../../../../i18n/availability";
-import { getCollection } from "astro:content";
+import { getData } from "../../../../i18n/data";
 import ShopGame from "../../../../components/game/ShopGame.astro";
 import Base from "../../../../layouts/Base.astro";
 import { SHOP_SCHEMA_VERSION } from "../../../../lib/schemas";
@@ -11,9 +11,10 @@ import { buildGameData } from "../../../../lib/game/shop/data";
 
 export const getStaticPaths = withLocales("games");
 
-const counters = (await getCollection("counterItems")).map((c) => c.data);
-const items = (await getCollection("shopItems")).map((e) => e.data).sort((a, b) => a.order - b.order).map(({ order: _o, ...i }) => i);
-const templates = (await getCollection("shopTemplates")).map((e) => e.data).sort((a, b) => a.order - b.order).map(({ order: _o, ...t }) => t);
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const counters = (await getData(locale, "counterItems")).map((c) => c.data);
+const items = (await getData(locale, "shopItems")).map((e) => e.data).sort((a, b) => a.order - b.order).map(({ order: _o, ...i }) => i);
+const templates = (await getData(locale, "shopTemplates")).map((e) => e.data).sort((a, b) => a.order - b.order).map(({ order: _o, ...t }) => t);
 const data = buildGameData({ schema_version: SHOP_SCHEMA_VERSION, items, templates }, counters);
 const base = pageBase(import.meta.env.BASE_URL, Astro.url.pathname);
 const navLink = "rounded px-2 py-1 text-primary hover:bg-primary-soft";

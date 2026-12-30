@@ -7,14 +7,15 @@ import { type Locale, localeOfPath } from "../../../../i18n/locales";
 import type { APIRoute, GetStaticPaths } from "astro";
 import { chunkFile, chunkStarts, splitByChunk } from "../../../../lib/quiz/chunks";
 import { KANJI_KINDS, KANJI_LEVELS, KANJI_VIEWS, type KanjiKindSlug, type KanjiLevel, type KanjiView, buildKanjiDeck, kanjiLessonRanges } from "../../../../lib/quiz/kanji";
+import { slugsFor } from "../../../../lib/quiz/vocab";
 import type { Deck, QuizItem } from "../../../../lib/quiz/types";
 import { loadKanjiSource } from "./_source";
 
-export const getStaticPaths = withLocales("kanji", async () => {
-  const ranges = kanjiLessonRanges(await loadKanjiSource());
+export const getStaticPaths = withLocales("kanji", async (locale) => {
+  const ranges = kanjiLessonRanges(await loadKanjiSource(locale));
   return KANJI_VIEWS.flatMap((view) =>
     KANJI_LEVELS.flatMap((level) =>
-      (Object.keys(KANJI_KINDS) as KanjiKindSlug[]).flatMap((slug) =>
+      slugsFor(KANJI_KINDS, locale).flatMap((slug) =>
         chunkStarts(level, ranges[view][level]).map((start) => ({
           params: { deck: chunkFile(`${view}-${level}-${slug}`, start).replace(/\.json$/, "") },
           props: { view, level, slug, start },
@@ -27,7 +28,7 @@ export const getStaticPaths = withLocales("kanji", async () => {
 // Dựng deck đầy đủ một lần cho mỗi ngôn ngữ × cách xếp × cấp × loại rồi chia — các chunk cùng deck dùng chung.
 const built = new Map<string, Promise<Map<number, QuizItem[]>>>();
 async function chunksOf(locale: Locale, view: KanjiView, level: KanjiLevel, slug: KanjiKindSlug): Promise<Map<number, QuizItem[]>> {
-  const src = await loadKanjiSource();
+  const src = await loadKanjiSource(locale);
   return splitByChunk(buildKanjiDeck(src, view, level, slug, dict(locale)).items, level, kanjiLessonRanges(src)[view][level]);
 }
 

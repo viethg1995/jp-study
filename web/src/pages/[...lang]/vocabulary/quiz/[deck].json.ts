@@ -6,16 +6,16 @@ import { withLocales } from "../../../../i18n/availability";
 import { dict } from "../../../../i18n";
 import { type Locale, localeOfPath } from "../../../../i18n/locales";
 import type { APIRoute, GetStaticPaths } from "astro";
-import { getCollection } from "astro:content";
+import { getData } from "../../../../i18n/data";
 import { chunkFile, chunkStarts, splitByChunk } from "../../../../lib/quiz/chunks";
 import { CONJ_GROUPS, buildConjTable } from "../../../../lib/quiz/conjugation";
 import type { Deck, QuizItem } from "../../../../lib/quiz/types";
 import { listenableIds } from "../../../../lib/audio-index";
-import { LEVEL_LESSONS, VOCAB_KINDS, VOCAB_LEVELS, type VocabKindSlug, type VocabLevel, buildVocabDeck } from "../../../../lib/quiz/vocab";
+import { LEVEL_LESSONS, VOCAB_KINDS, VOCAB_LEVELS, type VocabKindSlug, type VocabLevel, buildVocabDeck, slugsFor } from "../../../../lib/quiz/vocab";
 
-export const getStaticPaths = withLocales("vocabulary", () =>
+export const getStaticPaths = withLocales("vocabulary", (locale) =>
   VOCAB_LEVELS.flatMap((level) =>
-    (Object.keys(VOCAB_KINDS) as VocabKindSlug[]).flatMap((slug) =>
+    slugsFor(VOCAB_KINDS, locale).flatMap((slug) =>
       chunkStarts(level, LEVEL_LESSONS[level]).map((start) => ({
         params: { deck: chunkFile(`${level}-${slug}`, start).replace(/\.json$/, "") },
         props: { level, slug, start },
@@ -26,11 +26,11 @@ export const getStaticPaths = withLocales("vocabulary", () =>
 // Dựng deck đầy đủ một lần cho mỗi ngôn ngữ × cấp × loại rồi chia — các chunk cùng deck dùng chung (cùng tiến trình build).
 const built = new Map<string, Promise<Map<number, QuizItem[]>>>();
 async function chunksOf(locale: Locale, level: VocabLevel, slug: VocabKindSlug): Promise<Map<number, QuizItem[]>> {
-  const all = [...(await getCollection("vocabulary")), ...(await getCollection("vocabularyN3"))].flatMap((l) => l.data.entries);
+  const all = [...(await getData(locale, "vocabulary")), ...(await getData(locale, "vocabularyN3"))].flatMap((l) => l.data.entries);
   let conj: ReturnType<typeof buildConjTable>[] = [];
   if (slug === "dien") {
-    const forms = (await getCollection("conjForms")).map((f) => f.data).sort((a, b) => a.order - b.order);
-    const entries = (await getCollection("conjEntries")).map((e) => e.data).sort((a, b) => a.order - b.order);
+    const forms = (await getData(locale, "conjForms")).map((f) => f.data).sort((a, b) => a.order - b.order);
+    const entries = (await getData(locale, "conjEntries")).map((e) => e.data).sort((a, b) => a.order - b.order);
     conj = CONJ_GROUPS.map((g) => buildConjTable(g, entries, forms, dict(locale).quiz.conj));
   }
   const audio = slug === "nghe" ? listenableIds() : new Set<string>();

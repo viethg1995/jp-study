@@ -5,6 +5,7 @@
 import "../styles/global.css";
 import Sidebar from "../components/layout/Sidebar.astro";
 import CornerDock from "../components/layout/CornerDock.astro";
+import LanguageSwitch from "../components/layout/LanguageSwitch.astro";
 import { SITE_NAME, clip } from "../lib/seo";
 import { FONT_SCALE_BOOT, THEME_BOOT } from "../lib/storage";
 // CSS @font-face của Noto Sans JP (~200 KB) tách thành file riêng, nạp KHÔNG chặn render.
@@ -14,7 +15,8 @@ import fontsHref from "../styles/fonts.css?url";
 import viLatin400 from "@fontsource/noto-sans/files/noto-sans-latin-400-normal.woff2?url";
 import viViet400 from "@fontsource/noto-sans/files/noto-sans-vietnamese-400-normal.woff2?url";
 import { dict } from "../i18n";
-import { DEFAULT_LOCALE, localeBase, localeOfPath } from "../i18n/locales";
+import { hasPage } from "../i18n/availability";
+import { DEFAULT_LOCALE, LOCALES, localeBase, localeHref, localeOfPath, pathOf } from "../i18n/locales";
 
 interface Props {
   title: string;
@@ -38,6 +40,16 @@ const desc = clip(description ?? t.site.description);
 // Thư mục build dạng /a/b/ → canonical luôn có "/" cuối (trừ file có đuôi, vd 404.html)
 const path = /\/$|\.[a-z0-9]+$/i.test(Astro.url.pathname) ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const canonical = Astro.site ? new URL(path, Astro.site).href : null;
+// hreflang: mọi ngôn ngữ có trang này + x-default (tiếng Việt); chỉ có một ngôn ngữ → không ghi
+const pagePath = pathOf(import.meta.env.BASE_URL, Astro.url.pathname);
+const versions = LOCALES.filter((l) => l === locale || hasPage(pagePath, l));
+const alternates =
+  Astro.site && !noindex && versions.length > 1
+    ? [...versions.map((l) => ({ lang: l as string, locale: l })), { lang: "x-default", locale: DEFAULT_LOCALE }].map((a) => ({
+        lang: a.lang,
+        href: new URL(localeHref(import.meta.env.BASE_URL, a.locale, pagePath), Astro.site).href,
+      }))
+    : [];
 const ogImage = Astro.site ? new URL(`${assets}/brand/og.jpg`, Astro.site).href : null;
 const breadcrumbLd =
   breadcrumb && Astro.site
@@ -68,6 +80,7 @@ const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION as string | undefined;
     <meta name="description" content={desc} />
     {noindex && <meta name="robots" content="noindex" />}
     {canonical && !noindex && <link rel="canonical" href={canonical} />}
+    {alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
     <link rel="icon" href={`${assets}/favicon.png`} type="image/png" sizes="96x96" />
     <link rel="apple-touch-icon" href={`${assets}/apple-touch-icon.png`} />
     <link rel="sitemap" href={`${assets}/sitemap.xml`} />
@@ -109,6 +122,8 @@ const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION as string | undefined;
           <span class:list={["text-xl leading-none font-extrabold italic", { "max-sm:sr-only": Astro.slots.has("header") }]}>Lu-<span class="text-brand">JP</span></span>
         </a>
         <slot name="header" />
+        {/* Trang có nút ở header: điện thoại không đủ chỗ → nút đổi ngôn ngữ nằm trong menu ☰ */}
+        <LanguageSwitch short class={`shrink-0 rounded border border-line px-2 py-1 text-xs font-semibold text-ink-muted hover:border-primary hover:text-primary ${Astro.slots.has("header") ? "max-sm:hidden" : "ml-auto"}`} />
       </div>
     </header>
     <div class="app-shell">

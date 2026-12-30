@@ -1,0 +1,86 @@
+---
+// Chính sách quyền riêng tư, bản tiếng Anh. Sửa nội dung → sửa cả bản kia (PrivacyVi.astro) + PRIVACY_UPDATED ở lib/contact.ts.
+import { audioCredit } from "../../lib/audio-index";
+import { PRIVACY_UPDATED } from "../../lib/contact";
+import UniDicNotice from "./UniDicNotice.astro";
+
+const { base } = Astro.props;
+interface Props {
+  base: string; // gốc link trang theo ngôn ngữ
+}
+---
+
+<h1 class="text-2xl font-bold">Privacy policy</h1>
+<p class="mt-4">
+  This is a free site for studying Japanese. It collects as little data as possible. Here is what happens to data when you
+  use the site.
+</p>
+
+<h2>1. No account needed</h2>
+<p>You do not need to sign up or log in. The site does not collect your name, email address or phone number.</p>
+
+<h2>2. Data stored in your browser</h2>
+<p>
+  Some features keep small pieces of data in your browser's storage (Web Storage), such as the questions you often get
+  wrong and the words you marked as known. This data stays on your device and is not sent to any server. You can delete it
+  at any time by clearing the site data in your browser settings.
+</p>
+
+<h2>3. Translation practice (checked by AI)</h2>
+<p>When you ask for your answer to be checked:</p>
+<ul>
+  <li>
+    the exercise and your answer are sent to this site's checking server (running on Cloudflare Workers), which passes them
+    to an AI provider, for example Google Gemini, Cloudflare Workers AI, Anthropic Claude or an OpenAI-compatible service;
+  </li>
+  <li>the result is kept for up to 30 days so that the same answer does not have to be checked twice;</li>
+  <li>your IP address is used temporarily to limit the number of checks and prevent abuse;</li>
+  <li>the site uses Cloudflare Turnstile to tell real users from bots.</li>
+</ul>
+<p>So please do not enter personal information (your real name, phone number, address…) in the answer box.</p>
+
+<h2>4. Hosting</h2>
+<p>
+  The site is hosted on Cloudflare Pages and GitHub Pages. These services may keep technical logs (IP address, browser type,
+  time of access) for operation and security, under their own policies.
+</p>
+
+<h2>5. Cookies, ads and analytics</h2>
+<p>
+  At present the site uses no advertising cookies and shows no ads. If ads (such as Google AdSense) or visitor statistics
+  are added later, this policy will be updated before they are turned on.
+</p>
+
+<h2>6. Contact</h2>
+<p>
+  Questions about privacy? Get in touch through the <a href={`${base}/lien-he/`} class="text-primary underline">Contact</a> page.
+</p>
+
+<h2 id="giay-phep" class="scroll-mt-20">7. Data sources and licenses</h2>
+<p>The site uses the open data sources below. The data has been selected and combined with the site's own word and kanji lists.</p>
+<ul>
+  <li>
+    Dictionary and kanji: <a href="https://www.edrdg.org/wiki/index.php/JMdict-EDICT_Dictionary_Project" class="text-primary underline" rel="noopener">JMdict</a>,{" "}
+    <a href="https://www.edrdg.org/wiki/index.php/KANJIDIC_Project" class="text-primary underline" rel="noopener">KANJIDIC2</a>, © EDRDG,{" "}
+    <a href="https://www.edrdg.org/edrdg/licence.html" class="text-primary underline" rel="noopener">CC BY-SA 4.0</a>.
+  </li>
+  <li>
+    Stroke order: <a href="https://kanjivg.tagaini.net/" class="text-primary underline" rel="noopener">KanjiVG</a>, © Ulrich Apel,{" "}
+    <a href="https://creativecommons.org/licenses/by-sa/3.0/" class="text-primary underline" rel="noopener">CC BY-SA 3.0</a>.
+  </li>
+  <li>
+    Unicode kanji data: <a href="https://www.unicode.org/charts/unihan.html" class="text-primary underline" rel="noopener">Unihan</a>, © Unicode, Inc.,{" "}
+    <a href="https://www.unicode.org/license.txt" class="text-primary underline" rel="noopener">Unicode License</a>.
+  </li>
+  <li>
+    Pitch accent: <a href="https://clrd.ninjal.ac.jp/unidic/" class="text-primary underline" rel="noopener">UniDic</a>, © The UniDic Consortium, BSD license (full text below). Checked and extended with{" "}
+    <a href="https://github.com/mifunetoshiro/kanjium" class="text-primary underline" rel="noopener">Kanjium</a>, © Uros O., <a href="https://creativecommons.org/licenses/by-sa/4.0/" class="text-primary underline" rel="noopener">CC BY-SA 4.0</a>.
+  </li>
+  <li>Audio: synthesized voice {audioCredit}, not a human recording.</li>
+</ul>
+<details class="mt-3">
+  <summary class="cursor-pointer text-primary">UniDic copyright notice</summary>
+  <UniDicNotice />
+</details>
+
+<p class="mt-8 text-sm text-ink-muted">Last updated: {PRIVACY_UPDATED.en}</p>

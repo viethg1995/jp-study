@@ -2,9 +2,9 @@
 // Biến âm — mỗi tab một nhóm âm đầu: một dòng công thức + bảng mẫu (hàng = số 1–10, cột = trợ số từ; chỉ ô biến âm được tô).
 // Giải thích dài nằm trong <details>, mặc định đóng. Tab bằng radio + CSS :has(), không cần JS.
 import { pageDict } from "../../../i18n";
-import { pageBase } from "../../../i18n/locales";
+import { localeOfPath, pageBase } from "../../../i18n/locales";
 import { withLocales } from "../../../i18n/availability";
-import { getCollection } from "astro:content";
+import { getData } from "../../../i18n/data";
 import Segmented from "../../../components/ui/Segmented.astro";
 import type { Counter, SoundGroup } from "../../../content.config";
 import Base from "../../../layouts/Base.astro";
@@ -12,8 +12,9 @@ import { counterPath, isChanged, readingOf } from "../../../lib/counters";
 
 export const getStaticPaths = withLocales("counters");
 
-const counters = (await getCollection("counterItems")).map((c) => c.data).sort((a, b) => a.order - b.order);
-const rules = new Map((await getCollection("soundRules")).map((r) => [r.data.group, r.data]));
+const locale = localeOfPath(import.meta.env.BASE_URL, Astro.url.pathname);
+const counters = (await getData(locale, "counterItems")).map((c) => c.data).sort((a, b) => a.order - b.order);
+const rules = new Map((await getData(locale, "soundRules")).map((r) => [r.data.group, r.data]));
 
 const KEY = new Set([1, 3, 6, 8, 10, 100]); // hàng hay biến âm
 const NUMS = Array.from({ length: 10 }, (_, i) => i + 1);

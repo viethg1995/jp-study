@@ -7,7 +7,10 @@
 
 export const LOCALES = ["vi", "en"] as const;
 export type Locale = (typeof LOCALES)[number];
-export const DEFAULT_LOCALE: Locale = "vi";
+export const DEFAULT_LOCALE = "vi" as const satisfies Locale;
+
+/** Tên ngôn ngữ viết bằng chính ngôn ngữ đó (nút đổi ngôn ngữ). */
+export const LOCALE_NAMES: Readonly<Record<Locale, string>> = { vi: "Tiếng Việt", en: "English" };
 
 const isLocale = (s: string | undefined): s is Locale => (LOCALES as readonly string[]).includes(s ?? "");
 
@@ -34,3 +37,9 @@ export function localeHref(base: string, locale: Locale, path: string): string {
 
 /** Gốc link trang theo ngôn ngữ của trang đang mở, không có "/" cuối. */
 export const pageBase = (base: string, pathname: string): string => localeBase(base, localeOfPath(base, pathname));
+
+/** Phần đường dẫn sau ngôn ngữ, không "/" đầu, luôn có "/" cuối: "/jp-study/en/kanji/日" → "kanji/日/"; trang chủ → "". */
+export function pathOf(base: string, pathname: string): string {
+  const rest = pathname.slice(pageBase(base, pathname).length).replace(/^\/|\/$/g, "");
+  return rest === "" ? "" : `${rest}/`;
+}
