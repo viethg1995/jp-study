@@ -32,3 +32,11 @@ Khóa bằng chuỗi gốc: sửa câu tiếng Việt thì bản dịch mất kh
 ## Xong khi
 
 ID lạ, trùng khóa, sai schema → build exit 1; có pytest cho từng trường hợp; `data/` hiện có không đổi.
+
+## Kết quả (2026-12-30)
+
+- Bản dịch soạn ở `pipeline/enrichment/i18n/en/<phần>/*.txt`, mỗi dòng `khóa|bản dịch`. Dòng `# by: ai` hoặc `# by: user` áp dụng cho các dòng sau nó. `-` = chưa chắc, web sẽ ẩn mục đó.
+- 8 phần: `vocabulary`, `kanji`, `conjugation`, `counters`, `connectives`, `word-pairs`, `translation`, `shop`. Cú pháp khóa ghi ở đầu `transform/i18n.py`.
+- Quy trình: sửa `.txt` → `i18n-stamp --lang en` (ghi mã băm câu gốc vào `_meta/`) → `build-i18n`. `build` cũng chạy bước này ở cuối.
+- Câu gốc đổi sau khi dịch → mục đó thành `stale`. Soát lại xong thì chạy `i18n-stamp --refresh <tiền tố khóa>`.
+- Duyệt: chuyển dòng sang dưới `# by: user` rồi stamp lại.

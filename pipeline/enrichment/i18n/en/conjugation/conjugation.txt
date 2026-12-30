@@ -1,0 +1,280 @@
+# by: ai
+group/verb/name|Verbs
+group/verb/intro/0|Conjugation starts from the ます-form. Drop ます to get the ます-stem (かきます → かき); every other form is built from this stem.
+group/verb/intro/1|Group 1: the ます-stem ends in an い-row sound (かきます, のみます, かいます). When you conjugate, this sound moves to another row of the same column (き → か・く・け・こ).
+group/verb/intro/2|Group 2: the ます-stem ends in an え-row sound (たべます, ねます), plus some い-row verbs you have to memorize (みます, おきます, かります, あびます…). Just add the ending to the ます-stem.
+group/verb/intro/3|Group 3: します (including noun + します, such as べんきょうします) and きます (来ます). Memorize each form.
+group/adj-i/name|い-adjectives
+group/adj-i/intro/0|The base is the form ending in い (おおきい). For most forms, drop い and add the ending.
+group/adj-i/intro/1|Exception: いい (good) conjugates from よい → よくない, よかった… (also かっこいい, きぶんがいい).
+group/adj-i/intro/2|きれい, ゆうめい and きらい end in い but are な-adjectives.
+group/adj-na/name|な-adjectives
+group/adj-na/intro/0|The stem is the part without な (しずか). They conjugate like nouns, except before a noun, where you add な (しずかな まち).
+group/noun/name|Nouns
+group/noun/intro/0|A noun itself does not change; only だ / です and their forms are added after it. Before another noun, add の.
+form/verb/masu/name|Polite form
+form/verb/masu/use|Ends a sentence politely. It has 4 forms: affirmative / negative in the present (also future and habits) and in the past.
+form/verb/masu/rule/0|ます-stem + ます. This is the base form in the textbook.
+form/verb/masen/name|Polite negative
+form/verb/masen/use|Do not … (polite).
+form/verb/masen/rule/0|ます-stem + ません.
+form/verb/mashita/name|Polite past
+form/verb/mashita/use|Did … (polite).
+form/verb/mashita/rule/0|ます-stem + ました.
+form/verb/masendeshita/name|Polite past negative
+form/verb/masendeshita/use|Did not … (polite).
+form/verb/masendeshita/rule/0|ます-stem + ませんでした.
+form/verb/mashou/name|Polite suggestion
+form/verb/mashou/use|Let's …; also an offer to help: shall I …? (～ましょうか).
+form/verb/mashou/rule/0|ます-stem + ましょう.
+form/verb/tai/name|Desire form
+form/verb/tai/use|The speaker wants to …. It conjugates further like an い-adjective (たくない, たかった).
+form/verb/tai/rule/0|ます-stem + たい.
+form/verb/te/name|て-form
+form/verb/te/use|Requests (～てください), actions in progress (～ています), linking actions, asking permission (～てもいいです)…
+form/verb/te/rule/0|Depends on the last sound of the ます-stem: い・ち・り → って; み・び・に → んで; き → いて; ぎ → いで; し → して. Exception: いきます → いって.
+form/verb/te/rule/1|ます-stem + て.
+form/verb/te/rule/2|します → して; きます → きて.
+form/verb/nai/name|Plain negative
+form/verb/nai/use|Negative in the plain style; please do not (～ないでください), must (～なければなりません)…
+form/verb/nai/rule/0|Change the last sound of the ます-stem from the い-row to the あ-row and add ない. Only い → わ (かいます → かわない). Exception: あります → ない.
+form/verb/nai/rule/1|ます-stem + ない.
+form/verb/nai/rule/2|します → しない; きます → こない.
+form/verb/nakatta/name|Plain past negative
+form/verb/nakatta/use|Did not … (plain style, used with friends and family).
+form/verb/nakatta/rule/0|ない-form: ない → なかった.
+form/verb/dict/name|Dictionary form
+form/verb/dict/use|Affirmative in the plain style; can (～ことができます), hobbies (～ことです), before (～まえに)…
+form/verb/dict/rule/0|Change the last sound of the ます-stem from the い-row to the う-row (かき → かく).
+form/verb/dict/rule/1|ます-stem + る.
+form/verb/dict/rule/2|します → する; きます → くる.
+form/verb/ta/name|Plain past
+form/verb/ta/use|Past in the plain style; have done before (～たことがあります), giving examples of actions (～たり～たり)…
+form/verb/ta/rule/0|Same as the て-form, with て → た and で → だ (かいて → かいた, のんで → のんだ). Exception: いきます → いった.
+form/verb/ta/rule/1|ます-stem + た.
+form/verb/ta/rule/2|します → した; きます → きた.
+form/verb/tara/name|たら conditional
+form/verb/tara/use|If …; when … / after ….
+form/verb/tara/rule/0|た-form + ら.
+form/verb/potential/name|Potential form
+form/verb/potential/use|Can …. It conjugates further like a group 2 verb. わかります, できます, みえます and きこえます do not have this form.
+form/verb/potential/rule/0|Change the last sound of the ます-stem from the い-row to the え-row and add る (かき → かける).
+form/verb/potential/rule/1|ます-stem + られる.
+form/verb/potential/rule/2|します → できる; きます → こられる.
+form/verb/volitional/name|Volitional form
+form/verb/volitional/use|A casual "let's" (いこう); planning to do something (～ようと おもっています).
+form/verb/volitional/rule/0|Change the last sound of the ます-stem from the い-row to the お-row and add う (かき → かこう).
+form/verb/volitional/rule/1|ます-stem + よう.
+form/verb/volitional/rule/2|します → しよう; きます → こよう.
+form/verb/imperative/name|Imperative form
+form/verb/imperative/use|A strong command: signs, cheering at sports events, men speaking to people below them.
+form/verb/imperative/rule/0|Change the last sound of the ます-stem from the い-row to the え-row (かき → かけ).
+form/verb/imperative/rule/1|ます-stem + ろ.
+form/verb/imperative/rule/2|します → しろ; きます → こい.
+form/verb/prohibitive/name|Prohibitive form
+form/verb/prohibitive/use|Do not … (a strong prohibition).
+form/verb/prohibitive/rule/0|Dictionary form + な.
+form/verb/ba/name|ば conditional
+form/verb/ba/use|If …, then ….
+form/verb/ba/rule/0|Change the last sound of the ます-stem from the い-row to the え-row and add ば (かき → かけば).
+form/verb/ba/rule/1|ます-stem + れば.
+form/verb/ba/rule/2|します → すれば; きます → くれば.
+form/verb/passive/name|Passive form
+form/verb/passive/use|Someone else does something to you, or something is done. It conjugates further like a group 2 verb.
+form/verb/passive/rule/0|Change the last sound of the ます-stem from the い-row to the あ-row and add れる. Only い → わ (いいます → いわれる).
+form/verb/passive/rule/1|ます-stem + られる (same as the potential form).
+form/verb/passive/rule/2|します → される; きます → こられる.
+form/verb/causative/name|Causative form
+form/verb/causative/use|Make / let someone do …. It conjugates further like a group 2 verb.
+form/verb/causative/rule/0|Change the last sound of the ます-stem from the い-row to the あ-row and add せる. Only い → わ (かいます → かわせる).
+form/verb/causative/rule/1|ます-stem + させる.
+form/verb/causative/rule/2|します → させる; きます → こさせる.
+form/verb/causative_passive/name|Causative-passive form
+form/verb/causative_passive/use|Be made to do … (by someone) (N3 level). It conjugates further like a group 2 verb.
+form/verb/causative_passive/rule/0|Change the last sound of the ます-stem from the い-row to the あ-row and add される. When the ます-stem ends in し, use させられる (はなします → はなさせられる).
+form/verb/causative_passive/rule/1|ます-stem + させられる.
+form/verb/causative_passive/rule/2|します → させられる; きます → こさせられる.
+form/adj-i/plain/name|Plain form
+form/adj-i/plain/use|Goes before a noun to describe it (おおきい いえ); also the affirmative in the plain style.
+form/adj-i/plain/rule/0|Keep い.
+form/adj-i/desu/name|Polite affirmative
+form/adj-i/desu/use|Is … (polite).
+form/adj-i/desu/rule/0|Keep い and add です.
+form/adj-i/neg/name|Plain negative
+form/adj-i/neg/use|Is not … (plain style).
+form/adj-i/neg/rule/0|Drop い and add くない. Exception: いい → よくない.
+form/adj-i/neg_polite/name|Polite negative
+form/adj-i/neg_polite/use|Is not … (polite).
+form/adj-i/neg_polite/rule/0|Drop い and add くないです. Exception: いい → よくないです.
+form/adj-i/past/name|Plain past
+form/adj-i/past/use|Was … (plain style).
+form/adj-i/past/rule/0|Drop い and add かった. Exception: いい → よかった.
+form/adj-i/past_polite/name|Polite past
+form/adj-i/past_polite/use|Was … (polite).
+form/adj-i/past_polite/rule/0|Drop い and add かったです. Exception: いい → よかったです.
+form/adj-i/past_neg/name|Plain past negative
+form/adj-i/past_neg/use|Was not … (plain style).
+form/adj-i/past_neg/rule/0|Drop い and add くなかった.
+form/adj-i/past_neg_polite/name|Polite past negative
+form/adj-i/past_neg_polite/use|Was not … (polite).
+form/adj-i/past_neg_polite/rule/0|Drop い and add くなかったです.
+form/adj-i/te/name|て-form
+form/adj-i/te/use|Links two adjectives or two clauses: … and ….
+form/adj-i/te/rule/0|Drop い and add くて.
+form/adj-i/adverb/name|Adverbial form
+form/adj-i/adverb/use|Describes a verb (はやく おきます); become … (～くなります).
+form/adj-i/adverb/rule/0|Drop い and add く.
+form/adj-i/ba/name|ば conditional
+form/adj-i/ba/use|If …, then ….
+form/adj-i/ba/rule/0|Drop い and add ければ.
+form/adj-na/da/name|Plain form
+form/adj-na/da/use|The affirmative in the plain style.
+form/adj-na/da/rule/0|Stem + だ.
+form/adj-na/desu/name|Polite affirmative
+form/adj-na/desu/use|Is … (polite).
+form/adj-na/desu/rule/0|Stem + です.
+form/adj-na/attributive/name|Noun-modifying form
+form/adj-na/attributive/use|Goes before a noun: しずかな まち.
+form/adj-na/attributive/rule/0|Stem + な.
+form/adj-na/neg/name|Plain negative
+form/adj-na/neg/use|Is not … (plain style). In writing, では is used instead of じゃ.
+form/adj-na/neg/rule/0|Stem + じゃない.
+form/adj-na/neg_polite/name|Polite negative
+form/adj-na/neg_polite/use|Is not … (polite). In writing: ではありません.
+form/adj-na/neg_polite/rule/0|Stem + じゃありません.
+form/adj-na/past/name|Plain past
+form/adj-na/past/use|Was … (plain style).
+form/adj-na/past/rule/0|Stem + だった.
+form/adj-na/past_polite/name|Polite past
+form/adj-na/past_polite/use|Was … (polite).
+form/adj-na/past_polite/rule/0|Stem + でした.
+form/adj-na/past_neg/name|Plain past negative
+form/adj-na/past_neg/use|Was not … (plain style).
+form/adj-na/past_neg/rule/0|Stem + じゃなかった.
+form/adj-na/past_neg_polite/name|Polite past negative
+form/adj-na/past_neg_polite/use|Was not … (polite).
+form/adj-na/past_neg_polite/rule/0|Stem + じゃありませんでした.
+form/adj-na/te/name|て-form
+form/adj-na/te/use|Links two clauses: … and ….
+form/adj-na/te/rule/0|Stem + で.
+form/adj-na/adverb/name|Adverbial form
+form/adj-na/adverb/use|Describes a verb (しずかに します); become … (～になります).
+form/adj-na/adverb/rule/0|Stem + に.
+form/adj-na/nara/name|なら conditional
+form/adj-na/nara/use|If …, then ….
+form/adj-na/nara/rule/0|Stem + なら.
+form/noun/da/name|Plain form
+form/noun/da/use|Is … (plain style).
+form/noun/da/rule/0|Noun + だ.
+form/noun/desu/name|Polite affirmative
+form/noun/desu/use|Is … (polite).
+form/noun/desu/rule/0|Noun + です.
+form/noun/attributive/name|Noun-modifying form
+form/noun/attributive/use|Goes before another noun: がくせいの かばん.
+form/noun/attributive/rule/0|Noun + の.
+form/noun/neg/name|Plain negative
+form/noun/neg/use|Is not … (plain style). In writing: ではない.
+form/noun/neg/rule/0|Noun + じゃない.
+form/noun/neg_polite/name|Polite negative
+form/noun/neg_polite/use|Is not … (polite). In writing: ではありません.
+form/noun/neg_polite/rule/0|Noun + じゃありません.
+form/noun/past/name|Plain past
+form/noun/past/use|Was … (plain style).
+form/noun/past/rule/0|Noun + だった.
+form/noun/past_polite/name|Polite past
+form/noun/past_polite/use|Was … (polite).
+form/noun/past_polite/rule/0|Noun + でした.
+form/noun/past_neg/name|Plain past negative
+form/noun/past_neg/use|Was not … (plain style).
+form/noun/past_neg/rule/0|Noun + じゃなかった.
+form/noun/past_neg_polite/name|Polite past negative
+form/noun/past_neg_polite/use|Was not … (polite).
+form/noun/past_neg_polite/rule/0|Noun + じゃありませんでした.
+form/noun/te/name|て-form
+form/noun/te/use|Links two clauses: is … and ….
+form/noun/te/rule/0|Noun + で.
+form/noun/adverb/name|Becoming
+form/noun/adverb/use|Become … (～になります).
+form/noun/adverb/rule/0|Noun + に.
+form/noun/nara/name|なら conditional
+form/noun/nara/use|If it is …, then ….
+form/noun/nara/rule/0|Noun + なら.
+rule/bỏ い + かった|drop い + かった
+rule/bỏ い + かったです|drop い + かったです
+rule/bỏ い + く|drop い + く
+rule/bỏ い + くて|drop い + くて
+rule/bỏ い + くない|drop い + くない
+rule/bỏ い + くないです|drop い + くないです
+rule/bỏ い + くなかった|drop い + くなかった
+rule/bỏ い + くなかったです|drop い + くなかったです
+rule/bỏ い + ければ|drop い + ければ
+rule/danh từ + じゃありません|noun + じゃありません
+rule/danh từ + じゃありませんでした|noun + じゃありませんでした
+rule/danh từ + じゃない|noun + じゃない
+rule/danh từ + じゃなかった|noun + じゃなかった
+rule/danh từ + だ|noun + だ
+rule/danh từ + だった|noun + だった
+rule/danh từ + で|noun + で
+rule/danh từ + でした|noun + でした
+rule/danh từ + です|noun + です
+rule/danh từ + なら|noun + なら
+rule/danh từ + に|noun + に
+rule/danh từ + の|noun + の
+rule/giữ nguyên い|keep い
+rule/gốc + じゃありません|stem + じゃありません
+rule/gốc + じゃありませんでした|stem + じゃありませんでした
+rule/gốc + じゃない|stem + じゃない
+rule/gốc + じゃなかった|stem + じゃなかった
+rule/gốc + だ|stem + だ
+rule/gốc + だった|stem + だった
+rule/gốc + で|stem + で
+rule/gốc + でした|stem + でした
+rule/gốc + です|stem + です
+rule/gốc + な|stem + な
+rule/gốc + なら|stem + なら
+rule/gốc + に|stem + に
+rule/ngoại lệ: あります → ない|exception: あります → ない
+rule/ngoại lệ: あります → なかった|exception: あります → なかった
+rule/ngoại lệ: いい → よかった|exception: いい → よかった
+rule/ngoại lệ: いい → よかったです|exception: いい → よかったです
+rule/ngoại lệ: いい → よく|exception: いい → よく
+rule/ngoại lệ: いい → よくて|exception: いい → よくて
+rule/ngoại lệ: いい → よくない|exception: いい → よくない
+rule/ngoại lệ: いい → よくないです|exception: いい → よくないです
+rule/ngoại lệ: いい → よくなかった|exception: いい → よくなかった
+rule/ngoại lệ: いい → よくなかったです|exception: いい → よくなかったです
+rule/ngoại lệ: いい → よければ|exception: いい → よければ
+rule/ngoại lệ: いきます → いった|exception: いきます → いった
+rule/ngoại lệ: いきます → いって|exception: いきます → いって
+rule/ngoại lệ: いらっしゃいます → いらっしゃい|exception: いらっしゃいます → いらっしゃい
+rule/ngoại lệ: おっしゃいます → おっしゃい|exception: おっしゃいます → おっしゃい
+rule/ngoại lệ: くださいます → ください|exception: くださいます → ください
+rule/ngoại lệ: くれます → くれ|exception: くれます → くれ
+rule/ngoại lệ: なさいます → なさい|exception: なさいます → なさい
+rule/thân ます + させられる|ます-stem + させられる
+rule/thân ます + させる|ます-stem + させる
+rule/thân ます + た|ます-stem + た
+rule/thân ます + たい|ます-stem + たい
+rule/thân ます + たら|ます-stem + たら
+rule/thân ます + て|ます-stem + て
+rule/thân ます + ない|ます-stem + ない
+rule/thân ます + なかった|ます-stem + なかった
+rule/thân ます + ました|ます-stem + ました
+rule/thân ます + ましょう|ます-stem + ましょう
+rule/thân ます + ます|ます-stem + ます
+rule/thân ます + ません|ます-stem + ません
+rule/thân ます + ませんでした|ます-stem + ませんでした
+rule/thân ます + よう|ます-stem + よう
+rule/thân ます + られる|ます-stem + られる
+rule/thân ます + る|ます-stem + る
+rule/thân ます + るな|ます-stem + るな
+rule/thân ます + れば|ます-stem + れば
+rule/thân ます + ろ|ます-stem + ろ
+rule/thể từ điển + な|dictionary form + な
+rule/thể た + ら|た-form + ら
+rule/い (gốc る) → った|い (dictionary form ends in る) → った
+rule/い (gốc る) → って|い (dictionary form ends in る) → って
+rule/い (gốc る) → ら + ない|い (dictionary form ends in る) → ら + ない
+rule/い (gốc る) → ら + なかった|い (dictionary form ends in る) → ら + なかった
+rule/い (gốc る) → る|い (dictionary form ends in る) → る
+rule/い (gốc る) → れ + ば|い (dictionary form ends in る) → れ + ば

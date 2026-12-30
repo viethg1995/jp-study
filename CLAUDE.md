@@ -20,6 +20,7 @@ sources/ ──▶ pipeline/ (Python) ──▶ data/ ──▶ web/ (Astro) ─
 | `pipeline/jp_pipeline/` | `paths.py` (mọi hằng số đường dẫn), `schemas.py` (hợp đồng `data/`), `extract/`, `transform/`, `enrich/`, `validate.py`, `cli.py` |
 | `pipeline/enrichment/` | Lớp bổ sung/duyệt dữ liệu (commit) |
 | `data/` | Output chuẩn hóa: `_schema/`, `vocabulary/`, `kanji/`, `grammar/`, `counters.json`, `connectives.json` (từ nối), `pitch-pairs.json` (từ cùng kana khác trọng âm), `word-pairs.json` (cặp từ: đối ứng, trái nghĩa, tự / tha động từ) |
+| `data/i18n/en/` | Bản dịch tiếng Anh theo ID, soạn ở `pipeline/enrichment/i18n/en/` → `i18n-stamp` → `build-i18n` (xem `plan/da-ngon-ngu/q04-du-lieu-dich.md`) |
 | `web/` | Astro + TypeScript + Preact island + Tailwind |
 | `worker/` | Cloudflare Worker chấm bài luyện dịch (giữ API key AI, server OpenAI-compatible là nhà chính, fallback Gemini → Workers AI → Claude); đọc `data/translation.json` — xem `worker/README.md` |
 | `plan/` | Kế hoạch, thiết kế, trạng thái |
@@ -114,6 +115,7 @@ Các file dưới tự nạp khi đụng file khớp `paths:`. Nếu task chạm
 cd pipeline && .venv\Scripts\activate
 python -m jp_pipeline build      # sources + enrichment → data/
 python -m jp_pipeline check      # kiểm tra sources/ đủ chưa
+python -m jp_pipeline i18n-status --lang en   # độ phủ + số mục đã duyệt của bản dịch
 python -m jp_pipeline status     # bảng tóm tắt route PDF + ước tính token AI
 ```
 

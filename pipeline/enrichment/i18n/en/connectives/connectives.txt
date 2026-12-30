@@ -1,0 +1,425 @@
+# by: ai
+fn/addition/label|Addition
+fn/addition/hint|and, moreover, also
+fn/sequence/label|Sequence
+fn/sequence/hint|then, after that, whereupon
+fn/time/label|Time
+fn/time/hint|when, before, after, while
+fn/contrast/label|Contrast
+fn/contrast/hint|but, and yet
+fn/concession/label|Concession
+fn/concession/hint|even if, even though
+fn/cause/label|Cause and result
+fn/cause/hint|because, so, therefore
+fn/condition/label|Condition
+fn/condition/hint|if, whenever, in case
+fn/choice/label|Choice
+fn/choice/hint|or
+fn/purpose/label|Purpose
+fn/purpose/hint|in order to, so that
+fn/topic/label|Changing the topic
+fn/topic/hint|by the way, well then
+fn/rephrase/label|Rephrasing, summary, examples
+fn/rephrase/hint|in short, in the end, for example
+cn-soshite/meaning|and, also (joins two sentences)
+cn-soshite/note|Joins two sentences that go in the same direction: adds a point or tells what comes next.
+cn-soshite-e01|Kyoto is quiet. And it is beautiful too.
+cn-soshite-e02|Nam is handsome. And he is kind too.
+cn-soshite-e03|I had breakfast. And then I went to the office.
+cn-sorekara/meaning|after that, then; also, in addition
+cn-sorekara/note|Lists actions in the order they happen; also adds a point ("and also").
+cn-sorekara-e01|I do my homework. After that, I go to bed.
+cn-sorekara-e02|Yesterday I went to a department store. After that, I saw a movie.
+cn-sorekara-e03|Every morning I take a shower. After that, I drink coffee.
+cn-demo/meaning|but
+cn-demo/note|Comes at the start of the second sentence, in speech. In writing, use しかし.
+cn-demo-e01|Japanese is difficult. But it is interesting.
+cn-demo-e02|These shoes are very expensive. But they are durable.
+cn-demo-e03|It rained yesterday. But the game was held.
+cn-shikashi/meaning|however, but
+cn-shikashi/note|Formal; common in writing and speeches.
+cn-shikashi-e01|I took medicine. However, my fever did not go down.
+cn-shikashi-e02|This town is convenient. However, the rent is high.
+cn-shikashi-e03|We practiced as hard as we could. However, we lost the game.
+cn-dakedo/meaning|but (casual)
+cn-dakedo/connects|〜。だけど、〜。 · more formal: けれども
+cn-dakedo/note|Casual speech; more polite: でも, ですが. The more formal version at the start of a sentence is けれども、〜。
+cn-dakedo-e01|I want to go on a trip. But I have no money.
+cn-dakedo-e02|The ramen at this shop is good. But it is always crowded.
+cn-dakedo-e03|I have finished my homework. But I am not sleepy yet.
+cn-dakedo-e04|I ran as fast as I could. But I did not make it in time for the train.
+cn-tokoroga/meaning|but, however (against expectations)
+cn-tokoroga/note|What follows is a surprising, unexpected event; not used for the speaker's wishes or commands.
+cn-tokoroga-e01|The weather forecast said it would be sunny. But it started to rain in the afternoon.
+cn-tokoroga-e02|I thought it would be an easy exam. But I did not understand it at all.
+cn-tokoroga-e03|I hurried to the station. But the train had already left.
+cn-desukara/meaning|therefore, so
+cn-desukara/note|The polite form of だから.
+cn-desukara-e01|There is an exam tomorrow. So I will study tonight.
+cn-desukara-e02|Tomorrow is a day off. So I will read until late tonight.
+cn-desukara-e03|This road is dangerous. So please be careful.
+cn-dakara/meaning|so, that is why
+cn-dakara/note|The plain form of ですから; what follows can be a wish or advice.
+cn-dakara-e01|I worked until late yesterday. That is why I am sleepy today.
+cn-dakara-e02|There is an exam tomorrow. So let's go to bed early today.
+cn-dakara-e03|He always keeps his promises. That is why everyone trusts him.
+cn-sorede/meaning|so, for that reason; and then?
+cn-sorede/note|An objective result of what was just said; not followed by commands or suggestions. In conversation it also urges the other person to go on ("and then?").
+cn-sorede-e01|It was raining. So I did not go.
+cn-sorede-e02|The train stopped. So I was late.
+cn-sorede-e03|The work is interesting and the pay is good, so I want to work at this company.
+cn-soreni/meaning|besides, moreover
+cn-soreni/note|Adds another reason or feature in the same direction; often used with ～し.
+cn-soreni-e01|This shop is cheap. Besides, it is close.
+cn-soreni-e02|Hanoi is lively, the scenery is beautiful, and besides, there is a lot of delicious food.
+cn-soreni-e03|This apartment is close to the station. Besides, the rooms are spacious.
+cn-sonoue/meaning|on top of that, in addition
+cn-sonoue/note|More formal than それに.
+cn-sonoue-e01|This restaurant is cheap. On top of that, the food is good.
+cn-sonoue-e02|She is smart. On top of that, she is good at sports.
+cn-sonoue-e03|I got lost. On top of that, it even started to rain.
+cn-mata/meaning|also, in addition
+cn-mata/note|Different from the adverb また (again — mn-14-037).
+cn-mata-e01|He is a doctor and also a writer.
+cn-mata-e02|This room is bright. Also, you can see the sea from the window.
+cn-mata-e03|The meeting will be held on the third floor. Also, the documents are at the reception desk.
+cn-matawa/meaning|or (either is fine)
+cn-matawa/connects|N1 または N2 · also used between two sentences: 〜。または、〜。
+cn-matawa/note|Often used in statements, instructions and documents.
+cn-matawa-e01|Please contact us by phone or email.
+cn-matawa-e02|Please write with a black or blue pen.
+cn-matawa-e03|Please send the application form by post or email.
+cn-soretomo/meaning|or (which of the two?)
+cn-soretomo/connects|〜か。それとも、〜か。 · asks someone to choose one of two
+cn-soretomo/note|Used in questions that offer a choice: ～か、それとも～か.
+cn-soretomo-e01|Would you like coffee, or would you like tea?
+cn-soretomo-e02|Will you go by train, or will you go by bus?
+cn-soretomo-e03|Shall we go today? Or shall we make it tomorrow?
+cn-tsumari/meaning|in other words, that is
+cn-tsumari/connects|〜。つまり、〜。 · also used between two nouns: A、つまり B
+cn-tsumari/note|Says the previous idea in another way or draws a conclusion.
+cn-tsumari-e01|My father's older brother, in other words my uncle, came.
+cn-tsumari-e02|My mother's younger sister, in other words my aunt, lives in Tokyo.
+cn-tsumari-e03|The office is closed tomorrow. In other words, it is a three-day weekend.
+cn-tatoeba/meaning|for example, such as
+cn-tatoeba/note|Gives an example of what was just said.
+cn-tatoeba-e01|I like Japanese food, for example sushi and tempura.
+cn-tatoeba-e02|I eat fruit every day, for example bananas and strawberries.
+cn-tatoeba-e03|Have you ever done a winter sport, for example skiing?
+cn-ja/meaning|well then, in that case
+cn-ja/connects|〜。じゃ、〜。 · more polite: では / それでは
+cn-ja/note|Used in speech; more formal: では. それでは / それじゃ(あ) mean the same, and それでは is more polite. Used to move on to the next thing or to end a conversation.
+cn-ja-e01|Everyone is here. Well then, let's begin.
+cn-ja-e02|It is already nine o'clock. Well then, I must be going.
+cn-ja-e03|This red one is a little expensive. Then give me that blue one, please.
+cn-ja-e04|It is time. Well then, we will begin the class.
+cn-tokorode/meaning|by the way
+cn-tokorode/note|Changes to a topic quite different from the current one.
+cn-tokorode-e01|The trip was fun. By the way, how is Mr. Yamada?
+cn-tokorode-e02|It is hot today, isn't it? By the way, what time does tomorrow's meeting start?
+cn-tokorode-e03|Have you finished your homework? By the way, are you free this weekend?
+cn-suruto/meaning|and then, just then
+cn-suruto/note|After the action in the first sentence, something happens (usually outside the speaker's control).
+cn-suruto-e01|I pressed the button. Just then, the door opened.
+cn-suruto-e02|I opened the window. And then a cold wind came in.
+cn-suruto-e03|I turned the corner. And then I saw a big park.
+cn-sorenara/meaning|if so, in that case
+cn-sorenara/connects|「〜。」「それなら、〜。」 · a reply to the other person
+cn-sorenara/note|Gives an opinion based on what the other person has just said.
+cn-sorenara-e01|"I have a headache." "In that case, you should go home early."
+cn-sorenara-e02|"I want to eat Japanese food." "In that case, the restaurant in front of the station is good."
+cn-sorenara-e03|"I have something to do tomorrow." "In that case, let's make it next week."
+cn-nanode/meaning|so, that is why (in speech)
+cn-nanode/note|Comes at the start of a sentence: 「なので、…」. Casual speech; in writing, use だから / したがって. Different from the なので that joins clauses within a sentence (see ので).
+cn-nanode-e01|I had a fever yesterday. That is why I took the day off school.
+cn-nanode-e02|It is a long way to the station. So I always go by bus.
+cn-nanode-e03|There is a test tomorrow. So I will study tonight.
+cn-sokode/meaning|so, for that reason (doing something about it)
+cn-sokode/note|The first sentence gives a situation; the second gives the action the speaker chooses to take about it. Not used when the second sentence is a natural result.
+cn-sokode-e01|I did not know the way. So I asked someone nearby.
+cn-sokode-e02|I have been gaining weight recently. So I decided to run every morning.
+cn-sokode-e03|The meeting room is too small. So we rented a big room.
+cn-shitagatte/meaning|therefore, accordingly (in writing)
+cn-shitagatte/note|Written, formal: a conclusion that follows logically from the previous sentence.
+cn-shitagatte-e01|This medicine is strong. Therefore, please take it only once a day.
+cn-shitagatte-e02|There are few customers on rainy days. Therefore, the shop's sales also go down.
+cn-shitagatte-e03|Few people signed up. Therefore, the trip was canceled.
+cn-yotte/meaning|therefore, hence (in writing)
+cn-yotte/note|Actually N2 level (placed under N3 for now). Official documents, mathematical proofs, certificates: 「よって、ここに表彰します」.
+cn-yotte-e01|No one was opposed. Therefore, this proposal was adopted.
+cn-yotte-e02|Your results were excellent. Therefore, we hereby honor you.
+cn-yotte-e03|A equals B, and B equals C. Therefore, A equals C.
+cn-yueni/meaning|hence, for that reason (very formal)
+cn-yueni/note|Actually N1 level (placed under N3 for now). Very stiff; found in philosophy and logic: 「我思う、ゆえに我あり」.
+cn-yueni-e01|I think, therefore I am.
+cn-yueni-e02|He is too honest. For that reason, he often loses out.
+cn-yueni-e03|This region has little rain. For that reason, water is very precious.
+cn-shikamo/meaning|moreover, and what is more
+cn-shikamo/note|Adds a point in the same direction, usually making it stronger (the good better, the bad worse).
+cn-shikamo-e01|This restaurant is cheap. What is more, the food is delicious.
+cn-shikamo-e02|It is cold outside. What is more, it is raining.
+cn-shikamo-e03|She can speak English. What is more, she can speak Chinese too.
+cn-sarani/meaning|furthermore, even more
+cn-sarani/connects|〜。さらに、〜。 · before an adjective / verb: さらに + A / V (even more …)
+cn-sarani/note|Adds one more thing to a series; before an adjective or verb it means "even more …".
+cn-sarani-e01|Prices have gone up. Furthermore, I hear that they will go up next month too.
+cn-sarani-e02|I got a fever. Furthermore, my head started to hurt.
+cn-sarani-e03|If you practice every day, you will become even better.
+cn-nao/meaning|in addition, please note that
+cn-nao/note|Actually N2 level (placed under N3 for now). Adds extra information after the main content — common in notices and emails.
+cn-nao-e01|The meeting starts at three. Please note that it is in the meeting room on the second floor.
+cn-nao-e02|Applications are accepted until Friday. Please note that you cannot apply by phone.
+cn-nao-e03|The library is closed tomorrow. Please note that the parking lot can be used.
+cn-oyobi/meaning|and, as well as (in writing)
+cn-oyobi/note|Actually N2 level (placed under N3 for now). Joins NOUNS (A および B), not sentences. Used in writing and official documents.
+cn-oyobi-e01|Please write your address and phone number.
+cn-oyobi-e02|Eating, drinking and smoking are prohibited in the building.
+cn-oyobi-e03|The conference will be held in Tokyo and Osaka.
+cn-yousuruni/meaning|in short, to sum up
+cn-yousuruni/note|Reduces what was just said to its main point; close to つまり but stresses summing up.
+cn-yousuruni-e01|I have neither time nor money. In short, I cannot go on a trip this year.
+cn-yousuruni-e02|His talk was long, but in short, he wants to quit the company.
+cn-yousuruni-e03|I have no fever and a good appetite. In short, I am well again.
+cn-iikaeruto/meaning|to put it another way
+cn-iikaeruto/connects|〜。言い換えると、〜。 · another form: 言い換えれば
+cn-iikaeruto/note|Says the previous idea in another way to make it easier to understand; another form: 言い換えれば.
+cn-iikaeruto-e01|He is my mother's older brother. To put it another way, he is my uncle.
+cn-iikaeruto-e02|This job gives you freedom. To put it another way, you have to decide everything yourself.
+cn-iikaeruto-e03|She is not afraid of failure. To put it another way, she is very brave.
+cn-sunawachi/meaning|that is, namely
+cn-sunawachi/note|Actually N2 level (placed under N3 for now). The written version of つまり: gives the same thing another name.
+cn-sunawachi-e01|Many people live in the capital of Japan, namely Tokyo.
+cn-sunawachi-e02|My father's father, that is, my grandfather, was a doctor.
+cn-sunawachi-e03|Keeping at it every day: that is the best way to improve.
+cn-iwaba/meaning|so to speak, as it were
+cn-iwaba/note|Actually N2 level (placed under N3 for now). Makes a comparison: 「いわば～のようなものだ」.
+cn-iwaba-e01|He is, so to speak, a walking dictionary.
+cn-iwaba-e02|This town is, so to speak, my second hometown.
+cn-iwaba-e03|To me, my cat is, so to speak, a member of the family.
+cn-sate/meaning|well, now (moving to the main subject)
+cn-sate/note|Ends the introduction and moves to the main content, or is said to oneself when starting something.
+cn-sate-e01|Everyone is here. Now, let us begin today's meeting.
+cn-sate-e02|The hot days continue, don't they? Now, about next month's trip…
+cn-sate-e03|I have finished eating. Now, let's do my homework.
+cn-tsugini/meaning|next, then
+cn-tsugini/note|Tells steps in order: まず… 次に… 最後に…
+cn-tsugini-e01|First, wash your hands. Next, cut the vegetables.
+cn-tsugini-e02|First, please write your name. Next, please write your address.
+cn-tsugini-e03|First I went to Kyoto. Next I went to Osaka.
+cn-soremadeni/meaning|by then (deadline)
+cn-soremadeni/note|The first sentence gives a time; the second gives what has to be finished before it (までに: deadline).
+cn-soremadeni-e01|The meeting starts at three. Please get the documents ready by then.
+cn-soremadeni-e02|I am moving next Friday. I will pack my things by then.
+cn-soremadeni-e03|My friend is coming at seven. I will have the food cooked by then.
+cn-nazenara/meaning|because, the reason is
+cn-nazenara/connects|〜。なぜなら、〜からだ。 · result first, reason AFTER
+cn-nazenara/note|The opposite direction of だから: gives the conclusion first and then explains the reason; the second sentence usually ends in 〜からだ / 〜からです. Used in writing and speeches.
+cn-nazenara-e01|I am not going out today. The reason is that I have a fever.
+cn-nazenara-e02|I am studying Japanese. The reason is that I want to work at a Japanese company.
+cn-nazenara-e03|I am against this plan. The reason is that it costs too much money.
+cn-toiunowa/meaning|because, you see
+cn-toiunowa/connects|〜。というのは、〜からだ。 · result first, reason AFTER
+cn-toiunowa/note|Like なぜなら but softer; common in conversation. The second sentence ends in 〜からだ / 〜んです. Another meaning: A というのは B のことだ (what is called A is B).
+cn-toiunowa-e01|I cannot go tomorrow. You see, my mother is in the hospital.
+cn-toiunowa-e02|I have been getting up early recently. You see, I have to walk my dog.
+cn-toiunowa-e03|He quit the company. You see, he wanted to open his own shop.
+cn-sonotame/meaning|because of that, as a result
+cn-sonotame/note|The second sentence is an objective result of the first; used in writing and news. Not used when the second sentence is a command or suggestion.
+cn-sonotame-e01|There was heavy snow. Because of that, the trains stopped.
+cn-sonotame-e02|He practiced every day. As a result, he was able to win the game.
+cn-sonotame-e03|There was an accident. Because of that, the road is crowded.
+cn-sonoato/meaning|after that
+cn-sonoato/connects|〜。そのあと、〜。 · in kanji: その後
+cn-sonoato/note|Tells what happens after the event in the first sentence; close to それから.
+cn-sonoato-e01|I worked until six. After that, I had a meal with a friend.
+cn-sonoato-e02|I take a shower first. After that, I have dinner.
+cn-sonoato-e03|I had classes in the morning. After that, I went to the library.
+cn-mazu/meaning|first of all, to begin with
+cn-mazu/note|Starts a series of steps: まず… 次に… 最後に…
+cn-mazu-e01|First of all, please wash your hands.
+cn-mazu-e02|First of all, write your name; then write your address.
+cn-mazu-e03|When I arrive in Japan, first of all I will call my family.
+cn-saishoni/meaning|first
+cn-saishoni/note|The first step in a series; paired with 次に and 最後に.
+cn-saishoni-e01|First, please introduce yourself.
+cn-saishoni-e02|First press the button, and next put in the money.
+cn-saishoni-e03|First I clean the room, and then I cook.
+cn-saigoni/meaning|finally, lastly
+cn-saigoni/note|The last step in a series, or the last point before ending a speech.
+cn-saigoni-e01|Finally, please turn off the lights.
+cn-saigoni-e02|First of all, I cut the vegetables. Next, I cook the meat. Finally, I add salt.
+cn-saigoni-e03|Finally, I would like to thank everyone.
+cn-ippoude/meaning|on the other hand, meanwhile
+cn-ippoude/connects|〜。一方で、〜。 · also: 一方、〜
+cn-ippoude/note|Puts two sides or two subjects next to each other to compare them; it does not mean "against expectations" like しかし.
+cn-ippoude-e01|Cities are convenient. On the other hand, the rent is high.
+cn-ippoude-e02|Smartphones are useful. On the other hand, using them too much is bad for your eyes.
+cn-ippoude-e03|The older brother likes studying. The younger brother, on the other hand, likes sports.
+cn-sorenanoni/meaning|and yet, in spite of that
+cn-sorenanoni/note|The version of のに that joins sentences: the result goes against expectations, with a feeling of complaint or surprise.
+cn-sorenanoni-e01|I studied as hard as I could. And yet I failed the exam.
+cn-sorenanoni-e02|We made a promise. And yet he did not come.
+cn-sorenanoni-e03|I took medicine. And yet my head still hurts.
+cn-kekkyoku/meaning|in the end, after all
+cn-kekkyoku/note|The final result after various events or much thought; often slightly regretful or not as planned.
+cn-kekkyoku-e01|I waited for an hour, but in the end he did not come.
+cn-kekkyoku-e02|I thought about it a lot, but in the end I decided not to go on the trip.
+cn-kekkyoku-e03|I could not decide between red and blue. In the end, I bought the blue one.
+cn-konoyouni/meaning|in this way, as described
+cn-konoyouni/connects|〜。このように、〜。 · comes after an explanation
+cn-konoyouni/note|Sums up what has just been presented; used in writing and speeches.
+cn-konoyouni-e01|The price is low, it is near the station, and the rooms are spacious. In this way, this apartment has nothing but good points.
+cn-konoyouni-e02|In summer there are many days above thirty-five degrees. In this way, Japanese summers are very hot.
+cn-konoyouni-e03|If you memorize ten words a day, that makes over three thousand in a year. In this way, it is important to keep going every day.
+cn-chinamini/meaning|incidentally, just for your information
+cn-chinamini/note|Actually N2 level (placed under N3 for now). Adds an extra, optional piece of information related to what was just said.
+cn-chinamini-e01|Tomorrow's meeting starts at ten. Incidentally, the department manager will attend too.
+cn-chinamini-e02|The ramen at this shop is delicious. Incidentally, it is closed on Mondays.
+cn-chinamini-e03|I like cats. Incidentally, I have three at home.
+cn-ga/meaning|but (joins two clauses)
+cn-ga/connects|〜が、〜。 · sentence (polite or plain) + が
+cn-ga/note|Also used to lead into a topic or a request: すみませんが、～ (without the meaning "but").
+cn-ga-e01|Sushi is delicious but expensive.
+cn-ga-e02|This room is small, but it is bright.
+cn-ga-e03|It was cold yesterday, but it is warm today.
+cn-kedo/meaning|but (casual)
+cn-kedo/connects|〜けど、〜。 · sentence (plain or polite) + けど
+cn-kedo/note|The casual form of が; けれども is more formal.
+cn-kedo-e01|Japanese is difficult, but interesting.
+cn-kedo-e02|I want to go, but I have no time.
+cn-kedo-e03|This dish is spicy, but delicious.
+cn-noni/meaning|even though, although
+cn-noni/connects|〜のに、〜。 · V / い-adjective in the plain form + のに; な-adjective / N + な + のに
+cn-noni/note|The result goes against expectations, with surprise or dissatisfaction. The second clause cannot be a wish or command.
+cn-noni-e01|Even though we had made a promise, she did not come.
+cn-noni-e02|Even though this smartphone is expensive, it often breaks down.
+cn-noni-e03|Even though it is Sunday, I have to go to the office.
+cn-temo/meaning|even if
+cn-temo/note|Even if the condition in the first clause happens, the result in the second clause does not change.
+cn-temo-e01|Even if it rains, I go jogging.
+cn-temo-e02|Even if it is expensive, I want to buy this dictionary.
+cn-temo-e03|Even if I think about it a lot, I do not understand.
+cn-kara/meaning|because, so
+cn-kara/connects|〜から、〜。 · sentence (plain or polite) + から
+cn-kara/note|The speaker's own reason; the second clause can be a wish, command or suggestion.
+cn-kara-e01|I do not have time, so I do not play sports.
+cn-kara-e02|It is dangerous, so please do not touch it.
+cn-kara-e03|I am free today, so let's go and see a movie.
+cn-node/meaning|because, so (objective, polite)
+cn-node/connects|〜ので、〜。 · V / い-adjective in the plain form + ので; な-adjective / N + な + ので
+cn-node/note|An objective reason, softer than から; often used when asking permission or explaining.
+cn-node-e01|The bus came late, so I was late for school.
+cn-node-e02|I have a fever, so could I take today off?
+cn-node-e03|This area is quiet, so I can sleep well.
+cn-te/meaning|and, and then (sequence, listing); because (reason)
+cn-te/note|Joins actions in order (lesson 16), joins adjectives / nouns (lesson 16), and gives the reason for a feeling or state (lesson 39).
+cn-te-e01|Yesterday I finished work, withdrew some money, and went for a beer with a friend.
+cn-te-e02|Nam is handsome and smart.
+cn-te-e03|I got my salary and was happy.
+cn-tekara/meaning|after … (and only then)
+cn-tekara/note|Stresses that V2 is done only once V1 is finished. Compare ～たあとで: あとで stresses the time of V2.
+cn-tekara-e01|After making a phone call, I will go to my friend's house.
+cn-tekara-e02|After getting up this morning, I brushed my teeth.
+cn-tekara-e03|Please eat after washing your hands.
+cn-maeni/meaning|before
+cn-maeni/connects|〜まえに、〜。 · dictionary form of V / Nの + まえに; length of time + まえに (… ago)
+cn-maeni/note|The verb before まえに is always in the dictionary form, even when the sentence is in the past.
+cn-maeni-e01|Before going to bed, I look at my cell phone.
+cn-maeni-e02|Before the meeting, I copy the documents.
+cn-maeni-e03|I came to Japan 3 years ago.
+cn-atode/meaning|after
+cn-atode-e01|I take a shower after playing soccer.
+cn-atode-e02|I played a game after I had studied.
+cn-atode-e03|I go to the library after class.
+cn-toki/meaning|when, at the time
+cn-toki/note|Dictionary form + とき: V1 has not happened yet when V2 is done; た-form + とき: V1 is finished.
+cn-toki-e01|When I eat, I use chopsticks.
+cn-toki-e02|When you have eaten, you say "gochisousama deshita."
+cn-toki-e03|When I was a child, I lived in the countryside.
+cn-nagara/meaning|while (doing two things at once)
+cn-nagara/connects|V1ながら、V2。 · V1 without ます + ながら; the main action is V2
+cn-nagara/note|Two actions by the same subject at the same time; the main action is in the second clause.
+cn-nagara-e01|My father works while drinking beer.
+cn-nagara-e02|Maria is studying at university while working.
+cn-nagara-e03|I do my homework while listening to music.
+cn-tari/meaning|doing things like … and …
+cn-tari/connects|Vたり、Vたり します · た-form of V + り
+cn-tari/note|Lists a few typical actions in no particular order (unlike Vて, Vて: in order).
+cn-tari-e01|On Sundays I do things like reading books and watching TV.
+cn-tari-e02|On Sundays I do things like playing tennis and seeing movies.
+cn-tari-e03|On the weekend I did things like cleaning and shopping.
+cn-shi/meaning|and what is more, both … and …
+cn-shi/connects|〜し、〜し、〜。 · plain form + し (高いし / 静かだし / 学生だし)
+cn-shi/note|Lists reasons or features in the same direction; often used with それに, それで, ～から.
+cn-shi-e01|Hanoi is lively, the scenery is beautiful, and besides, there is a lot of delicious food.
+cn-shi-e02|The work is interesting and the pay is good, so I want to work at this company.
+cn-shi-e03|This restaurant is cheap and good, so I come here often.
+cn-to/meaning|when, whenever (always happens)
+cn-to/note|An inevitable result, a law of nature or directions. The second clause cannot be a wish, command or suggestion.
+cn-to-e01|When spring comes, the flowers bloom.
+cn-to-e02|When you go straight, cross the bridge and turn right, there is a hospital on the left.
+cn-to-e03|When you press this button, the change comes out.
+cn-tara/meaning|if; when, after
+cn-tara/note|A supposition (lesson 25-1), or something sure to happen before V2 is done (lesson 25-2). The second clause can be a wish or command.
+cn-tara-e01|If you are going to smoke, please go outside.
+cn-tara-e02|When it is 7 o'clock, I will have breakfast.
+cn-tara-e03|If it is cheap, I will buy it.
+cn-ba/meaning|if (as a condition)
+cn-ba/connects|〜ば、〜。 · V (え-row ending) + ば; い-adjective → ければ; な-adjective / N → なら
+cn-ba/note|Gives the condition needed for the result in the second clause.
+cn-ba-e01|If you pull the lever, the door opens.
+cn-ba-e02|If he goes, I will go too.
+cn-ba-e03|If you practice every day, you will get better.
+cn-nara/meaning|if it is …, as for …
+cn-nara/connects|〜なら、〜。 · N / plain form of V + なら
+cn-nara/note|Picks up what the other person said: makes it the topic and gives an opinion or advice.
+cn-nara-e01|If it is Hokkaido you are thinking of, June is good.
+cn-nara-e02|"I would like to buy a computer." "If it is a computer you want, that shop is cheap."
+cn-nara-e03|If you are going on a trip, Kyoto is good.
+cn-baai/meaning|in case of, in the event that
+cn-baai/note|Supposes a situation; the second clause says how to deal with it.
+cn-baai-e01|In the event that you are in a traffic accident, please call 110.
+cn-baai-e02|In case of an earthquake, it is important to put out any fires.
+cn-baai-e03|In the event that you will be late for the meeting, please let us know.
+cn-youni/meaning|so that (a state, an ability)
+cn-youni/connects|〜ように、〜。 · dictionary form (potential or non-intentional verb) / ない-form + ように
+cn-youni/note|The aim is a state or ability; the verb before it is not intentional. Compare ために (intentional).
+cn-youni-e01|I save money every day so that I can travel to Japan.
+cn-youni-e02|I take notes so that I do not forget.
+cn-youni-e03|Please wear warm clothes so that you do not catch a cold.
+cn-tameni/meaning|in order to, for
+cn-tameni/connects|〜ために、〜。 · dictionary form (intentional verb) / Nの + ために
+cn-tameni/note|An intentional aim; both clauses have the same subject. Nの + ために can also mean "for the sake of" (健康のために).
+cn-tameni-e01|I eat vegetables every day for my health.
+cn-tameni-e02|I am saving money in order to buy a house.
+cn-tameni-e03|I am studying Japanese in order to enter a Japanese university.
+cn-uchini/meaning|while (it is still …); while (before one notices)
+cn-uchini/note|1) Doing something before a state changes (若いうちに). 2) A change happens unnoticed while something is going on (話しているうちに).
+cn-uchini-e01|I want to visit many countries while I am young.
+cn-uchini-e02|Please eat it while it is warm.
+cn-uchini-e03|While we were talking, I became sleepy.
+cn-tokoroni/meaning|just when, right at the moment
+cn-tokoroni/note|Someone comes or something interrupts just when an action is going on.
+cn-tokoroni-e01|Just when I was about to go out, the phone rang.
+cn-tokoroni-e02|Just when I was sleeping, a friend came.
+cn-tokoroni-e03|Just when I was in trouble, my teacher came to help.
+cn-tabini/meaning|every time, whenever
+cn-tabini/note|Every time the first clause happens, the second happens too.
+cn-tabini-e01|Every time I look at this photo, I think of my family back home.
+cn-tabini-e02|Every time I travel, I take a lot of photos.
+cn-tabini-e03|Every time we meet, he tells me something new.
+cn-tatoe-temo/meaning|even if (it should happen)
+cn-tatoe-temo/note|Makes ても stronger: even if the worst case is supposed, the second clause does not change.
+cn-tatoe-temo-e01|Even if it rains, the game will be held.
+cn-tatoe-temo-e02|Even if people are against it, I will continue this work.
+cn-tatoe-temo-e03|Even if it is a joke, you must not say such a thing.
+cn-donnani-temo/meaning|no matter how …
+cn-donnani-temo/note|Makes ても stronger in degree; close to いくら〜ても.
+cn-donnani-temo-e01|No matter how busy I am, I eat breakfast.
+cn-donnani-temo-e02|No matter how much I practice, I do not get better.
+cn-donnani-temo-e03|No matter how expensive it is, I want this car.
+cn-ikura-temo/meaning|however much …, no matter how much …
+cn-ikura-temo/note|Makes ても stronger in degree (lesson 25); close to どんなに〜ても.
+cn-ikura-temo-e01|However much I think about it, I do not understand.
+cn-ikura-temo-e02|However many times I called, no one came.
+cn-ikura-temo-e03|However cheap it is, I do not buy things I do not need.

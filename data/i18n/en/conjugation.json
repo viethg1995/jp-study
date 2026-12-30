@@ -1,0 +1,1960 @@
+{
+  "items": [
+    {
+      "key": "form/adj-i/adverb/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Adverbial form"
+    },
+    {
+      "key": "form/adj-i/adverb/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Drop い and add く."
+    },
+    {
+      "key": "form/adj-i/adverb/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Describes a verb (はやく おきます); become … (～くなります)."
+    },
+    {
+      "key": "form/adj-i/ba/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ば conditional"
+    },
+    {
+      "key": "form/adj-i/ba/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Drop い and add ければ."
+    },
+    {
+      "key": "form/adj-i/ba/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "If …, then …."
+    },
+    {
+      "key": "form/adj-i/desu/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Polite affirmative"
+    },
+    {
+      "key": "form/adj-i/desu/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Keep い and add です."
+    },
+    {
+      "key": "form/adj-i/desu/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Is … (polite)."
+    },
+    {
+      "key": "form/adj-i/neg/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Plain negative"
+    },
+    {
+      "key": "form/adj-i/neg/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Drop い and add くない. Exception: いい → よくない."
+    },
+    {
+      "key": "form/adj-i/neg/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Is not … (plain style)."
+    },
+    {
+      "key": "form/adj-i/neg_polite/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Polite negative"
+    },
+    {
+      "key": "form/adj-i/neg_polite/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Drop い and add くないです. Exception: いい → よくないです."
+    },
+    {
+      "key": "form/adj-i/neg_polite/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Is not … (polite)."
+    },
+    {
+      "key": "form/adj-i/past/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Plain past"
+    },
+    {
+      "key": "form/adj-i/past/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Drop い and add かった. Exception: いい → よかった."
+    },
+    {
+      "key": "form/adj-i/past/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Was … (plain style)."
+    },
+    {
+      "key": "form/adj-i/past_neg/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Plain past negative"
+    },
+    {
+      "key": "form/adj-i/past_neg/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Drop い and add くなかった."
+    },
+    {
+      "key": "form/adj-i/past_neg/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Was not … (plain style)."
+    },
+    {
+      "key": "form/adj-i/past_neg_polite/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Polite past negative"
+    },
+    {
+      "key": "form/adj-i/past_neg_polite/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Drop い and add くなかったです."
+    },
+    {
+      "key": "form/adj-i/past_neg_polite/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Was not … (polite)."
+    },
+    {
+      "key": "form/adj-i/past_polite/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Polite past"
+    },
+    {
+      "key": "form/adj-i/past_polite/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Drop い and add かったです. Exception: いい → よかったです."
+    },
+    {
+      "key": "form/adj-i/past_polite/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Was … (polite)."
+    },
+    {
+      "key": "form/adj-i/plain/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Plain form"
+    },
+    {
+      "key": "form/adj-i/plain/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Keep い."
+    },
+    {
+      "key": "form/adj-i/plain/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Goes before a noun to describe it (おおきい いえ); also the affirmative in the plain style."
+    },
+    {
+      "key": "form/adj-i/te/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "て-form"
+    },
+    {
+      "key": "form/adj-i/te/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Drop い and add くて."
+    },
+    {
+      "key": "form/adj-i/te/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Links two adjectives or two clauses: … and …."
+    },
+    {
+      "key": "form/adj-na/adverb/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Adverbial form"
+    },
+    {
+      "key": "form/adj-na/adverb/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Stem + に."
+    },
+    {
+      "key": "form/adj-na/adverb/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Describes a verb (しずかに します); become … (～になります)."
+    },
+    {
+      "key": "form/adj-na/attributive/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Noun-modifying form"
+    },
+    {
+      "key": "form/adj-na/attributive/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Stem + な."
+    },
+    {
+      "key": "form/adj-na/attributive/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Goes before a noun: しずかな まち."
+    },
+    {
+      "key": "form/adj-na/da/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Plain form"
+    },
+    {
+      "key": "form/adj-na/da/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Stem + だ."
+    },
+    {
+      "key": "form/adj-na/da/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The affirmative in the plain style."
+    },
+    {
+      "key": "form/adj-na/desu/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Polite affirmative"
+    },
+    {
+      "key": "form/adj-na/desu/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Stem + です."
+    },
+    {
+      "key": "form/adj-na/desu/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Is … (polite)."
+    },
+    {
+      "key": "form/adj-na/nara/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "なら conditional"
+    },
+    {
+      "key": "form/adj-na/nara/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Stem + なら."
+    },
+    {
+      "key": "form/adj-na/nara/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "If …, then …."
+    },
+    {
+      "key": "form/adj-na/neg/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Plain negative"
+    },
+    {
+      "key": "form/adj-na/neg/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Stem + じゃない."
+    },
+    {
+      "key": "form/adj-na/neg/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Is not … (plain style). In writing, では is used instead of じゃ."
+    },
+    {
+      "key": "form/adj-na/neg_polite/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Polite negative"
+    },
+    {
+      "key": "form/adj-na/neg_polite/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Stem + じゃありません."
+    },
+    {
+      "key": "form/adj-na/neg_polite/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Is not … (polite). In writing: ではありません."
+    },
+    {
+      "key": "form/adj-na/past/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Plain past"
+    },
+    {
+      "key": "form/adj-na/past/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Stem + だった."
+    },
+    {
+      "key": "form/adj-na/past/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Was … (plain style)."
+    },
+    {
+      "key": "form/adj-na/past_neg/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Plain past negative"
+    },
+    {
+      "key": "form/adj-na/past_neg/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Stem + じゃなかった."
+    },
+    {
+      "key": "form/adj-na/past_neg/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Was not … (plain style)."
+    },
+    {
+      "key": "form/adj-na/past_neg_polite/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Polite past negative"
+    },
+    {
+      "key": "form/adj-na/past_neg_polite/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Stem + じゃありませんでした."
+    },
+    {
+      "key": "form/adj-na/past_neg_polite/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Was not … (polite)."
+    },
+    {
+      "key": "form/adj-na/past_polite/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Polite past"
+    },
+    {
+      "key": "form/adj-na/past_polite/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Stem + でした."
+    },
+    {
+      "key": "form/adj-na/past_polite/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Was … (polite)."
+    },
+    {
+      "key": "form/adj-na/te/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "て-form"
+    },
+    {
+      "key": "form/adj-na/te/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Stem + で."
+    },
+    {
+      "key": "form/adj-na/te/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Links two clauses: … and …."
+    },
+    {
+      "key": "form/noun/adverb/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Becoming"
+    },
+    {
+      "key": "form/noun/adverb/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Noun + に."
+    },
+    {
+      "key": "form/noun/adverb/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Become … (～になります)."
+    },
+    {
+      "key": "form/noun/attributive/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Noun-modifying form"
+    },
+    {
+      "key": "form/noun/attributive/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Noun + の."
+    },
+    {
+      "key": "form/noun/attributive/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Goes before another noun: がくせいの かばん."
+    },
+    {
+      "key": "form/noun/da/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Plain form"
+    },
+    {
+      "key": "form/noun/da/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Noun + だ."
+    },
+    {
+      "key": "form/noun/da/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Is … (plain style)."
+    },
+    {
+      "key": "form/noun/desu/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Polite affirmative"
+    },
+    {
+      "key": "form/noun/desu/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Noun + です."
+    },
+    {
+      "key": "form/noun/desu/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Is … (polite)."
+    },
+    {
+      "key": "form/noun/nara/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "なら conditional"
+    },
+    {
+      "key": "form/noun/nara/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Noun + なら."
+    },
+    {
+      "key": "form/noun/nara/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "If it is …, then …."
+    },
+    {
+      "key": "form/noun/neg/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Plain negative"
+    },
+    {
+      "key": "form/noun/neg/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Noun + じゃない."
+    },
+    {
+      "key": "form/noun/neg/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Is not … (plain style). In writing: ではない."
+    },
+    {
+      "key": "form/noun/neg_polite/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Polite negative"
+    },
+    {
+      "key": "form/noun/neg_polite/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Noun + じゃありません."
+    },
+    {
+      "key": "form/noun/neg_polite/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Is not … (polite). In writing: ではありません."
+    },
+    {
+      "key": "form/noun/past/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Plain past"
+    },
+    {
+      "key": "form/noun/past/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Noun + だった."
+    },
+    {
+      "key": "form/noun/past/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Was … (plain style)."
+    },
+    {
+      "key": "form/noun/past_neg/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Plain past negative"
+    },
+    {
+      "key": "form/noun/past_neg/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Noun + じゃなかった."
+    },
+    {
+      "key": "form/noun/past_neg/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Was not … (plain style)."
+    },
+    {
+      "key": "form/noun/past_neg_polite/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Polite past negative"
+    },
+    {
+      "key": "form/noun/past_neg_polite/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Noun + じゃありませんでした."
+    },
+    {
+      "key": "form/noun/past_neg_polite/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Was not … (polite)."
+    },
+    {
+      "key": "form/noun/past_polite/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Polite past"
+    },
+    {
+      "key": "form/noun/past_polite/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Noun + でした."
+    },
+    {
+      "key": "form/noun/past_polite/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Was … (polite)."
+    },
+    {
+      "key": "form/noun/te/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "て-form"
+    },
+    {
+      "key": "form/noun/te/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Noun + で."
+    },
+    {
+      "key": "form/noun/te/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Links two clauses: is … and …."
+    },
+    {
+      "key": "form/verb/ba/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ば conditional"
+    },
+    {
+      "key": "form/verb/ba/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Change the last sound of the ます-stem from the い-row to the え-row and add ば (かき → かけば)."
+    },
+    {
+      "key": "form/verb/ba/rule/1",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + れば."
+    },
+    {
+      "key": "form/verb/ba/rule/2",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "します → すれば; きます → くれば."
+    },
+    {
+      "key": "form/verb/ba/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "If …, then …."
+    },
+    {
+      "key": "form/verb/causative/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Causative form"
+    },
+    {
+      "key": "form/verb/causative/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Change the last sound of the ます-stem from the い-row to the あ-row and add せる. Only い → わ (かいます → かわせる)."
+    },
+    {
+      "key": "form/verb/causative/rule/1",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + させる."
+    },
+    {
+      "key": "form/verb/causative/rule/2",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "します → させる; きます → こさせる."
+    },
+    {
+      "key": "form/verb/causative/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Make / let someone do …. It conjugates further like a group 2 verb."
+    },
+    {
+      "key": "form/verb/causative_passive/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Causative-passive form"
+    },
+    {
+      "key": "form/verb/causative_passive/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Change the last sound of the ます-stem from the い-row to the あ-row and add される. When the ます-stem ends in し, use させられる (はなします → はなさせられる)."
+    },
+    {
+      "key": "form/verb/causative_passive/rule/1",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + させられる."
+    },
+    {
+      "key": "form/verb/causative_passive/rule/2",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "します → させられる; きます → こさせられる."
+    },
+    {
+      "key": "form/verb/causative_passive/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Be made to do … (by someone) (N3 level). It conjugates further like a group 2 verb."
+    },
+    {
+      "key": "form/verb/dict/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Dictionary form"
+    },
+    {
+      "key": "form/verb/dict/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Change the last sound of the ます-stem from the い-row to the う-row (かき → かく)."
+    },
+    {
+      "key": "form/verb/dict/rule/1",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + る."
+    },
+    {
+      "key": "form/verb/dict/rule/2",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "します → する; きます → くる."
+    },
+    {
+      "key": "form/verb/dict/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Affirmative in the plain style; can (～ことができます), hobbies (～ことです), before (～まえに)…"
+    },
+    {
+      "key": "form/verb/imperative/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Imperative form"
+    },
+    {
+      "key": "form/verb/imperative/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Change the last sound of the ます-stem from the い-row to the え-row (かき → かけ)."
+    },
+    {
+      "key": "form/verb/imperative/rule/1",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + ろ."
+    },
+    {
+      "key": "form/verb/imperative/rule/2",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "します → しろ; きます → こい."
+    },
+    {
+      "key": "form/verb/imperative/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "A strong command: signs, cheering at sports events, men speaking to people below them."
+    },
+    {
+      "key": "form/verb/masen/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Polite negative"
+    },
+    {
+      "key": "form/verb/masen/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + ません."
+    },
+    {
+      "key": "form/verb/masen/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Do not … (polite)."
+    },
+    {
+      "key": "form/verb/masendeshita/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Polite past negative"
+    },
+    {
+      "key": "form/verb/masendeshita/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + ませんでした."
+    },
+    {
+      "key": "form/verb/masendeshita/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Did not … (polite)."
+    },
+    {
+      "key": "form/verb/mashita/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Polite past"
+    },
+    {
+      "key": "form/verb/mashita/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + ました."
+    },
+    {
+      "key": "form/verb/mashita/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Did … (polite)."
+    },
+    {
+      "key": "form/verb/mashou/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Polite suggestion"
+    },
+    {
+      "key": "form/verb/mashou/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + ましょう."
+    },
+    {
+      "key": "form/verb/mashou/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Let's …; also an offer to help: shall I …? (～ましょうか)."
+    },
+    {
+      "key": "form/verb/masu/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Polite form"
+    },
+    {
+      "key": "form/verb/masu/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + ます. This is the base form in the textbook."
+    },
+    {
+      "key": "form/verb/masu/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Ends a sentence politely. It has 4 forms: affirmative / negative in the present (also future and habits) and in the past."
+    },
+    {
+      "key": "form/verb/nai/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Plain negative"
+    },
+    {
+      "key": "form/verb/nai/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Change the last sound of the ます-stem from the い-row to the あ-row and add ない. Only い → わ (かいます → かわない). Exception: あります → ない."
+    },
+    {
+      "key": "form/verb/nai/rule/1",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + ない."
+    },
+    {
+      "key": "form/verb/nai/rule/2",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "します → しない; きます → こない."
+    },
+    {
+      "key": "form/verb/nai/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Negative in the plain style; please do not (～ないでください), must (～なければなりません)…"
+    },
+    {
+      "key": "form/verb/nakatta/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Plain past negative"
+    },
+    {
+      "key": "form/verb/nakatta/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ない-form: ない → なかった."
+    },
+    {
+      "key": "form/verb/nakatta/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Did not … (plain style, used with friends and family)."
+    },
+    {
+      "key": "form/verb/passive/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Passive form"
+    },
+    {
+      "key": "form/verb/passive/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Change the last sound of the ます-stem from the い-row to the あ-row and add れる. Only い → わ (いいます → いわれる)."
+    },
+    {
+      "key": "form/verb/passive/rule/1",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + られる (same as the potential form)."
+    },
+    {
+      "key": "form/verb/passive/rule/2",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "します → される; きます → こられる."
+    },
+    {
+      "key": "form/verb/passive/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Someone else does something to you, or something is done. It conjugates further like a group 2 verb."
+    },
+    {
+      "key": "form/verb/potential/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Potential form"
+    },
+    {
+      "key": "form/verb/potential/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Change the last sound of the ます-stem from the い-row to the え-row and add る (かき → かける)."
+    },
+    {
+      "key": "form/verb/potential/rule/1",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + られる."
+    },
+    {
+      "key": "form/verb/potential/rule/2",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "します → できる; きます → こられる."
+    },
+    {
+      "key": "form/verb/potential/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Can …. It conjugates further like a group 2 verb. わかります, できます, みえます and きこえます do not have this form."
+    },
+    {
+      "key": "form/verb/prohibitive/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Prohibitive form"
+    },
+    {
+      "key": "form/verb/prohibitive/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Dictionary form + な."
+    },
+    {
+      "key": "form/verb/prohibitive/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Do not … (a strong prohibition)."
+    },
+    {
+      "key": "form/verb/ta/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Plain past"
+    },
+    {
+      "key": "form/verb/ta/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Same as the て-form, with て → た and で → だ (かいて → かいた, のんで → のんだ). Exception: いきます → いった."
+    },
+    {
+      "key": "form/verb/ta/rule/1",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + た."
+    },
+    {
+      "key": "form/verb/ta/rule/2",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "します → した; きます → きた."
+    },
+    {
+      "key": "form/verb/ta/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Past in the plain style; have done before (～たことがあります), giving examples of actions (～たり～たり)…"
+    },
+    {
+      "key": "form/verb/tai/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Desire form"
+    },
+    {
+      "key": "form/verb/tai/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + たい."
+    },
+    {
+      "key": "form/verb/tai/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The speaker wants to …. It conjugates further like an い-adjective (たくない, たかった)."
+    },
+    {
+      "key": "form/verb/tara/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "たら conditional"
+    },
+    {
+      "key": "form/verb/tara/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "た-form + ら."
+    },
+    {
+      "key": "form/verb/tara/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "If …; when … / after …."
+    },
+    {
+      "key": "form/verb/te/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "て-form"
+    },
+    {
+      "key": "form/verb/te/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Depends on the last sound of the ます-stem: い・ち・り → って; み・び・に → んで; き → いて; ぎ → いで; し → して. Exception: いきます → いって."
+    },
+    {
+      "key": "form/verb/te/rule/1",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + て."
+    },
+    {
+      "key": "form/verb/te/rule/2",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "します → して; きます → きて."
+    },
+    {
+      "key": "form/verb/te/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Requests (～てください), actions in progress (～ています), linking actions, asking permission (～てもいいです)…"
+    },
+    {
+      "key": "form/verb/volitional/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Volitional form"
+    },
+    {
+      "key": "form/verb/volitional/rule/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Change the last sound of the ます-stem from the い-row to the お-row and add う (かき → かこう)."
+    },
+    {
+      "key": "form/verb/volitional/rule/1",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + よう."
+    },
+    {
+      "key": "form/verb/volitional/rule/2",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "します → しよう; きます → こよう."
+    },
+    {
+      "key": "form/verb/volitional/use",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "A casual \"let's\" (いこう); planning to do something (～ようと おもっています)."
+    },
+    {
+      "key": "group/adj-i/intro/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The base is the form ending in い (おおきい). For most forms, drop い and add the ending."
+    },
+    {
+      "key": "group/adj-i/intro/1",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Exception: いい (good) conjugates from よい → よくない, よかった… (also かっこいい, きぶんがいい)."
+    },
+    {
+      "key": "group/adj-i/intro/2",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "きれい, ゆうめい and きらい end in い but are な-adjectives."
+    },
+    {
+      "key": "group/adj-i/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "い-adjectives"
+    },
+    {
+      "key": "group/adj-na/intro/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "The stem is the part without な (しずか). They conjugate like nouns, except before a noun, where you add な (しずかな まち)."
+    },
+    {
+      "key": "group/adj-na/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "な-adjectives"
+    },
+    {
+      "key": "group/noun/intro/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "A noun itself does not change; only だ / です and their forms are added after it. Before another noun, add の."
+    },
+    {
+      "key": "group/noun/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Nouns"
+    },
+    {
+      "key": "group/verb/intro/0",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Conjugation starts from the ます-form. Drop ます to get the ます-stem (かきます → かき); every other form is built from this stem."
+    },
+    {
+      "key": "group/verb/intro/1",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Group 1: the ます-stem ends in an い-row sound (かきます, のみます, かいます). When you conjugate, this sound moves to another row of the same column (き → か・く・け・こ)."
+    },
+    {
+      "key": "group/verb/intro/2",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Group 2: the ます-stem ends in an え-row sound (たべます, ねます), plus some い-row verbs you have to memorize (みます, おきます, かります, あびます…). Just add the ending to the ます-stem."
+    },
+    {
+      "key": "group/verb/intro/3",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Group 3: します (including noun + します, such as べんきょうします) and きます (来ます). Memorize each form."
+    },
+    {
+      "key": "group/verb/name",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "Verbs"
+    },
+    {
+      "key": "rule/bỏ い + かった",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "drop い + かった"
+    },
+    {
+      "key": "rule/bỏ い + かったです",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "drop い + かったです"
+    },
+    {
+      "key": "rule/bỏ い + く",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "drop い + く"
+    },
+    {
+      "key": "rule/bỏ い + くて",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "drop い + くて"
+    },
+    {
+      "key": "rule/bỏ い + くない",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "drop い + くない"
+    },
+    {
+      "key": "rule/bỏ い + くないです",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "drop い + くないです"
+    },
+    {
+      "key": "rule/bỏ い + くなかった",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "drop い + くなかった"
+    },
+    {
+      "key": "rule/bỏ い + くなかったです",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "drop い + くなかったです"
+    },
+    {
+      "key": "rule/bỏ い + ければ",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "drop い + ければ"
+    },
+    {
+      "key": "rule/danh từ + じゃありません",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "noun + じゃありません"
+    },
+    {
+      "key": "rule/danh từ + じゃありませんでした",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "noun + じゃありませんでした"
+    },
+    {
+      "key": "rule/danh từ + じゃない",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "noun + じゃない"
+    },
+    {
+      "key": "rule/danh từ + じゃなかった",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "noun + じゃなかった"
+    },
+    {
+      "key": "rule/danh từ + だ",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "noun + だ"
+    },
+    {
+      "key": "rule/danh từ + だった",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "noun + だった"
+    },
+    {
+      "key": "rule/danh từ + で",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "noun + で"
+    },
+    {
+      "key": "rule/danh từ + でした",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "noun + でした"
+    },
+    {
+      "key": "rule/danh từ + です",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "noun + です"
+    },
+    {
+      "key": "rule/danh từ + なら",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "noun + なら"
+    },
+    {
+      "key": "rule/danh từ + に",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "noun + に"
+    },
+    {
+      "key": "rule/danh từ + の",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "noun + の"
+    },
+    {
+      "key": "rule/giữ nguyên い",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "keep い"
+    },
+    {
+      "key": "rule/gốc + じゃありません",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "stem + じゃありません"
+    },
+    {
+      "key": "rule/gốc + じゃありませんでした",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "stem + じゃありませんでした"
+    },
+    {
+      "key": "rule/gốc + じゃない",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "stem + じゃない"
+    },
+    {
+      "key": "rule/gốc + じゃなかった",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "stem + じゃなかった"
+    },
+    {
+      "key": "rule/gốc + だ",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "stem + だ"
+    },
+    {
+      "key": "rule/gốc + だった",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "stem + だった"
+    },
+    {
+      "key": "rule/gốc + で",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "stem + で"
+    },
+    {
+      "key": "rule/gốc + でした",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "stem + でした"
+    },
+    {
+      "key": "rule/gốc + です",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "stem + です"
+    },
+    {
+      "key": "rule/gốc + な",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "stem + な"
+    },
+    {
+      "key": "rule/gốc + なら",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "stem + なら"
+    },
+    {
+      "key": "rule/gốc + に",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "stem + に"
+    },
+    {
+      "key": "rule/ngoại lệ: あります → ない",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "exception: あります → ない"
+    },
+    {
+      "key": "rule/ngoại lệ: あります → なかった",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "exception: あります → なかった"
+    },
+    {
+      "key": "rule/ngoại lệ: いい → よかった",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "exception: いい → よかった"
+    },
+    {
+      "key": "rule/ngoại lệ: いい → よかったです",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "exception: いい → よかったです"
+    },
+    {
+      "key": "rule/ngoại lệ: いい → よく",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "exception: いい → よく"
+    },
+    {
+      "key": "rule/ngoại lệ: いい → よくて",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "exception: いい → よくて"
+    },
+    {
+      "key": "rule/ngoại lệ: いい → よくない",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "exception: いい → よくない"
+    },
+    {
+      "key": "rule/ngoại lệ: いい → よくないです",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "exception: いい → よくないです"
+    },
+    {
+      "key": "rule/ngoại lệ: いい → よくなかった",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "exception: いい → よくなかった"
+    },
+    {
+      "key": "rule/ngoại lệ: いい → よくなかったです",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "exception: いい → よくなかったです"
+    },
+    {
+      "key": "rule/ngoại lệ: いい → よければ",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "exception: いい → よければ"
+    },
+    {
+      "key": "rule/ngoại lệ: いきます → いった",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "exception: いきます → いった"
+    },
+    {
+      "key": "rule/ngoại lệ: いきます → いって",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "exception: いきます → いって"
+    },
+    {
+      "key": "rule/ngoại lệ: いらっしゃいます → いらっしゃい",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "exception: いらっしゃいます → いらっしゃい"
+    },
+    {
+      "key": "rule/ngoại lệ: おっしゃいます → おっしゃい",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "exception: おっしゃいます → おっしゃい"
+    },
+    {
+      "key": "rule/ngoại lệ: くださいます → ください",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "exception: くださいます → ください"
+    },
+    {
+      "key": "rule/ngoại lệ: くれます → くれ",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "exception: くれます → くれ"
+    },
+    {
+      "key": "rule/ngoại lệ: なさいます → なさい",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "exception: なさいます → なさい"
+    },
+    {
+      "key": "rule/thân ます + させられる",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + させられる"
+    },
+    {
+      "key": "rule/thân ます + させる",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + させる"
+    },
+    {
+      "key": "rule/thân ます + た",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + た"
+    },
+    {
+      "key": "rule/thân ます + たい",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + たい"
+    },
+    {
+      "key": "rule/thân ます + たら",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + たら"
+    },
+    {
+      "key": "rule/thân ます + て",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + て"
+    },
+    {
+      "key": "rule/thân ます + ない",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + ない"
+    },
+    {
+      "key": "rule/thân ます + なかった",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + なかった"
+    },
+    {
+      "key": "rule/thân ます + ました",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + ました"
+    },
+    {
+      "key": "rule/thân ます + ましょう",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + ましょう"
+    },
+    {
+      "key": "rule/thân ます + ます",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + ます"
+    },
+    {
+      "key": "rule/thân ます + ません",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + ません"
+    },
+    {
+      "key": "rule/thân ます + ませんでした",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + ませんでした"
+    },
+    {
+      "key": "rule/thân ます + よう",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + よう"
+    },
+    {
+      "key": "rule/thân ます + られる",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + られる"
+    },
+    {
+      "key": "rule/thân ます + る",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + る"
+    },
+    {
+      "key": "rule/thân ます + るな",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + るな"
+    },
+    {
+      "key": "rule/thân ます + れば",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + れば"
+    },
+    {
+      "key": "rule/thân ます + ろ",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "ます-stem + ろ"
+    },
+    {
+      "key": "rule/thể từ điển + な",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "dictionary form + な"
+    },
+    {
+      "key": "rule/thể た + ら",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "た-form + ら"
+    },
+    {
+      "key": "rule/い (gốc る) → った",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "い (dictionary form ends in る) → った"
+    },
+    {
+      "key": "rule/い (gốc る) → って",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "い (dictionary form ends in る) → って"
+    },
+    {
+      "key": "rule/い (gốc る) → ら + ない",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "い (dictionary form ends in る) → ら + ない"
+    },
+    {
+      "key": "rule/い (gốc る) → ら + なかった",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "い (dictionary form ends in る) → ら + なかった"
+    },
+    {
+      "key": "rule/い (gốc る) → る",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "い (dictionary form ends in る) → る"
+    },
+    {
+      "key": "rule/い (gốc る) → れ + ば",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "い (dictionary form ends in る) → れ + ば"
+    }
+  ],
+  "lang": "en",
+  "part": "conjugation",
+  "schema_version": 1
+}

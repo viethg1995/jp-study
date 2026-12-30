@@ -1,0 +1,92 @@
+{
+  "$defs": {
+    "I18nText": {
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "description": "ID sẵn có (mn-01-001, mn-01-001-e1, k-日…) hoặc đường dẫn ngắn trong phần — xem transform/i18n.py",
+          "minLength": 1,
+          "title": "Key",
+          "type": "string"
+        },
+        "reviewed": {
+          "description": "Người đã duyệt (file dịch có '# by: user')",
+          "title": "Reviewed",
+          "type": "boolean"
+        },
+        "source": {
+          "description": "jmdict / kanjidic2 = mọi nghĩa đều có trong từ điển; ai-draft = AI dịch; user = người viết",
+          "enum": [
+            "jmdict",
+            "kanjidic2",
+            "ai-draft",
+            "user"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "stale": {
+          "description": "Bản gốc đã đổi sau khi dịch → cần soát lại",
+          "title": "Stale",
+          "type": "boolean"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "text",
+        "source",
+        "reviewed",
+        "stale"
+      ],
+      "title": "I18nText",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "items": {
+      "description": "Sắp theo key, không trùng",
+      "items": {
+        "$ref": "#/$defs/I18nText"
+      },
+      "title": "Items",
+      "type": "array"
+    },
+    "lang": {
+      "const": "en",
+      "title": "Lang",
+      "type": "string"
+    },
+    "part": {
+      "enum": [
+        "vocabulary",
+        "kanji",
+        "conjugation",
+        "counters",
+        "connectives",
+        "word-pairs",
+        "translation",
+        "shop"
+      ],
+      "title": "Part",
+      "type": "string"
+    },
+    "schema_version": {
+      "default": 1,
+      "title": "Schema Version",
+      "type": "integer"
+    }
+  },
+  "required": [
+    "lang",
+    "part",
+    "items"
+  ],
+  "title": "I18nFile",
+  "type": "object"
+}

@@ -1,0 +1,35 @@
+{
+  "items": [
+    {
+      "key": "tp-arimasuka",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "How many {item} do you have?"
+    },
+    {
+      "key": "tp-kudasai",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "{n} {item}, please."
+    },
+    {
+      "key": "tp-onegai",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "I'd like {n} {item}, please."
+    },
+    {
+      "key": "tp-zenbu",
+      "reviewed": false,
+      "source": "ai-draft",
+      "stale": false,
+      "text": "How much is it altogether?"
+    }
+  ],
+  "lang": "en",
+  "part": "shop",
+  "schema_version": 1
+}

@@ -1,0 +1,660 @@
+# by: ai
+group/pronoun|Pronouns
+group/family-own|One's own family
+group/family-other|Someone else's family
+group/people|People
+group/position|Position and direction
+group/time|Time
+group/adjective|Adjectives
+group/action|Verbs
+group/noun|Other words
+group/verb-pair|Intransitive – transitive verbs
+wp-watashi-anata/a|I, me
+wp-watashi-anata/b|you
+wp-watashi-anata/note|Japanese people usually say the person's name + さん instead of あなた.
+wp-kare-kanojo/a|he, boyfriend
+wp-kare-kanojo/b|she, girlfriend
+wp-boku-kimi/a|I (used by men)
+wp-boku-kimi/b|you (informal)
+wp-boku-kimi/note|Informal; 君 is used with people of the same age or younger.
+wp-chichi-haha/a|father (one's own)
+wp-chichi-haha/b|mother (one's own)
+wp-otto-tsuma/a|husband (one's own)
+wp-otto-tsuma/b|wife (one's own)
+wp-otto-tsuma/note|For someone else's husband / wife: ご主人 / 奥さん.
+wp-ani-ane/a|older brother (one's own)
+wp-ani-ane/b|older sister (one's own)
+wp-otouto-imouto/a|younger brother (one's own)
+wp-otouto-imouto/b|younger sister (one's own)
+wp-ani-otouto/a|older brother (one's own)
+wp-ani-otouto/b|younger brother (one's own)
+wp-ane-imouto/a|older sister (one's own)
+wp-ane-imouto/b|younger sister (one's own)
+wp-musuko-musume/a|son (one's own)
+wp-musuko-musume/b|daughter (one's own)
+wp-sofu-sobo/a|grandfather (one's own)
+wp-sofu-sobo/b|grandmother (one's own)
+wp-oji-oba/a|uncle (one's own)
+wp-oji-oba/b|aunt (one's own)
+wp-otousan-okaasan/a|father (someone else's)
+wp-otousan-okaasan/b|mother (someone else's)
+wp-otousan-okaasan/note|Within the family, also used to address one's own father and mother.
+wp-goshujin-okusan/a|husband (someone else's)
+wp-goshujin-okusan/b|wife (someone else's)
+wp-goshujin-okusan/note|For one's own husband / wife: 夫 / 妻.
+wp-oniisan-oneesan/a|older brother (someone else's)
+wp-oniisan-oneesan/b|older sister (someone else's)
+wp-otoutosan-imoutosan/a|younger brother (someone else's)
+wp-otoutosan-imoutosan/b|younger sister (someone else's)
+wp-ojiisan-obaasan/a|grandfather (someone else's)
+wp-ojiisan-obaasan/b|grandmother (someone else's)
+wp-ojiisan-obaasan/note|Also used to address one's own grandparents and elderly people.
+wp-musukosan-musumesan/a|son (someone else's)
+wp-musukosan-musumesan/b|daughter (someone else's)
+wp-ojisan-obasan/a|uncle (someone else's)
+wp-ojisan-obasan/b|aunt (someone else's)
+wp-sensei-gakusei/a|teacher
+wp-sensei-gakusei/b|student
+wp-otokonohito-onnanohito/a|man
+wp-otokonohito-onnanohito/b|woman
+wp-otokonoko-onnanoko/a|boy
+wp-otokonoko-onnanoko/b|girl
+wp-senpai-kouhai/a|senior (at school or work)
+wp-senpai-kouhai/b|junior (at school or work)
+wp-ue-shita/a|on, above
+wp-ue-shita/b|under, below
+wp-mae-ushiro/a|front
+wp-mae-ushiro/b|back, behind
+wp-migi-hidari/a|right
+wp-migi-hidari/b|left
+wp-naka-soto/a|inside
+wp-naka-soto/b|outside
+wp-higashi-nishi/a|east
+wp-higashi-nishi/b|west
+wp-minami-kita/a|south
+wp-minami-kita/b|north
+wp-iriguchi-deguchi/a|entrance
+wp-iriguchi-deguchi/b|exit
+wp-omote-ura/a|front (side)
+wp-omote-ura/b|back (side)
+wp-gozen-gogo/a|a.m. (before noon)
+wp-gozen-gogo/b|p.m. (after noon)
+wp-asa-ban/a|morning
+wp-asa-ban/b|evening, night
+wp-kinou-ashita/a|yesterday
+wp-kinou-ashita/b|tomorrow
+wp-senshuu-raishuu/a|last week
+wp-senshuu-raishuu/b|next week
+wp-sengetsu-raigetsu/a|last month
+wp-sengetsu-raigetsu/b|next month
+wp-kyonen-rainen/a|last year
+wp-kyonen-rainen/b|next year
+wp-natsu-fuyu/a|summer
+wp-natsu-fuyu/b|winter
+wp-haru-aki/a|spring
+wp-haru-aki/b|autumn, fall
+wp-hajime-owari/a|beginning, start
+wp-hajime-owari/b|end, ending
+wp-saisho-saigo/a|first
+wp-saisho-saigo/b|last
+wp-ookii-chiisai/a|big, large
+wp-ookii-chiisai/b|small, little
+wp-atarashii-furui/a|new
+wp-atarashii-furui/b|old
+wp-ii-warui/a|good
+wp-ii-warui/b|bad
+wp-atsui-samui/a|hot (weather)
+wp-atsui-samui/b|cold (weather)
+wp-atsui-tsumetai/a|hot (to the touch)
+wp-atsui-tsumetai/b|cold (to the touch)
+wp-muzukashii-yasashii/a|difficult
+wp-muzukashii-yasashii/b|easy
+wp-takai-yasui/a|expensive
+wp-takai-yasui/b|cheap
+wp-takai-hikui/a|high, tall
+wp-takai-hikui/b|low
+wp-shiroi-kuroi/a|white
+wp-shiroi-kuroi/b|black
+wp-shizuka-nigiyaka/a|quiet
+wp-shizuka-nigiyaka/b|lively, bustling
+wp-isogashii-hima/a|busy
+wp-isogashii-hima/b|free (not busy)
+wp-suki-kirai/a|liked, favorite
+wp-suki-kirai/b|disliked, hated
+wp-jouzu-heta/a|good at, skillful
+wp-jouzu-heta/b|bad at, poor at
+wp-chikai-tooi/a|near, close
+wp-chikai-tooi/b|far
+wp-hayai-osoi/a|fast
+wp-hayai-osoi/b|slow
+wp-hayai-osoi-jikan/a|early
+wp-hayai-osoi-jikan/b|late
+wp-ooi-sukunai/a|many, much
+wp-ooi-sukunai/b|few, little
+wp-atatakai-suzushii/a|warm (weather)
+wp-atatakai-suzushii/b|cool (weather)
+wp-omoi-karui/a|heavy
+wp-omoi-karui/b|light (in weight)
+wp-hiroi-semai/a|spacious, wide
+wp-hiroi-semai/b|narrow, cramped
+wp-nagai-mijikai/a|long
+wp-nagai-mijikai/b|short
+wp-akarui-kurai/a|bright, light
+wp-akarui-kurai/b|dark
+wp-tsuyoi-yowai/a|strong
+wp-tsuyoi-yowai/b|weak
+wp-benri-fuben/a|convenient
+wp-benri-fuben/b|inconvenient
+wp-kibun-ii-warui/a|(a person) feels well
+wp-kibun-ii-warui/b|(a person) feels unwell
+wp-kimochi-ii-warui/a|pleasant, refreshing
+wp-kimochi-ii-warui/b|unpleasant, disgusting
+wp-kirei-kitanai/a|clean
+wp-kirei-kitanai/b|dirty
+wp-kirei-kitanai/note|きれい also means "beautiful"; 汚い is only the opposite of "clean."
+wp-kantan-fukuzatsu/a|simple
+wp-kantan-fukuzatsu/b|complicated
+wp-katai-yawarakai/a|hard
+wp-katai-yawarakai/b|soft
+wp-ureshii-kanashii/a|happy, glad
+wp-ureshii-kanashii/b|sad
+wp-oishii-mazui/a|delicious, tasty
+wp-oishii-mazui/b|bad-tasting
+wp-omoshiroi-tsumaranai/a|interesting
+wp-omoshiroi-tsumaranai/b|boring
+wp-anzen-kiken/a|safe
+wp-anzen-kiken/b|dangerous
+wp-koi-usui/a|strong, thick (taste, color)
+wp-koi-usui/b|weak, light (taste, color)
+wp-futoi-hosoi/a|thick (string, legs, pen strokes)
+wp-futoi-hosoi/b|thin, slender
+wp-futoi-hosoi/note|For a fat / thin person, say 太っている / やせている.
+wp-yasashii-kibishii/a|gentle, kind
+wp-yasashii-kibishii/b|strict
+wp-tokui-nigate/a|good at, one's strong point
+wp-tokui-nigate/b|weak at, one's weak point
+wp-sekkyokuteki-shoukyokuteki/a|active, assertive
+wp-sekkyokuteki-shoukyokuteki/b|passive
+wp-manzoku-fuman/a|satisfied
+wp-manzoku-fuman/b|dissatisfied
+wp-hade-jimi/a|flashy, showy
+wp-hade-jimi/b|plain, subdued
+wp-atsui-usui/a|thick (book, paper)
+wp-atsui-usui/b|thin (book, paper)
+wp-okiru-neru/a|to get up
+wp-okiru-neru/b|to go to bed, to sleep
+wp-hataraku-yasumu/a|to work
+wp-hataraku-yasumu/b|to rest, to take time off
+wp-iku-kuru/a|to go
+wp-iku-kuru/b|to come
+wp-kasu-kariru/a|to lend
+wp-kasu-kariru/b|to borrow
+wp-oshieru-narau/a|to teach
+wp-oshieru-narau/b|to learn (from someone)
+wp-ageru-morau/a|to give
+wp-ageru-morau/b|to receive
+wp-akeru-shimeru/a|to open (a door)
+wp-akeru-shimeru/b|to close (a door)
+wp-tsukeru-kesu/a|to turn on (a light, a machine)
+wp-tsukeru-kesu/b|to turn off (a light, a machine)
+wp-tatsu-suwaru/a|to stand up
+wp-tatsu-suwaru/b|to sit down
+wp-hairu-deru/a|to enter, to go in
+wp-hairu-deru/b|to leave, to go out
+wp-kau-uru/a|to buy
+wp-kau-uru/b|to sell
+wp-noru-oriru/a|to get on (a train, a bus)
+wp-noru-oriru/b|to get off (a train, a bus)
+wp-ireru-dasu/a|to put in
+wp-ireru-dasu/b|to take out
+wp-oboeru-wasureru/a|to memorize
+wp-oboeru-wasureru/b|to forget
+wp-katsu-makeru/a|to win
+wp-katsu-makeru/b|to lose, to be beaten
+wp-kiru-nugu/a|to put on (a shirt, a jacket)
+wp-kiru-nugu/b|to take off
+wp-haku-nugu/a|to put on (shoes, pants)
+wp-haku-nugu/b|to take off
+wp-osu-hiku/a|to push, to press
+wp-osu-hiku/b|to pull
+wp-hirou-suteru/a|to pick up
+wp-hirou-suteru/b|to throw away
+wp-aku-shimaru/a|(a door) opens
+wp-aku-shimaru/b|(a door) closes
+wp-tsuku-kieru/a|(a light) comes on
+wp-tsuku-kieru/b|(a light) goes off
+wp-seikou-shippai/a|to succeed
+wp-seikou-shippai/b|to fail
+wp-hareru-kumoru/a|to be sunny, to clear up
+wp-hareru-kumoru/b|to become cloudy
+wp-hajimaru-owaru/a|to begin, to start
+wp-hajimaru-owaru/b|to end, to finish
+wp-homeru-shikaru/a|to praise
+wp-homeru-shikaru/b|to scold
+wp-yushutsu-yunyuu/a|to export
+wp-yushutsu-yunyuu/b|to import
+wp-nyuuin-taiin/a|to be hospitalized
+wp-nyuuin-taiin/b|to leave the hospital
+wp-ireru-kiru/a|to turn on (the power, a switch)
+wp-ireru-kiru/b|to turn off (the power, a switch)
+wp-umareru-shinu/a|to be born
+wp-umareru-shinu/b|to die
+wp-umareru-shinu/note|To speak politely of someone's death, use 亡くなります.
+wp-shinpai-anshin/a|to worry
+wp-shinpai-anshin/b|to be relieved
+wp-shitsumon-kotaeru/a|to ask a question
+wp-shitsumon-kotaeru/b|to answer
+wp-kekkon-rikon/a|to get married
+wp-kekkon-rikon/b|to get divorced
+wp-futoru-yaseru/a|to gain weight
+wp-futoru-yaseru/b|to lose weight
+wp-shuppatsu-touchaku/a|to depart
+wp-shuppatsu-touchaku/b|to arrive
+wp-ageru-sageru/a|to raise
+wp-ageru-sageru/b|to lower
+wp-agaru-sagaru/a|to go up, to rise
+wp-agaru-sagaru/b|to go down, to fall
+wp-fueru-heru/a|to increase (in number)
+wp-fueru-heru/b|to decrease (in number)
+wp-naku-warau/a|to cry
+wp-naku-warau/b|to laugh, to smile
+wp-nureru-kawaku/a|to get wet
+wp-nureru-kawaku/b|to get dry
+wp-nyuugaku-sotsugyou/a|to enter (a school)
+wp-nyuugaku-sotsugyou/b|to graduate
+wp-au-wakareru/a|to meet
+wp-au-wakareru/b|to part, to separate
+wp-mamoru-yaburu/a|to keep (a promise), to obey
+wp-mamoru-yaburu/b|to break (a promise, a rule)
+wp-takusan-sukoshi/a|a lot, many
+wp-takusan-sukoshi/b|a little, a few
+wp-hontou-uso/a|truth
+wp-hontou-uso/b|lie
+wp-ijou-ika/a|… or more
+wp-ijou-ika/b|… or less
+wp-danbou-reibou/a|heating
+wp-danbou-reibou/b|air conditioning (cooling)
+wp-sensou-heiwa/a|war
+wp-sensou-heiwa/b|peace
+wp-washoku-youshoku/a|Japanese food
+wp-washoku-youshoku/b|Western food
+wp-sansei-hantai/a|agreement, approval
+wp-sansei-hantai/b|opposition, disapproval
+wp-shusseki-kesseki/a|attendance, being present
+wp-shusseki-kesseki/b|absence, being absent
+wp-shuushoku-taishoku/a|getting a job
+wp-shuushoku-taishoku/b|leaving a job, retirement
+wp-genin-kekka/a|cause
+wp-genin-kekka/b|result
+wp-seisan-shouhi/a|production
+wp-seisan-shouhi/b|consumption
+wp-appu-daun/a|increase
+wp-appu-daun/b|decrease
+wp-hairu-ireru/a|to enter, to be inside
+wp-hairu-ireru-a|There is a book in the bag.
+wp-hairu-ireru/b|to put in
+wp-hairu-ireru-b|I put a book in my bag.
+wp-hairu-ireru/note|For a person entering a place, use に: 部屋に入ります.
+wp-deru-dasu/a|to come out
+wp-deru-dasu-a|Water comes out.
+wp-deru-dasu/b|to take out, to let out
+wp-deru-dasu-b|I turn on the water.
+wp-deru-dasu/note|For a person leaving a place, use を: 部屋を出ます.
+wp-aku-akeru/a|(a door, a window) opens
+wp-aku-akeru-a|The window opens.
+wp-aku-akeru/b|to open (a door, a window)
+wp-aku-akeru-b|I open the window.
+wp-shimaru-shimeru/a|(a door) closes
+wp-shimaru-shimeru-a|The door closes.
+wp-shimaru-shimeru/b|to close (a door)
+wp-shimaru-shimeru-b|I close the door.
+wp-tsuku-tsukeru-denki/a|(a light) comes on
+wp-tsuku-tsukeru-denki-a|The light comes on.
+wp-tsuku-tsukeru-denki/b|to turn on (a light, a machine)
+wp-tsuku-tsukeru-denki-b|I turn on the light.
+wp-kieru-kesu/a|(a light) goes off
+wp-kieru-kesu-a|The light goes off.
+wp-kieru-kesu/b|to turn off (a light, a machine)
+wp-kieru-kesu-b|I turn off the light.
+wp-tomaru-tomeru/a|(a car) stops
+wp-tomaru-tomeru-a|The car stops.
+wp-tomaru-tomeru/b|to stop, to park (a car)
+wp-tomaru-tomeru-b|I stop the car.
+wp-tsuzuku-tsuzukeru/a|(something) continues
+wp-tsuzuku-tsuzukeru-a|The talk continues.
+wp-tsuzuku-tsuzukeru/b|to continue (something)
+wp-tsuzuku-tsuzukeru-b|I continue the talk.
+wp-hajimaru-hajimeru/a|(a meeting) starts
+wp-hajimaru-hajimeru-a|The meeting starts.
+wp-hajimaru-hajimeru/b|to start (something)
+wp-hajimaru-hajimeru-b|We start the meeting.
+wp-hazureru-hazusu/a|to come undone
+wp-hazureru-hazusu-a|The button came undone.
+wp-hazureru-hazusu/b|to undo, to take off
+wp-hazureru-hazusu-b|I undid the button.
+wp-modoru-modosu/a|to go back, to return
+wp-modoru-modosu-a|The book is back in its place.
+wp-modoru-modosu/b|to put back
+wp-modoru-modosu-b|I put the book back in its place.
+wp-oreru-oru/a|to break, to snap
+wp-oreru-oru-a|The branch broke.
+wp-oreru-oru/b|to break (something), to fold
+wp-oreru-oru-b|I broke the branch.
+wp-tsuku-tsukeru/a|to be attached, to stick
+wp-tsuku-tsukeru-a|There is sauce on the meat.
+wp-tsuku-tsukeru/b|to attach, to put on, to dip in
+wp-tsuku-tsukeru-b|I put sauce on the meat.
+wp-mitsukaru-mitsukeru/a|to be found
+wp-mitsukaru-mitsukeru-a|The key was found.
+wp-mitsukaru-mitsukeru/b|to find
+wp-mitsukaru-mitsukeru-b|I found the key.
+wp-kawaru-kaeru/a|(something) changes
+wp-kawaru-kaeru-a|The color changes.
+wp-kawaru-kaeru/b|to change (something)
+wp-kawaru-kaeru-b|I change the color.
+wp-naoru-naosu/a|to be repaired
+wp-naoru-naosu-a|The bicycle has been fixed.
+wp-naoru-naosu/b|to repair
+wp-naoru-naosu-b|I fixed the bicycle.
+wp-naoru-naosu/note|For illness, write 治る / 治す.
+wp-kowareru-kowasu/a|to be broken, to break down
+wp-kowareru-kowasu-a|The chair broke.
+wp-kowareru-kowasu/b|to break (something), to destroy
+wp-kowareru-kowasu-b|I broke the chair.
+wp-yogoreru-yogosu/a|to get dirty
+wp-yogoreru-yogosu-a|The clothes got dirty.
+wp-yogoreru-yogosu/b|to make (something) dirty
+wp-yogoreru-yogosu-b|I got the clothes dirty.
+wp-kakaru-kakeru/a|(a lock) is locked
+wp-kakaru-kakeru-a|The door is locked.
+wp-kakaru-kakeru/b|to lock
+wp-kakaru-kakeru-b|I lock the door.
+wp-kakaru-kakeru/note|Both words have many other meanings (to hang, to cost, to pour…).
+wp-narabu-naraberu/a|to be lined up, to stand in line
+wp-narabu-naraberu-a|The chairs are lined up.
+wp-narabu-naraberu/b|to line (things) up
+wp-narabu-naraberu-b|I line up the chairs.
+wp-ochiru-otosu/a|to fall, to drop
+wp-ochiru-otosu-a|The wallet fell.
+wp-ochiru-otosu/b|to drop (something)
+wp-ochiru-otosu-b|I dropped my wallet.
+wp-agaru-ageru/a|to go up, to rise
+wp-agaru-ageru-a|The price goes up.
+wp-agaru-ageru/b|to raise (something)
+wp-agaru-ageru-b|We raise the price.
+wp-sagaru-sageru/a|to go down, to fall
+wp-sagaru-sageru-a|The temperature goes down.
+wp-sagaru-sageru/b|to lower (something)
+wp-sagaru-sageru-b|I lower the temperature.
+wp-kireru-kiru/a|(a string) snaps
+wp-kireru-kiru-a|The string snapped.
+wp-kireru-kiru/b|to cut
+wp-kireru-kiru-b|I cut the string.
+wp-toreru-toru/a|to come off
+wp-toreru-toru-a|The button came off.
+wp-toreru-toru/b|to take off, to remove
+wp-toreru-toru-b|I took the button off.
+wp-nakunaru-nakusu/a|to be lost, to run out
+wp-nakunaru-nakusu-a|The key is gone.
+wp-nakunaru-nakusu/b|to lose (something)
+wp-nakunaru-nakusu-b|I lost the key.
+wp-nakunaru-nakusu/note|When speaking of someone who has died, write 亡くなる / 亡くす.
+wp-yakeru-yaku/a|to be grilled, to be baked
+wp-yakeru-yaku-a|The meat is done.
+wp-yakeru-yaku/b|to grill, to bake
+wp-yakeru-yaku-b|I grilled the meat.
+wp-wataru-watasu/a|to cross (a bridge, a road)
+wp-wataru-watasu-a|I cross the bridge.
+wp-wataru-watasu/b|to hand over
+wp-wataru-watasu-b|I hand over the documents.
+wp-wataru-watasu/note|渡ります is an intransitive verb of movement, but the place you cross still takes を: 橋を渡ります.
+wp-atsumaru-atsumeru/a|(people) gather
+wp-atsumaru-atsumeru-a|People gather.
+wp-atsumaru-atsumeru/b|to gather, to collect (things, people)
+wp-atsumaru-atsumeru-b|I gather people together.
+wp-todoku-todokeru/a|to be delivered, to arrive
+wp-todoku-todokeru-a|The package arrived.
+wp-todoku-todokeru/b|to deliver
+wp-todoku-todokeru-b|I delivered the package.
+wp-oriru-orosu/a|to get off (a train, a bus)
+wp-oriru-orosu-a|I get off the train.
+wp-oriru-orosu/b|to unload, to let off
+wp-oriru-orosu-b|I unload the luggage.
+wp-oriru-orosu/note|降ります is an intransitive verb of movement, but the vehicle still takes を: 電車を降ります.
+wp-naoru-naosu-byouki/a|to get well, to be cured
+wp-naoru-naosu-byouki-a|The illness was cured.
+wp-naoru-naosu-byouki/b|to cure (an illness)
+wp-naoru-naosu-byouki-b|I got over my illness.
+wp-naoru-naosu-byouki/note|For things and mistakes, write 直る / 直す.
+wp-nakunaru-nakusu-hito/a|to pass away
+wp-nakunaru-nakusu-hito-a|My grandfather passed away.
+wp-nakunaru-nakusu-hito/b|to lose (a family member)
+wp-nakunaru-nakusu-hito-b|I lost my grandfather.
+wp-umareru-umu/a|to be born
+wp-umareru-umu-a|A child was born.
+wp-umareru-umu/b|to give birth to
+wp-umareru-umu-b|She gave birth to a child.
+wp-hanareru-hanasu/a|to come apart, to move away
+wp-hanareru-hanasu-a|Our hands came apart.
+wp-hanareru-hanasu/b|to let go of, to separate
+wp-hanareru-hanasu-b|I let go of the hand.
+wp-ugoku-ugokasu/a|to move, to work (machine)
+wp-ugoku-ugokasu-a|The desk moved.
+wp-ugoku-ugokasu/b|to move (something)
+wp-ugoku-ugokasu-b|I moved the desk.
+wp-taoreru-taosu/a|to fall over
+wp-taoreru-taosu-a|The tree fell over.
+wp-taoreru-taosu/b|to knock over, to bring down
+wp-taoreru-taosu-b|I brought the tree down.
+wp-okiru-okosu/a|to wake up
+wp-okiru-okosu-a|The child woke up.
+wp-okiru-okosu/b|to wake (someone) up
+wp-okiru-okosu-b|I woke the child up.
+wp-kawaku-kawakasu/a|to get dry
+wp-kawaku-kawakasu-a|My hair is dry.
+wp-kawaku-kawakasu/b|to dry (something)
+wp-kawaku-kawakasu-b|I dried my hair.
+wp-kimaru-kimeru/a|to be decided
+wp-kimaru-kimeru-a|The schedule has been decided.
+wp-kimaru-kimeru/b|to decide
+wp-kimaru-kimeru-b|I decided on the schedule.
+wp-utsuru-utsusu-shashin/a|to be in (a photo)
+wp-utsuru-utsusu-shashin-a|There is a mountain in the photo.
+wp-utsuru-utsusu-shashin/b|to take (a photo), to copy
+wp-utsuru-utsusu-shashin-b|I took a picture of the mountain with my camera.
+wp-utsuru-utsusu-shashin/note|For moving to another place, write 移る / 移す.
+wp-tsukamaru-tsukamaeru/a|to be caught
+wp-tsukamaru-tsukamaeru-a|The thief was caught.
+wp-tsukamaru-tsukamaeru/b|to catch
+wp-tsukamaru-tsukamaeru-b|I caught the thief.
+wp-butsukaru-butsukeru/a|to bump into, to collide
+wp-butsukaru-butsukeru-a|The car hit something.
+wp-butsukaru-butsukeru/b|to hit (something) against
+wp-butsukaru-butsukeru-b|I hit something with the car.
+wp-koboreru-kobosu/a|to spill, to overflow
+wp-koboreru-kobosu-a|The water spilled.
+wp-koboreru-kobosu/b|to spill (something)
+wp-koboreru-kobosu-b|I spilled the water.
+wp-katazuku-katazukeru/a|to be tidied up
+wp-katazuku-katazukeru-a|The room is tidy now.
+wp-katazuku-katazukeru/b|to tidy up
+wp-katazuku-katazukeru-b|I tidied up the room.
+wp-mukeru-muku/a|to peel off, to come off
+wp-mukeru-muku-a|The peel came off.
+wp-mukeru-muku/b|to peel
+wp-mukeru-muku-b|I peeled off the skin.
+wp-aku-akeru-ana/a|to have a hole, to become empty
+wp-aku-akeru-ana-a|A hole has opened up.
+wp-aku-akeru-ana/b|to make (a hole), to leave empty
+wp-aku-akeru-ana-b|I made a hole.
+wp-aku-akeru-ana/note|For doors, write 開く / 開ける.
+wp-hieru-hiyasu/a|to get cold
+wp-hieru-hiyasu-a|The beer is cold now.
+wp-hieru-hiyasu/b|to chill, to cool
+wp-hieru-hiyasu-b|I chilled the beer.
+wp-sameru-samasu/a|(something hot) cools down
+wp-sameru-samasu-a|The tea has gone cold.
+wp-sameru-samasu/b|to let (something hot) cool
+wp-sameru-samasu-b|I let the tea cool.
+wp-waku-wakasu/a|(water) boils
+wp-waku-wakasu-a|The water has boiled.
+wp-waku-wakasu/b|to boil (water)
+wp-waku-wakasu-b|I boiled the water.
+wp-nokoru-nokosu/a|to remain, to be left over
+wp-nokoru-nokosu-a|There was rice left over.
+wp-nokoru-nokosu/b|to leave (uneaten)
+wp-nokoru-nokosu-b|I left some rice.
+wp-moeru-moyasu/a|to burn, to be on fire
+wp-moeru-moyasu-a|The paper is burning.
+wp-moeru-moyasu/b|to burn (something)
+wp-moeru-moyasu-b|I burned the paper.
+wp-chikazuku-chikazukeru/a|to get closer
+wp-chikazuku-chikazukeru-a|The boat came closer.
+wp-chikazuku-chikazukeru/b|to bring closer
+wp-chikazuku-chikazukeru-b|I brought the boat closer.
+wp-ataru-ateru/a|to hit, to strike
+wp-ataru-ateru-a|The ball hit the window.
+wp-ataru-ateru/b|to hit (a target) with, to hold against
+wp-ataru-ateru-b|I hit the window with the ball.
+wp-wakareru-wakeru/a|to be divided
+wp-wakareru-wakeru-a|The class was divided.
+wp-wakareru-wakeru/b|to divide
+wp-wakareru-wakeru-b|I divided the class.
+wp-kaeru-kaesu/a|to be returned
+wp-kaeru-kaesu-a|The money was returned.
+wp-kaeru-kaesu/b|to return, to give back
+wp-kaeru-kaesu-b|I gave back the money.
+wp-kaeru-kaesu/note|For a person going home, write 帰る.
+wp-tasukaru-tasukeru/a|to be saved, to be rescued
+wp-tasukaru-tasukeru-a|The child was saved.
+wp-tasukaru-tasukeru/b|to save, to help
+wp-tasukaru-tasukeru-b|I saved the child.
+wp-kakureru-kakusu/a|to hide (oneself)
+wp-kakureru-kakusu-a|The cat hid.
+wp-kakureru-kakusu/b|to hide (something)
+wp-kakureru-kakusu-b|I hid the cat.
+wp-umaru-umeru/a|to be filled in, to be buried
+wp-umaru-umeru-a|The hole was filled in.
+wp-umaru-umeru/b|to fill in, to bury
+wp-umaru-umeru-b|I filled in the hole.
+wp-au-awaseru/a|to fit, to be correct
+wp-au-awaseru-a|The clock is right.
+wp-au-awaseru/b|to adjust, to set
+wp-au-awaseru-b|I set the clock.
+wp-au-awaseru/note|For meeting a person, write 会う.
+wp-tsumaru-tsumeru/a|to be packed, to be clogged
+wp-tsumaru-tsumeru-a|The box is packed with books.
+wp-tsumaru-tsumeru/b|to pack, to stuff
+wp-tsumaru-tsumeru-b|I packed the box with books.
+wp-sodatsu-sodateru/a|to grow, to grow up
+wp-sodatsu-sodateru-a|The vegetables grew.
+wp-sodatsu-sodateru/b|to raise, to grow (plants)
+wp-sodatsu-sodateru-b|I grew vegetables.
+wp-tatsu-tateru/a|to stand
+wp-tatsu-tateru-a|There is a tent standing in the garden.
+wp-tatsu-tateru/b|to put up, to set up
+wp-tatsu-tateru-b|I put up a tent in the garden.
+wp-haeru-hayasu/a|to grow (hair, grass)
+wp-haeru-hayasu-a|A beard has grown.
+wp-haeru-hayasu/b|to let (a beard, hair) grow
+wp-haeru-hayasu-b|He has a beard.
+wp-wareru-waru/a|to break, to crack
+wp-wareru-waru-a|The plate broke.
+wp-wareru-waru/b|to break, to crack (something)
+wp-wareru-waru-b|I broke the plate.
+wp-yabureru-yaburu/a|to be torn
+wp-yabureru-yaburu-a|The paper tore.
+wp-yabureru-yaburu/b|to tear, to break (a promise)
+wp-yabureru-yaburu-b|I tore the paper.
+wp-magaru-mageru/a|to be bent, to turn
+wp-magaru-mageru-a|The branch is bent.
+wp-magaru-mageru/b|to bend (something)
+wp-magaru-mageru-b|I bent the branch.
+wp-magaru-mageru/note|In the sense of "turn," it is a verb of movement and takes に / を: 右に曲がります, 角を曲がります.
+wp-nagareru-nagasu/a|to flow
+wp-nagareru-nagasu-a|Water is flowing.
+wp-nagareru-nagasu/b|to let flow, to flush
+wp-nagareru-nagasu-b|I let the water run.
+wp-nureru-nurasu/a|to get wet
+wp-nureru-nurasu-a|My hair got wet.
+wp-nureru-nurasu/b|to make (something) wet
+wp-nureru-nurasu-b|I wet my hair.
+wp-sameru-samasu-me/a|to wake up, to become awake
+wp-sameru-samasu-me-a|I woke up.
+wp-sameru-samasu-me/b|to wake (oneself) up
+wp-sameru-samasu-me-b|I opened my eyes and woke up.
+wp-sameru-samasu-me/note|Often used with 目; to wake someone else, use 起こす. For something hot getting cold, write 冷める / 冷ます.
+wp-utsuru-utsusu/a|to move (to another place)
+wp-utsuru-utsusu-a|The head office has moved.
+wp-utsuru-utsusu/b|to move (something), to transfer
+wp-utsuru-utsusu-b|The company moved its head office.
+wp-utsuru-utsusu/note|For photos and copying, write 写る / 写す.
+wp-yoru-yoseru/a|to move closer, to stop by
+wp-yoru-yoseru-a|The car pulled over to the right.
+wp-yoru-yoseru/b|to bring closer, to move aside
+wp-yoru-yoseru-b|I pulled the car over to the right.
+wp-muku-mukeru/a|to face, to turn toward
+wp-muku-mukeru-a|The face is turned to the right.
+wp-muku-mukeru/b|to turn (something) toward
+wp-muku-mukeru-b|I turned my face to the right.
+wp-sumu-sumaseru/a|to be finished
+wp-sumu-sumaseru-a|The work is finished.
+wp-sumu-sumaseru/b|to finish (something)
+wp-sumu-sumaseru-b|I finished the work.
+wp-tsutawaru-tsutaeru/a|to be conveyed, to get across
+wp-tsutawaru-tsutaeru-a|The meaning got across.
+wp-tsutawaru-tsutaeru/b|to convey, to tell
+wp-tsutawaru-tsutaeru-b|I conveyed the meaning.
+wp-tsunagaru-tsunagu/a|to be connected
+wp-tsunagaru-tsunagu-a|The call went through.
+wp-tsunagaru-tsunagu/b|to connect, to tie
+wp-tsunagaru-tsunagu-b|I connect the call.
+wp-tsunagaru-tsunageru/a|to be connected, to be joined
+wp-tsunagaru-tsunageru-a|The lines were joined.
+wp-tsunagaru-tsunageru/b|to join (into one)
+wp-tsunagaru-tsunageru-b|I joined the lines.
+wp-nobiru-nobasu/a|to grow longer
+wp-nobiru-nobasu-a|My hair has grown.
+wp-nobiru-nobasu/b|to lengthen, to let grow
+wp-nobiru-nobasu-b|I am growing my hair.
+wp-nobiru-nobasu/note|For time and appointments, write 延びる / 延ばす.
+wp-nobiru-nobasu-jikan/a|to be postponed, to be extended
+wp-nobiru-nobasu-jikan-a|The departure was postponed.
+wp-nobiru-nobasu-jikan/b|to postpone, to extend
+wp-nobiru-nobasu-jikan-b|I postponed my departure.
+wp-nobiru-nobasu-jikan/note|For the length of things, write 伸びる / 伸ばす.
+wp-kasanaru-kasaneru/a|to be piled up, to overlap
+wp-kasanaru-kasaneru-a|The sheets of paper are piled up.
+wp-kasanaru-kasaneru/b|to pile up (things)
+wp-kasanaru-kasaneru-b|I piled up the sheets of paper.
+wp-noru-noseru/a|to be published, to appear
+wp-noru-noseru-a|The photo appeared in the newspaper.
+wp-noru-noseru/b|to publish, to put in
+wp-noru-noseru-b|I put the photo in the newspaper.
+wp-noru-noseru/note|For getting on a train or bus, write 乗る.
+wp-tamaru-tameru/a|to build up, to accumulate
+wp-tamaru-tameru-a|The money has built up.
+wp-tamaru-tameru/b|to save up
+wp-tamaru-tameru-b|I saved up money.
+wp-tamaru-tameru/note|For money, 貯まる / 貯める is the usual spelling.
+wp-mazaru-mazeru/a|(things) mix together
+wp-mazaru-mazeru-a|The colors mixed together.
+wp-mazaru-mazeru/b|to mix (things)
+wp-mazaru-mazeru-b|I mixed the colors.
+wp-tokeru-tokasu/a|to melt
+wp-tokeru-tokasu-a|The snow melted.
+wp-tokeru-tokasu/b|to melt (something)
+wp-tokeru-tokasu-b|I melted the snow.
+wp-tokeru-tokasu/note|For "melt," write 溶ける; 解ける is used when a problem is solved.
+wp-chiru-chirasu/a|(flowers, leaves) fall
+wp-chiru-chirasu-a|The blossoms fell.
+wp-chiru-chirasu/b|to scatter (something)
+wp-chiru-chirasu-b|The wind scattered the blossoms.
+wp-takeru-taku/a|(rice) is cooked
+wp-takeru-taku-a|The rice is ready.
+wp-takeru-taku/b|to cook (rice)
+wp-takeru-taku-b|I cooked rice.
+wp-nieru-niru/a|(food) is cooked, is boiled
+wp-nieru-niru-a|The vegetables are cooked.
+wp-nieru-niru/b|to boil, to simmer
+wp-nieru-niru-b|I simmered the vegetables.

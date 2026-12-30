@@ -23,3 +23,9 @@ Minna bài 1–25 (845 từ, 838 câu ví dụ): nghĩa từ, ngữ cảnh, câu
 ## Xong khi
 
 25 bài đủ 100% và đã duyệt; hai từ khác nghĩa không có cùng nghĩa tiếng Anh, trừ khi là đồng nghĩa thật.
+
+## Kết quả (2026-12-30)
+
+- AI đã dịch đủ 16.247 mục, gồm cả N4, N3, chia thể, trợ số từ, từ nối, cặp từ, luyện dịch và mẫu câu cửa hàng. Tất cả ghi `ai-draft`, trừ nhãn từ loại (theo bảng thuật ngữ user đã duyệt).
+- Bài 1–25 chỉ còn một cặp trùng nghĩa: `mn-02-036` và `mn-06-040` (cùng là "what", đồng nghĩa thật).
+- **Còn lại: user duyệt**, bắt đầu từ `pipeline/enrichment/i18n/en/vocabulary/minna-01.txt`.

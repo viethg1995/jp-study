@@ -90,4 +90,7 @@ OUT_AUDIO_MANIFEST = OUT_AUDIO / "manifest.json"
 ENRICH_AUDIO_OVERRIDES = ROOT / "pipeline" / "enrichment" / "audio" / "overrides.txt"
 # Đã nghe duyệt, đọc đúng: 'id hash' (hash của file đã nghe) → manifest review = "user"
 ENRICH_AUDIO_REVIEWED = ROOT / "pipeline" / "enrichment" / "audio" / "reviewed.txt"
+# Bản dịch nội dung (plan/da-ngon-ngu Q4): <lang>/<phần>/*.txt soạn tay, <lang>/_meta/<phần>.json do i18n-stamp sinh
+ENRICH_I18N = ROOT / "pipeline" / "enrichment" / "i18n"
+OUT_I18N = DATA / "i18n"  # <lang>/<phần>.json
 DATA_SCHEMA = DATA / "_schema"  # JSON Schema xuất từ schemas.py — web dùng để kiểm tra đồng bộ
