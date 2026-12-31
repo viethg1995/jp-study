@@ -1,5 +1,5 @@
 ---
-// Một ô nhập của trang tài khoản: nhãn, ô, gợi ý, chỗ báo lỗi. Mật khẩu có nút Hiện / Ẩn (script ở form.ts).
+// Một ô nhập của trang tài khoản: nhãn, ô, gợi ý, chỗ báo lỗi. Mật khẩu có nút con mắt trong ô (script ở form.ts).
 import { ACCOUNT_TEXT as T } from "../../lib/account-text";
 
 interface Props {
@@ -18,7 +18,7 @@ const plain = !["nickname", "fullName", "nameJa"].includes(name); // tên đăng
 
 <div data-field={name}>
   <label for={id} class="block font-medium">{label}</label>
-  <div class="mt-1 flex gap-2">
+  <div class="relative mt-1">
     {/* text-base: chữ nhỏ hơn 16px thì iPhone tự phóng to trang khi chạm vào ô */}
     <input
       {id}
@@ -30,11 +30,15 @@ const plain = !["nickname", "fullName", "nameJa"].includes(name); // tên đăng
       autocorrect={plain ? "off" : undefined}
       spellcheck={plain ? "false" : undefined}
       aria-describedby={hint ? `${id}-hint ${id}-error` : `${id}-error`}
-      class:list={["min-h-11 w-full min-w-0 rounded-md border border-line-strong bg-surface px-3 text-base text-ink aria-invalid:border-danger", { "font-mono": mono }]}
+      class:list={["min-h-11 w-full min-w-0 rounded-md border border-line-strong bg-surface px-3 text-base text-ink aria-invalid:border-danger", { "font-mono": mono, "pr-12 [&::-ms-reveal]:hidden": type === "password" /* Edge tự vẽ thêm một con mắt */ }]}
     />
     {type === "password" && (
-      <button type="button" class="min-h-11 shrink-0 rounded-md border border-line px-3 text-sm text-ink-muted hover:border-primary" aria-controls={id} aria-pressed="false" data-reveal>
-        {T.showPassword}
+      <button type="button" class="group absolute inset-y-0 right-0 flex w-11 items-center justify-center rounded-md text-ink-muted hover:text-ink" aria-controls={id} aria-label={T.showPassword} title={T.showPassword} data-reveal>
+        <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" />
+          <circle cx="12" cy="12" r="3" />
+          <path class="group-data-shown:hidden" d="M4 3l16 18" />
+        </svg>
       </button>
     )}
   </div>

@@ -38,10 +38,12 @@ export class AccountForm {
   }
 
   private reveal(b: HTMLButtonElement): void {
-    const show = b.getAttribute("aria-pressed") !== "true";
-    b.setAttribute("aria-pressed", String(show));
-    b.textContent = show ? T.hidePassword : T.showPassword;
-    (document.getElementById(b.getAttribute("aria-controls")!) as HTMLInputElement).type = show ? "text" : "password";
+    const input = document.getElementById(b.getAttribute("aria-controls")!) as HTMLInputElement;
+    const show = input.type === "password";
+    input.type = show ? "text" : "password";
+    b.toggleAttribute("data-shown", show); // đổi hình con mắt (Field.astro)
+    b.title = show ? T.hidePassword : T.showPassword;
+    b.setAttribute("aria-label", b.title);
   }
 
   private setError(field: HTMLElement, text: string | null): void {

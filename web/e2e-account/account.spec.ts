@@ -217,13 +217,18 @@ test("xóa tài khoản: phải xác nhận và đúng mật khẩu; tiến đ�
   await expect(page.locator("[data-form-error]")).toHaveText("Tên đăng nhập hoặc mật khẩu chưa đúng.");
 });
 
-test("nút Hiện / Ẩn mật khẩu", async ({ page }) => {
+test("con mắt trong ô mật khẩu: mặc định ẩn, bấm để hiện, bấm lại để ẩn", async ({ page }) => {
   await page.goto("login/");
   const input = page.locator("#l-password");
-  await page.getByRole("button", { name: "Hiện" }).click();
-  await expect(input).toHaveAttribute("type", "text");
-  await page.getByRole("button", { name: "Ẩn" }).click();
+  const slash = page.locator("[data-reveal] path").last();
   await expect(input).toHaveAttribute("type", "password");
+  await expect(slash).toBeVisible();
+  await page.getByRole("button", { name: "Hiện mật khẩu" }).click();
+  await expect(input).toHaveAttribute("type", "text");
+  await expect(slash).toBeHidden();
+  await page.getByRole("button", { name: "Ẩn mật khẩu" }).click();
+  await expect(input).toHaveAttribute("type", "password");
+  await expect(slash).toBeVisible();
 });
 
 for (const scheme of ["light", "dark"] as const)
