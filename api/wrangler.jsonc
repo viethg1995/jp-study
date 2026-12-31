@@ -29,7 +29,7 @@
 			},
 			"d1_databases": [
 				// Điền id do `npx wrangler d1 create lu-jp-preview` in ra
-				{ "binding": "DB", "database_name": "lu-jp-preview", "database_id": "CHUA_TAO", "migrations_dir": "migrations" }
+				{ "binding": "DB", "database_name": "lu-jp-preview", "database_id": "1df96f34-f3a7-4469-a535-d0b0c29d631a", "migrations_dir": "migrations" }
 			],
 			"ratelimits": [
 				{ "name": "RATE_LIMITER", "namespace_id": "2001", "simple": { "limit": 120, "period": 60 } },
@@ -45,7 +45,7 @@
 			},
 			"d1_databases": [
 				// Điền id do `npx wrangler d1 create lu-jp` in ra
-				{ "binding": "DB", "database_name": "lu-jp", "database_id": "CHUA_TAO", "migrations_dir": "migrations" }
+				{ "binding": "DB", "database_name": "lu-jp", "database_id": "f04a3416-6c11-41d4-83c9-0ef33ea6afbe", "migrations_dir": "migrations" }
 			],
 			"ratelimits": [
 				{ "name": "RATE_LIMITER", "namespace_id": "2002", "simple": { "limit": 120, "period": 60 } },
