@@ -10,7 +10,7 @@ Ba chỗ hiện nay sẽ thành sai: mục 1 "Không cần tài khoản", mục 
 - Lưu gì: tên đăng nhập, mật khẩu đã băm, biệt danh, tên và tên tiếng Nhật nếu nhập, avatar, tiến độ học, điểm.
 - Lưu ở Cloudflare. IP dùng tạm để chống phá.
 - Ai thấy gì: chỉ biệt danh, avatar, điểm, và chỉ khi bật.
-- Xóa tài khoản thế nào, bản sao lưu còn giữ bao lâu.
+- Xóa tài khoản thế nào, bản sao lưu còn giữ bao lâu (D1 gói miễn phí: 7 ngày).
 
 Cập nhật `PRIVACY_UPDATED`. Trang đăng ký có link tới chính sách.
 

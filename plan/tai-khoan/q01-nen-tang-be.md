@@ -43,3 +43,15 @@ BE trả mã lỗi, FE tự hiện câu tiếng Việt. Nhờ vậy BE không ph
 - Origin lạ, body quá lớn, JSON hỏng, đường dẫn lạ đều trả lỗi đúng.
 - `api/README.md`: chạy trên máy, deploy, quay lui, sao lưu database.
 - Đã tra lại hạn mức miễn phí (D1, Workers, cron) và ghi ngày tra.
+
+## Kết quả (2026-12-31)
+
+Code xong, 16 test pass trên D1 cục bộ; `wrangler dev` trả đúng `/health`, 403, 404, CORS; đóng gói thử hai môi trường được. **Chưa deploy**: chờ user tạo database (`api/README.md`, "Deploy lần đầu").
+
+### Sai khác so với spec
+
+- Hợp đồng chỉ gồm kiểu và hằng số, không có zod; zod nằm riêng ở BE. Web không phải tải thêm thư viện kiểm tra dữ liệu.
+- Bản ở web là bản chép nguyên văn (`npm run sync:contract`), test so từng ký tự ở cả hai bên.
+- Giới hạn 100 KB cho `/sync` để Q4 khai; khung đã cho mỗi API đặt giới hạn riêng.
+- Migration đầu tạo sẵn `users`, `login_fails` theo Q2. Các bảng khác do task của nó thêm.
+- Deploy tự động tắt tới khi đặt Variable `API_DEPLOY` = `1`, và script từ chối deploy khi chưa điền id database.

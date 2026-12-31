@@ -1,0 +1,24 @@
+{
+  "name": "lu-jp-api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler d1 migrations apply DB --local && wrangler dev",
+    "check": "wrangler types && tsc && node scripts/sync-contract.mjs --check",
+    "sync:contract": "node scripts/sync-contract.mjs",
+    "test": "node --test \"test/*.test.ts\"",
+    "deploy:preview": "node scripts/check-deploy.mjs preview && wrangler d1 migrations apply DB --remote --env preview && wrangler deploy --env preview",
+    "deploy:production": "node scripts/check-deploy.mjs production && wrangler d1 migrations apply DB --remote --env production && wrangler deploy --env production"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "7.0.2",
+    "wrangler": "4.161.0"
+  },
+  "engines": {
+    "node": ">=22.18"
+  }
+}

@@ -1,0 +1,68 @@
+# BE tài khoản (api/, Cloudflare Worker + D1): kiểm tra ở PR, deploy khi vào main. Kế hoạch: plan/tai-khoan/, hướng dẫn: api/README.md.
+# Deploy chỉ chạy khi đã đặt Variable API_DEPLOY = 1 (sau khi tạo database và secret). Token CLOUDFLARE_API_TOKEN cần thêm
+# quyền "Workers Scripts: Edit" và "D1: Edit".
+name: API
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ["api/**", "web/src/lib/api/**", ".github/workflows/api.yml"]
+  push:
+    branches: [main]
+    paths: ["api/**", "web/src/lib/api/**", ".github/workflows/api.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: api
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      # Đóng gói thử cả hai môi trường, không gửi đi đâu
+      - run: npx wrangler deploy --dry-run --env preview
+      - run: npx wrangler deploy --dry-run --env production
+
+  # PR trong repo → BE preview (database riêng, không đụng dữ liệu thật). PR từ fork không có secrets → bỏ qua.
+  deploy-preview:
+    needs: test
+    if: vars.API_DEPLOY == '1' && github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    concurrency:
+      group: api-preview
+      cancel-in-progress: false
+    steps: &deploy
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: api/package-lock.json
+      - run: npm ci
+      - run: npm run "deploy:$TARGET"
+        env:
+          TARGET: ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+  deploy-production:
+    needs: test
+    if: vars.API_DEPLOY == '1' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: api-production
+      cancel-in-progress: false
+    steps: *deploy

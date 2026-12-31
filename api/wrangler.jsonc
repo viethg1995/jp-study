@@ -1,0 +1,50 @@
+// Cấu hình Worker lu-jp-api (tài khoản, tiến độ học). Hướng dẫn: api/README.md, kế hoạch: plan/tai-khoan/
+// Phần gốc CHỈ dùng khi chạy trên máy (wrangler dev, test). Deploy luôn kèm --env preview / production;
+// wrangler không kế thừa vars và binding từ phần gốc nên mỗi env khai đủ.
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "lu-jp-api-local",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-10-01",
+	"workers_dev": true,
+	"preview_urls": false,
+	"vars": {
+		"ENVIRONMENT": "local",
+		"ALLOWED_ORIGINS": "http://localhost:4321"
+	},
+	"d1_databases": [
+		{ "binding": "DB", "database_name": "lu-jp-local", "database_id": "local", "migrations_dir": "migrations" }
+	],
+	"env": {
+		"preview": {
+			"name": "lu-jp-api-preview",
+			"vars": {
+				"ENVIRONMENT": "preview",
+				// `*` khớp đúng một nhãn DNS (src/cors.ts)
+				"ALLOWED_ORIGINS": "https://*.lu-jp.pages.dev,http://localhost:4321"
+			},
+			"d1_databases": [
+				// Điền id do `npx wrangler d1 create lu-jp-preview` in ra
+				{ "binding": "DB", "database_name": "lu-jp-preview", "database_id": "CHUA_TAO", "migrations_dir": "migrations" }
+			],
+			"ratelimits": [
+				{ "name": "RATE_LIMITER", "namespace_id": "2001", "simple": { "limit": 120, "period": 60 } }
+			]
+		},
+		"production": {
+			"name": "lu-jp-api",
+			"vars": {
+				"ENVIRONMENT": "production",
+				// Không thêm origin preview: bản thử không được chạm dữ liệu thật
+				"ALLOWED_ORIGINS": "https://lu-jp.pages.dev,https://viethg1995.github.io"
+			},
+			"d1_databases": [
+				// Điền id do `npx wrangler d1 create lu-jp` in ra
+				{ "binding": "DB", "database_name": "lu-jp", "database_id": "CHUA_TAO", "migrations_dir": "migrations" }
+			],
+			"ratelimits": [
+				{ "name": "RATE_LIMITER", "namespace_id": "2002", "simple": { "limit": 120, "period": 60 } }
+			]
+		}
+	}
+}

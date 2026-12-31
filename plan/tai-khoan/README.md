@@ -77,7 +77,7 @@ Thứ cần xếp hạng hoặc lọc là cột; thứ chỉ đọc nguyên kh�
 
 | Task | Nội dung | Phụ thuộc | Trạng thái |
 |---|---|---|---|
-| [Q1](q01-nen-tang-be.md) | Nền tảng BE: Worker, D1, hợp đồng, CI | | |
+| [Q1](q01-nen-tang-be.md) | Nền tảng BE: Worker, D1, hợp đồng, CI | | Code ✅ 2026-12-31, chưa deploy |
 | [Q2](q02-dang-ky-dang-nhap.md) | Đăng ký, đăng nhập, khôi phục | Q1 | |
 | [Q3](q03-ho-so.md) | Hồ sơ, avatar, xóa tài khoản | Q2 | |
 | [Q4](q04-dong-bo.md) | Đồng bộ tiến độ | Q2 | |
@@ -97,9 +97,9 @@ Mở cho người dùng ở Q5: chỉ có đăng nhập mà chưa đồng bộ t
 - Chữ giao diện gom vào `lib/account-text.ts`, để đưa vào bản đa ngôn ngữ (PR #40) sau.
 - Repo công khai: khóa bí mật chỉ đặt bằng `wrangler secret`.
 
-## Cần sửa luật dự án
+## Luật dự án đã sửa (Q1)
 
-`CLAUDE.md` đang ghi "không có backend, không có database server" và luật 1 "Không backend". Q1 sửa thành: trang học vẫn tĩnh; dữ liệu người dùng qua `api/`; trang học không được phụ thuộc vào `api/`.
+`CLAUDE.md` trước đây ghi "không có backend". Nay là: trang học vẫn tĩnh; dữ liệu người dùng qua `api/`; trang học không được phụ thuộc vào `api/`.
 
 ## Lấy lại từ nhánh `feat/sao-luu-tien-do`
 
