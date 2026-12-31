@@ -1,18 +1,47 @@
 ---
-// Tài khoản: đổi mật khẩu, tạo mã khôi phục mới, đăng xuất (plan/tai-khoan Q2). Hồ sơ và xóa tài khoản: Q3.
+// Tài khoản: hồ sơ, đổi mật khẩu, tạo mã khôi phục mới, đăng xuất, xóa tài khoản (plan/tai-khoan Q2, Q3).
 import AccountPage from "../components/account/AccountPage.astro";
 import Field from "../components/account/Field.astro";
 import RecoveryCode from "../components/account/RecoveryCode.astro";
 import SubmitButton from "../components/account/SubmitButton.astro";
-import { ACCOUNT_TEXT as T } from "../lib/account-text";
+import { ACCOUNT_TEXT as T, AVATAR_NAMES } from "../lib/account-text";
+import { AVATARS } from "../lib/api/contract";
+import { avatarHref } from "../lib/avatar";
 
+const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const card = "mt-5 rounded-lg border border-line bg-surface p-5";
 const outline = "min-h-11 rounded-md border border-line-strong px-5 font-medium text-ink hover:border-primary disabled:opacity-60";
 ---
 
-<AccountPage title="Tài khoản học tiếng Nhật của bạn" heading={T.account} description="Quản lý tài khoản Lu-JP: đổi mật khẩu, mã khôi phục, đăng xuất.">
-  <p>{T.signedInAs} <strong data-nickname></strong> (<span data-username></span>)</p>
+<AccountPage title="Tài khoản học tiếng Nhật của bạn" heading={T.account} description="Quản lý tài khoản Lu-JP: hồ sơ, hình đại diện, mật khẩu, mã khôi phục, đăng xuất, xóa tài khoản.">
+  <p class="text-ink-muted">{T.username}: <strong class="text-ink" data-username></strong></p>
   <div class="mt-4"><RecoveryCode /></div>
+
+  <section class={card} aria-labelledby="a-profile">
+    <h2 id="a-profile" class="text-lg font-bold">{T.profile}</h2>
+    <form method="post" novalidate class="mt-4 space-y-5" data-form="profile">
+      <fieldset>
+        <legend class="font-medium">{T.avatar}</legend>
+        <div class="mt-2 grid grid-cols-6 gap-2">
+          {AVATARS.map((id, i) => (
+            <label class="relative block aspect-square cursor-pointer overflow-hidden rounded-lg outline-offset-2 has-checked:outline-3 has-checked:outline-primary has-focus-visible:outline-3 has-focus-visible:outline-ink">
+              <input type="radio" name="avatar" value={id} class="sr-only" aria-label={AVATAR_NAMES[i]} />
+              <svg class="size-full" aria-hidden="true"><use href={avatarHref(base, id)} /></svg>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <Field id="a-nickname" name="nickname" label={T.nickname} hint={T.nicknameHint} autocomplete="nickname" maxlength={60} />
+      <Field id="a-full" name="fullName" label={T.fullName} hint={T.optionalHint} autocomplete="name" maxlength={100} />
+      <Field id="a-ja" name="nameJa" label={T.nameJa} hint={T.nameJaHint} autocomplete="off" maxlength={100} />
+      <div>
+        <label class="flex min-h-11 items-center gap-3"><input type="checkbox" name="isPublic" class="size-5 shrink-0 accent-primary" aria-describedby="a-public-hint" />{T.isPublic}</label>
+        <p id="a-public-hint" class="text-sm text-ink-muted">{T.isPublicHint}</p>
+      </div>
+      <SubmitButton label={T.save} />
+      <p class="text-success" role="status" data-profile-done></p>
+    </form>
+  </section>
 
   <section class={card} aria-labelledby="a-pw">
     <h2 id="a-pw" class="text-lg font-bold">{T.changePassword}</h2>
@@ -41,28 +70,46 @@ const outline = "min-h-11 rounded-md border border-line-strong px-5 font-medium 
     <button type="button" class={outline} data-logout-all>{T.logoutAll}</button>
   </div>
   <p class="mt-3 text-danger" role="alert" data-logout-error></p>
+
+  <details class={card}>
+    <summary class="min-h-6 cursor-pointer font-medium text-danger">{T.remove}</summary>
+    <p class="mt-3">{T.removeIntro}</p>
+    <form method="post" novalidate class="mt-4 space-y-5" data-form="remove">
+      <Field id="a-del-pw" name="old" label={T.currentPassword} type="password" autocomplete="current-password" />
+      <div data-field="confirm">
+        <label class="flex min-h-11 items-center gap-3"><input type="checkbox" name="confirm" class="size-5 shrink-0 accent-primary" aria-describedby="a-confirm-error" />{T.removeConfirm}</label>
+        <p id="a-confirm-error" class="text-sm text-danger" data-error hidden></p>
+      </div>
+      <SubmitButton label={T.removeBtn} danger />
+    </form>
+  </details>
+  <div slot="after" class="mt-4" data-removed hidden>
+    <p tabindex="-1" class="outline-none!">{T.removed}</p>
+    <p class="mt-4"><a href={base} class="font-medium text-primary underline">{T.goHome}</a></p>
+  </div>
 </AccountPage>
 
 <script>
   import { AccountForm, newPasswordError, required, showRecoveryCode } from "../components/account/form";
   import { goTo, openPage } from "../components/account/page";
-  import { ACCOUNT_TEXT as T, CALL_ERRORS, NO_STORAGE, PASSWORD_FAILED } from "../lib/account-text";
+  import { ACCOUNT_TEXT as T, CALL_ERRORS, FIELD_ERRORS, NO_STORAGE, PASSWORD_FAILED } from "../lib/account-text";
   import type { CallError } from "../lib/api/client";
-  import { type PasswordBody, PW_VER, type RecoveryCode, type RecoveryCodeBody, type Session } from "../lib/api/contract";
-  import { AUTH_EVENT, callAuthed, getAuth, saveSession, signOut } from "../lib/auth";
+  import { cleanName, cleanNickname, type DeleteBody, type Me, type MeResponse, type PasswordBody, type ProfileBody, PW_VER, type RecoveryCode, type RecoveryCodeBody, type Session } from "../lib/api/contract";
+  import { AUTH_EVENT, callAuthed, getAuth, recheck, saveMe, saveSession, signOut } from "../lib/auth";
   import { makeProof } from "../lib/password";
   import { KEYS } from "../lib/storage";
 
   if (openPage("user")) {
     const $ = <E extends HTMLElement>(s: string): E => document.querySelector<E>(s)!;
-    const { username, nickname } = getAuth()!.me;
-    $("[data-nickname]").textContent = nickname;
+    let saved = getAuth()!.me; // bản đang hiện trong form; so với nó để biết người dùng đã sửa ô nào
+    const { username } = saved;
+    let removed = false;
     $("[data-username]").textContent = username;
     $<HTMLInputElement>('[name="username"]').value = username;
 
     // Đăng xuất ở đây hoặc ở tab khác, hết phiên, đổi tài khoản → rời trang, không để lại thông tin người trước.
     const leaveIfChanged = (): void => {
-      if (getAuth()?.me.username !== username) goTo("login/");
+      if (!removed && getAuth()?.me.username !== username) goTo("login/");
     };
     document.addEventListener(AUTH_EVENT, leaveIfChanged);
     addEventListener("storage", (e) => {
@@ -73,6 +120,45 @@ const outline = "min-h-11 rounded-md border border-line-strong px-5 font-medium 
     });
 
     const failed = (e: CallError): string => (e === "bad_credentials" ? PASSWORD_FAILED : CALL_ERRORS[e]);
+
+    const profile: AccountForm = new AccountForm($<HTMLFormElement>('[data-form="profile"]'), async () => {
+      $("[data-profile-done]").textContent = "";
+      const nickname = cleanNickname(profile.value("nickname"));
+      const fullName = cleanName(profile.value("fullName"));
+      const nameJa = cleanName(profile.value("nameJa"));
+      const tooLong = (v: string | null | undefined): string | null => (v === undefined ? FIELD_ERRORS.name : null);
+      if (!profile.check({ nickname: nickname === null ? FIELD_ERRORS.nickname : null, fullName: tooLong(fullName), nameJa: tooLong(nameJa) })) return null;
+      const now = { nickname: nickname!, fullName: fullName!, nameJa: nameJa!, avatar: profile.value("avatar") || saved.avatar, isPublic: profile.input("isPublic").checked };
+      // Chỉ gửi ô đã sửa: không đè thứ vừa đổi ở máy khác
+      const body: ProfileBody = Object.fromEntries(Object.entries(now).filter(([k, v]) => v !== saved[k as keyof Me]));
+      if (Object.keys(body).length > 0) {
+        const res = await callAuthed<MeResponse>("PATCH", "/me", body);
+        if (!res.ok) return CALL_ERRORS[res.error];
+        fill(res.me, true);
+        saveMe(res.me);
+      } else fill(saved, true);
+      $("[data-profile-done]").textContent = T.saved;
+      return null;
+    });
+
+    /** Đưa hồ sơ vào form; `all` = false thì giữ nguyên ô người dùng đang sửa dở. */
+    function fill(me: Me, all: boolean): void {
+      for (const k of ["nickname", "fullName", "nameJa"] as const) {
+        const input = profile.input(k);
+        if (all || input.value === (saved[k] ?? "")) input.value = me[k] ?? "";
+      }
+      const box = profile.input("isPublic");
+      if (all || box.checked === saved.isPublic) box.checked = me.isPublic;
+      const avatars = profile.form.elements.namedItem("avatar") as RadioNodeList;
+      if (all || avatars.value === "" || avatars.value === saved.avatar) avatars.value = me.avatar;
+      saved = me;
+    }
+    fill(saved, true);
+    document.addEventListener(AUTH_EVENT, () => {
+      const me = getAuth()?.me;
+      if (me?.username === username) fill(me, false);
+    });
+    void recheck(0); // hồ sơ có thể vừa đổi ở máy khác
 
     const pw: AccountForm = new AccountForm($<HTMLFormElement>('[data-form="password"]'), async () => {
       $("[data-password-done]").textContent = "";
@@ -93,6 +179,19 @@ const outline = "min-h-11 rounded-md border border-line-strong px-5 font-medium 
       if (!res.ok) return failed(res.error);
       code.form.reset();
       void showRecoveryCode(res.recoveryCode);
+      return null;
+    });
+
+    const remove: AccountForm = new AccountForm($<HTMLFormElement>('[data-form="remove"]'), async () => {
+      if (!remove.check({ old: required(remove.value("old")), confirm: remove.input("confirm").checked ? null : FIELD_ERRORS.confirm })) return null;
+      const proof = await makeProof(username, remove.value("old"));
+      const res = await callAuthed("DELETE", "/me", { pwVer: PW_VER, proof } satisfies DeleteBody);
+      if (!res.ok) return failed(res.error);
+      removed = true;
+      signOut();
+      $("[data-open]").hidden = true;
+      $("[data-removed]").hidden = false;
+      $("[data-removed] p").focus();
       return null;
     });
 

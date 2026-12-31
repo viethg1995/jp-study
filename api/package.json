@@ -7,6 +7,7 @@
     "check": "wrangler types && tsc && node scripts/sync-contract.mjs --check",
     "sync:contract": "node scripts/sync-contract.mjs",
     "test": "node --test \"test/*.test.ts\"",
+    "admin": "node scripts/admin.mjs",
     "deploy:preview": "node scripts/check-deploy.mjs preview && wrangler d1 migrations apply DB --remote --env preview && wrangler deploy --env preview",
     "deploy:production": "node scripts/check-deploy.mjs production && wrangler d1 migrations apply DB --remote --env production && wrangler deploy --env production"
   },

@@ -13,7 +13,7 @@ interface Props {
   mono?: boolean;
 }
 const { id, name, label, hint, type = "text", autocomplete, maxlength, mono = false } = Astro.props;
-const plain = name !== "nickname"; // tên đăng nhập, mật khẩu, mã: không tự viết hoa, không tự sửa chữ
+const plain = !["nickname", "fullName", "nameJa"].includes(name); // tên đăng nhập, mật khẩu, mã: không tự viết hoa, không tự sửa chữ
 ---
 
 <div data-field={name}>

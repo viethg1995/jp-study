@@ -40,7 +40,15 @@ export const ACCOUNT_TEXT = {
   codeCopyFailed: "Không sao chép được. Hãy tự chép mã ở trên.",
   codeDone: "Tôi đã lưu mã",
 
-  signedInAs: "Đang đăng nhập:",
+  profile: "Hồ sơ",
+  avatar: "Hình đại diện",
+  fullName: "Tên",
+  nameJa: "Tên tiếng Nhật",
+  optionalHint: "Không bắt buộc, chỉ mình bạn thấy.",
+  nameJaHint: "Không bắt buộc, chỉ mình bạn thấy. Người Việt thường viết bằng katakana.",
+  isPublicHint: "Người khác chỉ thấy biệt danh và hình đại diện.",
+  save: "Lưu hồ sơ",
+  saved: "Đã lưu.",
   changePassword: "Đổi mật khẩu",
   changePasswordIntro: "Các máy khác sẽ bị đăng xuất.",
   changePasswordDone: "Đã đổi mật khẩu.",
@@ -48,7 +56,20 @@ export const ACCOUNT_TEXT = {
   newCodeIntro: "Mã cũ sẽ hết dùng được.",
   logout: "Đăng xuất",
   logoutAll: "Đăng xuất mọi máy",
+
+  remove: "Xóa tài khoản",
+  removeIntro: "Xóa hẳn hồ sơ và mọi dữ liệu của tài khoản, không lấy lại được. Tiến độ học trên máy này vẫn còn.",
+  removeConfirm: "Tôi hiểu và muốn xóa tài khoản",
+  removeBtn: "Xóa vĩnh viễn",
+  removed: "Đã xóa tài khoản. Tiến độ học trên máy này vẫn còn.",
+  goHome: "Về trang chủ",
 } as const;
+
+/** Tên từng hình trong public/avatars.svg, theo thứ tự a01 … a24. */
+export const AVATAR_NAMES = [
+  "Mèo", "Cáo", "Chó Shiba", "Thỏ", "Gấu trúc", "Gấu", "Cú", "Ếch", "Gà con", "Chim cánh cụt", "Cơm nắm", "Daruma",
+  "Núi Phú Sĩ", "Hoa anh đào", "Sóng", "Trăng", "Mặt trời", "Tách trà", "Đèn lồng", "Cờ cá chép", "Sách", "Sushi", "Dango", "Cổng Torii",
+] as const;
 
 export const PASSWORD_PROBLEMS: Record<PasswordProblem, string> = {
   short: "Mật khẩu cần ít nhất 8 ký tự.",
@@ -60,8 +81,10 @@ export const PASSWORD_PROBLEMS: Record<PasswordProblem, string> = {
 export const FIELD_ERRORS = {
   username: "Tên đăng nhập cần 3–20 ký tự, chỉ gồm chữ thường không dấu, số và dấu gạch dưới.",
   usernameReserved: "Tên này không dùng được. Hãy chọn tên khác.",
-  nickname: "Biệt danh cần 2–20 ký tự và không gây nhầm với quản trị viên.",
+  nickname: "Biệt danh cần 2–20 ký tự, không có từ tục, không gây nhầm với quản trị viên.",
   code: "Mã khôi phục gồm 16 ký tự. Hãy kiểm tra lại.",
+  name: "Tên dài quá 50 ký tự.",
+  confirm: "Hãy đánh dấu ô này để xác nhận.",
   required: "Hãy điền ô này.",
 } as const;
 

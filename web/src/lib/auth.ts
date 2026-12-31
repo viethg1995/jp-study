@@ -46,6 +46,12 @@ export function saveSession({ token, me }: Session): boolean {
   return saved;
 }
 
+/** Hồ sơ vừa đổi trên BE → ghi lại ở máy này; đã đăng xuất hoặc đổi người ở tab khác → bỏ qua. */
+export function saveMe(me: Me): void {
+  const auth = getAuth();
+  if (auth?.me.username === me.username) saveSession({ token: auth.token, me });
+}
+
 export function signOut(): void {
   removeKey(KEYS.auth);
   changed();
@@ -60,10 +66,10 @@ export async function callAuthed<T extends object = object>(method: Parameters<t
   return res;
 }
 
-/** Chạy nền khi mở trang. Lỗi mạng → bỏ qua, thử lại ở trang sau. */
-export async function recheck(now = Math.floor(Date.now() / 1000)): Promise<void> {
+/** Chạy nền khi mở trang; `maxAge` 0 = hỏi ngay (trang tài khoản). Lỗi mạng → bỏ qua, thử lại ở trang sau. */
+export async function recheck(maxAge = RECHECK_SECONDS): Promise<void> {
   const auth = getAuth();
-  if (!auth || now - auth.checked < RECHECK_SECONDS) return;
+  if (!auth || Math.floor(Date.now() / 1000) - auth.checked < maxAge) return;
   const res = await callAuthed<MeResponse>("GET", "/me");
   if (res.ok && getAuth()?.token === auth.token) saveSession({ token: res.token ?? auth.token, me: res.me });
 }

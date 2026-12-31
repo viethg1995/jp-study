@@ -2,10 +2,18 @@
 // Nút gửi: tắt sẵn trong HTML, form.ts bật lên khi script đã chạy (chưa có script mà gửi form thì chỉ tải lại trang).
 interface Props {
   label: string;
+  /** Việc không lấy lại được (xóa tài khoản) */
+  danger?: boolean;
 }
+const { label, danger = false } = Astro.props;
 ---
 
 <p class="text-danger" role="alert" data-form-error></p>
-<button type="submit" disabled class="min-h-11 rounded-md bg-primary px-5 font-medium text-on-primary hover:bg-primary-strong disabled:opacity-60" data-label={Astro.props.label}>
-  {Astro.props.label}
+<button
+  type="submit"
+  disabled
+  class:list={["min-h-11 rounded-md px-5 font-medium disabled:opacity-60", danger ? "border border-danger text-danger hover:bg-danger-soft" : "bg-primary text-on-primary hover:bg-primary-strong"]}
+  data-label={label}
+>
+  {label}
 </button>

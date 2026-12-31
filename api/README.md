@@ -15,7 +15,7 @@ Trang học không được phụ thuộc BE: BE lỗi hay hết hạn mức th�
 | `src/contract.ts` | Hợp đồng FE – BE: mã lỗi, kiểu dữ liệu. Sửa xong chạy `npm run sync:contract` để chép sang web |
 | `src/app.ts` | Khung chung: CORS, giới hạn tần suất, định tuyến, lỗi |
 | `src/http.ts` | Đọc body có giới hạn, trả JSON, `ApiError` |
-| `src/account.ts` | Đăng ký, đăng nhập, khôi phục, đổi mật khẩu, `/me` |
+| `src/account.ts` | Đăng ký, đăng nhập, khôi phục, đổi mật khẩu, hồ sơ, xóa tài khoản |
 | `src/session.ts` | JWT, kiểm tra đăng nhập, khóa 15 phút khi nhập sai |
 | `src/crypto.ts`, `src/turnstile.ts` | HMAC, mã khôi phục; kiểm tra Turnstile |
 | `src/index.ts` | Bảng route |
@@ -72,6 +72,18 @@ E2e: `cd web && npm run build && npm run test:e2e:account` (tự bật BE ở c�
 - File đã chạy trên production thì **không sửa**, chỉ thêm file mới.
 - Phải chạy được khi bản Worker cũ còn phục vụ: thêm cột trước, bỏ cột ở lần deploy sau.
 - Không dùng trigger, và không đặt `;` hay `--` trong chuỗi, vì test tách câu theo hai ký hiệu đó.
+
+## Quản lý người dùng
+
+```bash
+npm run admin -- show <tên đăng nhập>     # xem biệt danh, trạng thái ẩn
+npm run admin -- hide <tên đăng nhập>     # ẩn khỏi bảng xếp hạng
+npm run admin -- unhide <tên đăng nhập>
+```
+
+Mặc định chạy trên **production**; thêm `--env preview` hoặc `--env local` để đổi.
+
+Thêm bảng có dữ liệu người dùng thì thêm câu xóa vào `deleteMe` (`src/account.ts`).
 
 ## Khi có sự cố
 

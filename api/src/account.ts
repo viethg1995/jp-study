@@ -1,14 +1,17 @@
-// Đăng ký, đăng nhập, khôi phục, đổi mật khẩu (plan/tai-khoan Q2).
+// Đăng ký, đăng nhập, khôi phục, đổi mật khẩu (plan/tai-khoan Q2); hồ sơ, xóa tài khoản (Q3).
 import { z } from "zod";
 import type { Handler, Routes } from "./app.ts";
 import {
-  AVATAR_COUNT,
+  AVATARS,
+  cleanName,
   cleanNickname,
+  type DeleteBody,
   isReservedName,
   type LoginBody,
   type MeResponse,
   normalizeRecoveryCode,
   type PasswordBody,
+  type ProfileBody,
   PROOF_RE,
   PW_VER,
   type RecoverBody,
@@ -29,9 +32,19 @@ const proof = z.string().regex(PROOF_RE);
 const pwVer = z.literal(PW_VER);
 const captcha = z.string().max(2048).optional();
 
+const nickname = z.string().max(200).transform((s, ctx) => cleanNickname(s) ?? (ctx.addIssue("biệt danh không hợp lệ"), z.NEVER));
+const name = z
+  .string()
+  .max(500)
+  .nullable()
+  .transform((s, ctx) => {
+    const v = cleanName(s ?? "");
+    return v === undefined ? (ctx.addIssue("tên quá dài"), z.NEVER) : v;
+  });
+
 const registerBody = z.object({
   username: username.refine((s) => !isReservedName(s)),
-  nickname: z.string().max(200).transform((s, ctx) => cleanNickname(s) ?? (ctx.addIssue("biệt danh không hợp lệ"), z.NEVER)),
+  nickname,
   isPublic: z.boolean(),
   pwVer,
   proof,
@@ -41,6 +54,16 @@ const loginBody = z.object({ username, pwVer, proof }) satisfies z.ZodType<Login
 const recoverBody = z.object({ username, code: z.string().max(100), pwVer, proof, captcha }) satisfies z.ZodType<RecoverBody>;
 const passwordBody = z.object({ pwVer, oldProof: proof, proof }) satisfies z.ZodType<PasswordBody>;
 const recoveryCodeBody = z.object({ pwVer, proof }) satisfies z.ZodType<RecoveryCodeBody>;
+const deleteBody = z.object({ pwVer, proof }) satisfies z.ZodType<DeleteBody>;
+const profileBody = z.object({
+  nickname: nickname.optional(),
+  fullName: name.optional(),
+  nameJa: name.optional(),
+  avatar: z.enum(AVATARS as [string, ...string[]]).optional(),
+  isPublic: z.boolean().optional(),
+}) satisfies z.ZodType<ProfileBody>;
+/** Trường của hồ sơ → cột. Tên cột chỉ lấy từ đây, không từ dữ liệu gửi lên. */
+const PROFILE_COLUMNS = { nickname: "nickname", fullName: "full_name", nameJa: "name_ja", avatar: "avatar", isPublic: "is_public" } as const satisfies Record<keyof ProfileBody, string>;
 
 /** Việc đầu tiên của mọi API có mật khẩu: đủ khóa (không ghi database rồi mới phát hiện thiếu khóa JWT) và chưa quá tần suất. */
 async function begin(request: Request, env: Env): Promise<void> {
@@ -79,7 +102,7 @@ const register: Handler = async (request, env) => {
   await checkCaptcha(request, env, body.captcha);
   const pw = await newPassword(env, body.proof);
   const recovery = await newRecovery(env, body.username);
-  const avatar = `a${String((crypto.getRandomValues(new Uint8Array(1))[0]! % AVATAR_COUNT) + 1).padStart(2, "0")}`;
+  const avatar = AVATARS[crypto.getRandomValues(new Uint8Array(1))[0]! % AVATARS.length]!;
   // Trùng tên → không chèn, không có dòng trả về: hai người đăng ký cùng lúc thì chỉ một người được.
   const user = await env.DB.prepare(
     `INSERT INTO users (username, pw_ver, pw_salt, pw_hash, recovery_hash, nickname, avatar, is_public, created_at)
@@ -157,6 +180,36 @@ const me: Handler = async (request, env) => {
   return ok({ me: toMe(user), ...(isAging(claims) ? { token: await issueToken(env, user) } : {}) } satisfies MeResponse);
 };
 
+const updateMe: Handler = async (request, env) => {
+  const { user } = await authenticate(request, env);
+  const body = await readJson(request, profileBody);
+  const fields = (Object.keys(PROFILE_COLUMNS) as (keyof ProfileBody)[]).filter((k) => body[k] !== undefined);
+  if (fields.length === 0) throw new ApiError("bad_request");
+  const values = fields.map((k) => (k === "isPublic" ? Number(body[k]) : body[k]));
+  const updated = await env.DB.prepare(`UPDATE users SET ${fields.map((k) => `${PROFILE_COLUMNS[k]} = ?`).join(", ")} WHERE id = ? AND token_version = ? RETURNING *`)
+    .bind(...values, user.id, user.token_version)
+    .first<UserRow>();
+  if (!updated) throw new ApiError("unauthorized"); // vừa bị đăng xuất hoặc xóa ở máy khác
+  return ok({ me: toMe(updated) } satisfies MeResponse);
+};
+
+/**
+ * Xóa ngay, không giữ lại gì. THÊM BẢNG CÓ DỮ LIỆU NGƯỜI DÙNG → THÊM CÂU XÓA Ở ĐÂY
+ * (test "xóa tài khoản" quét mọi bảng để bắt lỗi quên).
+ */
+const deleteMe: Handler = async (request, env) => {
+  await begin(request, env);
+  const { user } = await authenticate(request, env);
+  const body = await readJson(request, deleteBody);
+  await checkPassword(env, user.username, user, body.proof);
+  // Một batch = một giao dịch: xóa hết hoặc không xóa gì
+  await env.DB.batch([
+    env.DB.prepare("DELETE FROM login_fails WHERE username = ?").bind(user.username),
+    env.DB.prepare("DELETE FROM users WHERE id = ?").bind(user.id),
+  ]);
+  return ok();
+};
+
 export const ACCOUNT_ROUTES: Routes = {
   "/register": { POST: register },
   "/login": { POST: login },
@@ -164,5 +217,5 @@ export const ACCOUNT_ROUTES: Routes = {
   "/password": { POST: changePassword },
   "/recovery-code": { POST: recoveryCode },
   "/logout-all": { POST: logoutAll },
-  "/me": { GET: me },
+  "/me": { GET: me, PATCH: updateMe, DELETE: deleteMe },
 };

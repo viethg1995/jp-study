@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { after, before, beforeEach, mock, test } from "node:test";
 import { ACCOUNT_ROUTES } from "../src/account.ts";
 import { handle } from "../src/app.ts";
-import { MAX_BODY, type RecoveryCode, type RegisterBody, type Session } from "../src/contract.ts";
+import { MAX_BODY, type ProfileBody, type RecoveryCode, type RegisterBody, type Session } from "../src/contract.ts";
 import { signToken } from "../src/crypto.ts";
 import type { Env } from "../src/env.ts";
 import { countAttempt, LOCK_SECONDS, MAX_FAILS } from "../src/session.ts";
@@ -225,4 +225,53 @@ test("Turnstile: thiếu token, bị từ chối → 403; không gọi được 
 test("quá tần suất riêng của đăng nhập → 429", async () => {
   const e: Env = { ...env, AUTH_LIMITER: { limit: async () => ({ success: false }) } as RateLimit };
   expect(await call("/login", { username: "mai", pwVer: 1, proof: P("x") }, { e }), 429, "rate_limited");
+});
+
+test("hồ sơ: chỉ đổi trường gửi lên, chuẩn hóa, xóa được tên", async () => {
+  const { token } = await register("mai", "pw1", { nickname: "Mai" });
+  const patch = (body: ProfileBody): Promise<Reply> => call("/me", body, { token, method: "PATCH" });
+  const a = await patch({ fullName: "  Nguyễn   Mai ", nameJa: "グエン・マイ", avatar: "a07", isPublic: true });
+  assert.deepEqual(a.me, { username: "mai", nickname: "Mai", fullName: "Nguyễn Mai", nameJa: "グエン・マイ", avatar: "a07", isPublic: true });
+  const b = await patch({ nickname: "<b>M</b>", fullName: "", nameJa: null });
+  assert.deepEqual(b.me, { username: "mai", nickname: "<b>M</b>", fullName: null, nameJa: null, avatar: "a07", isPublic: true });
+  assert.deepEqual((await call("/me", undefined, { token })).me, b.me);
+});
+
+test("hồ sơ: dữ liệu sai → 400, không đổi gì; cần đăng nhập", async () => {
+  const { token, me } = await register();
+  const bad: object[] = [{}, { username: "khac" }, { is_hidden: 0 }, { nickname: "x" }, { nickname: null }, { nickname: "Admin" }, { fullName: "x".repeat(51) }, { avatar: "a25" }, { avatar: "a00" }, { avatar: "../x" }, { isPublic: 1 }];
+  for (const b of bad) expect(await call("/me", b, { token, method: "PATCH" }), 400, "bad_request");
+  assert.deepEqual((await call("/me", undefined, { token })).me, me);
+  expect(await call("/me", { nickname: "Khác" }, { method: "PATCH" }), 401, "unauthorized");
+});
+
+test("người bị ẩn đổi hồ sơ vẫn bị ẩn", async () => {
+  const { token } = await register();
+  await env.DB.prepare("UPDATE users SET is_hidden = 1").run();
+  await call("/me", { isPublic: true }, { token, method: "PATCH" });
+  assert.equal(await env.DB.prepare("SELECT is_hidden FROM users").first("is_hidden"), 1);
+});
+
+test("xóa tài khoản: sai mật khẩu thì giữ nguyên; đúng thì không còn dòng nào ở mọi bảng", async () => {
+  const { token, recoveryCode } = await register();
+  await recover("mai", "0".repeat(16), "x"); // để lại một dòng ở login_fails
+  const del = (pw: string): Promise<Reply> => call("/me", { pwVer: 1, proof: P(pw) }, { token, method: "DELETE" });
+  expect(await del("sai"), 401, "bad_credentials");
+  assert.equal((await call("/me", undefined, { token })).status, 200);
+  assert.equal((await del("pw1")).status, 200);
+  const { results } = await env.DB.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' AND name NOT LIKE 'd1_%'").all<{ name: string }>();
+  assert.ok(results.length >= 2);
+  for (const { name } of results) assert.equal(await env.DB.prepare(`SELECT count(*) AS n FROM "${name}"`).first("n"), 0, name);
+  expect(await call("/me", undefined, { token }), 401, "unauthorized");
+  expect(await login("mai", "pw1"), 401, "bad_credentials");
+  expect(await recover("mai", recoveryCode!, "pw2"), 401, "bad_credentials");
+  assert.equal((await register("mai", "pw9")).status, 200);
+  expect(await call("/me", undefined, { token }), 401, "unauthorized"); // token cũ không trỏ sang người mới cùng tên
+});
+
+test("xóa tài khoản không đụng người khác", async () => {
+  const a = await register("mai");
+  const b = await register("hung");
+  await call("/me", { pwVer: 1, proof: P("pw1") }, { token: a.token, method: "DELETE" });
+  assert.equal((await call("/me", undefined, { token: b.token })).status, 200);
 });

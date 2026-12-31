@@ -83,7 +83,7 @@ const href = (h: string): string => `${base}/${h}`;
 
     <!-- Tài khoản: script dưới hiện ra khi site có BE (<html data-api>) -->
     <a href={href("login/")} class="nav-item mt-auto" data-account-link data-base={`${base}/`} hidden>
-      <span class="nav-glyph jp" aria-hidden="true" data-account-glyph>人</span>
+      <span class="nav-glyph jp overflow-hidden" aria-hidden="true" data-account-glyph>人</span>
       <span class="nav-label truncate" data-account-label>{ACCOUNT_TEXT.login}</span>
     </a>
     <button type="button" id="sidebar-toggle" class="nav-toggle mt-auto" aria-controls="sidebar" aria-expanded="true">
@@ -99,19 +99,21 @@ const href = (h: string): string => `${base}/${h}`;
   import { ACCOUNT_TEXT as T } from "../../lib/account-text";
   import { apiUrl } from "../../lib/api/client";
   import { AUTH_EVENT, getAuth, recheck } from "../../lib/auth";
+  import { avatarElement } from "../../lib/avatar";
   import { KEYS } from "../../lib/storage";
 
-  // Mục tài khoản: "Đăng nhập", hoặc biệt danh (glyph = chữ đầu, tới khi có avatar ở Q3).
+  // Mục tài khoản: "Đăng nhập", hoặc avatar + biệt danh.
   const accountLink = document.querySelector<HTMLAnchorElement>("[data-account-link]");
   if (accountLink && apiUrl()) {
     const show = (): void => {
       const me = getAuth()?.me;
       const page = me ? "account/" : "login/";
       const label = me?.nickname ?? T.login;
-      accountLink.href = `${accountLink.dataset.base ?? "/"}${page}`;
+      const base = accountLink.dataset.base ?? "/";
+      accountLink.href = `${base}${page}`;
       accountLink.title = me ? `${T.account}: ${label}` : label;
       accountLink.querySelector("[data-account-label]")!.textContent = label;
-      accountLink.querySelector("[data-account-glyph]")!.textContent = me ? ([...label][0] ?? "人").toUpperCase() : "人";
+      accountLink.querySelector("[data-account-glyph]")!.replaceChildren(me ? avatarElement(base, me.avatar) : "人");
       if (location.pathname === accountLink.pathname) accountLink.setAttribute("aria-current", "page");
       else accountLink.removeAttribute("aria-current");
     };

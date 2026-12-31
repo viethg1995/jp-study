@@ -17,5 +17,6 @@ const { title, heading, description } = Astro.props;
     <noscript><p class="mt-4 text-danger">{T.noScript}</p></noscript>
     <p class="mt-4 text-ink-muted" data-closed hidden>{T.closed}</p>
     <div class="mt-4" data-open hidden><slot /></div>
+    <slot name="after" />
   </div>
 </Base>

@@ -43,22 +43,45 @@ export interface Health {
 export const USERNAME_RE = /^[a-z0-9_]{3,20}$/;
 export const normalizeUsername = (s: string): string => s.trim().toLowerCase();
 const RESERVED = new Set(["admin", "administrator", "lujp", "lu_jp", "mod", "moderator", "root", "support", "system", "quantri", "quan_tri"]);
-/** Bỏ dấu trước khi so: "Quản trị" cũng bị chặn. */
-export const isReservedName = (s: string): boolean =>
-  RESERVED.has(s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[\s.-]+/g, "_").replace(/^_+|_+$/g, ""));
+export const isReservedName = (username: string): boolean => RESERVED.has(username.replace(/^_+|_+$/g, ""));
 
-export const NICKNAME_MIN = 2;
-export const NICKNAME_MAX = 20;
-/** Biệt danh: NFC, bỏ ký tự điều khiển / tàng hình / đảo chiều chữ, gộp khoảng trắng. Không hợp lệ → null. */
-export function cleanNickname(raw: string): string | null {
-  const s = raw
+/** NFC, bỏ ký tự điều khiển / tàng hình / đảo chiều chữ, gộp khoảng trắng. */
+const cleanText = (raw: string): string =>
+  raw
     .normalize("NFC")
     .replace(/\s/gu, " ")
     .replace(/[\p{Cc}\p{Cf}\p{Co}\p{Cs}\u115f\u1160\u3164\uffa0]/gu, "")
     .replace(/ +/g, " ")
     .trim();
-  const length = [...s].length;
-  return length >= NICKNAME_MIN && length <= NICKNAME_MAX && !isReservedName(s) ? s : null;
+const lengthOf = (s: string): number => [...s].length;
+
+// So theo từng từ trọn vẹn, có dấu: "lon", "Yoshita", "Quân Trí" không bị chặn nhầm. Không chặn hết được → có lệnh ẩn (npm run admin).
+const STAFF = ["admin", "administrator", "moderator", "lujp", "lu jp", "quantri", "quản trị", "quan tri"];
+const RUDE = [
+  "địt", "đụ", "đéo", "lồn", "cặc", "buồi", "đĩ", "dit me", "djt", "dcm", "đcm", "dmm", "đmm", "vcl", "vkl", "clgt",
+  "fuck", "fucking", "fucker", "shit", "bitch", "cunt", "dick", "pussy", "nigger", "nigga", "porn", "whore", "slut", "ちんこ", "まんこ", "死ね",
+];
+/** Tên dễ nhầm với người quản lý trang, hoặc có từ tục. */
+function isBadNickname(s: string): boolean {
+  const words = ` ${s.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim()} `;
+  return RESERVED.has(words.trim().replaceAll(" ", "_")) || [...STAFF, ...RUDE].some((w) => words.includes(` ${w} `));
+}
+
+export const NICKNAME_MIN = 2;
+export const NICKNAME_MAX = 20;
+/** Biệt danh đã chuẩn hóa; không hợp lệ → null. */
+export function cleanNickname(raw: string): string | null {
+  const s = cleanText(raw);
+  const length = lengthOf(s);
+  return length >= NICKNAME_MIN && length <= NICKNAME_MAX && !isBadNickname(s) ? s : null;
+}
+
+/** Tên, tên tiếng Nhật: không bắt buộc, chỉ chủ tài khoản thấy. */
+export const NAME_MAX = 50;
+/** Đã chuẩn hóa; để trống → null, quá dài → undefined. */
+export function cleanName(raw: string): string | null | undefined {
+  const s = cleanText(raw);
+  return lengthOf(s) > NAME_MAX ? undefined : s || null;
 }
 
 /** Phiên bản cách băm mật khẩu hiện hành (users.pw_ver): số vòng PBKDF2 ở trình duyệt + khóa băm ở BE. */
@@ -78,8 +101,9 @@ export function normalizeRecoveryCode(raw: string): string | null {
 }
 export const formatRecoveryCode = (code: string): string => code.replace(/(.{4})(?=.)/g, "$1-");
 
-/** Số hình avatar có sẵn: a01 … a24 (hình vẽ ở web, Q3). */
+/** Hình avatar có sẵn: a01 … a24, hình vẽ ở web/public/avatars.svg. Mã đã phát hành thì không đổi nghĩa, không bỏ. */
 export const AVATAR_COUNT = 24;
+export const AVATARS: readonly string[] = Array.from({ length: AVATAR_COUNT }, (_, i) => `a${String(i + 1).padStart(2, "0")}`);
 
 export interface Me {
   username: string;
@@ -121,6 +145,20 @@ export interface PasswordBody {
 }
 /** POST /recovery-code (cần token) → RecoveryCode */
 export interface RecoveryCodeBody {
+  pwVer: number;
+  proof: string;
+}
+/** PATCH /me (cần token) → MeResponse; chỉ gửi trường muốn đổi, ít nhất một */
+export interface ProfileBody {
+  nickname?: string | undefined;
+  /** null hoặc để trống = xóa */
+  fullName?: string | null | undefined;
+  nameJa?: string | null | undefined;
+  avatar?: string | undefined;
+  isPublic?: boolean | undefined;
+}
+/** DELETE /me (cần token): xóa hẳn tài khoản và mọi dữ liệu ở BE */
+export interface DeleteBody {
   pwVer: number;
   proof: string;
 }

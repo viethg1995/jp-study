@@ -142,6 +142,79 @@ test("chuyển trang theo trạng thái: chưa đăng nhập, đã đăng nhập
   await expect(page).toHaveURL(`${HOME}login/`);
 });
 
+test("hồ sơ: sửa, lưu, tải lại còn nguyên, menu đổi theo; chỉ gửi ô đã sửa", async ({ page }) => {
+  await register(page, newName());
+  await page.goto("account/");
+  await expect(page.locator("#a-nickname")).toHaveValue("Mèo Mun");
+  await expect(page.locator('[name="avatar"]:checked')).toHaveCount(1);
+  const patches: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "PATCH") patches.push(r.postData() ?? "");
+  });
+  const save = page.getByRole("button", { name: "Lưu hồ sơ" });
+  await page.locator("#a-nickname").fill("Quản trị viên");
+  await save.click();
+  await expect(page.locator("#a-nickname-error")).toBeVisible();
+  await page.locator("#a-nickname").fill("  <i>Mun</i> ");
+  await page.locator("#a-ja").fill("グエン・マイ");
+  await page.locator('label:has([name="avatar"][value="a04"])').click();
+  await page.keyboard.press("ArrowRight"); // bàn phím: Thỏ → Gấu trúc
+  await page.locator('[data-form="profile"] [name="isPublic"]').check();
+  await save.click();
+  await expect(page.locator("[data-profile-done]")).toHaveText("Đã lưu.");
+  await save.click();
+  await expect(page.locator("[data-profile-done]")).toHaveText("Đã lưu.");
+  expect(patches.map((p) => Object.keys(JSON.parse(p)).sort())).toEqual([["avatar", "isPublic", "nameJa", "nickname"]]);
+
+  await page.reload();
+  await expect(page.locator("#a-nickname")).toHaveValue("<i>Mun</i>");
+  await expect(page.locator("#a-full")).toHaveValue("");
+  await expect(page.locator("#a-ja")).toHaveValue("グエン・マイ");
+  await expect(page.getByRole("radio", { name: "Gấu trúc" })).toBeChecked();
+  await expect(page.locator('[data-form="profile"] [name="isPublic"]')).toBeChecked();
+  await expect(page.locator("[data-account-label]")).toHaveText("<i>Mun</i>");
+  await expect(page.locator("[data-account-glyph] use")).toHaveAttribute("href", "/avatars.svg#a05");
+});
+
+test("hồ sơ đổi ở máy khác: trang mở sau thấy ngay, không đè ô đang sửa", async ({ page, request }) => {
+  await register(page, newName());
+  const { token } = JSON.parse((await storedAuth(page))!) as { token: string };
+  const res = await request.patch(`${API}/v1/me`, { headers: { origin: HOME.slice(0, -1), authorization: `Bearer ${token}` }, data: { nickname: "Máy Khác", fullName: "Mai" } });
+  expect(res.ok()).toBe(true);
+  await page.route(`${API}/v1/me`, async (r) => {
+    if (r.request().method() === "GET") await new Promise((done) => setTimeout(done, 800));
+    await r.continue();
+  });
+  await page.goto("account/");
+  await page.locator("#a-nickname").fill("Đang sửa");
+  await expect(page.locator("#a-full")).toHaveValue("Mai");
+  await expect(page.locator("#a-nickname")).toHaveValue("Đang sửa");
+});
+
+test("xóa tài khoản: phải xác nhận và đúng mật khẩu; tiến độ trên máy còn; không đăng nhập lại được", async ({ page }) => {
+  const name = newName();
+  await register(page, name);
+  await page.evaluate(() => localStorage.setItem("jp:last-lesson", "vocabulary/3"));
+  await page.goto("account/");
+  await page.locator("summary", { hasText: "Xóa tài khoản" }).click();
+  const button = page.getByRole("button", { name: "Xóa vĩnh viễn" });
+  await page.locator("#a-del-pw").fill("sai mật khẩu 1");
+  await button.click();
+  await expect(page.locator("#a-confirm-error")).toBeVisible();
+  await page.locator('[name="confirm"]').check();
+  await button.click();
+  await expect(page.locator('[data-form="remove"] [data-form-error]')).toHaveText("Mật khẩu hiện tại chưa đúng.");
+  await page.locator("#a-del-pw").fill(PASSWORD);
+  await button.click();
+  await expect(page.getByText("Đã xóa tài khoản.")).toBeVisible();
+  await expect(page.locator("[data-open]")).toBeHidden();
+  await expect(page).toHaveURL(`${HOME}account/`);
+  expect(await storedAuth(page)).toBeNull();
+  expect(await page.evaluate(() => localStorage.getItem("jp:last-lesson"))).toBe("vocabulary/3");
+  await login(page, name, PASSWORD);
+  await expect(page.locator("[data-form-error]")).toHaveText("Tên đăng nhập hoặc mật khẩu chưa đúng.");
+});
+
 test("nút Hiện / Ẩn mật khẩu", async ({ page }) => {
   await page.goto("login/");
   const input = page.locator("#l-password");
@@ -174,6 +247,7 @@ for (const scheme of ["light", "dark"] as const)
     await expect(page.locator("[data-code]")).toHaveText(/-/);
     await shot("code");
     await page.goto("account/");
+    await page.locator("summary", { hasText: "Xóa tài khoản" }).click();
     await shot("account");
   });
 

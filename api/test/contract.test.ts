@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { cleanNickname, formatRecoveryCode, isReservedName, normalizeRecoveryCode, normalizeUsername, USERNAME_RE } from "../src/contract.ts";
+import { cleanName, cleanNickname, formatRecoveryCode, isReservedName, normalizeRecoveryCode, normalizeUsername, USERNAME_RE } from "../src/contract.ts";
 import { randomRecoveryCode, signToken, verifyToken } from "../src/crypto.ts";
 
 test("biệt danh: chuẩn hóa, bỏ ký tự tàng hình, đếm theo ký tự thật", () => {
@@ -14,11 +14,23 @@ test("biệt danh: chuẩn hóa, bỏ ký tự tàng hình, đếm theo ký tự
     assert.equal(cleanNickname(bad), null, JSON.stringify(bad));
 });
 
+test("biệt danh: chặn từ tục và tên giống quản trị, không chặn nhầm tên thường", () => {
+  for (const bad of ["Admin 1", "[ADMIN]", "Quản trị viên", "Lu-JP Team", "ａｄｍｉｎ", "địt mẹ", "Đồ LỒN", "fuck you", "d.m.m dmm", "vcl"]) assert.equal(cleanNickname(bad), null, bad);
+  for (const good of ["Lon Ton", "Yoshita", "Shita", "Quân Trí", "Cúc", "Badmin", "Dương Đức", "Lưu JP", "Dick-son".replace("-", "")]) assert.equal(cleanNickname(good), good, good);
+});
+
+test("tên: để trống → null, quá 50 ký tự → undefined", () => {
+  assert.equal(cleanName("  \u200b "), null);
+  assert.equal(cleanName(" グエン　マイ "), "グエン マイ");
+  assert.equal(cleanName("あ".repeat(50)), "あ".repeat(50));
+  assert.equal(cleanName("あ".repeat(51)), undefined);
+});
+
 test("tên đăng nhập", () => {
   assert.equal(normalizeUsername(" Mai_01 "), "mai_01");
   for (const good of ["mai", "a_1", "x".repeat(20)]) assert.match(good, USERNAME_RE);
   for (const bad of ["ma", "x".repeat(21), "Mai", "mai lan", "mái", "mai\n", "mai-lan"]) assert.doesNotMatch(bad, USERNAME_RE);
-  assert.ok(isReservedName("admin") && isReservedName("_Admin_") && !isReservedName("mai"));
+  assert.ok(isReservedName("admin") && isReservedName("_admin_") && !isReservedName("mai"));
 });
 
 test("mã khôi phục: gõ kiểu nào cũng về một dạng, sai thì null", () => {
