@@ -1,11 +1,12 @@
 // Xuất report Cloudflare Web Analytics (lưu lượng + trang xem nhiều nhất) ra CSV.
 // Chạy: node .github/scripts/cf-analytics-report.mjs [YYYY-MM] [thư-mục-output]
 //   - Không truyền tháng → lấy tháng trước (UTC).
+// Log và trang Summary của repo công khai ai cũng xem được → số liệu CHỈ ghi ra file, không in ra màn hình.
 // Env bắt buộc: CF_ANALYTICS_TOKEN (quyền Account Analytics: Read), CF_ACCOUNT_ID, CF_SITE_TAG.
 // Truy vấn từng ngày một (tránh giới hạn khoảng thời gian của gói free) rồi cộng dồn.
 // CF_SITE_TAG = `siteTag` trên URL dashboard Web Analytics, KHÔNG phải token trong data-cf-beacon của trang.
 // Đã lọc bot (bot: 0, như "Exclude bots" trên dashboard). Người dùng chặn script đo không được đếm → thấp hơn thực tế.
-import { mkdir, writeFile, appendFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 
 const API = "https://api.cloudflare.com/client/v4/graphql";
@@ -149,12 +150,11 @@ async function main() {
     "",
   ].join("\n");
   await writeFile(join(outDir, "summary.md"), md);
-  if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, md);
 
   if (totalViews === 0) {
     console.log(`::warning title=Report ${label} bằng 0::Không có lượt xem nào — kiểm tra variable CF_WEB_ANALYTICS_SITE_TAG và script đo trên trang.`);
   }
-  console.log(`Đã xuất ${label}: ${totalViews} lượt xem, ${totalVisits} lượt truy cập → ${outDir}`);
+  console.log(`Đã xuất ${label} → ${outDir}`);
 }
 
 main().catch((err) => {
