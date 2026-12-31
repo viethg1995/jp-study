@@ -1,0 +1,52 @@
+---
+// Quên mật khẩu: đặt mật khẩu mới bằng mã khôi phục (plan/tai-khoan Q2).
+import AccountPage from "../components/account/AccountPage.astro";
+import Captcha from "../components/account/Captcha.astro";
+import Field from "../components/account/Field.astro";
+import RecoveryCode from "../components/account/RecoveryCode.astro";
+import SubmitButton from "../components/account/SubmitButton.astro";
+import { ACCOUNT_TEXT as T } from "../lib/account-text";
+---
+
+<AccountPage title="Quên mật khẩu: đặt mật khẩu mới" heading={T.recover} description="Đặt lại mật khẩu tài khoản Lu-JP bằng mã khôi phục đã lưu lúc đăng ký.">
+  <div data-form-panel>
+    <p class="text-ink-muted">{T.recoverIntro}</p>
+    <form method="post" novalidate class="mt-5 space-y-5" data-form>
+      <Field id="c-username" name="username" label={T.username} autocomplete="username" maxlength={40} />
+      <Field id="c-code" name="code" label={T.recoveryCode} hint={T.recoveryCodeHint} autocomplete="off" maxlength={40} mono />
+      <Field id="c-password" name="password" label={T.newPassword} hint={T.passwordHint} type="password" autocomplete="new-password" />
+      <Captcha />
+      <SubmitButton label={T.recoverBtn} />
+    </form>
+    <p class="mt-6 text-sm text-ink-muted">{T.recoverLost}</p>
+  </div>
+  <RecoveryCode />
+</AccountPage>
+
+<script>
+  import { AccountForm, newPasswordError, showRecoveryCode, usernameError } from "../components/account/form";
+  import { goTo, openPage } from "../components/account/page";
+  import { CALL_ERRORS, FIELD_ERRORS, NO_STORAGE, RECOVER_FAILED } from "../lib/account-text";
+  import { call } from "../lib/api/client";
+  import { normalizeRecoveryCode, PW_VER, type RecoverBody, type RecoveryCode, type Session } from "../lib/api/contract";
+  import { saveSession } from "../lib/auth";
+  import { makeProof } from "../lib/password";
+  import { storageAvailable } from "../lib/storage";
+
+  if (openPage("guest")) {
+    const f = new AccountForm(document.querySelector<HTMLFormElement>("[data-form]")!, async () => {
+      const username = f.username();
+      const code = normalizeRecoveryCode(f.value("code"));
+      if (!f.check({ username: usernameError(username), code: code === null ? FIELD_ERRORS.code : null, password: newPasswordError(f.value("password"), username) })) return null;
+      if (!storageAvailable()) return NO_STORAGE;
+      const body: RecoverBody = { username, code: code!, pwVer: PW_VER, proof: await makeProof(username, f.value("password")), captcha: f.captcha() };
+      const res = await call<Session & RecoveryCode>("POST", "/recover", { body });
+      if (!res.ok) return res.error === "bad_credentials" ? RECOVER_FAILED : CALL_ERRORS[res.error];
+      saveSession(res);
+      f.form.reset();
+      document.querySelector<HTMLElement>("[data-form-panel]")!.hidden = true;
+      void showRecoveryCode(res.recoveryCode).then(() => goTo(""));
+      return null;
+    });
+  }
+</script>

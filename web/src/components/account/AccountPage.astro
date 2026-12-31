@@ -1,0 +1,21 @@
+---
+// Khung trang tài khoản: tiêu đề, báo "chưa mở" khi thiếu <html data-api>, nội dung chỉ hiện khi script sẵn sàng.
+import Base from "../../layouts/Base.astro";
+import { ACCOUNT_TEXT as T } from "../../lib/account-text";
+
+interface Props {
+  title: string;
+  heading: string;
+  description: string;
+}
+const { title, heading, description } = Astro.props;
+---
+
+<Base {title} {description} noindex>
+  <div class="mx-auto max-w-md text-ink" data-base={import.meta.env.BASE_URL.replace(/\/?$/, "/")} data-account-page>
+    <h1 class="text-2xl font-bold">{heading}</h1>
+    <noscript><p class="mt-4 text-danger">{T.noScript}</p></noscript>
+    <p class="mt-4 text-ink-muted" data-closed hidden>{T.closed}</p>
+    <div class="mt-4" data-open hidden><slot /></div>
+  </div>
+</Base>

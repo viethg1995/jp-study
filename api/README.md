@@ -15,6 +15,9 @@ Trang học không được phụ thuộc BE: BE lỗi hay hết hạn mức th�
 | `src/contract.ts` | Hợp đồng FE – BE: mã lỗi, kiểu dữ liệu. Sửa xong chạy `npm run sync:contract` để chép sang web |
 | `src/app.ts` | Khung chung: CORS, giới hạn tần suất, định tuyến, lỗi |
 | `src/http.ts` | Đọc body có giới hạn, trả JSON, `ApiError` |
+| `src/account.ts` | Đăng ký, đăng nhập, khôi phục, đổi mật khẩu, `/me` |
+| `src/session.ts` | JWT, kiểm tra đăng nhập, khóa 15 phút khi nhập sai |
+| `src/crypto.ts`, `src/turnstile.ts` | HMAC, mã khôi phục; kiểm tra Turnstile |
 | `src/index.ts` | Bảng route |
 | `migrations/` | SQL, chạy theo số thứ tự |
 
@@ -35,6 +38,10 @@ npm test          # test trên D1 cục bộ, không cần tài khoản Cloudfla
 
 `curl http://localhost:8787/health` → `{"ok":true,"environment":"local"}`
 
+Xem giao diện tài khoản trên máy: để BE chạy như trên, rồi ở `web/` chạy `PUBLIC_API_URL=http://localhost:8787 npm run dev` (PowerShell: đặt `$env:PUBLIC_API_URL` trước). Bản chạy trên máy không cần Turnstile.
+
+E2e: `cd web && npm run build && npm run test:e2e:account` (tự bật BE ở cổng 8788, database riêng).
+
 ## Deploy lần đầu
 
 1. Tạo hai database, dán `database_id` in ra vào `wrangler.jsonc` (đang là `CHUA_TAO`). Id không phải bí mật, commit được.
@@ -45,8 +52,20 @@ npm test          # test trên D1 cục bộ, không cần tài khoản Cloudfla
    npx wrangler d1 create lu-jp
    ```
 
-2. Deploy: `npm run deploy:preview`, kiểm tra `/health`, rồi `npm run deploy:production`. Lệnh chạy migration trước, deploy sau, và tự dừng nếu chưa điền id.
-3. Để GitHub tự deploy: thêm quyền **Workers Scripts: Edit** và **D1: Edit** cho token `CLOUDFLARE_API_TOKEN`, rồi đặt Variable `API_DEPLOY` = `1`. PR deploy bản preview, merge vào `main` deploy production.
+2. Đặt ba khóa bí mật cho **từng** môi trường (`--env preview`, `--env production`), mỗi môi trường một giá trị khác nhau:
+
+   | Khóa | Giá trị |
+   |---|---|
+   | `PASSWORD_KEY` | Chuỗi ngẫu nhiên từ 32 ký tự. **Cất một bản ngoài Cloudflare**: mất khóa này thì mọi mật khẩu và mã khôi phục hết dùng được |
+   | `JWT_KEY` | Chuỗi ngẫu nhiên từ 32 ký tự, khác `PASSWORD_KEY`. Đổi khóa thì mọi người phải đăng nhập lại |
+   | `TURNSTILE_SECRET` | Secret key của Turnstile |
+
+   ```bash
+   npx wrangler secret put PASSWORD_KEY --env preview
+   ```
+
+3. Deploy: `npm run deploy:preview`, kiểm tra `/health`, rồi `npm run deploy:production`. Lệnh chạy migration trước, deploy sau, và tự dừng nếu chưa điền id.
+4. Để GitHub tự deploy: thêm quyền **Workers Scripts: Edit** và **D1: Edit** cho token `CLOUDFLARE_API_TOKEN`, rồi đặt Variable `API_DEPLOY` = `1`. PR deploy bản preview, merge vào `main` deploy production.
 
 ## Migration
 

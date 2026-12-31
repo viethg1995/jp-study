@@ -4,6 +4,7 @@
 //   Nhóm mục con mặc định đóng; mỗi lần thu gọn/mở lại menu → mọi nhóm đóng lại như ban đầu.
 //   Điện thoại: menu trượt, mở bằng nút ☰ ở header (checkbox #nav-open, thuần CSS).
 // Icon là chữ Hán (lib/nav.ts). Mục chưa có trang → mờ + nhãn "Sắp có".
+import { ACCOUNT_TEXT } from "../../lib/account-text";
 import { NAV, isActive } from "../../lib/nav";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -80,6 +81,11 @@ const href = (h: string): string => `${base}/${h}`;
       }
     </ul>
 
+    <!-- Tài khoản: script dưới hiện ra khi site có BE (<html data-api>) -->
+    <a href={href("login/")} class="nav-item mt-auto" data-account-link data-base={`${base}/`} hidden>
+      <span class="nav-glyph jp" aria-hidden="true" data-account-glyph>人</span>
+      <span class="nav-label truncate" data-account-label>{ACCOUNT_TEXT.login}</span>
+    </a>
     <button type="button" id="sidebar-toggle" class="nav-toggle mt-auto" aria-controls="sidebar" aria-expanded="true">
       <span class="nav-toggle-icon" aria-hidden="true">«</span>
       <span class="nav-label">Thu gọn</span>
@@ -90,6 +96,37 @@ const href = (h: string): string => `${base}/${h}`;
 <label for="nav-open" class="nav-backdrop" aria-hidden="true"></label>
 
 <script>
+  import { ACCOUNT_TEXT as T } from "../../lib/account-text";
+  import { apiUrl } from "../../lib/api/client";
+  import { AUTH_EVENT, getAuth, recheck } from "../../lib/auth";
+  import { KEYS } from "../../lib/storage";
+
+  // Mục tài khoản: "Đăng nhập", hoặc biệt danh (glyph = chữ đầu, tới khi có avatar ở Q3).
+  const accountLink = document.querySelector<HTMLAnchorElement>("[data-account-link]");
+  if (accountLink && apiUrl()) {
+    const show = (): void => {
+      const me = getAuth()?.me;
+      const page = me ? "account/" : "login/";
+      const label = me?.nickname ?? T.login;
+      accountLink.href = `${accountLink.dataset.base ?? "/"}${page}`;
+      accountLink.title = me ? `${T.account}: ${label}` : label;
+      accountLink.querySelector("[data-account-label]")!.textContent = label;
+      accountLink.querySelector("[data-account-glyph]")!.textContent = me ? ([...label][0] ?? "人").toUpperCase() : "人";
+      if (location.pathname === accountLink.pathname) accountLink.setAttribute("aria-current", "page");
+      else accountLink.removeAttribute("aria-current");
+    };
+    show();
+    accountLink.hidden = false;
+    document.addEventListener(AUTH_EVENT, show);
+    addEventListener("storage", (e) => {
+      if (e.key === null || e.key === KEYS.auth) show();
+    });
+    addEventListener("pageshow", (e) => {
+      if (e.persisted) show();
+    });
+    void recheck();
+  }
+
   const root = document.documentElement;
   const btn = document.getElementById("sidebar-toggle");
   /** Đóng/mở menu (« » trên desktop, ☰ trên điện thoại) → các nhóm mục con về trạng thái đóng ban đầu. */

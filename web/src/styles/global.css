@@ -692,6 +692,14 @@ body:has(#toggle-vi:checked) .example-vi.is-revealed {
   font-size: 0.9rem;
   white-space: nowrap;
 }
+/* .nav-item đặt display: flex, thắng thuộc tính hidden */
+.nav-item[hidden] {
+  display: none;
+}
+/* Mục tài khoản đang ẩn → nút thu gọn tự xuống đáy; đang hiện → mục tài khoản xuống đáy, nút theo sau */
+[data-account-link]:not([hidden]) + .nav-toggle {
+  margin-top: 0;
+}
 .nav-item:hover,
 .nav-toggle:hover {
   background: var(--color-surface-sunken);

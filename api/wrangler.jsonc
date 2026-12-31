@@ -10,7 +10,11 @@
 	"preview_urls": false,
 	"vars": {
 		"ENVIRONMENT": "local",
-		"ALLOWED_ORIGINS": "http://localhost:4321"
+		// 4321 = astro dev, 4410 = e2e tài khoản (web/playwright.account.config.ts)
+		"ALLOWED_ORIGINS": "http://localhost:4321,http://localhost:4410",
+		// Khóa giả CHỈ cho máy phát triển; preview / production đặt bằng `wrangler secret put`
+		"PASSWORD_KEY": "local-only-password-key-not-a-secret-0000",
+		"JWT_KEY": "local-only-jwt-key-not-a-secret-000000000"
 	},
 	"d1_databases": [
 		{ "binding": "DB", "database_name": "lu-jp-local", "database_id": "local", "migrations_dir": "migrations" }
@@ -28,7 +32,8 @@
 				{ "binding": "DB", "database_name": "lu-jp-preview", "database_id": "CHUA_TAO", "migrations_dir": "migrations" }
 			],
 			"ratelimits": [
-				{ "name": "RATE_LIMITER", "namespace_id": "2001", "simple": { "limit": 120, "period": 60 } }
+				{ "name": "RATE_LIMITER", "namespace_id": "2001", "simple": { "limit": 120, "period": 60 } },
+				{ "name": "AUTH_LIMITER", "namespace_id": "12001", "simple": { "limit": 10, "period": 60 } }
 			]
 		},
 		"production": {
@@ -43,7 +48,8 @@
 				{ "binding": "DB", "database_name": "lu-jp", "database_id": "CHUA_TAO", "migrations_dir": "migrations" }
 			],
 			"ratelimits": [
-				{ "name": "RATE_LIMITER", "namespace_id": "2002", "simple": { "limit": 120, "period": 60 } }
+				{ "name": "RATE_LIMITER", "namespace_id": "2002", "simple": { "limit": 120, "period": 60 } },
+				{ "name": "AUTH_LIMITER", "namespace_id": "12002", "simple": { "limit": 10, "period": 60 } }
 			]
 		}
 	}

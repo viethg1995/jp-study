@@ -1,0 +1,11 @@
+---
+// Nút gửi: tắt sẵn trong HTML, form.ts bật lên khi script đã chạy (chưa có script mà gửi form thì chỉ tải lại trang).
+interface Props {
+  label: string;
+}
+---
+
+<p class="text-danger" role="alert" data-form-error></p>
+<button type="submit" disabled class="min-h-11 rounded-md bg-primary px-5 font-medium text-on-primary hover:bg-primary-strong disabled:opacity-60" data-label={Astro.props.label}>
+  {Astro.props.label}
+</button>

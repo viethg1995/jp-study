@@ -14,6 +14,7 @@ export const KEYS = {
   audioAuto: "jp:audio:auto", // tự đọc từ khi sang thẻ (flashcard Từng thẻ): "1" | "0" (lib/audio-auto.ts, plan/audio-tu-vung Q4)
   pitchShow: "jp:pitch:show", // hiện trọng âm trên thẻ từ: "1" | "0", thiếu → bật (lib/pitch-toggle.ts, plan/trong-am Q3)
   pairsLearned: "jp:pairs:learned", // cặp từ đã nhớ: JSON lib/pair-learned.ts (plan/cap-tu)
+  auth: "jp:auth", // đăng nhập: JSON lib/auth.ts (plan/tai-khoan Q2)
   theme: "jp:theme", // giao diện: "system" | "light" | "dark" (lib/theme.ts, plan/che-do-toi)
 } as const;
 
@@ -54,6 +55,24 @@ export function writeString(key: string, value: string): void {
     localStorage.setItem(key, value);
   } catch {
     /* bị chặn → bỏ qua, chỉ mất ghi nhớ */
+  }
+}
+
+/** Như writeString nhưng báo kết quả: false = không ghi được (đầy, bị chặn). Dùng khi người dùng cần biết. */
+export function tryWriteString(key: string, value: string): boolean {
+  try {
+    localStorage.setItem(key, value);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function removeKey(key: string): void {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    /* bị chặn → không có gì để xóa */
   }
 }
 

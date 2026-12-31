@@ -1,0 +1,43 @@
+---
+// Một ô nhập của trang tài khoản: nhãn, ô, gợi ý, chỗ báo lỗi. Mật khẩu có nút Hiện / Ẩn (script ở form.ts).
+import { ACCOUNT_TEXT as T } from "../../lib/account-text";
+
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  hint?: string;
+  type?: "text" | "password";
+  autocomplete: string;
+  maxlength?: number;
+  mono?: boolean;
+}
+const { id, name, label, hint, type = "text", autocomplete, maxlength, mono = false } = Astro.props;
+const plain = name !== "nickname"; // tên đăng nhập, mật khẩu, mã: không tự viết hoa, không tự sửa chữ
+---
+
+<div data-field={name}>
+  <label for={id} class="block font-medium">{label}</label>
+  <div class="mt-1 flex gap-2">
+    {/* text-base: chữ nhỏ hơn 16px thì iPhone tự phóng to trang khi chạm vào ô */}
+    <input
+      {id}
+      {name}
+      {type}
+      {autocomplete}
+      {maxlength}
+      autocapitalize={plain ? "none" : undefined}
+      autocorrect={plain ? "off" : undefined}
+      spellcheck={plain ? "false" : undefined}
+      aria-describedby={hint ? `${id}-hint ${id}-error` : `${id}-error`}
+      class:list={["min-h-11 w-full min-w-0 rounded-md border border-line-strong bg-surface px-3 text-base text-ink aria-invalid:border-danger", { "font-mono": mono }]}
+    />
+    {type === "password" && (
+      <button type="button" class="min-h-11 shrink-0 rounded-md border border-line px-3 text-sm text-ink-muted hover:border-primary" aria-controls={id} aria-pressed="false" data-reveal>
+        {T.showPassword}
+      </button>
+    )}
+  </div>
+  {hint && <p id={`${id}-hint`} class="mt-1 text-sm text-ink-muted">{hint}</p>}
+  <p id={`${id}-error`} class="mt-1 text-sm text-danger" data-error hidden></p>
+</div>

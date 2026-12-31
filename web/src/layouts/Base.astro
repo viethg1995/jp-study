@@ -46,11 +46,13 @@ const breadcrumbLd =
         })),
       }
     : null;
+// Địa chỉ BE tài khoản (plan/tai-khoan); không đặt → không có thuộc tính → mọi giao diện tài khoản ẩn (lib/api/client.ts).
+const apiUrl = ((import.meta.env.PUBLIC_API_URL as string | undefined) ?? "").replace(/\/$/, "") || undefined;
 const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION as string | undefined;
 ---
 
 <!doctype html>
-<html lang="vi" data-theme-lock={forceLight ? "light" : undefined}>
+<html lang="vi" data-api={apiUrl} data-theme-lock={forceLight ? "light" : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />

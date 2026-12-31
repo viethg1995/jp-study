@@ -29,7 +29,7 @@ async function fails(res: Response, status: number, error: string): Promise<void
 test("/health: đọc được database, không cần origin", async () => {
   const res = await call("/health", {}, null);
   assert.equal(res.status, 200);
-  assert.deepEqual(await res.json(), { ok: true, environment: "test" });
+  assert.deepEqual(await res.json(), { ok: true, environment: "local" });
   assert.equal(res.headers.get("access-control-allow-origin"), null);
 });
 

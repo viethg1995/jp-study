@@ -23,7 +23,13 @@ export async function openDb({ migrate = true } = {}): Promise<{ env: Env; close
     }
   }
   return {
-    env: { DB, ENVIRONMENT: "test", ALLOWED_ORIGINS: "https://lu-jp.pages.dev,https://*.lu-jp.pages.dev" },
+    env: {
+      DB,
+      ENVIRONMENT: "local",
+      ALLOWED_ORIGINS: "https://lu-jp.pages.dev,https://*.lu-jp.pages.dev",
+      PASSWORD_KEY: "test-password-key-0123456789abcdef",
+      JWT_KEY: "test-jwt-key-0123456789abcdefghijk",
+    },
     close: () => proxy.dispose(),
   };
 }

@@ -11,6 +11,11 @@ const STATUS: Record<ErrorCode, number> = {
   rate_limited: 429,
   unavailable: 503,
   internal: 500,
+  captcha: 403,
+  username_taken: 409,
+  bad_credentials: 401,
+  locked: 429,
+  unauthorized: 401,
 };
 
 /** Ném ở bất kỳ đâu trong handler → trả `{ ok: false, error }` với mã HTTP tương ứng. */
@@ -32,6 +37,9 @@ export function json(data: object, status = 200): Response {
 
 export const ok = (data: object = {}): Response => json({ ok: true, ...data });
 export const failure = (code: ErrorCode): Response => json({ ok: false, error: code }, STATUS[code]);
+
+/** IP người gọi do Cloudflare đặt (không giả được từ ngoài); chỉ dùng để giới hạn tần suất, không lưu, không log. */
+export const clientIp = (request: Request): string => request.headers.get("cf-connecting-ip") ?? "unknown";
 
 /** Đọc body, dừng ngay khi vượt `max` byte (đếm byte thật, không tin Content-Length). */
 async function readText(request: Request, max: number): Promise<string> {
