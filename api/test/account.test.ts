@@ -5,7 +5,7 @@ import { handle } from "../src/app.ts";
 import { MAX_BODY, type ProfileBody, type RecoveryCode, type RegisterBody, type Session } from "../src/contract.ts";
 import { signToken } from "../src/crypto.ts";
 import type { Env } from "../src/env.ts";
-import { countAttempt, LOCK_SECONDS, MAX_FAILS } from "../src/session.ts";
+import { countAttempt, LOCK_SECONDS, MAX_FAILS, purgeAttempts } from "../src/session.ts";
 import { openDb } from "./db.ts";
 
 let env: Env;
@@ -275,4 +275,12 @@ test("xóa tài khoản không đụng người khác", async () => {
   const b = await register("hung");
   await call("/me", { pwVer: 1, proof: P("pw1") }, { token: a.token, method: "DELETE" });
   assert.equal((await call("/me", undefined, { token: b.token })).status, 200);
+});
+
+test("dọn bộ đếm nhập sai: chỉ xóa cái đã cũ hơn một ngày", async () => {
+  const t = 1_800_000_000;
+  await countAttempt(env, "cu", "login", t - 86_401);
+  await countAttempt(env, "moi", "login", t - 86_399);
+  await purgeAttempts(env, t);
+  assert.deepEqual((await env.DB.prepare("SELECT username FROM login_fails").all()).results, [{ username: "moi" }]);
 });

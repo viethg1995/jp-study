@@ -3,7 +3,7 @@
 import { API_PREFIX, type Health } from "./contract.ts";
 import { corsHeaders, isAllowedOrigin } from "./cors.ts";
 import type { Env } from "./env.ts";
-import { ApiError, clientIp, failure, ok } from "./http.ts";
+import { ApiError, failure, ok, rateKey } from "./http.ts";
 
 export type Handler = (request: Request, env: Env) => Promise<Response>;
 /** Đường dẫn sau API_PREFIX → phương thức → handler. */
@@ -24,7 +24,7 @@ async function route(request: Request, env: Env, routes: Routes, originOk: boole
   if (!isHealth && !originOk) throw new ApiError("origin");
 
   if (env.RATE_LIMITER) {
-    const { success } = await env.RATE_LIMITER.limit({ key: clientIp(request) });
+    const { success } = await env.RATE_LIMITER.limit({ key: rateKey(request) });
     if (!success) throw new ApiError("rate_limited");
   }
 

@@ -93,8 +93,8 @@ export const SYNCED: Readonly<Record<string, Rule>> = {
   [KEYS.audioAuto]: keepCurrent(isSwitch),
 };
 
-/** Cố ý không đồng bộ: đăng nhập và trạng thái đồng bộ của máy, giao diện và cỡ chữ (tùy từng máy), từ đã thuộc của trang đang mở. */
-export const NOT_SYNCED: readonly string[] = [KEYS.auth, KEYS.sync, KEYS.theme, KEYS.fontScale, KEYS.known];
+/** Cố ý không đồng bộ: đăng nhập và trạng thái đồng bộ của máy, giao diện và cỡ chữ (tùy từng máy), từ đã thuộc của trang đang mở, dòng mời đã đóng. */
+export const NOT_SYNCED: readonly string[] = [KEYS.auth, KEYS.sync, KEYS.theme, KEYS.fontScale, KEYS.known, KEYS.inviteClosed];
 
 const ruleOf = (key: string): Rule | undefined => (Object.hasOwn(SYNCED, key) ? SYNCED[key] : undefined);
 export const isSynced = (key: string): boolean => ruleOf(key) !== undefined;

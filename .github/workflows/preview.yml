@@ -40,6 +40,8 @@ jobs:
         env:
           SITE_URL: ${{ vars.CF_PAGES_SITE_URL }}
           BASE_PATH: /
+          # Bản thử dùng BE thử, database riêng (api/wrangler.jsonc, env preview)
+          PUBLIC_API_URL: ${{ vars.API_URL_PREVIEW }}
           PUBLIC_GRADER_URL: ${{ vars.GRADER_URL }}
           PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
 

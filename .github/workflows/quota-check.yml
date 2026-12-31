@@ -1,0 +1,28 @@
+# Mỗi ngày kiểm tra hạn mức miễn phí Cloudflare đã dùng (yêu cầu Worker, dòng đọc / ghi D1). Quá 70% → workflow lỗi,
+# GitHub gửi email. Log công khai nên script không in số.
+# Chỉ chạy theo lịch khi đã đặt Variable API_DEPLOY = 1; chạy tay lúc nào cũng được.
+# Cần: secret CF_ANALYTICS_TOKEN (quyền Account Analytics: Read, dùng chung với analytics-report.yml), CLOUDFLARE_ACCOUNT_ID.
+# GitHub tự tắt lịch của repo công khai khi 60 ngày không có hoạt động: bật lại ở tab Actions.
+name: Quota check
+
+on:
+  schedule:
+    - cron: "17 14 * * *" # 21:17 giờ Việt Nam; hạn mức tính lại lúc 07:00 (00:00 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: vars.API_DEPLOY == '1' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: node .github/scripts/cf-quota-check.mjs
+        env:
+          CF_ANALYTICS_TOKEN: ${{ secrets.CF_ANALYTICS_TOKEN }}
+          CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

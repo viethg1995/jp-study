@@ -19,7 +19,7 @@ Trang học không được phụ thuộc BE: BE lỗi hay hết hạn mức th�
 | `src/session.ts` | JWT, kiểm tra đăng nhập, khóa 15 phút khi nhập sai |
 | `src/sync.ts` | Đồng bộ tiến độ: giữ gói đã nén, so số phiên bản, bản dự phòng |
 | `src/crypto.ts`, `src/turnstile.ts` | HMAC, mã khôi phục; kiểm tra Turnstile |
-| `src/index.ts` | Bảng route |
+| `src/index.ts` | Bảng route; cron mỗi ngày dọn bộ đếm nhập sai (chỉ production) |
 | `migrations/` | SQL, chạy theo số thứ tự |
 
 Quy ước:
@@ -45,7 +45,7 @@ E2e: `cd web && npm run build && npm run test:e2e:account` (tự bật BE ở c�
 
 ## Deploy lần đầu
 
-1. Tạo hai database, dán `database_id` in ra vào `wrangler.jsonc` (đang là `CHUA_TAO`). Id không phải bí mật, commit được.
+1. Tạo hai database, dán `database_id` in ra vào `wrangler.jsonc` (đã làm 2026-12-31). Id không phải bí mật, commit được.
 
    ```bash
    npx wrangler login
@@ -66,7 +66,8 @@ E2e: `cd web && npm run build && npm run test:e2e:account` (tự bật BE ở c�
    ```
 
 3. Deploy: `npm run deploy:preview`, kiểm tra `/health`, rồi `npm run deploy:production`. Lệnh chạy migration trước, deploy sau, và tự dừng nếu chưa điền id.
-4. Để GitHub tự deploy: thêm quyền **Workers Scripts: Edit** và **D1: Edit** cho token `CLOUDFLARE_API_TOKEN`, rồi đặt Variable `API_DEPLOY` = `1`. PR deploy bản preview, merge vào `main` deploy production.
+4. Nối web với BE: đặt Variable `API_URL_PREVIEW` (địa chỉ Worker `lu-jp-api-preview`, chỉ có tên miền, không có `/v1`) để bản thử của PR hiện giao diện tài khoản. `API_URL` là bản thật: **chỉ đặt khi mở cho người dùng** (plan/tai-khoan Q5). Site key Turnstile dùng chung Variable `TURNSTILE_SITE_KEY`; widget phải có tên miền `lu-jp.pages.dev` (gồm luôn tên miền con của bản thử).
+5. Để GitHub tự deploy: thêm quyền **Workers Scripts: Edit** và **D1: Edit** cho token `CLOUDFLARE_API_TOKEN`, rồi đặt Variable `API_DEPLOY` = `1`. PR deploy bản preview, merge vào `main` deploy production.
 
 ## Migration
 
@@ -77,6 +78,7 @@ E2e: `cd web && npm run build && npm run test:e2e:account` (tự bật BE ở c�
 ## Quản lý người dùng
 
 ```bash
+npm run admin -- stats                    # số tổng: tài khoản mới theo tuần, có đồng bộ, quay lại sau 7 ngày
 npm run admin -- show <tên đăng nhập>     # xem biệt danh, trạng thái ẩn
 npm run admin -- hide <tên đăng nhập>     # ẩn khỏi bảng xếp hạng
 npm run admin -- unhide <tên đăng nhập>
@@ -108,5 +110,7 @@ Khôi phục **ghi đè** toàn bộ database, mất mọi thay đổi sau thờ
 | [Truy vấn D1](https://developers.cloudflare.com/d1/platform/limits/) | 1.000 câu mỗi yêu cầu (một `batch()` tính là một câu), 100 tham số mỗi câu |
 | [Khôi phục D1](https://developers.cloudflare.com/d1/reference/time-travel/) | Trong 7 ngày gần nhất |
 | [Cron](https://developers.cloudflare.com/workers/platform/limits/) | 5 cho cả tài khoản |
+
+Workflow `quota-check.yml` kiểm tra mỗi ngày, quá 70% thì báo lỗi qua email GitHub. Nhận email thì xem số ở dashboard Cloudflare; cần cắt tải ngay thì xóa Variable `API_URL` rồi deploy lại web, giao diện tài khoản ẩn đi, dữ liệu còn nguyên.
 
 Vượt hạn mức ngày thì API lỗi tới 00:00 UTC, không phát sinh tiền. Hạn mức yêu cầu dùng chung với worker chấm bài.

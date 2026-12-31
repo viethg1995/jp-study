@@ -6,10 +6,10 @@ name: API
 on:
   pull_request:
     branches: [main]
-    paths: ["api/**", "web/src/lib/api/**", ".github/workflows/api.yml"]
+    paths: ["api/**", "web/src/lib/api/**", ".github/workflows/api.yml", ".github/scripts/cf-quota-check.mjs"]
   push:
     branches: [main]
-    paths: ["api/**", "web/src/lib/api/**", ".github/workflows/api.yml"]
+    paths: ["api/**", "web/src/lib/api/**", ".github/workflows/api.yml", ".github/scripts/cf-quota-check.mjs"]
   workflow_dispatch:
 
 permissions:

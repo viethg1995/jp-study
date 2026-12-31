@@ -38,5 +38,5 @@ export const DONATE_METHODS: DonateMethod[] = [
   { id: "momo", label: "MoMo", qr: "moi-ca-phe/momo-qr.png", holder: "HOANG VIET" },
 ];
 
-/** Ngày cập nhật chính sách quyền riêng tư (hiện cuối trang). */
-export const PRIVACY_UPDATED = "30/12/2026";
+/** Ngày cập nhật chính sách quyền riêng tư (hiện cuối trang). `accounts`: bản có phần tài khoản, hiện khi build có PUBLIC_API_URL. */
+export const PRIVACY_UPDATED = { closed: "30/12/2026", accounts: "31/12/2026" } as const;

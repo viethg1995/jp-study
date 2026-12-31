@@ -4,7 +4,7 @@ import { z } from "zod";
 import { handle, type Routes } from "../src/app.ts";
 import { MAX_BODY } from "../src/contract.ts";
 import type { Env } from "../src/env.ts";
-import { ok, readJson } from "../src/http.ts";
+import { ok, rateKey, readJson } from "../src/http.ts";
 import { openDb } from "./db.ts";
 
 const WEB = "https://lu-jp.pages.dev";
@@ -113,4 +113,15 @@ test("lỗi không lường trước → 500, có CORS, không lộ chi tiết; 
   } finally {
     log.mock.restore();
   }
+});
+
+test("giới hạn tần suất: IPv6 gom theo dải /64, IPv4 giữ nguyên", () => {
+  const key = (ip?: string): string => rateKey(new Request("https://api.test/", ip ? { headers: { "cf-connecting-ip": ip } } : {}));
+  assert.equal(key("203.0.113.7"), "203.0.113.7");
+  assert.equal(key(), "unknown");
+  for (const ip of ["2001:db8:1:2:aaaa:bbbb:cccc:dddd", "2001:0DB8:0001:0002::1", "2001:db8:1:2::"]) assert.equal(key(ip), "2001:db8:1:2::/64", ip);
+  assert.equal(key("2001:db8::1"), "2001:db8:0:0::/64");
+  assert.equal(key("2001:db8:0:0:1::"), "2001:db8:0:0::/64");
+  assert.equal(key("::1"), "0:0:0:0::/64");
+  assert.notEqual(key("2001:db8:1:3::1"), key("2001:db8:1:2::1"));
 });

@@ -22,10 +22,11 @@ Cập nhật `PRIVACY_UPDATED`. Trang đăng ký có link tới chính sách và
 - [ ] Secret production khác secret preview; user đã cất khóa bí mật ở nơi an toàn.
 - [ ] Đã thử khôi phục database từ bản sao lưu trên môi trường preview.
 - [ ] Đăng ký, đăng nhập, đồng bộ trên: Chrome Android, Safari iPhone, trình duyệt trong Facebook, trong Zalo, máy tính. Ghi kết quả vào file này.
-- [ ] Chạy rà soát bảo mật cho `api/`.
+- [x] Chạy rà soát bảo mật cho `api/` (2026-12-31, xem Kết quả). Do chính người viết code rà; nên có thêm một lượt rà độc lập.
+- [ ] Đổi ngày `PRIVACY_UPDATED.accounts` (`web/src/lib/contact.ts`) thành ngày bật.
 - [ ] Tắt thử BE: trang học vẫn chạy.
 - [ ] User đã đọc phần nghĩa vụ của Luật Bảo vệ dữ liệu cá nhân và chốt cách làm.
-- [ ] Cảnh báo hạn mức đã chạy: kiểm tra mỗi ngày số yêu cầu Worker và số dòng đọc, ghi D1; quá 70% thì báo.
+- [ ] Cảnh báo hạn mức đã chạy (code xong; sau khi merge, bấm chạy tay `Quota check` một lần để thử token): kiểm tra mỗi ngày số yêu cầu Worker và số dòng đọc, ghi D1; quá 70% thì báo.
 - [ ] Đo số yêu cầu (gồm cả `OPTIONS`, vì cũng chạm Worker) và dòng ghi thật của một người học trong một ngày, sửa lại ước tính ở README.
 
 ## Bật
@@ -57,3 +58,25 @@ Người có tài khoản chỉ cần đăng nhập lại. Người chưa có t�
 ## Xong khi
 
 Checklist đủ, user đồng ý bật, theo dõi lỗi 7 ngày đầu.
+
+## Kết quả phần code (2026-12-31)
+
+- **Chính sách:** phần tài khoản chỉ hiện ở bản build có `PUBLIC_API_URL`, nên bản GitHub Pages và bản chưa mở vẫn đúng. Thêm dữ liệu lưu trên BE thì thêm vào mục 1. Trang đăng ký có câu đồng ý kèm link.
+- **Dòng mời** (`components/account/Invite.astro`): trang chủ và tổng kết quiz, đóng thì nhớ ở `jp:invite:closed`, không đồng bộ.
+- **Địa chỉ BE:** Variable `API_URL` (bản thật) và `API_URL_PREVIEW` (bản thử). Chưa đặt nên chưa bật gì.
+- **Số liệu:** `npm run admin -- stats`.
+- **Hạn mức:** `quota-check.yml` chạy 21:17 mỗi ngày sau khi đặt `API_DEPLOY`. Log của repo công khai nên không in số.
+
+### Rà soát bảo mật
+
+Đã đọc toàn bộ `api/src/`, script quản trị và các chỗ web chèn HTML.
+
+| Tìm thấy | Xử lý |
+|---|---|
+| Giới hạn tần suất theo từng địa chỉ IPv6: một thuê bao có cả dải /64, đổi địa chỉ là thoát | Sửa: gom theo /64 (`rateKey`) |
+| `login_fails` ghi cả tên không tồn tại và không bao giờ dọn: phình database, giữ tên người ta gõ | Sửa: cron mỗi ngày xóa dòng cũ hơn một ngày |
+| Người lạ nhập sai 10 lần thì khóa được đăng nhập của một tên trong 15 phút, lặp lại được | Chấp nhận: người đang đăng nhập không bị thoát, tiến độ vẫn đồng bộ. Trong lúc bị khóa không đổi mật khẩu hay xóa tài khoản được |
+| Token nằm trong `localStorage`, script bên thứ ba đọc được | Đã biết: chuyển sang cookie `HttpOnly` khi có domain, trước khi bật quảng cáo |
+| Trang đăng ký cho biết một tên đã có người dùng | Chấp nhận: không tránh được khi đăng nhập bằng tên; có Turnstile và giới hạn tần suất |
+
+Không thấy lỗi ở: ghép SQL, thứ tự kiểm tra JWT, quyền sửa dữ liệu của người khác, log lộ dữ liệu, CORS, body quá lớn.

@@ -18,6 +18,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       <Field id="r-password" name="password" label={T.password} hint={T.passwordHint} type="password" autocomplete="new-password" />
       <Field id="r-nickname" name="nickname" label={T.nickname} hint={T.nicknameHint} autocomplete="nickname" maxlength={60} />
       <label class="flex min-h-11 items-center gap-3"><input type="checkbox" name="isPublic" class="size-5 shrink-0 accent-primary" />{T.isPublic}</label>
+      <p class="text-sm text-ink-muted">{T.consentBefore} <a href={`${base}/chinh-sach-quyen-rieng-tu/#tai-khoan`} target="_blank" class="text-primary underline">{T.privacy}</a>.</p>
       <Captcha />
       <SubmitButton label={T.registerBtn} />
     </form>

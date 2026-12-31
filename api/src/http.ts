@@ -43,6 +43,20 @@ export const failure = (code: ErrorCode): Response => json({ ok: false, error: c
 /** IP người gọi do Cloudflare đặt (không giả được từ ngoài); chỉ dùng để giới hạn tần suất, không lưu, không log. */
 export const clientIp = (request: Request): string => request.headers.get("cf-connecting-ip") ?? "unknown";
 
+/**
+ * Khóa giới hạn tần suất. Một nhà mạng cấp cho mỗi thuê bao IPv6 cả dải /64 → gom theo 4 nhóm đầu,
+ * không thì đổi địa chỉ trong dải là hết bị giới hạn.
+ */
+export function rateKey(request: Request): string {
+  const ip = clientIp(request);
+  if (!ip.includes(":")) return ip;
+  const [head = "", tail] = ip.toLowerCase().split("::");
+  const left = head ? head.split(":") : [];
+  const right = tail ? tail.split(":") : [];
+  const groups = tail === undefined ? left : [...left, ...Array<string>(Math.max(0, 8 - left.length - right.length)).fill("0"), ...right];
+  return `${groups.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, "")).join(":")}::/64`;
+}
+
 /** Đọc body, dừng ngay khi vượt `max` byte (đếm byte thật, không tin Content-Length). */
 async function readText(request: Request, max: number): Promise<string> {
   if (!request.body) return "";

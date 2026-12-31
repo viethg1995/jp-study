@@ -95,3 +95,8 @@ export async function countAttempt(env: Env, username: string, kind: FailKind, n
 export async function clearAttempts(env: Env, username: string, kind: FailKind): Promise<void> {
   await env.DB.prepare("DELETE FROM login_fails WHERE username = ? AND kind = ?").bind(username, kind).run();
 }
+
+/** Bộ đếm hết tác dụng sau LOCK_SECONDS; dọn mỗi ngày để không giữ tên người ta gõ và không phình database. */
+export async function purgeAttempts(env: Env, now = nowSeconds()): Promise<void> {
+  await env.DB.prepare("DELETE FROM login_fails WHERE updated_at < ? AND locked_until < ?").bind(now - DAY, now).run();
+}

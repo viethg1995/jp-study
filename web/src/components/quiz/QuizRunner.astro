@@ -12,6 +12,7 @@
 // Gõ kana (Q9, `typing`): dòng "Trả lời: Chọn đáp án · Gõ kana"; câu loại gõ được (lib/quiz/typing.ts) → ô nhập
 // (romaji chuyển kana ngay khi gõ — lib/quiz/romaji.ts), câu khác vẫn 4 lựa chọn. URL ?tra-loi=go (runner tự gắn).
 // Script thường, không Preact (D1).
+import Invite from "../account/Invite.astro";
 import Segmented from "../ui/Segmented.astro";
 import type { QuizItem } from "../../lib/quiz/types";
 import { TYPING_ENABLED } from "../../lib/quiz/typing";
@@ -278,6 +279,7 @@ const btn = "rounded-md px-4 py-2 text-sm font-semibold";
       <button type="button" data-q="restart" class:list={[btn, "bg-primary text-on-primary hover:bg-primary-strong"]}>Lượt mới</button>
       <button type="button" data-q="setup" class:list={[btn, "border border-line text-ink hover:bg-primary-soft"]}>Đổi tùy chọn</button>
     </div>
+    <Invite class="mt-6" />
   </section>
 </div>
 

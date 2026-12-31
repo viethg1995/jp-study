@@ -23,7 +23,7 @@ import {
 } from "./contract.ts";
 import { hashProof, hashRecovery, randomRecoveryCode, randomSalt, sameHash } from "./crypto.ts";
 import type { Env } from "./env.ts";
-import { ApiError, clientIp, ok, readJson } from "./http.ts";
+import { ApiError, ok, rateKey, readJson } from "./http.ts";
 import { authenticate, clearAttempts, countAttempt, findUser, isAging, issueToken, nowSeconds, secret, toMe, type UserRow } from "./session.ts";
 import { checkCaptcha } from "./turnstile.ts";
 
@@ -69,7 +69,7 @@ const PROFILE_COLUMNS = { nickname: "nickname", fullName: "full_name", nameJa: "
 async function begin(request: Request, env: Env): Promise<void> {
   secret(env, "PASSWORD_KEY");
   secret(env, "JWT_KEY");
-  if (env.AUTH_LIMITER && !(await env.AUTH_LIMITER.limit({ key: clientIp(request) })).success) throw new ApiError("rate_limited");
+  if (env.AUTH_LIMITER && !(await env.AUTH_LIMITER.limit({ key: rateKey(request) })).success) throw new ApiError("rate_limited");
 }
 
 /** Bộ cột mật khẩu mới: muối mới mỗi lần. */

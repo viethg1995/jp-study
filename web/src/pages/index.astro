@@ -1,6 +1,7 @@
 ---
 // Trang chủ: banner + lời giới thiệu + nút học (tiếp) → câu chào ngẫu nhiên → phần học.
 import { getCollection } from "astro:content";
+import Invite from "../components/account/Invite.astro";
 import Furigana from "../components/jp/Furigana.astro";
 import Base from "../layouts/Base.astro";
 import { NAV } from "../lib/nav";
@@ -70,6 +71,8 @@ const n3Last = (await getCollection("vocabularyN3")).length;
     <p class="mt-1 text-sm text-ink-muted">Câu bạn trả lời sai khi luyện tập được lưu trên trình duyệt này; trả lời đúng 3 lần liên tiếp thì tự xóa.</p>
     <ul class="mt-3 flex flex-wrap gap-2" data-wrong-list data-base={base}></ul>
   </section>
+
+  <Invite class="pb-8" />
 
   <section>
     <h2 class="text-lg font-bold">Nội dung học</h2>
