@@ -5,10 +5,12 @@ import { conjPath } from "../../quiz/chunks.ts";
 import { CONJ_GROUP_SLUG, type ConjTable } from "../../quiz/conjugation.ts";
 import { mulberry32, randomSeed } from "../../quiz/random.ts";
 import { parseStore, recordAnswer } from "../../quiz/wrong.ts";
+import { onReplaced } from "../../progress-event.ts";
 import { KEYS, readString, writeString } from "../../storage.ts";
 import { mountAudioSettings } from "../common/audio-settings.ts";
 import { el, reducedMotion, rubyNodes, webglAvailable } from "../common/env.ts";
 import { createFullscreen } from "../common/fullscreen.ts";
+import { progressStore } from "../common/progress-store.ts";
 import { musicStart, musicStop, setMusicDucked, setMusicIntensity } from "../common/music.ts";
 import { playSfx } from "../common/sfx.ts";
 import { DEFAULT_SPEED, type GameSpeed, isSpeed, SPEEDS, speedFactor } from "../common/speed.ts";
@@ -67,8 +69,8 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
   const wrongBtn = el<HTMLButtonElement>(root, '[data-act="wrong"]');
   const sayBtn = el<HTMLButtonElement>(root, '[data-act="say"]');
 
-  let progress: RailProgress = parseProgress(readString(KEYS.gameRail));
-  const save = (): void => writeString(KEYS.gameRail, JSON.stringify(progress));
+  const store = progressStore<RailProgress>(KEYS.gameRail, parseProgress);
+  let progress = store.refresh();
 
   // ---------------------------------------------------------------- âm thanh
   mountAudioSettings({
@@ -76,8 +78,7 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
     button: el<HTMLButtonElement>(root, '[data-act="sound"]'),
     get: () => progress,
     set: (patch) => {
-      progress = { ...progress, ...patch };
-      save();
+      progress = store.update((p) => ({ ...p, ...patch }));
     },
     onSpeakOff: stopAudio,
   });
@@ -216,9 +217,13 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
     if (name === "rail-group" || name === "rail-mode") renderSetup();
     else if (name === "rail-stage" || name === "rail-book") renderWords();
     else if (name === "rail-speed") {
-      progress = { ...progress, speed: speed() };
-      save();
+      progress = store.update((p) => ({ ...p, speed: speed() }));
     }
+  });
+
+  onReplaced(() => {
+    progress = store.refresh();
+    if (!screens.setup.hidden) renderSetup(); // đang chơi: xong lượt mới vẽ lại
   });
 
   // ---------------------------------------------------------------- màn chơi
@@ -565,13 +570,13 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
     silence();
     if (!sum.won) playSfx("lose");
     // câu hay sai dùng chung với quiz chia thể: kết quả lần đầu của mỗi câu đã gặp
-    let store = parseStore(readString(KEYS.quizWrong));
+    let wrong = parseStore(readString(KEYS.quizWrong));
     const now = Math.floor(Date.now() / 1000);
-    for (const [id, ok] of session.results) store = recordAnswer(store, id, ok, now).store;
-    writeString(KEYS.quizWrong, JSON.stringify(store));
-    if (playing.stage) {
-      progress = recordRound(progress, playing.group, playing.stage.id, playing.mode, sum.stars, sum.score);
-      save();
+    for (const [id, ok] of session.results) wrong = recordAnswer(wrong, id, ok, now).store;
+    writeString(KEYS.quizWrong, JSON.stringify(wrong));
+    const { group, stage, mode } = playing;
+    if (stage) {
+      progress = store.update((p) => recordRound(p, group, stage.id, mode, sum.stars, sum.score));
     }
     renderSummary(sum);
     scene?.pause();
@@ -686,8 +691,7 @@ export function mountRail(root: HTMLElement, base: string, adj: Readonly<Record<
         break;
       }
       case "unlock":
-        progress = { ...progress, unlockAll: true };
-        save();
+        progress = store.update((p) => ({ ...p, unlockAll: true }));
         renderSetup();
         break;
       case "pause":

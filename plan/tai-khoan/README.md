@@ -86,7 +86,7 @@ Thứ cần xếp hạng hoặc lọc là cột; thứ chỉ đọc nguyên kh�
 | [Q1](q01-nen-tang-be.md) | Nền tảng BE: Worker, D1, hợp đồng, CI | | Code ✅ 2026-12-31, chưa deploy |
 | [Q2](q02-dang-ky-dang-nhap.md) | Đăng ký, đăng nhập, khôi phục | Q1 | Code ✅ 2026-12-31, chưa deploy, còn 3 mục đo trên bản thật |
 | [Q3](q03-ho-so.md) | Hồ sơ, avatar, xóa tài khoản | Q2 | Code ✅ 2026-12-31, chưa deploy |
-| [Q4](q04-dong-bo.md) | Đồng bộ tiến độ | Q2 | |
+| [Q4](q04-dong-bo.md) | Đồng bộ tiến độ | Q2 | Code ✅ 2026-12-31, chưa deploy, còn thử Safari / Firefox |
 | [Q5](q05-mo-cho-nguoi-dung.md) | Chính sách, thử máy thật, mở cho người dùng | Q3, Q4 | |
 | [Q6](q06-kiem-tra-bai.md) | Kiểm tra bài, trạng thái đạt | Q4 | |
 | [Q7](q07-xp-chong-gian-lan.md) | XP, điểm game, chống gian lận | Q6, số liệu sau Q5 (D17) | |

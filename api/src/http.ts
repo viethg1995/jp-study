@@ -16,6 +16,8 @@ const STATUS: Record<ErrorCode, number> = {
   bad_credentials: 401,
   locked: 429,
   unauthorized: 401,
+  conflict: 409,
+  client_outdated: 409,
 };
 
 /** Ném ở bất kỳ đâu trong handler → trả `{ ok: false, error }` với mã HTTP tương ứng. */

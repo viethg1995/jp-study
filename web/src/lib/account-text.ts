@@ -71,6 +71,44 @@ export const AVATAR_NAMES = [
   "Núi Phú Sĩ", "Hoa anh đào", "Sóng", "Trăng", "Mặt trời", "Tách trà", "Đèn lồng", "Cờ cá chép", "Sách", "Sushi", "Dango", "Cổng Torii",
 ] as const;
 
+const count = ({ wrong, stars, pairs }: { wrong: number; stars: number; pairs: number }): string =>
+  [wrong > 0 && `${wrong} câu hay sai`, stars > 0 && `${stars} sao trong game`, pairs > 0 && `${pairs} cặp từ đã nhớ`].filter(Boolean).join(", ");
+
+export const SYNC_TEXT = {
+  title: "Đồng bộ tiến độ",
+  intro: "Câu hay sai, sao trong game, cặp từ đã nhớ và bài mở gần nhất tự lưu vào tài khoản.",
+  now: "Đồng bộ ngay",
+  checked: (time: string): string => `Đồng bộ lần cuối: ${time}.`,
+  pending: "Có thay đổi chưa gửi.",
+  notLinked: "Tiến độ trên máy này chưa vào tài khoản.",
+  status: {
+    ok: "Đã đồng bộ.",
+    unlinked: "Tiến độ trên máy này chưa vào tài khoản.",
+    offline: "Chưa kết nối được. Tiến độ vẫn nằm trên máy, trang sẽ tự gửi lại.",
+    outdated: "Trang có bản mới. Hãy tải lại trang rồi thử lại.",
+    "bad-data": "Không đọc được bản đã lưu. Tiến độ trên máy vẫn còn. Hãy tải lại trang; vẫn lỗi thì báo cho chúng tôi.",
+    full: "Trình duyệt không cho lưu thêm dữ liệu. Tiến độ trên máy vẫn còn.",
+    "too-big": "Tiến độ quá lớn, chưa gửi được. Tiến độ trên máy vẫn còn.",
+  },
+
+  have: (s: { wrong: number; stars: number; pairs: number }): string => `Trên máy này: ${count(s) || "bài mở gần nhất và cài đặt"}.`,
+  mergeTitle: "Gộp tiến độ trên máy này vào tài khoản?",
+  mergeBody: "Nếu máy này của người khác, hãy chọn Bỏ qua. Bỏ qua sẽ xóa tiến độ trên máy này và dùng tiến độ của tài khoản.",
+  merge: "Gộp",
+  skip: "Bỏ qua",
+  replaceTitle: "Máy này còn tiến độ của tài khoản khác",
+  replaceBody: "Một phần chưa được gửi lên tài khoản đó và sẽ mất nếu bạn thay. Muốn giữ, hãy đăng xuất và để người đó đăng nhập lại.",
+  replace: "Thay bằng tiến độ của tôi",
+  replaceLogout: "Đăng xuất",
+  outdated: "Trang có bản mới. Tải lại để tiếp tục lưu tiến độ.",
+  reload: "Tải lại",
+
+  logoutNote: "Đăng xuất sẽ xóa tiến độ trên máy này. Bản đã lưu trong tài khoản vẫn còn.",
+  logoutLost: "Còn tiến độ chưa gửi được lên tài khoản. Đăng xuất bây giờ thì phần đó sẽ mất.",
+  logoutStay: "Ở lại",
+  logoutAnyway: "Vẫn đăng xuất",
+};
+
 export const PASSWORD_PROBLEMS: Record<PasswordProblem, string> = {
   short: "Mật khẩu cần ít nhất 8 ký tự.",
   long: "Mật khẩu dài quá 128 ký tự.",
@@ -104,6 +142,8 @@ export const CALL_ERRORS: Record<CallError, string> = {
   not_found: "Trang có thể đã cũ. Hãy tải lại trang rồi thử lại.",
   method: "Trang có thể đã cũ. Hãy tải lại trang rồi thử lại.",
   too_big: "Dữ liệu gửi đi quá lớn.",
+  conflict: "Dữ liệu vừa đổi ở máy khác. Hãy thử lại.",
+  client_outdated: "Trang có thể đã cũ. Hãy tải lại trang rồi thử lại.",
 };
 
 export const LOGIN_FAILED = "Tên đăng nhập hoặc mật khẩu chưa đúng.";

@@ -525,6 +525,7 @@ const link = "text-primary hover:underline";
   import { type PairFilter, pairQuizQuery, readPairFilter, writePairFilter } from "../../../lib/pair-filter";
   import { nextAfterRemoval } from "../../../lib/known";
   import { getLearned, setLearned } from "../../../lib/pair-learned";
+  import { onReplaced } from "../../../lib/progress-event";
   import { shuffle } from "../../../lib/quiz/random";
 
   const root = document.querySelector<HTMLElement>(".wp")!;
@@ -805,10 +806,12 @@ const link = "text-primary hover:underline";
     learn(card, on);
     if (on && todo.checked) next?.querySelector<HTMLElement>("[data-wp-learned]")?.focus({ preventScroll: true });
   });
-  addEventListener("storage", () => {
+  const reload = (): void => {
     paintLearned();
     refresh();
-  });
+  };
+  addEventListener("storage", reload);
+  onReplaced(reload); // đồng bộ vừa lấy tiến độ từ máy khác (cùng tab không có sự kiện storage)
 
   // Danh sách: bỏ #wp-… (giữ lại thì tải lại trang sẽ nhảy về loại của cặp đó). Từng thẻ: ghi cặp đang xem để tải lại vẫn ở đó.
   const writeUrl = (): void => {

@@ -6,18 +6,23 @@ export const WEB_PORT = 4410; // phải nằm trong ALLOWED_ORIGINS của api/wr
 export const API_PORT = 8788;
 export const API = `http://localhost:${API_PORT}`;
 
+/** Chặn mạng ngoài, chèn địa chỉ BE vào HTML. Trang test tự mở thêm (máy thứ hai, tab thứ hai) phải gọi hàm này. */
+export async function attach(page: Page, api: string | null): Promise<void> {
+  await page.route(/^https?:\/\/(?!localhost[:/])/, (r) =>
+    r.request().resourceType() === "stylesheet" ? r.fulfill({ status: 200, contentType: "text/css", body: "" }) : r.abort(),
+  );
+  await page.route(`http://localhost:${WEB_PORT}/**`, async (r) => {
+    if (api === null || r.request().resourceType() !== "document") return r.continue();
+    const res = await r.fetch();
+    await r.fulfill({ response: res, body: (await res.text()).replace("<html ", `<html data-api="${api}" `) });
+  });
+}
+
 export const test = base.extend<{ api: string | null; guard: void }>({
   api: [API, { option: true }],
   guard: [
     async ({ page, api }, use) => {
-      await page.route(/^https?:\/\/(?!localhost[:/])/, (r) =>
-        r.request().resourceType() === "stylesheet" ? r.fulfill({ status: 200, contentType: "text/css", body: "" }) : r.abort(),
-      );
-      await page.route(`http://localhost:${WEB_PORT}/**`, async (r) => {
-        if (api === null || r.request().resourceType() !== "document") return r.continue();
-        const res = await r.fetch();
-        await r.fulfill({ response: res, body: (await res.text()).replace("<html ", `<html data-api="${api}" `) });
-      });
+      await attach(page, api);
       const errors: string[] = [];
       page.on("pageerror", (e) => errors.push(e.message));
       page.on("console", (m) => {

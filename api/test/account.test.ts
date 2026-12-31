@@ -12,7 +12,7 @@ let env: Env;
 let close: () => Promise<void>;
 before(async () => ({ env, close } = await openDb()));
 after(() => close());
-beforeEach(() => env.DB.batch([env.DB.prepare("DELETE FROM users"), env.DB.prepare("DELETE FROM login_fails")]));
+beforeEach(() => env.DB.batch([env.DB.prepare("DELETE FROM user_state"), env.DB.prepare("DELETE FROM users"), env.DB.prepare("DELETE FROM login_fails")]));
 
 /** `proof` giả: 43 ký tự, khác nhau theo mật khẩu. */
 const P = (s: string): string => s.padEnd(43, "x");
@@ -255,12 +255,13 @@ test("người bị ẩn đổi hồ sơ vẫn bị ẩn", async () => {
 test("xóa tài khoản: sai mật khẩu thì giữ nguyên; đúng thì không còn dòng nào ở mọi bảng", async () => {
   const { token, recoveryCode } = await register();
   await recover("mai", "0".repeat(16), "x"); // để lại một dòng ở login_fails
+  await env.DB.prepare("INSERT INTO user_state (user_id, rev, write_id, schema, data, updated_at) SELECT id, 1, 'x', 1, 'x', 0 FROM users").run();
   const del = (pw: string): Promise<Reply> => call("/me", { pwVer: 1, proof: P(pw) }, { token, method: "DELETE" });
   expect(await del("sai"), 401, "bad_credentials");
   assert.equal((await call("/me", undefined, { token })).status, 200);
   assert.equal((await del("pw1")).status, 200);
   const { results } = await env.DB.prepare("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' AND name NOT LIKE 'd1_%'").all<{ name: string }>();
-  assert.ok(results.length >= 2);
+  assert.ok(results.length >= 3);
   for (const { name } of results) assert.equal(await env.DB.prepare(`SELECT count(*) AS n FROM "${name}"`).first("n"), 0, name);
   expect(await call("/me", undefined, { token }), 401, "unauthorized");
   expect(await login("mai", "pw1"), 401, "bad_credentials");

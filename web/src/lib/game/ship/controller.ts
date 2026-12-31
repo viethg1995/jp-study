@@ -10,10 +10,12 @@ import { toKana } from "../../quiz/romaji.ts";
 import { readingOf } from "../../quiz/typing.ts";
 import type { Deck, QuizItem } from "../../quiz/types.ts";
 import { countWrong, parseStore, recordAnswer } from "../../quiz/wrong.ts";
+import { onReplaced } from "../../progress-event.ts";
 import { KEYS, readString, writeString } from "../../storage.ts";
 import { mountAudioSettings } from "../common/audio-settings.ts";
 import { el, reducedMotion, rubyNodes, touchFirst } from "../common/env.ts";
 import { createFullscreen } from "../common/fullscreen.ts";
+import { progressStore } from "../common/progress-store.ts";
 import { musicStart, musicStop, setMusicDucked, setMusicIntensity } from "../common/music.ts";
 import { playSfx } from "../common/sfx.ts";
 import { inputKey, pickRound, pickWrong, type ShipQuestion } from "./deck.ts";
@@ -100,8 +102,8 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
   const params = new URLSearchParams(location.search);
   const fixedSeed = params.get("seed") !== null ? Number(params.get("seed")) >>> 0 : null;
   const progressKey = KEYS[source.progressKey];
-  let progress: ShipProgress = parseProgress(readString(progressKey));
-  const saveProgress = (): void => writeString(progressKey, JSON.stringify(progress));
+  const store = progressStore<ShipProgress>(progressKey, parseProgress);
+  let progress = store.refresh();
 
   // ---------------------------------------------------------------- thiết lập
   const radios = (name: string): HTMLInputElement[] => [...root.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`)];
@@ -142,9 +144,11 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
   const answerDefault: AnswerMode =
     urlAnswer === "go" ? "type" : urlAnswer === "chon" ? "pick" : (progress.answer ?? (touchFirst() ? "pick" : "type"));
   for (const i of answerInputs) i.checked = i.value === answerDefault;
-  if (urlAnswer === "go" || urlAnswer === "chon") progress = { ...progress, answer: answerDefault };
   const urlSpeed = params.get("toc-do");
-  if (isSpeed(urlSpeed)) progress = { ...progress, speed: urlSpeed };
+  progress = store.start({
+    ...(urlAnswer === "go" || urlAnswer === "chon" ? { answer: answerDefault } : {}),
+    ...(isSpeed(urlSpeed) ? { speed: urlSpeed } : {}),
+  });
   for (const i of speedInputs) i.checked = i.value === progress.speed;
   if (params.get("3d") === "0") opt.three.checked = false;
   if (reducedMotion()) {
@@ -158,8 +162,7 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
     button: el<HTMLButtonElement>(root, '[data-act="sound"]'),
     get: () => progress,
     set: (patch) => {
-      progress = { ...progress, ...patch };
-      saveProgress();
+      progress = store.update((p) => ({ ...p, ...patch }));
     },
     onSpeakOff: stopAudio,
   });
@@ -198,8 +201,7 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
     i.addEventListener("change", () => {
       const v = checked(shipInputs);
       if (!isShipModel(v)) return;
-      progress = { ...progress, ship: v };
-      saveProgress();
+      progress = store.update((p) => ({ ...p, ship: v }));
     });
   renderShips();
   drawPreviews();
@@ -264,18 +266,23 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
   for (const i of modeInputs) i.addEventListener("change", renderOptions);
   for (const i of answerInputs)
     i.addEventListener("change", () => {
-      progress = { ...progress, answer: i.value === "type" ? "type" : "pick" };
-      saveProgress();
+      progress = store.update((p) => ({ ...p, answer: i.value === "type" ? "type" : "pick" }));
     });
   for (const i of speedInputs)
     i.addEventListener("change", () => {
-      progress = { ...progress, speed: currentSpeed() };
-      saveProgress();
+      progress = store.update((p) => ({ ...p, speed: currentSpeed() }));
     });
   el(root, '[data-act="unlock"]').addEventListener("click", () => {
-    progress = { ...progress, unlockAll: true };
-    saveProgress();
+    progress = store.update((p) => ({ ...p, unlockAll: true }));
     renderLessons();
+    renderShips();
+  });
+
+  onReplaced(() => {
+    progress = store.refresh();
+    if (screens.setup.hidden) return; // đang chơi: xong lượt mới vẽ lại
+    renderLessons();
+    renderOptions();
     renderShips();
   });
 
@@ -882,13 +889,12 @@ export function mountShip(root: HTMLElement, source: ShipSourceData, base: strin
     if (!session) return;
     const s = summarize(session);
     // ghi câu hay sai (kết quả lần đầu của mỗi từ đã gặp)
-    let store = parseStore(readString(KEYS.quizWrong));
+    let wrong = parseStore(readString(KEYS.quizWrong));
     const now = Math.floor(Date.now() / 1000);
-    for (const [id, ok] of session.results) store = recordAnswer(store, id, ok, now).store;
-    writeString(KEYS.quizWrong, JSON.stringify(store));
+    for (const [id, ok] of session.results) wrong = recordAnswer(wrong, id, ok, now).store;
+    writeString(KEYS.quizWrong, JSON.stringify(wrong));
     if (!review) {
-      progress = recordRound(progress, level, lesson, mode.id, s.stars, s.score, view);
-      saveProgress();
+      progress = store.update((p) => recordRound(p, level, lesson, mode.id, s.stars, s.score, view));
     }
     musicStop();
     playSfx(s.won ? "win" : "lose");

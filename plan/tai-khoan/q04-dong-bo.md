@@ -88,3 +88,26 @@ Như bảng `BACKUP` ở `backup.ts`, thêm `jp:lessons` (Q6). Không đồng b�
 - Một máy, gửi lúc rời trang mà không nhận trả lời: trang sau không gộp với chính nó, câu đã nhớ không quay lại.
 - Tab game đang mở: đồng bộ rồi chơi tiếp không mất sao của máy khác; đăng xuất ở tab này thì tab kia không ghi lại tiến độ cũ.
 - BE tắt: mọi trang học vẫn chạy, không lỗi console.
+
+## Kết quả (2026-12-31)
+
+Code xong, chưa deploy. BE: `api/src/sync.ts`, `migrations/0002_user_state.sql`, lệnh `restore-state`. FE: `web/src/lib/sync/` (`data.ts` luật từng key, `code.ts` nén, `engine.ts` máy trạng thái, `client.ts` hẹn giờ và nối với trang, `dialog.ts`), `web/src/lib/progress-event.ts`, `web/src/lib/game/common/progress-store.ts`.
+
+- Test BE 57/57, unit test web 698/698, e2e tài khoản và đồng bộ 54/54 (chạy lặp hai lần đều qua).
+
+Khác so với phần trên:
+- **Không dùng cờ "có thay đổi chưa gửi".** Máy so dấu vân tay của tiến độ hiện tại với lần đồng bộ cuối (`hash`). Cờ bị sót khi tab bản cũ ghi thẳng vào máy.
+- **`pending` nhớ 5 lần gửi gần nhất**, không chỉ một `writeId`: lần gửi cũ có thể tới BE sau lần gửi mới.
+- **Không hoãn áp dữ liệu khi đang trong lượt chơi.** Mọi chỗ ghi đều đọc lại bản mới nhất trước khi ghi, nên áp giữa lượt không làm mất gì; màn hình chỉ vẽ lại khi xong lượt.
+- **Gửi lúc rời trang không nén** (`1j.`), vì nén là việc phải chờ. Quá 60.000 ký tự thì để trang sau gửi.
+- BE có `rev` thấp hơn máy (vừa khôi phục cả database) → gộp, không thay.
+- `GET /v1/sync?have=<rev>`: máy đã có đúng bản này thì BE không gửi lại dữ liệu.
+- Hộp hỏi gộp có thêm lựa chọn Esc = để sau, trang mở sau hỏi lại.
+- Chỉ có bài mở gần nhất hoặc cài đặt thì không hỏi, vì ai vào trang cũng có.
+- Xóa tài khoản: tiến độ ở lại máy và không còn thuộc tài khoản nào.
+
+Khi thêm key học tập mới (Q6: `jp:lessons`): khai ở `SYNCED`, tăng `SYNC_SCHEMA`, thêm dòng vào danh sách key trong `data.test.ts`.
+
+Chưa kiểm được:
+- [ ] Gửi lúc rời trang trên Safari và Firefox. Không gửi được thì trang sau gửi, không mất dữ liệu.
+- [ ] Hai máy thật qua mạng thật (Q5).

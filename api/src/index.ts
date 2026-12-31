@@ -2,9 +2,10 @@
 import { ACCOUNT_ROUTES } from "./account.ts";
 import { handle, type Routes } from "./app.ts";
 import type { Env } from "./env.ts";
+import { SYNC_ROUTES } from "./sync.ts";
 
-/** Mỗi task một bảng: hồ sơ (Q3), đồng bộ (Q4)… thêm vào đây. */
-const ROUTES: Routes = { ...ACCOUNT_ROUTES };
+/** Mỗi mảng việc một bảng route, gộp ở đây. */
+const ROUTES: Routes = { ...ACCOUNT_ROUTES, ...SYNC_ROUTES };
 
 export default {
   fetch: (request, env) => handle(request, env, ROUTES),

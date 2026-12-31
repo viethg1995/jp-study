@@ -139,14 +139,16 @@ const n3Last = (await getCollection("vocabularyN3")).length;
 
 <script>
   import { getLastLesson } from "../lib/last-lesson";
+  import { onReplaced } from "../lib/progress-event";
   import { KEYS, readString } from "../lib/storage";
   import { summarizeWrong } from "../lib/quiz/wrong-summary";
   import { parseStore } from "../lib/quiz/wrong";
 
   // Đã mở một bài từ vựng trên trình duyệt này → nút chính dẫn về đúng bài đó.
   const cta = document.querySelector<HTMLAnchorElement>("[data-continue]");
-  const last = cta && getLastLesson(Number(cta.dataset.n3Last));
-  if (cta && last) {
+  function showLast(): void {
+    const last = cta && getLastLesson(Number(cta.dataset.n3Last));
+    if (!cta || !last) return;
     cta.href = `${cta.dataset.base ?? ""}/${last.href}`;
     cta.textContent = `Học tiếp ${last.label}`;
   }
@@ -154,8 +156,10 @@ const n3Last = (await getCollection("vocabularyN3")).length;
   // Lối vào "Câu hay sai": mỗi trang quiz một nút (Từ vựng tách theo cấp) → mở trang đó ở chế độ ôn (?on=sai).
   // localStorage bị chặn / chưa có câu sai → giữ ẩn.
   const wrongList = document.querySelector<HTMLElement>("[data-wrong-list]");
-  const groups = summarizeWrong(parseStore(readString(KEYS.quizWrong)));
-  if (wrongList && groups.length > 0) {
+  function showWrong(): void {
+    if (!wrongList) return;
+    const groups = summarizeWrong(parseStore(readString(KEYS.quizWrong)));
+    wrongList.replaceChildren();
     const base = wrongList.dataset.base ?? "";
     for (const g of groups) {
       const a = document.createElement("a");
@@ -171,8 +175,14 @@ const n3Last = (await getCollection("vocabularyN3")).length;
       li.append(a);
       wrongList.append(li);
     }
-    wrongList.closest<HTMLElement>("[data-wrong]")!.hidden = false;
+    wrongList.closest<HTMLElement>("[data-wrong]")!.hidden = groups.length === 0;
   }
+  const showProgress = (): void => {
+    showLast();
+    showWrong();
+  };
+  showProgress();
+  onReplaced(showProgress);
 
   // Mỗi lần vào trang hiện ngẫu nhiên một câu chào (không JS → câu đầu tiên).
   const quotes = document.querySelectorAll<HTMLElement>("[data-quote]");

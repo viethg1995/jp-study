@@ -23,6 +23,8 @@ export const ERROR_CODES = [
   "bad_credentials",
   "locked",
   "unauthorized",
+  "conflict",
+  "client_outdated",
 ] as const;
 export type ErrorCode = (typeof ERROR_CODES)[number];
 
@@ -173,4 +175,29 @@ export interface RecoveryCode {
 export interface MeResponse {
   me: Me;
   token?: string;
+}
+
+// ---------------------------------------------------------------- Đồng bộ tiến độ (plan/tai-khoan Q4)
+
+/** Gói tiến độ đã nén (web/src/lib/sync/code.ts), dài nhất bấy nhiêu ký tự. */
+export const MAX_STATE = 100_000;
+export const STATE_RE = /^1[gj]\.[A-Za-z0-9_-]+$/;
+
+/** GET /sync?have=<rev đang có> (cần token). Chưa có gì → rev 0. `data` null = chưa có, hoặc máy đã có đúng bản này. */
+export interface SyncState {
+  rev: number;
+  /** Mã của lần ghi cuối; trùng mã máy này đã gửi → bản trên BE là của chính nó. */
+  writeId: string | null;
+  schema: number;
+  data: string | null;
+}
+/** PUT /sync (cần token) → SyncSaved; `baseRev` lệch → conflict; `schema` thấp hơn bản đang lưu → client_outdated */
+export interface SyncBody {
+  baseRev: number;
+  writeId: string;
+  schema: number;
+  data: string;
+}
+export interface SyncSaved {
+  rev: number;
 }

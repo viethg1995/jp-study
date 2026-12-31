@@ -58,10 +58,10 @@ export function signOut(): void {
 }
 
 /** Gọi API cần đăng nhập. BE từ chối token → bỏ đăng nhập ở máy này, trừ khi tab khác vừa lưu token mới. */
-export async function callAuthed<T extends object = object>(method: Parameters<typeof call>[0], path: string, body?: object): Promise<CallResult<T>> {
+export async function callAuthed<T extends object = object>(method: Parameters<typeof call>[0], path: string, body?: object, { keepalive = false } = {}): Promise<CallResult<T>> {
   const token = getAuth()?.token;
   if (!token) return { ok: false, error: "unauthorized" };
-  const res = await call<T>(method, path, { token, ...(body ? { body } : {}) });
+  const res = await call<T>(method, path, { token, keepalive, ...(body ? { body } : {}) });
   if (!res.ok && res.error === "unauthorized" && getAuth()?.token === token) signOut();
   return res;
 }

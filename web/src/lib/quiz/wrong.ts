@@ -66,7 +66,7 @@ export function recordAnswer(store: WrongStore, id: string, ok: boolean, now: nu
 }
 
 /** Giữ tối đa MAX_ITEMS câu: bỏ câu cập nhật cũ nhất. */
-function prune(items: Record<string, WrongStat>): Record<string, WrongStat> {
+export function prune(items: Record<string, WrongStat>): Record<string, WrongStat> {
   const ids = Object.keys(items);
   if (ids.length <= MAX_ITEMS) return items;
   const keep = ids.sort((a, b) => items[b]!.t - items[a]!.t || a.localeCompare(b)).slice(0, MAX_ITEMS);

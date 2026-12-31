@@ -127,6 +127,7 @@ const href = (h: string): string => `${base}/${h}`;
       if (e.persisted) show();
     });
     void recheck();
+    if (getAuth()) void import("../../lib/sync/client").then((m) => m.start()); // tải riêng: chỉ người đăng nhập mới cần
   }
 
   const root = document.documentElement;

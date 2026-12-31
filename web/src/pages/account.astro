@@ -4,7 +4,7 @@ import AccountPage from "../components/account/AccountPage.astro";
 import Field from "../components/account/Field.astro";
 import RecoveryCode from "../components/account/RecoveryCode.astro";
 import SubmitButton from "../components/account/SubmitButton.astro";
-import { ACCOUNT_TEXT as T, AVATAR_NAMES } from "../lib/account-text";
+import { ACCOUNT_TEXT as T, AVATAR_NAMES, SYNC_TEXT } from "../lib/account-text";
 import { AVATARS } from "../lib/api/contract";
 import { avatarHref } from "../lib/avatar";
 
@@ -43,6 +43,13 @@ const outline = "min-h-11 rounded-md border border-line-strong px-5 font-medium 
     </form>
   </section>
 
+  <section class={card} aria-labelledby="a-sync">
+    <h2 id="a-sync" class="text-lg font-bold">{SYNC_TEXT.title}</h2>
+    <p class="mt-1 text-sm text-ink-muted">{SYNC_TEXT.intro}</p>
+    <p class="mt-3" role="status" data-sync-status></p>
+    <button type="button" class:list={[outline, "mt-4"]} data-sync-now>{SYNC_TEXT.now}</button>
+  </section>
+
   <section class={card} aria-labelledby="a-pw">
     <h2 id="a-pw" class="text-lg font-bold">{T.changePassword}</h2>
     <p class="mt-1 text-sm text-ink-muted">{T.changePasswordIntro}</p>
@@ -69,7 +76,12 @@ const outline = "min-h-11 rounded-md border border-line-strong px-5 font-medium 
     <button type="button" class={outline} data-logout>{T.logout}</button>
     <button type="button" class={outline} data-logout-all>{T.logoutAll}</button>
   </div>
+  <p class="mt-3 text-sm text-ink-muted">{SYNC_TEXT.logoutNote}</p>
   <p class="mt-3 text-danger" role="alert" data-logout-error></p>
+  <div class="mt-3 flex flex-wrap gap-3" data-logout-lost hidden>
+    <button type="button" class="min-h-11 rounded-md bg-primary px-5 font-medium text-on-primary hover:bg-primary-strong" data-logout-stay>{SYNC_TEXT.logoutStay}</button>
+    <button type="button" class="min-h-11 rounded-md border border-danger px-5 font-medium text-danger hover:bg-danger-soft" data-logout-anyway>{SYNC_TEXT.logoutAnyway}</button>
+  </div>
 
   <details class={card}>
     <summary class="min-h-6 cursor-pointer font-medium text-danger">{T.remove}</summary>
@@ -92,12 +104,13 @@ const outline = "min-h-11 rounded-md border border-line-strong px-5 font-medium 
 <script>
   import { AccountForm, newPasswordError, required, showRecoveryCode } from "../components/account/form";
   import { goTo, openPage } from "../components/account/page";
-  import { ACCOUNT_TEXT as T, CALL_ERRORS, FIELD_ERRORS, NO_STORAGE, PASSWORD_FAILED } from "../lib/account-text";
+  import { ACCOUNT_TEXT as T, CALL_ERRORS, FIELD_ERRORS, NO_STORAGE, PASSWORD_FAILED, SYNC_TEXT } from "../lib/account-text";
   import type { CallError } from "../lib/api/client";
   import { cleanName, cleanNickname, type DeleteBody, type Me, type MeResponse, type PasswordBody, type ProfileBody, PW_VER, type RecoveryCode, type RecoveryCodeBody, type Session } from "../lib/api/contract";
   import { AUTH_EVENT, callAuthed, getAuth, recheck, saveMe, saveSession, signOut } from "../lib/auth";
   import { makeProof } from "../lib/password";
   import { KEYS } from "../lib/storage";
+  import { flush, forget, leave, start, statusText, syncNow, syncView } from "../lib/sync/client";
 
   if (openPage("user")) {
     const $ = <E extends HTMLElement>(s: string): E => document.querySelector<E>(s)!;
@@ -188,6 +201,7 @@ const outline = "min-h-11 rounded-md border border-line-strong px-5 font-medium 
       const res = await callAuthed("DELETE", "/me", { pwVer: PW_VER, proof } satisfies DeleteBody);
       if (!res.ok) return failed(res.error);
       removed = true;
+      forget();
       signOut();
       $("[data-open]").hidden = true;
       $("[data-removed]").hidden = false;
@@ -195,14 +209,54 @@ const outline = "min-h-11 rounded-md border border-line-strong px-5 font-medium 
       return null;
     });
 
-    $("[data-logout]").addEventListener("click", signOut);
-    $("[data-logout-all]").addEventListener("click", async (e) => {
-      const b = e.currentTarget as HTMLButtonElement;
-      b.disabled = true;
-      const res = await callAuthed("POST", "/logout-all");
-      if (res.ok) signOut();
-      else $("[data-logout-error]").textContent = CALL_ERRORS[res.error];
-      b.disabled = false;
+    // Đồng bộ: trạng thái + nút gửi ngay
+    const syncBtn = $<HTMLButtonElement>("[data-sync-now]");
+    const showSync = (): void => {
+      const v = syncView();
+      const time = new Date(v.checked * 1000).toLocaleString("vi-VN", { hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit" });
+      $("[data-sync-status]").textContent = v.linked ? `${SYNC_TEXT.checked(time)}${v.dirty ? ` ${SYNC_TEXT.pending}` : ""}` : SYNC_TEXT.notLinked;
+    };
+    showSync();
+    void start().then(showSync);
+    syncBtn.addEventListener("click", async () => {
+      syncBtn.disabled = true;
+      const status = await syncNow();
+      showSync();
+      if (status !== "ok") $("[data-sync-status]").textContent = statusText(status);
+      syncBtn.disabled = false;
+    });
+
+    // Đăng xuất: gửi nốt tiến độ rồi mới xóa khỏi máy; gửi không được → hỏi lại (D14)
+    const logoutButtons = [$<HTMLButtonElement>("[data-logout]"), $<HTMLButtonElement>("[data-logout-all]")];
+    const lost = $("[data-logout-lost]");
+    const logoutError = $("[data-logout-error]");
+    async function logout(all: boolean, force: boolean): Promise<void> {
+      logoutError.textContent = "";
+      lost.hidden = true;
+      for (const b of logoutButtons) b.disabled = true;
+      try {
+        if (!force && !(await flush()) && getAuth()) {
+          logoutError.textContent = SYNC_TEXT.logoutLost;
+          lost.hidden = false;
+          $("[data-logout-stay]").focus();
+          $("[data-logout-anyway]").onclick = () => void logout(all, true);
+          return;
+        }
+        if (all) {
+          const res = await callAuthed("POST", "/logout-all");
+          if (!res.ok) return void (logoutError.textContent = CALL_ERRORS[res.error]);
+        }
+        leave();
+      } finally {
+        for (const b of logoutButtons) b.disabled = false;
+      }
+    }
+    logoutButtons[0]!.addEventListener("click", () => void logout(false, false));
+    logoutButtons[1]!.addEventListener("click", () => void logout(true, false));
+    $("[data-logout-stay]").addEventListener("click", () => {
+      logoutError.textContent = "";
+      lost.hidden = true;
+      logoutButtons[0]!.focus();
     });
   }
 </script>

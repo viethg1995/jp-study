@@ -205,6 +205,7 @@ const deleteMe: Handler = async (request, env) => {
   // Một batch = một giao dịch: xóa hết hoặc không xóa gì
   await env.DB.batch([
     env.DB.prepare("DELETE FROM login_fails WHERE username = ?").bind(user.username),
+    env.DB.prepare("DELETE FROM user_state WHERE user_id = ?").bind(user.id),
     env.DB.prepare("DELETE FROM users WHERE id = ?").bind(user.id),
   ]);
   return ok();

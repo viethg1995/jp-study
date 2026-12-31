@@ -3,11 +3,13 @@ import { API, expect, login, newName, PASSWORD, register, storedAuth, test } fro
 const HOME = "http://localhost:4410/";
 const PAGES = ["register/", "login/", "recover/"];
 
-test("đăng ký → đăng xuất → đăng nhập: không đụng tiến độ học", async ({ page }) => {
+test("đăng ký → gộp tiến độ có sẵn → đăng xuất → đăng nhập: tiến độ trở lại", async ({ page }) => {
   const name = newName();
   await page.goto("");
   await page.evaluate(() => localStorage.setItem("jp:pairs:learned", '{"v":1,"items":["wp-otto-tsuma"]}'));
   await register(page, name);
+  await page.getByRole("button", { name: "Gộp", exact: true }).click();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("jp:sync"))).not.toBeNull();
   const link = page.locator("[data-account-link]");
   await expect(link).toHaveAttribute("href", "/account/");
   await expect(link.locator("[data-account-label]")).toHaveText("Mèo Mun");
@@ -22,7 +24,7 @@ test("đăng ký → đăng xuất → đăng nhập: không đụng tiến đ�
   await login(page, ` ${name.toUpperCase()} `, PASSWORD);
   await expect(page).toHaveURL(HOME);
   expect(await storedAuth(page)).toContain(name);
-  expect(await page.evaluate(() => localStorage.getItem("jp:pairs:learned"))).toContain("wp-otto-tsuma");
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("jp:pairs:learned"))).toContain("wp-otto-tsuma");
 });
 
 test("BE không nhận mật khẩu gốc, biệt danh hiện dạng chữ thường", async ({ page }) => {

@@ -17,6 +17,7 @@ Trang học không được phụ thuộc BE: BE lỗi hay hết hạn mức th�
 | `src/http.ts` | Đọc body có giới hạn, trả JSON, `ApiError` |
 | `src/account.ts` | Đăng ký, đăng nhập, khôi phục, đổi mật khẩu, hồ sơ, xóa tài khoản |
 | `src/session.ts` | JWT, kiểm tra đăng nhập, khóa 15 phút khi nhập sai |
+| `src/sync.ts` | Đồng bộ tiến độ: giữ gói đã nén, so số phiên bản, bản dự phòng |
 | `src/crypto.ts`, `src/turnstile.ts` | HMAC, mã khôi phục; kiểm tra Turnstile |
 | `src/index.ts` | Bảng route |
 | `migrations/` | SQL, chạy theo số thứ tự |
@@ -79,6 +80,7 @@ E2e: `cd web && npm run build && npm run test:e2e:account` (tự bật BE ở c�
 npm run admin -- show <tên đăng nhập>     # xem biệt danh, trạng thái ẩn
 npm run admin -- hide <tên đăng nhập>     # ẩn khỏi bảng xếp hạng
 npm run admin -- unhide <tên đăng nhập>
+npm run admin -- restore-state <tên đăng nhập>   # lấy lại bản tiến độ dự phòng; chạy lần nữa thì đổi ngược lại
 ```
 
 Mặc định chạy trên **production**; thêm `--env preview` hoặc `--env local` để đổi.

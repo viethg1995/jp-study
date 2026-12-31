@@ -14,7 +14,7 @@ const TIMEOUT_MS = 15_000;
 export async function call<T extends object = object>(
   method: "GET" | "POST" | "PUT" | "PATCH" | "DELETE",
   path: string,
-  { body, token }: { body?: object; token?: string } = {},
+  { body, token, keepalive = false }: { body?: object; token?: string; keepalive?: boolean } = {},
 ): Promise<CallResult<T>> {
   const url = apiUrl();
   if (!url) return { ok: false, error: "network" };
@@ -24,6 +24,7 @@ export async function call<T extends object = object>(
       headers: { ...(body ? { "content-type": "application/json" } : {}), ...(token ? { authorization: `Bearer ${token}` } : {}) },
       ...(body ? { body: JSON.stringify(body) } : {}),
       cache: "no-store",
+      keepalive, // yêu cầu sống tiếp khi trang đã đóng
       signal: AbortSignal.timeout(TIMEOUT_MS),
     });
     const data = (await res.json()) as ApiResult<T> | null;
