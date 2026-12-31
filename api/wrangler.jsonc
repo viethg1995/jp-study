@@ -1,0 +1,56 @@
+// Cấu hình Worker lu-jp-api (tài khoản, tiến độ học). Hướng dẫn: api/README.md, kế hoạch: plan/tai-khoan/
+// Phần gốc CHỈ dùng khi chạy trên máy (wrangler dev, test). Deploy luôn kèm --env preview / production;
+// wrangler không kế thừa vars và binding từ phần gốc nên mỗi env khai đủ.
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "lu-jp-api-local",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-10-01",
+	"workers_dev": true,
+	"preview_urls": false,
+	"vars": {
+		"ENVIRONMENT": "local",
+		// 4321 = astro dev, 4410 = e2e tài khoản (web/playwright.account.config.ts)
+		"ALLOWED_ORIGINS": "http://localhost:4321,http://localhost:4410",
+		// Khóa giả CHỈ cho máy phát triển; preview / production đặt bằng `wrangler secret put`
+		"PASSWORD_KEY": "local-only-password-key-not-a-secret-0000",
+		"JWT_KEY": "local-only-jwt-key-not-a-secret-000000000"
+	},
+	"d1_databases": [
+		{ "binding": "DB", "database_name": "lu-jp-local", "database_id": "local", "migrations_dir": "migrations" }
+	],
+	"env": {
+		"preview": {
+			"name": "lu-jp-api-preview",
+			"vars": {
+				"ENVIRONMENT": "preview",
+				// `*` khớp đúng một nhãn DNS (src/cors.ts)
+				"ALLOWED_ORIGINS": "https://*.lu-jp.pages.dev,http://localhost:4321"
+			},
+			"d1_databases": [
+				{ "binding": "DB", "database_name": "lu-jp-preview", "database_id": "1df96f34-f3a7-4469-a535-d0b0c29d631a", "migrations_dir": "migrations" }
+			],
+			"ratelimits": [
+				{ "name": "RATE_LIMITER", "namespace_id": "2001", "simple": { "limit": 120, "period": 60 } },
+				{ "name": "AUTH_LIMITER", "namespace_id": "12001", "simple": { "limit": 10, "period": 60 } }
+			]
+		},
+		"production": {
+			"name": "lu-jp-api",
+			// Dọn bộ đếm nhập sai, 01:00 giờ Việt Nam. Cả tài khoản Cloudflare chỉ có 5 cron
+			"triggers": { "crons": ["0 18 * * *"] },
+			"vars": {
+				"ENVIRONMENT": "production",
+				// Không thêm origin preview (bản thử không được chạm dữ liệu thật) và GitHub Pages (plan/tai-khoan D15)
+				"ALLOWED_ORIGINS": "https://lu-jp.pages.dev"
+			},
+			"d1_databases": [
+				{ "binding": "DB", "database_name": "lu-jp", "database_id": "f04a3416-6c11-41d4-83c9-0ef33ea6afbe", "migrations_dir": "migrations" }
+			],
+			"ratelimits": [
+				{ "name": "RATE_LIMITER", "namespace_id": "2002", "simple": { "limit": 120, "period": 60 } },
+				{ "name": "AUTH_LIMITER", "namespace_id": "12002", "simple": { "limit": 10, "period": 60 } }
+			]
+		}
+	}
+}

@@ -1,7 +1,7 @@
 # CLAUDE.md — JP Learning Site
 
 Website tĩnh học tiếng Nhật (từ vựng, Kanji, ngữ pháp, trợ số từ) cho người Việt, theo giáo trình **みんなの日本語** N5–N4 (50 bài).
-Hosting miễn phí trên **GitHub Pages**: **không có backend, không có VPS, không có database server**.
+Trang học là **HTML tĩnh** trên GitHub Pages + Cloudflare Pages, không VPS. Dữ liệu người dùng (tài khoản, tiến độ, xếp hạng) qua **`api/`** (Cloudflare Worker + D1), độc lập với `web/`; **trang học không được phụ thuộc `api/`** — BE lỗi thì vẫn học được.
 Trạng thái từng hạng mục: [plan/STATUS.md](plan/STATUS.md) — cập nhật khi hoàn thành.
 
 ## Kiến trúc: luồng dữ liệu một chiều
@@ -22,6 +22,7 @@ sources/ ──▶ pipeline/ (Python) ──▶ data/ ──▶ web/ (Astro) ─
 | `data/` | Output chuẩn hóa: `_schema/`, `vocabulary/`, `kanji/`, `grammar/`, `counters.json`, `connectives.json` (từ nối), `pitch-pairs.json` (từ cùng kana khác trọng âm), `word-pairs.json` (cặp từ: đối ứng, trái nghĩa, tự / tha động từ) |
 | `web/` | Astro + TypeScript + Preact island + Tailwind |
 | `worker/` | Cloudflare Worker chấm bài luyện dịch (giữ API key AI, server OpenAI-compatible là nhà chính, fallback Gemini → Workers AI → Claude); đọc `data/translation.json` — xem `worker/README.md` |
+| `api/` | BE tài khoản, tiến độ học (Cloudflare Worker `lu-jp-api` + D1), deploy riêng; hợp đồng với web ở `src/contract.ts` — xem `api/README.md`, kế hoạch `plan/tai-khoan/` |
 | `plan/` | Kế hoạch, thiết kế, trạng thái |
 
 Môi trường: Windows 11, Python 3.12 (venv `pipeline/.venv`, Pydantic v2, PyMuPDF), Node 22.
@@ -58,7 +59,7 @@ Quy trình chi tiết: `.claude/rules/pdf-extract.md`.
 
 ## Luật cốt lõi
 
-1. **Không backend.** Mọi tính năng chạy client-side hoặc sinh lúc build. Cần server → nói rõ và đề xuất dịch vụ free (vd Cloudflare Workers).
+1. **Học không cần backend.** Mọi tính năng học chạy client-side hoặc sinh lúc build, không đăng nhập vẫn dùng đủ. Chỉ dữ liệu người dùng đi qua `api/`; việc khác cần server → nói rõ và đề xuất dịch vụ free (vd Cloudflare Workers).
 2. **ID cố định, ghi cứng trong data**, không bao giờ sinh từ vị trí mảng. Từ vựng Minna `mn-01-003`, N3 `n3-001` (số thứ tự sách), Kanji `k-日`, Ngữ pháp `g-01-2`, Trợ số từ `c-{slug}`, Từ nối `cn-{slug}` (ví dụ `cn-{slug}-eNN`), Cặp từ `wp-{slug}`, Luyện dịch câu đơn `t-01-01` / đoạn văn `p-n5-001`. ID là khóa `localStorage` (tiến độ SRS) — đổi ID phải kèm migration.
 3. **Schema là hợp đồng.** `pipeline/jp_pipeline/schemas.py` là nguồn chuẩn; zod ở `web/src/lib/schemas.ts` phải đồng bộ (gate `check:schema`). Pipeline phải **fail** khi dữ liệu không qua validate, không lặng lẽ bỏ qua.
 4. **Bản quyền.** Không commit `sources/books/`, `sources/audio/`, `*.pdf`, `*.mp3`, `*.m4a`, `*.mp4` (phải có trong `.gitignore`). Bản public chỉ dùng dữ liệu tự tổng hợp, KANJIDIC2/KanjiVG (credit CC BY-SA), audio TTS.
@@ -78,6 +79,7 @@ Các file dưới tự nạp khi đụng file khớp `paths:`. Nếu task chạm
 | `data/kanji/`, bộ thủ | `.claude/rules/kanji.md` |
 | Dữ liệu N3 (zip, parser theo bố cục, `data/vocabulary/n3/`) | `.claude/rules/n3.md` |
 | `web/` (Astro, zod, localStorage) | `.claude/rules/web.md` |
+| `api/` (Worker, D1, hợp đồng FE – BE) | `api/README.md` |
 
 ## Gate (kiểm tra cứng — phải pass)
 
@@ -95,6 +97,7 @@ Các file dưới tự nạp khi đụng file khớp `paths:`. Nếu task chạm
 | `check:seo` | HTML đã build: title quá ngắn / trùng, thiếu description hoặc canonical, số `<h1>` khác 1, sitemap lệch trang index được, breadcrumb trỏ tới trang không có | `cd web && npm run check:seo` (cần build trước; tự chạy cuối `npm run build`) |
 | `test` (web) | Hồi quy hàm thuần `web/src/lib/` (quiz: đáp án nhiễu không trùng đáp án đúng…) | `cd web && npm run test` |
 | `test:e2e` (web) | Hành vi trang trên trình duyệt (quiz: chấm, tổng kết, bộ lọc URL, mobile 375px, lỗi JS) | `cd web && npm run build && npm run test:e2e` |
+| `check` + `test` (api) | Lỗi kiểu BE, hợp đồng FE – BE lệch giữa `api/` và `web/`, hồi quy API trên D1 cục bộ | `cd api && npm run check && npm test` (CI: `api.yml`) |
 | `astro check` + build | Lỗi type/zod/build web — phải pass trước khi push (đã gồm 2 gate trên) | `cd web && npm run build` |
 
 ## Coding conventions

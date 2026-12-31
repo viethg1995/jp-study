@@ -34,6 +34,9 @@ Mọi truy cập `localStorage`/`sessionStorage` đi qua `src/lib/storage.ts`. M
 | `jp:audio:auto` | "Tự đọc khi sang thẻ" ở flashcard từ vựng ([plan/audio-tu-vung](../../plan/audio-tu-vung/README.md) Q4): `"1"` bật · `"0"` tắt; thiếu/lạ → tắt. Công tắc `#toggle-autoplay` (LessonView), đọc/ghi qua `lib/audio-auto.ts`; chỉ đọc ở chế độ Từng thẻ, sau khi người dùng đã tương tác (sự kiện `deck:show` từ `card-deck.ts`) |
 | `jp:last-lesson` | Bài từ vựng mở gần nhất, cho nút "Học tiếp" ở trang chủ: `"vocabulary/12"` (Minna) / `"vocabulary/n3/3"` (N3); thiếu / hỏng / bài không tồn tại → "Bắt đầu từ Bài 1". Ghi khi mở trang bài (LessonView), đọc/ghi qua `lib/last-lesson.ts` |
 | `jp:pairs:learned` | Cặp từ đã nhớ ở `/vocabulary/cap-tu/` ([plan/cap-tu](../../plan/cap-tu/README.md) đợt 3): `{"v":1,"items":["wp-otto-tsuma",…]}`; hỏng / sai phiên bản → rỗng (`lib/pair-learned.ts`) |
+| `jp:auth` | Đăng nhập ([plan/tai-khoan](../../plan/tai-khoan/README.md) Q2): `{"v":1,"token":JWT,"me":{hồ sơ},"checked":giây}`; thiếu / hỏng → chưa đăng nhập (`lib/auth.ts`). Chỉ có khi `<html data-api>` (`PUBLIC_API_URL` lúc build); trang học không được chờ hay phụ thuộc key này |
+| `jp:sync` | Đồng bộ tiến độ ([plan/tai-khoan](../../plan/tai-khoan/README.md) Q4): `{"v":1,"user":chủ của tiến độ trên máy,"rev":n,"hash":dấu vân tay lần đồng bộ cuối,"pending":[{"id","hash"}],"sent":giây,"checked":giây,"applied":ms}`; thiếu / hỏng → tiến độ trên máy chưa thuộc tài khoản nào (`lib/sync/engine.ts`). Thêm key học tập mới → khai ở `SYNCED` hoặc `NOT_SYNCED` (`lib/sync/data.ts`) và tăng `SYNC_SCHEMA` |
+| `jp:invite:closed` | Đã đóng dòng mời tạo tài khoản ([plan/tai-khoan](../../plan/tai-khoan/README.md) Q5): `"1"`; thiếu → còn hiện khi site đã mở tài khoản và chưa đăng nhập (`components/account/Invite.astro`) |
 | `jp:probe` | Khóa tạm để thử localStorage có dùng được không (`storageAvailable`, ghi rồi xóa ngay) |
 
 ## Lệnh
@@ -45,6 +48,7 @@ npm run build                      # check:gates + test + astro check + build �
 npm run check:gates                # chỉ chạy gate schema + localStorage (nhanh)
 npm run test                       # unit test (node --test, không thư viện ngoài)
 npm run test:e2e                   # e2e Playwright trên dist/ (chạy sau build)
+npm run test:e2e:account           # e2e tài khoản với BE thật chạy trên máy (cần npm install trong api/)
 ```
 
 ## Test

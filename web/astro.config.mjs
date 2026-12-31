@@ -10,15 +10,19 @@ import tailwindcss from "@tailwindcss/vite";
 const SITE = process.env.SITE_URL ?? "http://localhost:4321";
 const BASE = process.env.BASE_PATH ?? "/";
 
-/** Trang HTML chỉ để chuyển hướng (meta refresh). */
-function isRedirect(/** @type {URL} */ file) {
-  return existsSync(file) && readFileSync(file, "utf-8").includes('http-equiv="refresh"');
+/**
+ * Trang HTML không đưa vào sitemap: chỉ để chuyển hướng (meta refresh), hoặc trang tự khai noindex (tài khoản).
+ * Bản GitHub Pages noindex toàn site (PUBLIC_NOINDEX) → không xét noindex, sitemap giữ như bản chính.
+ */
+function isHidden(/** @type {URL} */ file) {
+  const html = existsSync(file) ? readFileSync(file, "utf-8") : "";
+  return html.includes('http-equiv="refresh"') || (process.env.PUBLIC_NOINDEX !== "1" && html.includes('<meta name="robots" content="noindex"'));
 }
 
 /**
  * Ghi dist/sitemap.xml từ danh sách trang HTML đã build (không cần thêm dependency).
  * Không ghi <lastmod>: ngày build không phải ngày sửa nội dung, Google bỏ qua lastmod không chính xác.
- * Bỏ trang 404, endpoint có đuôi file (.json, .txt) và trang chuyển hướng (meta refresh, vd đường dẫn cũ của thể ません).
+ * Bỏ trang 404, endpoint có đuôi file (.json, .txt), trang noindex và trang chuyển hướng (meta refresh, vd đường dẫn cũ của thể ません).
  * @returns {import("astro").AstroIntegration}
  */
 function sitemap() {
@@ -31,7 +35,7 @@ function sitemap() {
         const urls = pages
           .map((p) => p.pathname.replace(/^\//, ""))
           .filter((p) => !/^404\/?$/.test(p) && !/\.[a-z0-9]+\/?$/i.test(p))
-          .filter((p) => !isRedirect(new URL(`${p}${p === "" || p.endsWith("/") ? "" : "/"}index.html`, dir)))
+          .filter((p) => !isHidden(new URL(`${p}${p === "" || p.endsWith("/") ? "" : "/"}index.html`, dir)))
           .map((p) => new URL(p === "" || p.endsWith("/") ? p : `${p}/`, root).href)
           .sort();
         const xml =

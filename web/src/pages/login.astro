@@ -1,0 +1,43 @@
+---
+// Đăng nhập (plan/tai-khoan Q2).
+import AccountPage from "../components/account/AccountPage.astro";
+import Field from "../components/account/Field.astro";
+import SubmitButton from "../components/account/SubmitButton.astro";
+import { ACCOUNT_TEXT as T } from "../lib/account-text";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<AccountPage title="Đăng nhập tài khoản học tiếng Nhật" heading={T.login} description="Đăng nhập Lu-JP để học tiếp trên mọi máy. Không đăng nhập vẫn học được đầy đủ.">
+  <form method="post" novalidate class="space-y-5" data-form>
+    <Field id="l-username" name="username" label={T.username} autocomplete="username" maxlength={40} />
+    <Field id="l-password" name="password" label={T.password} type="password" autocomplete="current-password" />
+    <SubmitButton label={T.login} />
+  </form>
+  <p class="mt-6"><a href={`${base}/recover/`} class="font-medium text-primary underline">{T.recover}</a></p>
+  <p class="mt-3">{T.noAccount} <a href={`${base}/register/`} class="font-medium text-primary underline">{T.register}</a></p>
+</AccountPage>
+
+<script>
+  import { AccountForm, required } from "../components/account/form";
+  import { goTo, openPage } from "../components/account/page";
+  import { CALL_ERRORS, LOGIN_FAILED, NO_STORAGE } from "../lib/account-text";
+  import { call } from "../lib/api/client";
+  import { type LoginBody, PW_VER, type Session, USERNAME_RE } from "../lib/api/contract";
+  import { saveSession } from "../lib/auth";
+  import { makeProof } from "../lib/password";
+
+  if (openPage("guest")) {
+    const f = new AccountForm(document.querySelector<HTMLFormElement>("[data-form]")!, async () => {
+      const username = f.username();
+      if (!f.check({ username: required(username), password: required(f.value("password")) })) return null;
+      if (!USERNAME_RE.test(username)) return LOGIN_FAILED;
+      const body: LoginBody = { username, pwVer: PW_VER, proof: await makeProof(username, f.value("password")) };
+      const res = await call<Session>("POST", "/login", { body });
+      if (!res.ok) return res.error === "bad_credentials" ? LOGIN_FAILED : CALL_ERRORS[res.error];
+      if (!saveSession(res)) return NO_STORAGE;
+      goTo("");
+      return null;
+    });
+  }
+</script>

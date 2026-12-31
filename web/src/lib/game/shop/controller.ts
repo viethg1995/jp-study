@@ -6,9 +6,11 @@ import { speechFromRuby } from "../../audio.ts";
 import { formatNumberJa } from "../../counters.ts";
 import { mulberry32, randomSeed } from "../../quiz/random.ts";
 import { parseStore, recordAnswer } from "../../quiz/wrong.ts";
+import { onReplaced } from "../../progress-event.ts";
 import { KEYS, readString, writeString } from "../../storage.ts";
 import { el, reducedMotion, rubyNodes } from "../common/env.ts";
 import { createFullscreen } from "../common/fullscreen.ts";
+import { progressStore } from "../common/progress-store.ts";
 import { musicStart, musicStop, setMusicDucked, setMusicEnabled, setMusicIntensity } from "../common/music.ts";
 import { hasJaVoice, onVoicesChanged, playSfx, setSoundEnabled, speakJa, stopVoice } from "../common/sfx.ts";
 import { countLabel, countSequence, countWhilePlaying } from "./count.ts";
@@ -77,8 +79,8 @@ export function mountShop(root: HTMLElement, data: GameData, base: string): void
   const params = new URLSearchParams(location.search);
   const fixedSeed = params.get("seed") !== null ? Number(params.get("seed")) >>> 0 : null;
 
-  let progress: ShopProgress = parseProgress(readString(KEYS.gameShop));
-  const saveProgress = (): void => writeString(KEYS.gameShop, JSON.stringify(progress));
+  const store = progressStore<ShopProgress>(KEYS.gameShop, parseProgress);
+  let progress = store.refresh();
 
   // ---------------------------------------------------------------- thiết lập
   const modeInputs = [...root.querySelectorAll<HTMLInputElement>('input[name="shop-mode"]')];
@@ -141,15 +143,13 @@ export function mountShop(root: HTMLElement, data: GameData, base: string): void
 
   opt.sound.addEventListener("change", () => {
     setSoundEnabled(opt.sound.checked);
-    progress = { ...progress, sound: opt.sound.checked };
-    saveProgress();
+    progress = store.update((p) => ({ ...p, sound: opt.sound.checked }));
   });
   setSoundEnabled(opt.sound.checked);
 
   opt.music.addEventListener("change", () => {
     setMusicEnabled(opt.music.checked);
-    progress = { ...progress, music: opt.music.checked };
-    saveProgress();
+    progress = store.update((p) => ({ ...p, music: opt.music.checked }));
   });
   setMusicEnabled(opt.music.checked);
 
@@ -176,9 +176,13 @@ export function mountShop(root: HTMLElement, data: GameData, base: string): void
     });
 
   el(root, '[data-act="unlock"]').addEventListener("click", () => {
-    progress = { ...progress, unlockAll: true };
-    saveProgress();
+    progress = store.update((p) => ({ ...p, unlockAll: true }));
     renderLevels();
+  });
+
+  onReplaced(() => {
+    progress = store.refresh();
+    if (!screens.setup.hidden) renderLevels(); // đang chơi: xong ca mới vẽ lại
   });
 
   // ---------------------------------------------------------------- 3D
@@ -623,8 +627,8 @@ export function mountShop(root: HTMLElement, data: GameData, base: string): void
     stopVoice();
     const o = session.orders[r.index]!;
     if (r.quizId) {
-      const store = recordAnswer(parseStore(readString(KEYS.quizWrong)), r.quizId, r.ok, Math.floor(Date.now() / 1000)).store;
-      writeString(KEYS.quizWrong, JSON.stringify(store));
+      const wrong = recordAnswer(parseStore(readString(KEYS.quizWrong)), r.quizId, r.ok, Math.floor(Date.now() / 1000)).store;
+      writeString(KEYS.quizWrong, JSON.stringify(wrong));
     }
     say.classList.remove("is-hidden");
     sayVi.hidden = false;
@@ -717,8 +721,7 @@ export function mountShop(root: HTMLElement, data: GameData, base: string): void
     setPaused(false);
     session.quit();
     const sum = summarize(session);
-    progress = recordRound(progress, level.id, mode.id, sum.stars, sum.coins);
-    saveProgress();
+    progress = store.update((p) => recordRound(p, level.id, mode.id, sum.stars, sum.coins));
     renderLevels();
     show("summary");
     el(root, "[data-sum-stars]").textContent = "★".repeat(sum.stars) + "☆".repeat(3 - sum.stars);

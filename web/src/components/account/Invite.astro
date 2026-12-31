@@ -1,0 +1,42 @@
+---
+// Dòng mời tạo tài khoản (plan/tai-khoan Q5): trang chủ, tổng kết quiz. Ẩn sẵn; chỉ hiện khi site đã mở tài khoản,
+// chưa đăng nhập và chưa đóng lần nào trên máy này.
+import { ACCOUNT_TEXT as T } from "../../lib/account-text";
+
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<div class={className} data-account-invite hidden>
+  <p class="flex items-center justify-between gap-2 rounded-lg border border-line bg-surface pl-4 text-sm">
+    <a href={`${base}/register/`} class="inline-flex min-h-11 items-center text-primary underline-offset-4 hover:underline">{T.invite}</a>
+    <button type="button" class="inline-flex size-11 shrink-0 items-center justify-center text-ink-muted hover:text-ink" aria-label={T.inviteClose} data-invite-close>
+      <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+    </button>
+  </p>
+</div>
+
+<script>
+  import { apiUrl } from "../../lib/api/client";
+  import { AUTH_EVENT, getAuth } from "../../lib/auth";
+  import { KEYS, readString, storageAvailable, writeString } from "../../lib/storage";
+
+  const boxes = document.querySelectorAll<HTMLElement>("[data-account-invite]");
+  if (apiUrl() && storageAvailable()) {
+    const update = (): void => {
+      const hide = getAuth() !== null || readString(KEYS.inviteClosed) === "1";
+      for (const box of boxes) box.hidden = hide;
+    };
+    for (const box of boxes)
+      box.querySelector("[data-invite-close]")!.addEventListener("click", () => {
+        writeString(KEYS.inviteClosed, "1");
+        update();
+      });
+    document.addEventListener(AUTH_EVENT, update);
+    window.addEventListener("storage", update);
+    update();
+  }
+</script>

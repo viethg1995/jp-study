@@ -1,5 +1,7 @@
 ---
-// Chính sách quyền riêng tư — mô tả đúng những gì site đang làm (không backend, localStorage, Worker chấm bài).
+// Chính sách quyền riêng tư — mô tả đúng những gì site đang làm (localStorage, Worker chấm bài, BE tài khoản).
+// Phần tài khoản (plan/tai-khoan) chỉ hiện ở bản build có PUBLIC_API_URL: bản chưa mở tài khoản (GitHub Pages) không lưu gì.
+// THÊM DỮ LIỆU LƯU TRÊN BE (cột, bảng mới) → thêm vào mục 1 ở đây và đổi PRIVACY_UPDATED.
 // Mục 5: script Cloudflare Web Analytics do Cloudflare Pages tự chèn lúc phục vụ, không có trong mã nguồn.
 // Mục 8 (#giay-phep): nguồn dữ liệu + thông báo bản quyền BSD của UniDic — chân trang mọi trang trỏ về đây, không được bỏ.
 // Thêm dịch vụ bên thứ ba (quảng cáo, analytics…) → cập nhật trang này + PRIVACY_UPDATED ở lib/contact.ts.
@@ -8,11 +10,16 @@ import { audioCredit } from "../lib/audio-index";
 import { PRIVACY_UPDATED } from "../lib/contact";
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+const accounts = !!import.meta.env.PUBLIC_API_URL;
 ---
 
 <Base
   title="Chính sách quyền riêng tư"
-  description="Chính sách quyền riêng tư của trang học tiếng Nhật: không cần tài khoản, tiến độ học lưu trên trình duyệt của bạn, bài luyện dịch được gửi tới AI để chấm."
+  description={
+    accounts
+      ? "Chính sách quyền riêng tư của trang học tiếng Nhật: tài khoản không bắt buộc, lưu những gì khi bạn tạo tài khoản, cách xem, sửa và xóa dữ liệu."
+      : "Chính sách quyền riêng tư của trang học tiếng Nhật: không cần tài khoản, tiến độ học lưu trên trình duyệt của bạn, bài luyện dịch được gửi tới AI để chấm."
+  }
 >
   <article class="prose-policy mx-auto max-w-2xl text-ink">
     <h1 class="text-2xl font-bold">Chính sách quyền riêng tư</h1>
@@ -21,14 +28,66 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       với dữ liệu khi bạn dùng trang.
     </p>
 
-    <h2>1. Không cần tài khoản</h2>
-    <p>Bạn không cần đăng ký hay đăng nhập. Trang không thu thập tên, email hay số điện thoại của bạn.</p>
+    {
+      accounts ? (
+        <>
+          <h2 id="tai-khoan" class="scroll-mt-20">1. Tài khoản (không bắt buộc)</h2>
+          <p>
+            Bạn học được đầy đủ mà không cần đăng ký. Không tạo tài khoản thì máy chủ tài khoản không lưu gì về bạn. Trang không hỏi
+            email hay số điện thoại.
+          </p>
+          <p>Khi bạn tạo tài khoản, trang lưu:</p>
+          <ul>
+            <li>tên đăng nhập, biệt danh, hình đại diện, ngày tạo tài khoản, và lựa chọn có hiện trên bảng xếp hạng hay không;</li>
+            <li>tên và tên tiếng Nhật, nếu bạn tự nhập trong hồ sơ;</li>
+            <li>mật khẩu và mã khôi phục ở dạng đã băm: mình không đọc được mật khẩu của bạn;</li>
+            <li>
+              tiến độ học: câu hay sai, điểm và sao trong game, cặp từ đã nhớ, bài mở gần nhất, vài cài đặt học. Trang giữ thêm một
+              bản tiến độ cũ hơn để lấy lại khi có lỗi.
+            </li>
+          </ul>
+          <p>Mình dùng các dữ liệu này để bạn đăng nhập và giữ tiến độ trên mọi máy, không bán và không dùng để quảng cáo.</p>
+          <ul>
+            <li>
+              <strong>Lưu ở đâu:</strong> máy chủ của Cloudflare, có thể nằm ngoài Việt Nam.
+            </li>
+            <li>
+              <strong>Ai thấy:</strong> nếu bạn bật "Hiện biệt danh của tôi trên bảng xếp hạng", người khác có thể thấy biệt danh,
+              hình đại diện và điểm của bạn. Không bật thì người học khác không thấy gì. Tên đăng nhập, tên và tên tiếng Nhật không
+              hiện cho người học khác. Người quản lý trang xem được dữ liệu trên máy chủ khi cần xử lý sự cố.
+            </li>
+            <li>
+              <strong>Chống phá:</strong> trang đăng ký và khôi phục mật khẩu dùng Cloudflare Turnstile để phân biệt người với bot. Địa
+              chỉ IP được dùng tạm thời để giới hạn số lần thử, không lưu vào tài khoản. Số lần nhập sai mật khẩu được ghi theo tên đăng
+              nhập và tự xóa sau khoảng 1–2 ngày.
+            </li>
+            <li>
+              <strong>Xem và sửa:</strong> mở trang <a href={`${base}/account/`} class="text-primary underline">Tài khoản</a>.
+            </li>
+            <li>
+              <strong>Xóa và rút lại đồng ý:</strong> bấm "Xóa tài khoản" ở trang đó. Dữ liệu trên máy chủ bị xóa ngay; bản sao lưu của
+              cơ sở dữ liệu còn giữ tối đa 7 ngày rồi tự mất. Tiến độ trên máy của bạn vẫn còn.
+            </li>
+          </ul>
+        </>
+      ) : (
+        <>
+          <h2>1. Không cần tài khoản</h2>
+          <p>Bạn không cần đăng ký hay đăng nhập. Trang không thu thập tên, email hay số điện thoại của bạn.</p>
+        </>
+      )
+    }
 
     <h2>2. Dữ liệu lưu trên trình duyệt của bạn</h2>
     <p>
       Một số tính năng lưu dữ liệu nhỏ trong bộ nhớ của trình duyệt (Web Storage), ví dụ danh sách câu luyện
-      tập hay sai, từ đã đánh dấu "Đã thuộc". Dữ liệu này chỉ nằm trên máy của bạn, không gửi lên máy chủ nào. Bạn có thể
-      xóa bất cứ lúc nào bằng cách xóa dữ liệu trang web trong cài đặt trình duyệt.
+      tập hay sai, từ đã đánh dấu "Đã thuộc".{" "}
+      {
+        accounts
+          ? "Khi bạn chưa đăng nhập, dữ liệu này chỉ nằm trên máy của bạn. Khi đã đăng nhập, tiến độ học được gửi lên tài khoản (mục 1), và trình duyệt giữ thêm thông tin đăng nhập. Đăng xuất thì tiến độ và thông tin đăng nhập trên máy đó bị xóa."
+          : "Dữ liệu này chỉ nằm trên máy của bạn, không gửi lên máy chủ nào."
+      }{" "}
+      Bạn có thể xóa bất cứ lúc nào bằng cách xóa dữ liệu trang web trong cài đặt trình duyệt.
     </p>
 
     <h2>3. Phần Luyện dịch (AI chấm bài)</h2>
@@ -118,7 +177,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       </div>
     </details>
 
-    <p class="mt-8 text-sm text-ink-muted">Cập nhật lần cuối: {PRIVACY_UPDATED}</p>
+    <p class="mt-8 text-sm text-ink-muted">Cập nhật lần cuối: {accounts ? PRIVACY_UPDATED.accounts : PRIVACY_UPDATED.closed}</p>
   </article>
 </Base>
 

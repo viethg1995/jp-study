@@ -96,6 +96,8 @@ jobs:
         env:
           SITE_URL: ${{ vars.CF_PAGES_SITE_URL }}
           BASE_PATH: /
+          # Tài khoản (api/): địa chỉ Worker lu-jp-api; trống → giao diện tài khoản ẩn. CHỈ bản Cloudflare, không đặt ở job GitHub Pages (plan/tai-khoan D15)
+          PUBLIC_API_URL: ${{ vars.API_URL }}
           PUBLIC_GSC_VERIFICATION: ${{ vars.GSC_VERIFICATION }}
           PUBLIC_GRADER_URL: ${{ vars.GRADER_URL }}
           PUBLIC_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}

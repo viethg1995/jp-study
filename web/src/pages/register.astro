@@ -1,0 +1,74 @@
+---
+// Đăng ký tài khoản (plan/tai-khoan Q2). Mật khẩu băm ở trình duyệt (lib/password.ts) rồi mới gửi.
+import AccountPage from "../components/account/AccountPage.astro";
+import Captcha from "../components/account/Captcha.astro";
+import Field from "../components/account/Field.astro";
+import RecoveryCode from "../components/account/RecoveryCode.astro";
+import SubmitButton from "../components/account/SubmitButton.astro";
+import { ACCOUNT_TEXT as T } from "../lib/account-text";
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<AccountPage title="Đăng ký tài khoản học tiếng Nhật" heading={T.register} description="Tạo tài khoản Lu-JP miễn phí để giữ tiến độ học tiếng Nhật trên mọi máy. Không cần email hay số điện thoại.">
+  <div data-form-panel>
+    <p class="text-ink-muted">{T.registerIntro}</p>
+    <form method="post" novalidate class="mt-5 space-y-5" data-form>
+      <Field id="r-username" name="username" label={T.username} hint={T.usernameHint} autocomplete="username" maxlength={40} />
+      <Field id="r-password" name="password" label={T.password} hint={T.passwordHint} type="password" autocomplete="new-password" />
+      <Field id="r-nickname" name="nickname" label={T.nickname} hint={T.nicknameHint} autocomplete="nickname" maxlength={60} />
+      <label class="flex min-h-11 items-center gap-3"><input type="checkbox" name="isPublic" class="size-5 shrink-0 accent-primary" />{T.isPublic}</label>
+      <p class="text-sm text-ink-muted">{T.consentBefore} <a href={`${base}/chinh-sach-quyen-rieng-tu/#tai-khoan`} target="_blank" class="text-primary underline">{T.privacy}</a>.</p>
+      <Captcha />
+      <SubmitButton label={T.registerBtn} />
+    </form>
+    <p class="mt-6">{T.haveAccount} <a href={`${base}/login/`} class="font-medium text-primary underline">{T.login}</a></p>
+  </div>
+  <RecoveryCode />
+</AccountPage>
+
+<script>
+  import { AccountForm, newPasswordError, showRecoveryCode, usernameError } from "../components/account/form";
+  import { goTo, openPage } from "../components/account/page";
+  import { CALL_ERRORS, FIELD_ERRORS, NO_STORAGE } from "../lib/account-text";
+  import { call } from "../lib/api/client";
+  import { cleanNickname, PW_VER, type RecoveryCode, type RegisterBody, type Session } from "../lib/api/contract";
+  import { saveSession } from "../lib/auth";
+  import { makeProof } from "../lib/password";
+  import { storageAvailable } from "../lib/storage";
+
+  if (openPage("guest")) {
+    const f = new AccountForm(document.querySelector<HTMLFormElement>("[data-form]")!, async () => {
+      const username = f.username();
+      const nickname = cleanNickname(f.value("nickname"));
+      if (
+        !f.check({
+          username: usernameError(username),
+          password: newPasswordError(f.value("password"), username),
+          nickname: nickname === null ? FIELD_ERRORS.nickname : null,
+        })
+      )
+        return null;
+      if (!storageAvailable()) return NO_STORAGE;
+      const body: RegisterBody = {
+        username,
+        nickname: nickname!,
+        isPublic: f.input("isPublic").checked,
+        pwVer: PW_VER,
+        proof: await makeProof(username, f.value("password")),
+        captcha: f.captcha(),
+      };
+      const res = await call<Session & RecoveryCode>("POST", "/register", { body });
+      if (!res.ok) {
+        if (res.error !== "username_taken") return CALL_ERRORS[res.error];
+        f.check({ username: CALL_ERRORS.username_taken });
+        return null;
+      }
+      saveSession(res);
+      f.form.reset();
+      document.querySelector<HTMLElement>("[data-form-panel]")!.hidden = true;
+      void showRecoveryCode(res.recoveryCode).then(() => goTo(""));
+      return null;
+    });
+  }
+</script>

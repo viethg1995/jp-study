@@ -1,8 +1,11 @@
 # Xuất report Cloudflare Web Analytics hằng tháng (lượt xem theo ngày, top trang, nguồn, quốc gia, thiết bị).
-# Kết quả: tóm tắt top 20 trang hiện ở trang Summary của lần chạy + file CSV tải ở mục Artifacts (giữ 90 ngày).
-# Không commit report vào repo để số liệu truy cập không lộ công khai.
+# Repo công khai: log, trang Summary và Artifacts ai cũng xem được → không in số, file report được MÃ HÓA trước khi tải lên.
+# Kết quả: mục Artifacts của lần chạy (giữ 90 ngày). Tải về, giải nén zip, rồi mở bằng Git Bash hoặc WSL (lệnh sẽ hỏi mật khẩu):
+#   openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 -in report.tar.gz.enc | tar xz
+# Đọc summary.md trước (tổng + top 20 trang), các file .csv là chi tiết.
 # Cần: secret CF_ANALYTICS_TOKEN (quyền Account Analytics: Read), secret CLOUDFLARE_ACCOUNT_ID (đã có),
-#      variable CF_WEB_ANALYTICS_SITE_TAG (siteTag của site trong Web Analytics).
+#      variable CF_WEB_ANALYTICS_SITE_TAG (siteTag của site trong Web Analytics),
+#      secret REPORT_PASSPHRASE: mật khẩu mở report, ngẫu nhiên, từ 20 ký tự (file mã hóa ai cũng tải được). Thiếu → dừng, không xuất gì.
 name: Analytics report
 
 on:
@@ -34,13 +37,16 @@ jobs:
           CF_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           CF_SITE_TAG: ${{ vars.CF_WEB_ANALYTICS_SITE_TAG }}
           MONTH: ${{ inputs.month }}
+          REPORT_PASSPHRASE: ${{ secrets.REPORT_PASSPHRASE }}
         run: |
+          if [ "${#REPORT_PASSPHRASE}" -lt 20 ]; then echo "::error::Thiếu secret REPORT_PASSPHRASE hoặc ngắn hơn 20 ký tự"; exit 1; fi
           if [ -n "$MONTH" ]; then LABEL="$MONTH"; else LABEL=$(date -u -d "$(date -u +%Y-%m-01) -1 month" +%Y-%m); fi
           node .github/scripts/cf-analytics-report.mjs "$LABEL" "report/$LABEL"
+          tar cz -C report "$LABEL" | openssl enc -aes-256-cbc -pbkdf2 -iter 600000 -salt -pass env:REPORT_PASSPHRASE -out report.tar.gz.enc
           echo "label=$LABEL" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-artifact@v4
         with:
           name: analytics-${{ steps.run.outputs.label }}
-          path: report/${{ steps.run.outputs.label }}
+          path: report.tar.gz.enc
           retention-days: 90

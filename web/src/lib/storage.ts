@@ -14,6 +14,9 @@ export const KEYS = {
   audioAuto: "jp:audio:auto", // tự đọc từ khi sang thẻ (flashcard Từng thẻ): "1" | "0" (lib/audio-auto.ts, plan/audio-tu-vung Q4)
   pitchShow: "jp:pitch:show", // hiện trọng âm trên thẻ từ: "1" | "0", thiếu → bật (lib/pitch-toggle.ts, plan/trong-am Q3)
   pairsLearned: "jp:pairs:learned", // cặp từ đã nhớ: JSON lib/pair-learned.ts (plan/cap-tu)
+  auth: "jp:auth", // đăng nhập: JSON lib/auth.ts (plan/tai-khoan Q2)
+  sync: "jp:sync", // đồng bộ tiến độ: JSON lib/sync/engine.ts (plan/tai-khoan Q4)
+  inviteClosed: "jp:invite:closed", // đã đóng dòng mời tạo tài khoản: "1" (components/account/Invite.astro, plan/tai-khoan Q5)
   theme: "jp:theme", // giao diện: "system" | "light" | "dark" (lib/theme.ts, plan/che-do-toi)
 } as const;
 
@@ -49,11 +52,34 @@ export function readString(key: string): string | null {
   }
 }
 
+let onWrite: ((key: string) => void) | null = null;
+/** Đồng bộ (lib/sync/client.ts) đăng ký để biết tab này vừa ghi gì. */
+export const watchWrites = (fn: (key: string) => void): void => void (onWrite = fn);
+
 export function writeString(key: string, value: string): void {
   try {
     localStorage.setItem(key, value);
   } catch {
-    /* bị chặn → bỏ qua, chỉ mất ghi nhớ */
+    return; // bị chặn → bỏ qua, chỉ mất ghi nhớ
+  }
+  onWrite?.(key);
+}
+
+/** Như writeString nhưng báo kết quả: false = không ghi được (đầy, bị chặn). Dùng khi người dùng cần biết. */
+export function tryWriteString(key: string, value: string): boolean {
+  try {
+    localStorage.setItem(key, value);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export function removeKey(key: string): void {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    /* bị chặn → không có gì để xóa */
   }
 }
 

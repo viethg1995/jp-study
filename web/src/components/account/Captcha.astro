@@ -1,0 +1,8 @@
+---
+// Turnstile (form.ts đọc token và làm mới sau mỗi lần gửi). Không có site key hoặc tài khoản chưa mở → không tải gì.
+const siteKey = (import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined) ?? "";
+const enabled = siteKey !== "" && !!import.meta.env.PUBLIC_API_URL;
+---
+
+{enabled && <div class="cf-turnstile" data-sitekey={siteKey} data-language="vi" />}
+{enabled && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />}
