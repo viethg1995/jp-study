@@ -72,7 +72,7 @@ Khôi phục **ghi đè** toàn bộ database, mất mọi thay đổi sau thờ
 | [Yêu cầu](https://developers.cloudflare.com/workers/platform/limits/) | 100.000/ngày cho cả tài khoản, 10 ms CPU mỗi yêu cầu |
 | [D1](https://developers.cloudflare.com/d1/platform/pricing/) | 5 triệu dòng đọc, 100.000 dòng ghi mỗi ngày |
 | [Dung lượng D1](https://developers.cloudflare.com/d1/platform/limits/) | 500 MB mỗi database, 5 GB cả tài khoản |
-| [Truy vấn D1](https://developers.cloudflare.com/d1/platform/limits/) | 50 câu mỗi yêu cầu, 100 tham số mỗi câu |
+| [Truy vấn D1](https://developers.cloudflare.com/d1/platform/limits/) | 1.000 câu mỗi yêu cầu (một `batch()` tính là một câu), 100 tham số mỗi câu |
 | [Khôi phục D1](https://developers.cloudflare.com/d1/reference/time-travel/) | Trong 7 ngày gần nhất |
 | [Cron](https://developers.cloudflare.com/workers/platform/limits/) | 5 cho cả tài khoản |
 

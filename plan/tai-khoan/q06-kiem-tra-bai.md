@@ -24,7 +24,7 @@ Trạng thái không bao giờ tụt. Mở trang bài không tính là đã họ
 - 20 câu; bài có ít câu hơn thì lấy hết. Số câu cần đúng = làm tròn lên 80%.
 - Từ vựng: Đọc, Nghĩa, Từ, Nghe, chia đều. Kanji: Hán-Việt, Nghĩa, Chữ, Cách đọc, chia đều.
 - Dùng lại deck và bộ sinh lựa chọn của quiz, không thêm dữ liệu.
-- **Không báo đúng sai từng câu.** Cuối bài hiện điểm và các câu sai kèm giải thích.
+- **Không báo đúng sai từng câu.** Bộ chạy quiz hiện chấm và hiện đáp án ngay sau mỗi câu, nên đây là chế độ làm bài mới trong `runner.ts`, không phải một tùy chọn có sẵn. Cuối bài hiện điểm và các câu sai kèm giải thích.
 - Có nút "Không nghe được" → đổi các câu nghe còn lại sang loại khác.
 - Thoát giữa chừng → không tính. Không cho quay lại câu trước.
 - Trượt → "Ôn câu sai" và "Làm lại". Không giới hạn số lần, không khóa bài sau.
@@ -39,11 +39,12 @@ Trạng thái không bao giờ tụt. Mở trang bài không tính là đã họ
 ## Lưu
 
 - Trên máy: `jp:lessons`, để người chưa đăng nhập cũng dùng được.
-- Đã đăng nhập: gửi kết quả lên `lesson_progress` (Q7 thêm kiểm tra và XP). Kết quả làm khi chưa đăng nhập hoặc mất mạng vẫn được nhận trạng thái, **không có XP**.
+- Đã đăng nhập: `jp:lessons` đồng bộ như mọi key khác (Q4), tăng `schema`. Q6 không cần API mới.
+- Trạng thái hiện trên trang luôn lấy từ `jp:lessons`. Kết quả làm khi chưa đăng nhập hoặc mất mạng vẫn được nhận trạng thái, **không có XP**; làm lại khi có mạng thì được XP (Q7).
 - Luật gộp: trạng thái cao hơn thắng, điểm cao hơn thắng, ngày đạt sớm hơn thắng.
 
 ## Xong khi
 
-- Unit test trên **mọi bài thật**: đủ câu, không trùng câu, chia đều loại, bài ít nhất (9 từ) vẫn chạy.
+- Unit test trên **mọi bài thật**: đủ câu, không trùng câu, chia đều loại, bài ít nhất vẫn chạy (từ vựng: 9 từ; Kanji: 5 chữ theo giáo trình N5, 3 chữ theo bài từ vựng).
 - Test chuyển trạng thái: 79%, 80%, đạt lại sau 2 ngày và sau 3 ngày.
 - e2e: đạt, trượt, thoát giữa chừng, không nghe được, 375px.

@@ -28,6 +28,7 @@ web/ (HTML tĩnh) ──fetch + JWT──▶ api/ (Worker lu-jp-api) ──▶ D
 
 - `api/` có `package.json`, test, deploy riêng. FE và BE chỉ biết nhau qua hợp đồng JSON (Q1).
 - **Không đăng nhập vẫn học được như hiện nay.** BE lỗi hay hết hạn mức thì trang học vẫn chạy.
+- **Chỉ bản Cloudflare Pages có tài khoản (D15).** Bản GitHub Pages không nhận `PUBLIC_API_URL`, và BE không nhận origin của nó.
 - Thiếu biến build `PUBLIC_API_URL` → mọi giao diện tài khoản ẩn. Nhờ vậy merge dần được mà chưa mở cho người dùng.
 
 ## Dữ liệu (D1)
@@ -36,23 +37,25 @@ Thứ cần xếp hạng hoặc lọc là cột; thứ chỉ đọc nguyên kh�
 
 | Bảng | Khóa | Cột chính |
 |---|---|---|
-| `users` | `id` | `username`, `pw_salt`, `pw_hash`, `recovery_hash`, `token_version`, `nickname`, `full_name`, `name_ja`, `avatar`, `is_public`, `is_hidden`, `streak`, `last_day`, `created_at` |
-| `login_fails` | `username` | số lần sai, khóa tới lúc nào |
-| `user_state` | `user_id` | `rev`, `data` (tiến độ đã nén, Q4) |
-| `lesson_progress` | `user_id, unit` | `status`, `best_pct`, `passed_at`, `solid_at` |
+| `users` | `id` | `username`, `pw_ver`, `pw_salt`, `pw_hash`, `recovery_ver`, `recovery_hash`, `token_version`, `nickname`, `full_name`, `name_ja`, `avatar`, `is_public`, `is_hidden`, `streak`, `last_day`, `created_at` |
+| `login_fails` | `username, kind` | số lần sai, khóa tới lúc nào; `kind`: đăng nhập hoặc khôi phục |
+| `user_state` | `user_id` | `rev`, `write_id`, `schema`, `data` (tiến độ đã nén), `updated_at`; bản dự phòng `prev_data`, `prev_at` (Q4) |
+| `lesson_progress` | `user_id, unit` | `best_pct`, `passed_at`, `solid_at`; chỉ kết quả đã kiểm chứng (Q7) |
 | `game_progress` | `user_id, game` | `total_stars`, `total_score`, `slots` (JSON từng màn) |
-| `daily_stats` | `day, user_id` | `xp`, `answers`, `seen` (câu đã tính XP hôm nay) |
-| `weekly_stats` | `week, user_id` | `xp` |
+| `daily_stats` | `day, user_id` | `xp`, `answers`, `studied` (D16), `seen` (câu đã tính XP hôm nay), `ver` (chống ghi đè, Q7) |
+| `weekly_stats` | `week, user_id` | `xp`, `reached_at` (lúc đạt mức XP này, để xếp khi bằng điểm) |
 | `rounds` | `id` | `user_id`, `finished_at`; chặn nộp trùng |
 | `leaderboard` | `board` | JSON tính sẵn |
 
 `unit`: `vocab:mn-05`, `vocab:n3-03`, `kanji:n5-gt-3`, `kanji:n5-tv-3`. Đây là ID cố định, đổi phải kèm migration.
 
-**Hai loại điểm game, cố ý tách:**
-- `user_state` giữ sao và điểm người dùng thấy trong game, gồm cả phần có trước khi tạo tài khoản. Chưa kiểm chứng.
-- `game_progress` chỉ nhận lượt đã qua kiểm tra (Q7), dùng cho XP và xếp hạng. Mọi người bắt đầu từ 0.
+**Hai loại dữ liệu, cố ý tách:**
+- `user_state` giữ trạng thái bài, sao và điểm người dùng thấy trên trang, gồm cả phần có trước khi tạo tài khoản. Chưa kiểm chứng.
+- `lesson_progress`, `game_progress` chỉ nhận lượt đã qua kiểm tra (Q7), dùng cho XP và xếp hạng. Mọi người bắt đầu từ 0.
 
-**Dung lượng:** ước tính dưới 30 KB một năm cho người học nhiều. Hạn mức miễn phí tra 2026-12-31: [500 MB mỗi database](https://developers.cloudflare.com/d1/platform/limits/), [5 triệu dòng đọc và 100.000 dòng ghi mỗi ngày](https://developers.cloudflare.com/d1/platform/pricing/), [100.000 yêu cầu mỗi ngày, 10 ms CPU mỗi yêu cầu](https://developers.cloudflare.com/workers/platform/limits/). Tra lại ở Q1.
+**Dung lượng:** ước tính khoảng 50 KB cho người học nhiều sau một năm, gồm cả bản dự phòng; 500 MB đủ cho khoảng 10.000 người như vậy. Hạn mức miễn phí tra 2026-12-31: [500 MB mỗi database](https://developers.cloudflare.com/d1/platform/limits/), [5 triệu dòng đọc và 100.000 dòng ghi mỗi ngày](https://developers.cloudflare.com/d1/platform/pricing/), [100.000 yêu cầu mỗi ngày, 10 ms CPU mỗi yêu cầu](https://developers.cloudflare.com/workers/platform/limits/). Các hạn mức khác: [api/README.md](../../api/README.md).
+
+**Tải (ước tính, chưa đo):** một người học đều tốn khoảng 50–60 yêu cầu mỗi ngày, nên khoảng 1.700 người mỗi ngày là chạm trần yêu cầu (chưa tính yêu cầu `OPTIONS`, có thể làm con số này thấp hơn), và trần này dùng chung với worker chấm bài. Mỗi lượt nộp ghi khoảng 6–8 dòng D1 (gồm chỉ mục và dọn dẹp). Đo lại ở Q5 và Q7.
 
 ## Quyết định
 
@@ -72,6 +75,9 @@ Thứ cần xếp hạng hoặc lọc là cột; thứ chỉ đọc nguyên kh�
 | D12 | Bài Kanji tính ở cả hai cách xếp ("Giáo trình Kanji" và "Bài từ vựng"), chấp nhận chữ trùng được XP hai lần | User duyệt 2026-12-31 (Q6) |
 | D13 | Ngày và tuần tính theo giờ Việt Nam cho mọi người | User duyệt 2026-12-31 (Q7) |
 | D14 | Đăng xuất thì xóa tiến độ trên máy đó, sau khi đã đồng bộ xong | User duyệt 2026-12-31 (Q4) |
+| D15 | Tắt tài khoản ở bản GitHub Pages: `viethg1995.github.io` dùng chung `localStorage` cho mọi repo Pages, nên trang của repo khác đọc được token | User duyệt 2026-12-31 |
+| D16 | Flashcard, luyện viết, luyện dịch được tính vào ngày học nhưng không có XP, vì BE không kiểm chứng được | User duyệt 2026-12-31 (Q7) |
+| D17 | Sau Q5 xem số liệu rồi mới quyết làm Q7, Q8. Q6 vẫn làm, vì có ích cả khi chưa đăng nhập | User duyệt 2026-12-31 (Q5) |
 
 ## Task
 
@@ -83,7 +89,7 @@ Thứ cần xếp hạng hoặc lọc là cột; thứ chỉ đọc nguyên kh�
 | [Q4](q04-dong-bo.md) | Đồng bộ tiến độ | Q2 | |
 | [Q5](q05-mo-cho-nguoi-dung.md) | Chính sách, thử máy thật, mở cho người dùng | Q3, Q4 | |
 | [Q6](q06-kiem-tra-bai.md) | Kiểm tra bài, trạng thái đạt | Q4 | |
-| [Q7](q07-xp-chong-gian-lan.md) | XP, điểm game, chống gian lận | Q6 | |
+| [Q7](q07-xp-chong-gian-lan.md) | XP, điểm game, chống gian lận | Q6, số liệu sau Q5 (D17) | |
 | [Q8](q08-xep-hang-trang-chu.md) | Bảng xếp hạng, trang chủ mới | Q7, chốt PR #40 | |
 
 Mở cho người dùng ở Q5: chỉ có đăng nhập mà chưa đồng bộ thì họ chưa được lợi gì.
@@ -92,6 +98,7 @@ Mở cho người dùng ở Q5: chỉ có đăng nhập mà chưa đồng bộ t
 
 - Truy cập storage chỉ qua `lib/storage.ts`. Key mới: `jp:auth`, `jp:sync`, `jp:lessons`, đăng ký ở `.claude/rules/web.md`.
 - Mọi chữ do người dùng nhập (biệt danh, tên) hiển thị bằng `textContent`. Token nằm trong `localStorage` nên một lỗi chèn mã là lộ token.
+- Script bên thứ ba cũng đọc được token, kể cả AdSense ở trang ngữ pháp. Khi có domain riêng, đặt BE ở cùng domain và chuyển token sang cookie `HttpOnly` **trước khi bật quảng cáo** (Q5).
 - Không ghi mật khẩu, token, mã khôi phục, IP vào log.
 - Mọi câu SQL dùng tham số (`bind`), không ghép chuỗi.
 - Chữ giao diện gom vào `lib/account-text.ts`, để đưa vào bản đa ngôn ngữ (PR #40) sau.

@@ -24,13 +24,17 @@ Phần chung: [README.md](README.md). Phụ thuộc: [Q1](q01-nen-tang-be.md).
 2. Gửi `proof` qua HTTPS. BE không thấy mật khẩu gốc.
 3. BE lưu `HMAC-SHA256(khóa bí mật, muối ngẫu nhiên + proof)`. So sánh trong thời gian cố định.
 
+**Phiên bản (`users.pw_ver`):** một số ứng với một bộ (số vòng PBKDF2, khóa bí mật). Hiện chỉ có `1`; FE gửi kèm phiên bản khi đăng ký, đăng nhập, khôi phục, BE từ chối số lạ. Nhờ có cột này, sau này đổi được số vòng hoặc khóa: người dùng đăng nhập bằng bản cũ một lần rồi được nâng lên. Mã khôi phục chỉ nâng được khi tạo mã mới, nên có phiên bản riêng (`recovery_ver`), và phải giữ khóa cũ tới khi không còn ai dùng.
+
+**Hai khóa bí mật riêng:** một khóa băm mật khẩu và mã khôi phục, một khóa ký JWT. Lộ khóa JWT thì đổi khóa, mọi người đăng nhập lại, mật khẩu không ảnh hưởng.
+
 Lý do chia như vậy: gói miễn phí cho 10 ms CPU mỗi yêu cầu; 600.000 vòng tốn khoảng 233 ms (đo trên máy phát triển 2026-12-31).
 
 Giới hạn cần biết:
 - `proof` có giá trị như mật khẩu đối với riêng site này, nên không được ghi log.
 - BE không kiểm được độ dài mật khẩu, chỉ FE kiểm. Người cố tình bỏ qua chỉ tự làm yếu tài khoản của mình.
 - Tên đăng nhập nằm trong muối nên không đổi được. Muối không chứa domain, nên đổi domain không ảnh hưởng.
-- Mất khóa bí mật thì mọi mật khẩu và mã khôi phục hết dùng được. User phải cất một bản ngoài Cloudflare.
+- Mất khóa băm thì mọi mật khẩu và mã khôi phục hết dùng được. User phải cất một bản ngoài Cloudflare.
 
 ## JWT
 
@@ -49,7 +53,8 @@ Giới hạn cần biết:
 
 - Turnstile khi đăng ký và khôi phục.
 - Đăng nhập sai 10 lần với một tên → khóa đăng nhập tên đó 15 phút. Máy đang đăng nhập không bị ảnh hưởng.
-- Giới hạn theo IP cho cả ba trang.
+- Giới hạn theo IP riêng cho đăng ký, đăng nhập, khôi phục, chặt hơn mức chung 120 lần/phút của Q1 (khởi điểm: 10 lần/phút). Bộ đếm của Cloudflare [gần đúng và tính riêng từng nơi](https://developers.cloudflare.com/workers/runtime-apis/bindings/rate-limit/), nên khóa theo tên trong D1 mới là lớp chính.
+- Mã khôi phục sai cũng tính vào khóa 15 phút, đếm riêng với đăng nhập (`login_fails.kind`).
 - Sai tên hay sai mật khẩu trả cùng một lỗi. Riêng đăng ký phải báo "tên đã có người dùng".
 
 ## API
@@ -58,7 +63,7 @@ Giới hạn cần biết:
 
 ## Xong khi
 
-- Test BE: đăng ký trùng tên cùng lúc, sai mật khẩu, khóa 15 phút, token hết hạn, token sửa nội dung, token dùng thuật toán khác, token cũ sau khi đổi mật khẩu, mã khôi phục dùng lần hai.
+- Test BE: đăng ký trùng tên cùng lúc, sai mật khẩu, khóa 15 phút, token hết hạn, token sửa nội dung, token dùng thuật toán khác, token cũ sau khi đổi mật khẩu, mã khôi phục dùng lần hai, nhập sai mã khôi phục nhiều lần, `pw_ver` lạ.
 - e2e: đăng ký → đăng xuất → đăng nhập → quên mật khẩu. 375px, chế độ tối, bàn phím.
 - Đo CPU thật của yêu cầu đăng nhập trên Worker preview: dưới 10 ms.
-- Đo thời gian băm trên một điện thoại yếu. Quá 2 giây thì hỏi lại user về số vòng, **trước khi có người dùng thật**, vì đổi sau này phải chuyển đổi mật khẩu.
+- Đo thời gian băm trên một điện thoại yếu. Quá 2 giây thì hỏi lại user về số vòng, **trước khi có người dùng thật**. Đổi sau này vẫn được nhờ `pw_ver`, nhưng phiền hơn.

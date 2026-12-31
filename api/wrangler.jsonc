@@ -35,8 +35,8 @@
 			"name": "lu-jp-api",
 			"vars": {
 				"ENVIRONMENT": "production",
-				// Không thêm origin preview: bản thử không được chạm dữ liệu thật
-				"ALLOWED_ORIGINS": "https://lu-jp.pages.dev,https://viethg1995.github.io"
+				// Không thêm origin preview (bản thử không được chạm dữ liệu thật) và GitHub Pages (plan/tai-khoan D15)
+				"ALLOWED_ORIGINS": "https://lu-jp.pages.dev"
 			},
 			"d1_databases": [
 				// Điền id do `npx wrangler d1 create lu-jp` in ra

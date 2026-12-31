@@ -168,6 +168,7 @@ Chưa cần GA4: Cloudflare Web Analytics đủ cho giai đoạn này, còn GA4 
 - [ ] Đã xử lý nhóm trang mỏng (mục 5).
 - [ ] Có trang Giới thiệu, Điều khoản; chính sách đã nói về cookie quảng cáo và tài khoản người dùng.
 - [ ] Đã chọn cách xin đồng ý cookie cho khách từ châu Âu.
+- [ ] BE ở cùng domain, token đăng nhập đã chuyển sang cookie `HttpOnly` (ACC-03). Script quảng cáo đọc được `localStorage`.
 
 ### 8.3. Đặt quảng cáo
 
@@ -196,7 +197,7 @@ Ngưỡng thanh toán thường là $100. Ở mức 9.000 lượt xem, mất kho
 |---|---|---|
 | Tuần 1–2 | Mục 6; xác nhận nguồn ngữ pháp; bắt đầu tài khoản (Q1–Q2); Giới thiệu, Điều khoản | Chính sách đúng, có baseline |
 | Tuần 3–6 | Schema và trang ngữ pháp; những bài N5 đầu tiên; mở tài khoản và đồng bộ (Q3–Q5) | Người dùng đăng ký và đồng bộ được |
-| Tháng 2–4 | Ngữ pháp N5 và bài so sánh, 2 trang/tuần; xem Search Console hằng tuần; kiểm tra bài, XP, xếp hạng (Q6–Q8); **quyết định mua domain, chậm nhất tháng 3** nếu muốn nộp AdSense cuối tháng 4 | 25 trang N5, ít nhất 5 bài so sánh |
+| Tháng 2–4 | Ngữ pháp N5 và bài so sánh, 2 trang/tuần; xem Search Console hằng tuần; kiểm tra bài (Q6); XP, xếp hạng (Q7–Q8) nếu số liệu sau Q5 cho thấy đáng làm; **quyết định mua domain, chậm nhất tháng 3** nếu muốn nộp AdSense cuối tháng 4 | 25 trang N5, ít nhất 5 bài so sánh |
 | Cuối tháng 4 | Quyết nhóm chia thể; rà checklist 8.2; nộp AdSense | Đã nộp |
 | Tháng 5–6 | Bài so sánh còn lại, ngữ pháp N4; sửa trang có impression cao mà CTR thấp; bật quảng cáo nếu được duyệt | Khoảng 46 trang |
 
@@ -234,7 +235,8 @@ Câu hỏi hằng tuần:
 | CON-01 | Xác nhận nguồn gốc 50 file ngữ pháp | P0 | – |
 | DOM-01 | Mua domain, gắn vào Cloudflare Pages | P1 | User đánh giá hiệu quả |
 | ACC-01 | Tài khoản, đồng bộ, mở cho người dùng ([Q1–Q5](../tai-khoan/README.md)) | P0 | – |
-| ACC-02 | Kiểm tra bài, XP, bảng xếp hạng, trang chủ ([Q6–Q8](../tai-khoan/README.md)) | P1 | ACC-01 |
+| ACC-02 | Kiểm tra bài, XP, bảng xếp hạng, trang chủ ([Q6–Q8](../tai-khoan/README.md)) | P1 | ACC-01; Q7–Q8 chờ số liệu sau Q5 |
+| ACC-03 | BE sang `api.<domain>`, token sang cookie `HttpOnly` ([Q5](../tai-khoan/q05-mo-cho-nguoi-dung.md)) | P1 | DOM-01, ACC-01 |
 | DOM-03 | Đổi canonical, chờ, bật 301 | P1 | DOM-01, ACC-01 |
 | CON-02 | Schema và pipeline ngữ pháp | P0 | CON-01 |
 | CON-03 | Trang ngữ pháp và danh sách | P0 | CON-02 |
@@ -244,7 +246,7 @@ Câu hỏi hằng tuần:
 | SEO-02 | Gộp, làm dày hoặc `noindex` nhóm chia thể | P1 | SEO-01 |
 | SEO-03 | Schema `Article` cho bài viết | P1 | CON-05 |
 | WEB-01 | Trang Giới thiệu, Điều khoản | P1 | – |
-| ADS-01 | Rà checklist và nộp AdSense | P1 | DOM-03, CON-04, SEO-02, WEB-01 |
+| ADS-01 | Rà checklist và nộp AdSense | P1 | DOM-03, ACC-03, CON-04, SEO-02, WEB-01 |
 | ADS-02 | Đặt quảng cáo, `ads.txt`, xin đồng ý cookie | P2 | ADS-01 |
 
 ---

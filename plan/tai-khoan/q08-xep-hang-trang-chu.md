@@ -30,8 +30,8 @@ Chuyên cần (30 ngày)        Kinh nghiệm tuần này
 
 | Bảng | Xếp theo | Bằng nhau thì |
 |---|---|---|
-| Chuyên cần | Số ngày học trong 30 ngày qua | XP trong 30 ngày |
-| Kinh nghiệm tuần | XP từ thứ Hai | Ai đạt trước |
+| Chuyên cần | Số ngày học trong 30 ngày qua (gồm D16) | XP trong 30 ngày |
+| Kinh nghiệm tuần | XP từ thứ Hai | Ai đạt trước (`reached_at`) |
 | Từng game | Tổng sao | Tổng điểm |
 
 - Chỉ người bật công khai và không bị ẩn. Dưới 5 người → ẩn bảng ở trang chủ.
@@ -39,9 +39,9 @@ Chuyên cần (30 ngày)        Kinh nghiệm tuần này
 
 ## Tính sẵn
 
-- Kinh nghiệm tuần: cron 10 phút, đọc `weekly_stats` theo chỉ mục nên chỉ đọc khoảng 100 dòng.
+- Kinh nghiệm tuần: cron 10 phút, đọc `weekly_stats` theo chỉ mục tới khi đủ 100 người công khai và không bị ẩn. Ít người bật công khai thì phải đọc cả tuần: 1.000 người là khoảng 2.000 dòng mỗi lần (kèm bảng `users`), 288.000 dòng/ngày, vẫn trong hạn mức.
 - Chuyên cần và từng game: cron 1 giờ. Quét 30 ngày của 1.000 người học đều là khoảng 15.000 dòng; mỗi giờ một lần là 360.000 dòng/ngày. Nếu 10 phút một lần thì hơn 2 triệu, quá gần hạn mức 5 triệu.
-- Kết quả ghi vào `leaderboard`. `GET /v1/leaderboard` đọc 1 dòng, cho trình duyệt lưu 5 phút.
+- Kết quả ghi vào `leaderboard`. `GET /v1/leaderboard` đọc 1 dòng, cho trình duyệt lưu 5 phút (hàm `json()` của Q1 mặc định `no-store`, cần cho ghi đè).
 - Cron cũng dọn `rounds` cũ hơn 1 ngày, `seen` của ngày đã qua, `daily_stats` cũ hơn 400 ngày.
 
 ## Kỹ thuật

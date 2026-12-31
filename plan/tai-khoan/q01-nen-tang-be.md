@@ -18,13 +18,13 @@ BE trả mã lỗi, FE tự hiện câu tiếng Việt. Nhờ vậy BE không ph
 
 ## Hợp đồng FE – BE
 
-- Nguồn chuẩn: `api/src/contract.ts` (zod). FE giữ bản tương ứng ở `web/src/lib/api/contract.ts`.
+- Nguồn chuẩn: `api/src/contract.ts` (chỉ kiểu và hằng số). FE giữ bản chép nguyên văn ở `web/src/lib/api/contract.ts`.
 - Test so khớp hai bên, chạy trong CI. Lệch là fail.
 - Đường dẫn có tiền tố `/v1/`. Thay đổi phá vỡ → `/v2/`, vì trang cũ có thể còn mở.
 
 ## CORS
 
-- Production: `https://lu-jp.pages.dev`, `https://viethg1995.github.io`. Preview: `https://*.lu-jp.pages.dev`, `http://localhost:4321`.
+- Production: `https://lu-jp.pages.dev` (không có GitHub Pages, D15). Preview: `https://*.lu-jp.pages.dev`, `http://localhost:4321`.
 - Dùng JWT trong header, không dùng cookie, nên hai domain khác nhau không bị Safari chặn.
 
 ## CI
@@ -35,7 +35,7 @@ BE trả mã lỗi, FE tự hiện câu tiếng Việt. Nhờ vậy BE không ph
 ## User cần làm
 
 - Tạo database, đặt secret, cấp quyền D1 và Workers cho token của GitHub Actions. Tôi soạn sẵn lệnh từng bước.
-- Duyệt sửa `CLAUDE.md` (README, mục "Cần sửa luật dự án").
+- Duyệt sửa `CLAUDE.md` (README, mục "Luật dự án đã sửa").
 
 ## Xong khi
 
@@ -53,5 +53,5 @@ Code xong, 16 test pass trên D1 cục bộ; `wrangler dev` trả đúng `/healt
 - Hợp đồng chỉ gồm kiểu và hằng số, không có zod; zod nằm riêng ở BE. Web không phải tải thêm thư viện kiểm tra dữ liệu.
 - Bản ở web là bản chép nguyên văn (`npm run sync:contract`), test so từng ký tự ở cả hai bên.
 - Giới hạn 100 KB cho `/sync` để Q4 khai; khung đã cho mỗi API đặt giới hạn riêng.
-- Migration đầu tạo sẵn `users`, `login_fails` theo Q2. Các bảng khác do task của nó thêm.
+- Migration đầu tạo sẵn `users`, `login_fails` theo Q2. Thêm `pw_ver`, `recovery_ver`, `login_fails.kind` sau khi rà soát kế hoạch; sửa thẳng file đầu vì chưa deploy ở đâu. Các bảng khác do task của nó thêm.
 - Deploy tự động tắt tới khi đặt Variable `API_DEPLOY` = `1`, và script từ chối deploy khi chưa điền id database.
