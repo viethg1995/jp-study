@@ -1,16 +1,18 @@
 # Chiến lược phát triển Lu-JP: SEO + Google AdSense
 
-Cập nhật: 2026-12-30 (bản 2, viết lại sau khi đối chiếu với repo và trang đang chạy).
+Cập nhật: 2026-12-31 (bản 3: thêm [tài khoản người dùng](../tai-khoan/README.md), hoãn mua domain).
 
 **Định hướng:** Lu-JP là trang học tiếng Nhật miễn phí cho người Việt. SEO kéo người học đến, công cụ luyện tập giữ họ lại, AdSense là khoản thu phụ.
 
 **Ba nút thắt, theo thứ tự:**
 
 1. Chưa có trang ngữ pháp nào, trong khi đây là nhóm nội dung được kỳ vọng kéo nhiều traffic nhất.
-2. Chưa có domain riêng.
+2. Chưa có domain riêng (user chốt 2026-12-31: mua sau khi đánh giá hiệu quả hệ thống).
 3. Chỉ có một người biên tập và duyệt nội dung.
 
 Phần kỹ thuật SEO không còn là nút thắt: phần lớn đã xong (mục 1).
+
+Đây là **kế hoạch tổng thể**. Phần tách ra kế hoạch riêng: [tài khoản, đồng bộ tiến độ, bảng xếp hạng](../tai-khoan/README.md) (ACC-01, ACC-02).
 
 ---
 
@@ -40,7 +42,8 @@ Số URL theo nhóm: Kanji 1.575, chia thể 776, từ vựng 73, luyện dịch
 - **Người học:** người Việt học N5–N3, nhất là người theo giáo trình みんなの日本語.
 - **Điểm khác biệt:** đọc xong luyện được ngay (quiz, luyện viết, chia thể, game), không chỉ có bài viết.
 - **Làm trong 6 tháng này:** ngữ pháp N5, một phần N4, bài so sánh các điểm dễ nhầm.
-- **Hoãn:** N2–N1, đề thi thử JLPT, tài khoản người dùng, cộng đồng.
+- **Hoãn:** N2–N1, đề thi thử JLPT, cộng đồng (diễn đàn, bình luận).
+- **Làm song song:** [tài khoản, đồng bộ tiến độ, bảng xếp hạng](../tai-khoan/README.md) để giữ người học quay lại. Không thay được việc viết ngữ pháp.
 - **Bản tiếng Anh** (nhánh `feat/da-ngon-ngu`): để `noindex` đến khi duyệt xong, vì nội dung còn là AI nháp và sẽ làm tăng mạnh số trang chưa kiểm.
 
 ---
@@ -135,16 +138,16 @@ Chưa cần GA4: Cloudflare Web Analytics đủ cho giai đoạn này, còn GA4 
 
 ## 7. Chuyển sang domain riêng
 
-Nên chuyển sớm, trước khi có nhiều thứ hạng và người dùng. `lu-jp.vn` chỉ là tên dự kiến; ngày 2026-12-30 chưa có DNS, nhưng cần tra ở nhà đăng ký mới biết còn mua được không.
+**Hoãn:** user sẽ mua sau khi đánh giá hiệu quả hệ thống. Chuyển càng muộn thì càng nhiều thứ hạng và người dùng phải chuyển theo, và AdSense (mục 8) phải chờ domain. `lu-jp.vn` chỉ là tên dự kiến; ngày 2026-12-30 chưa có DNS, nhưng cần tra ở nhà đăng ký mới biết còn mua được không.
 
 **Rủi ro chính: mất tiến độ học.** `localStorage` gắn với từng domain. Nếu bật 301 ngay, người dùng cũ không còn cách lấy lại dữ liệu ở `lu-jp.pages.dev`. Vì vậy phải theo thứ tự:
 
 1. Mua domain, gắn vào Cloudflare Pages.
-2. Làm chức năng xuất / nhập tiến độ (qua `web/src/lib/storage.ts`), phát hành trên domain cũ kèm thông báo.
+2. Tài khoản và đồng bộ đã chạy trên domain cũ ([Q5](../tai-khoan/q05-mo-cho-nguoi-dung.md)); nhắc người có tiến độ mà chưa có tài khoản đăng ký.
 3. Đổi `CF_PAGES_SITE_URL` để canonical và sitemap trỏ về domain mới; xác minh domain mới trong Search Console.
-4. Chờ 2–4 tuần cho người dùng chuyển dữ liệu.
+4. Chờ 2–4 tuần cho người dùng đăng ký và đồng bộ.
 5. Bật 301 toàn bộ `lu-jp.pages.dev` sang URL tương ứng (Bulk Redirects của Cloudflare; file `_redirects` không chuyển hướng theo domain được).
-6. Khai báo Change of Address trong Search Console nếu công cụ chấp nhận; cập nhật các nơi ghi domain cũ (Turnstile, CORS của Worker, chân trang in).
+6. Khai báo Change of Address trong Search Console nếu công cụ chấp nhận; cập nhật các nơi ghi domain cũ (Turnstile, CORS của hai Worker chấm bài và `api/`, chân trang in).
 
 ---
 
@@ -163,13 +166,13 @@ Nên chuyển sớm, trước khi có nhiều thứ hạng và người dùng. `
 - [ ] Đủ 25 trang ngữ pháp N5 đã duyệt, cùng ít nhất 5 bài so sánh.
 - [ ] Đã rõ bản quyền nguồn ngữ pháp (mục 4.4).
 - [ ] Đã xử lý nhóm trang mỏng (mục 5).
-- [ ] Có trang Giới thiệu, Điều khoản; chính sách đã nói về cookie quảng cáo.
+- [ ] Có trang Giới thiệu, Điều khoản; chính sách đã nói về cookie quảng cáo và tài khoản người dùng.
 - [ ] Đã chọn cách xin đồng ý cookie cho khách từ châu Âu.
 
 ### 8.3. Đặt quảng cáo
 
 - **Có:** trang ngữ pháp, bài viết, trang chữ Kanji. Bắt đầu với 1–2 vị trí, sau phần mở đầu và trước phần bài tập.
-- **Không:** quiz, flashcard, game, luyện viết, luyện dịch, mời cà phê, trang chính sách.
+- **Không:** quiz, flashcard, game, luyện viết, luyện dịch, mời cà phê, trang chính sách, đăng ký, đăng nhập, tài khoản, xếp hạng, kiểm tra bài.
 - Không đặt sát nút trả lời hay nút điều hướng. Chừa sẵn chiều cao để trang không bị giật.
 - Thêm `ads.txt` sau khi được duyệt.
 
@@ -191,9 +194,9 @@ Ngưỡng thanh toán thường là $100. Ở mức 9.000 lượt xem, mất kho
 
 | Thời gian | Việc | Xong khi |
 |---|---|---|
-| Tuần 1–2 | Mục 6; mua domain; xác nhận nguồn ngữ pháp; bắt đầu xuất / nhập tiến độ; Giới thiệu, Điều khoản | Chính sách đúng, có baseline |
-| Tuần 3–6 | Schema và trang ngữ pháp; những bài N5 đầu tiên; chuyển domain | Domain mới chạy, 301 đã bật |
-| Tháng 2–4 | Ngữ pháp N5 và bài so sánh, 2 trang/tuần; xem Search Console hằng tuần | 25 trang N5, ít nhất 5 bài so sánh |
+| Tuần 1–2 | Mục 6; xác nhận nguồn ngữ pháp; bắt đầu tài khoản (Q1–Q2); Giới thiệu, Điều khoản | Chính sách đúng, có baseline |
+| Tuần 3–6 | Schema và trang ngữ pháp; những bài N5 đầu tiên; mở tài khoản và đồng bộ (Q3–Q5) | Người dùng đăng ký và đồng bộ được |
+| Tháng 2–4 | Ngữ pháp N5 và bài so sánh, 2 trang/tuần; xem Search Console hằng tuần; kiểm tra bài, XP, xếp hạng (Q6–Q8); **quyết định mua domain, chậm nhất tháng 3** nếu muốn nộp AdSense cuối tháng 4 | 25 trang N5, ít nhất 5 bài so sánh |
 | Cuối tháng 4 | Quyết nhóm chia thể; rà checklist 8.2; nộp AdSense | Đã nộp |
 | Tháng 5–6 | Bài so sánh còn lại, ngữ pháp N4; sửa trang có impression cao mà CTR thấp; bật quảng cáo nếu được duyệt | Khoảng 46 trang |
 
@@ -229,9 +232,10 @@ Câu hỏi hằng tuần:
 | FIX-02 | ✅ Báo cáo thống kê ghi 0 (PR #42) | P0 | – |
 | SEO-01 | Ghi baseline Search Console | P0 | – |
 | CON-01 | Xác nhận nguồn gốc 50 file ngữ pháp | P0 | – |
-| DOM-01 | Mua domain, gắn vào Cloudflare Pages | P0 | – |
-| DOM-02 | Xuất / nhập tiến độ học | P0 | – |
-| DOM-03 | Đổi canonical, chờ, bật 301 | P0 | DOM-01, DOM-02 |
+| DOM-01 | Mua domain, gắn vào Cloudflare Pages | P1 | User đánh giá hiệu quả |
+| ACC-01 | Tài khoản, đồng bộ, mở cho người dùng ([Q1–Q5](../tai-khoan/README.md)) | P0 | – |
+| ACC-02 | Kiểm tra bài, XP, bảng xếp hạng, trang chủ ([Q6–Q8](../tai-khoan/README.md)) | P1 | ACC-01 |
+| DOM-03 | Đổi canonical, chờ, bật 301 | P1 | DOM-01, ACC-01 |
 | CON-02 | Schema và pipeline ngữ pháp | P0 | CON-01 |
 | CON-03 | Trang ngữ pháp và danh sách | P0 | CON-02 |
 | CON-04 | Nội dung ngữ pháp N5 (25 trang) | P0 | CON-03 |
@@ -251,4 +255,4 @@ Câu hỏi hằng tuần:
 |---|---|---|
 | 1 | 50 file ngữ pháp là tự soạn hay trích từ sách, tài liệu? | Nếu trích thì phải viết lại, CON-04 lâu hơn |
 | 2 | Duyệt được bao nhiêu trang mỗi tuần? | Đang giả định 2; quyết định mục 4.1, 9, 10 |
-| 3 | Chọn tên miền nào? | DOM-01 |
+| 3 | Khi nào mua domain, chọn tên nào? | DOM-01; mua sau tháng 3 thì lùi việc nộp AdSense |
